@@ -42,7 +42,7 @@ class DashboardScreen extends ConsumerWidget {
                 runSpacing: AppSpacing.sm,
                 children: [
                   FilledButton(
-                    onPressed: () => const SampleItemsRoute().go(context),
+                    onPressed: () => const HomeRoute().go(context),
                     child: Text(localizations.overviewPrimaryCta),
                   ),
                   OutlinedButton(

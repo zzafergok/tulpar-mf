@@ -1,0 +1,564 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../app/router/app_routes.dart';
+import '../../../../core/theme/design_tokens.dart';
+import '../../../../shared/widgets/bento_card.dart';
+import '../../../../shared/widgets/navigation/starkon_app_bar.dart';
+import '../../../../shared/widgets/modals/add_task_modal.dart';
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final tokens = theme.tokens;
+    final spacing = theme.spacing;
+
+    return Scaffold(
+      appBar: StarkonAppBar(
+        title: Row(
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color: tokens.borderStrong, width: 1),
+                image: const DecorationImage(
+                  image: NetworkImage('https://i.pravatar.cc/150?u=starkon'),
+                  fit: BoxFit.cover,
+                ),
+              ),
+            ),
+            SizedBox(width: spacing.s3),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  'Good morning,',
+                  style: theme.textTheme.labelSmall?.copyWith(color: tokens.textSecondary),
+                ),
+                Text(
+                  'Designer',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.5,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+        actions: [
+          IconButton(
+            icon: Badge(
+              backgroundColor: tokens.accentTertiary,
+              child: Icon(Icons.notifications_none_rounded, color: tokens.textPrimary),
+            ),
+            onPressed: () => context.push(RoutePaths.notifications),
+          ),
+          IconButton(
+            icon: Icon(Icons.settings_outlined, color: tokens.textPrimary),
+            onPressed: () => context.push(RoutePaths.settings),
+          ),
+          SizedBox(width: spacing.s2),
+        ],
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.only(bottom: 120), // Space for minimal bottom nav
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(height: spacing.s6),
+            // Hero Section: Weekly Review
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: spacing.s6),
+              child: Container(
+                height: 200,
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(spacing.radius2xl),
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [
+                      tokens.accentPrimary,
+                      tokens.accentPrimary.withValues(alpha: 0.8),
+                    ],
+                  ),
+                ),
+                child: Stack(
+                  children: [
+                    Positioned(
+                      right: -30,
+                      bottom: -30,
+                      child: Icon(
+                        Icons.auto_awesome,
+                        size: 180,
+                        color: Colors.white.withValues(alpha: 0.1),
+                      ),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.all(spacing.s8),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          Text(
+                            'Weekly Review',
+                            style: theme.textTheme.headlineSmall?.copyWith(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: -1,
+                            ),
+                          ),
+                          SizedBox(height: spacing.s1),
+                          Text(
+                            'You have 12 pending tasks',
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: Colors.white.withValues(alpha: 0.8),
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          SizedBox(height: spacing.s4),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: 0.2),
+                              borderRadius: BorderRadius.circular(spacing.radiusFull),
+                            ),
+                            child: Text(
+                              'EFFICIENCY +14%',
+                              style: theme.textTheme.labelSmall?.copyWith(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                                letterSpacing: 1,
+                                fontSize: 9,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+
+            SizedBox(height: spacing.s10),
+
+            // Recent Activity Section
+            _SectionHeader(title: 'Recent Activity'),
+            SizedBox(height: spacing.s4),
+            SizedBox(
+              height: 160,
+              child: ListView(
+                padding: EdgeInsets.symmetric(horizontal: spacing.s6),
+                scrollDirection: Axis.horizontal,
+                children: [
+                  _ActivityCard(
+                    icon: Icons.auto_awesome,
+                    iconColor: tokens.accentSecondary,
+                    title: 'Brand Identity System',
+                    subtitle: 'Refining the obsidian palette for the Starkon design ecosystem.',
+                    time: '2m ago',
+                    width: 280,
+                  ),
+                  SizedBox(width: spacing.s4),
+                  _ActivityCard(
+                    icon: Icons.layers_rounded,
+                    iconColor: tokens.accentPrimary,
+                    title: 'UI Components Audit',
+                    subtitle: 'Standardizing button radiuses across mobile components.',
+                    time: '45m ago',
+                    width: 280,
+                  ),
+                  SizedBox(width: spacing.s4),
+                  _ActivityCard(
+                    icon: Icons.storage_rounded,
+                    iconColor: tokens.accentTertiary,
+                    title: 'Data Pulse Sync',
+                    subtitle: 'Establishing live telemetry endpoints for the analytics view.',
+                    time: '3h ago',
+                    width: 280,
+                  ),
+                ],
+              ),
+            ),
+
+            SizedBox(height: spacing.s10),
+
+            // Quick Actions Section
+            _SectionHeader(title: 'Quick Actions'),
+            SizedBox(height: spacing.s4),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: spacing.s6),
+              child: GridView.count(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                crossAxisCount: 2,
+                mainAxisSpacing: spacing.s4,
+                crossAxisSpacing: spacing.s4,
+                childAspectRatio: 1.8,
+                children: [
+                  _QuickActionTile(
+                    icon: Icons.add_rounded, 
+                    label: 'Add Task', 
+                    color: tokens.accentPrimary,
+                    onTap: () => AddTaskModal.show(context),
+                  ),
+                  _QuickActionTile(icon: Icons.calendar_today_rounded, label: 'Calendar', color: tokens.accentSecondary),
+                  _QuickActionTile(icon: Icons.center_focus_strong_rounded, label: 'Focus', color: tokens.accentTertiary),
+                  _QuickActionTile(icon: Icons.analytics_rounded, label: 'Analytics', color: Colors.indigoAccent),
+                ],
+              ),
+            ),
+
+            SizedBox(height: spacing.s10),
+
+            // Your Stats Section
+            _SectionHeader(title: 'Your Stats'),
+            SizedBox(height: spacing.s4),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: spacing.s6),
+              child: Row(
+                children: [
+                  _StatTile(label: 'COMPLETED', value: '42', color: tokens.accentSecondary),
+                  SizedBox(width: spacing.s4),
+                  _StatTile(label: 'ACTIVE', value: '8', color: tokens.accentPrimary),
+                  SizedBox(width: spacing.s4),
+                  _StatTile(label: 'SCORE', value: '98', color: tokens.accentTertiary),
+                ],
+              ),
+            ),
+
+            SizedBox(height: spacing.s10),
+
+            // Priority Tasks Section
+            _SectionHeader(title: 'Priority Tasks'),
+            SizedBox(height: spacing.s4),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: spacing.s6),
+              child: Column(
+                children: [
+                  _PriorityTaskItem(
+                    title: 'Finalize Wireframes',
+                    project: 'Project Omega',
+                    time: '09:00 AM',
+                    color: tokens.accentSecondary,
+                    isFirst: true,
+                  ),
+                  _PriorityTaskItem(
+                    title: 'Client Presentation',
+                    project: 'Marketing Team',
+                    time: '11:30 AM',
+                    color: tokens.accentPrimary,
+                  ),
+                  _PriorityTaskItem(
+                    title: 'Debug API Layer',
+                    project: 'Core Platform',
+                    time: '02:00 PM',
+                    color: tokens.accentTertiary,
+                  ),
+                  _PriorityTaskItem(
+                    title: 'Update Documentation',
+                    project: 'Ongoing',
+                    time: '04:30 PM',
+                    color: tokens.textTertiary.withValues(alpha: 0.3),
+                    isLast: true,
+                    isDimmed: true,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _SectionHeader extends StatelessWidget {
+  const _SectionHeader({required this.title});
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final tokens = theme.tokens;
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: theme.spacing.s6),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            title,
+            style: theme.textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.w800,
+              letterSpacing: -0.5,
+            ),
+          ),
+          Text(
+            'VIEW ALL',
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: tokens.accentPrimary,
+              fontWeight: FontWeight.w900,
+              letterSpacing: 1,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ActivityCard extends StatelessWidget {
+  const _ActivityCard({
+    required this.icon,
+    required this.iconColor,
+    required this.title,
+    required this.subtitle,
+    required this.time,
+    this.width = 280,
+  });
+
+  final IconData icon;
+  final Color iconColor;
+  final String title;
+  final String subtitle;
+  final String time;
+  final double width;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final tokens = theme.tokens;
+    final spacing = theme.spacing;
+
+    return BentoCard(
+      width: width,
+      padding: EdgeInsets.all(spacing.s5),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: iconColor.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(spacing.radiusLg),
+                ),
+                child: Icon(icon, color: iconColor, size: 20),
+              ),
+              Text(
+                time,
+                style: theme.textTheme.labelSmall?.copyWith(
+                  fontFamily: 'Geist Mono',
+                  color: tokens.textTertiary,
+                  fontSize: 10,
+                ),
+              ),
+            ],
+          ),
+          const Spacer(),
+          Text(
+            title,
+            style: theme.textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.w700,
+              color: tokens.textPrimary,
+            ),
+          ),
+          SizedBox(height: spacing.s1),
+          Text(
+            subtitle,
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: tokens.textSecondary,
+              height: 1.4,
+            ),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _QuickActionTile extends StatelessWidget {
+  const _QuickActionTile({required this.icon, required this.label, required this.color, this.onTap});
+  final IconData icon;
+  final String label;
+  final Color color;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final spacing = theme.spacing;
+
+    return BentoCard(
+      padding: EdgeInsets.symmetric(horizontal: spacing.s4),
+      onTap: onTap ?? () {},
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.15),
+              borderRadius: BorderRadius.circular(spacing.radiusLg),
+            ),
+            child: Icon(icon, color: color, size: 20),
+          ),
+          SizedBox(width: spacing.s3),
+          Text(
+            label,
+            style: theme.textTheme.labelMedium?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _StatTile extends StatelessWidget {
+  const _StatTile({required this.label, required this.value, required this.color});
+  final String label;
+  final String value;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final tokens = theme.tokens;
+    final spacing = theme.spacing;
+
+    return Expanded(
+      child: Container(
+        padding: EdgeInsets.all(spacing.s4),
+        decoration: BoxDecoration(
+          color: tokens.surfaceDefault,
+          borderRadius: BorderRadius.circular(spacing.radiusLg),
+          border: Border.all(color: tokens.borderDefault),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              label,
+              style: theme.textTheme.labelSmall?.copyWith(
+                fontSize: 9,
+                fontWeight: FontWeight.w900,
+                letterSpacing: 1,
+                color: tokens.textTertiary,
+              ),
+            ),
+            SizedBox(height: spacing.s2),
+            Text(
+              value,
+              style: theme.textTheme.headlineSmall?.copyWith(
+                color: color,
+                fontWeight: FontWeight.w800,
+                fontFamily: 'Geist Mono',
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _PriorityTaskItem extends StatelessWidget {
+  const _PriorityTaskItem({
+    required this.title,
+    required this.project,
+    required this.time,
+    required this.color,
+    this.isFirst = false,
+    this.isLast = false,
+    this.isDimmed = false,
+  });
+
+  final String title;
+  final String project;
+  final String time;
+  final Color color;
+  final bool isFirst;
+  final bool isLast;
+  final bool isDimmed;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final tokens = theme.tokens;
+    final spacing = theme.spacing;
+
+    return GestureDetector(
+      onTap: () => context.push(RoutePaths.detail),
+      child: Container(
+        padding: EdgeInsets.all(spacing.s5),
+      decoration: BoxDecoration(
+        color: tokens.surfaceDefault,
+        borderRadius: BorderRadius.vertical(
+          top: isFirst ? Radius.circular(spacing.radius2xl) : Radius.zero,
+          bottom: isLast ? Radius.circular(spacing.radius2xl) : Radius.zero,
+        ),
+        border: Border(
+          bottom: isLast ? BorderSide.none : BorderSide(color: tokens.borderDefault),
+        ),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 10,
+            height: 10,
+            decoration: BoxDecoration(
+              color: color,
+              shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(
+                  color: color.withValues(alpha: 0.4),
+                  blurRadius: 10,
+                ),
+              ],
+            ),
+          ),
+          SizedBox(width: spacing.s4),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: isDimmed ? tokens.textTertiary : tokens.textPrimary,
+                    decoration: isDimmed ? TextDecoration.lineThrough : null,
+                  ),
+                ),
+                SizedBox(height: 2),
+                Text(
+                  '$project • $time',
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: tokens.textTertiary,
+                    fontFamily: 'Geist Mono',
+                    fontSize: 9,
+                    letterSpacing: 0.5,
+                  ),
+                ),
+              ],
+            ),
+          ),
+            Icon(Icons.more_vert_rounded, color: tokens.textTertiary, size: 18),
+          ],
+        ),
+      ),
+    );
+  }
+}

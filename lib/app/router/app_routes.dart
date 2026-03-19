@@ -2,9 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 class RoutePaths {
-  static const overview = '/';
-  static const sampleItems = '/sample-items';
+  static const home = '/';
+  static const explore = '/explore';
+  static const saved = '/saved';
+  static const profile = '/profile';
+  static const detail = '/detail';
+  static const notifications = '/notifications';
   static const settings = '/settings';
+  static const onboarding = '/onboarding';
+  static const auth = '/auth';
+  static const taskFeed = '/tasks';
+  static const searchResults = '/search-results';
+  static const splash = '/splash';
 }
 
 sealed class AppRouteInfo {
@@ -16,18 +25,18 @@ sealed class AppRouteInfo {
   Future<T?> push<T>(BuildContext context) => context.push<T>(location);
 }
 
-class OverviewRoute extends AppRouteInfo {
-  const OverviewRoute();
+class HomeRoute extends AppRouteInfo {
+  const HomeRoute();
 
   @override
-  String get location => RoutePaths.overview;
+  String get location => RoutePaths.home;
 }
 
-class SampleItemsRoute extends AppRouteInfo {
-  const SampleItemsRoute();
+class ExploreRoute extends AppRouteInfo {
+  const ExploreRoute();
 
   @override
-  String get location => RoutePaths.sampleItems;
+  String get location => RoutePaths.explore;
 }
 
 class SettingsRoute extends AppRouteInfo {

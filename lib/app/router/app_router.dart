@@ -2,9 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../features/sample_items/presentation/screens/sample_items_screen.dart';
-import '../screens/dashboard_screen.dart';
-import '../screens/settings_screen.dart';
+import '../../features/starkon/presentation/screens/home_screen.dart';
+import '../../features/starkon/presentation/screens/explore_screen.dart';
+import '../../features/starkon/presentation/screens/profile_screen.dart';
+import '../../features/starkon/presentation/screens/task_detail_screen.dart';
+import '../../features/starkon/presentation/screens/task_feed_screen.dart';
+import '../../features/starkon/presentation/screens/notification_screen.dart';
+import '../../features/starkon/presentation/screens/settings_screen.dart';
+import '../../features/starkon/presentation/screens/onboarding_screen.dart';
+import '../../features/starkon/presentation/screens/auth_screen.dart';
+import '../../features/starkon/presentation/screens/search_results_screen.dart';
+import '../../features/starkon/presentation/screens/splash_screen.dart';
 import '../shell/app_shell.dart';
 import 'app_routes.dart';
 
@@ -13,33 +21,70 @@ final _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 final goRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     navigatorKey: _rootNavigatorKey,
-    initialLocation: RoutePaths.overview,
+    initialLocation: RoutePaths.splash,
     routes: [
       ShellRoute(
         builder: (context, state, child) => AppShell(child: child),
         routes: [
           GoRoute(
-            path: RoutePaths.overview,
+            path: RoutePaths.home,
             pageBuilder: (context, state) => _fadePage(
               key: state.pageKey,
-              child: const DashboardScreen(),
+              child: const HomeScreen(),
             ),
           ),
           GoRoute(
-            path: RoutePaths.sampleItems,
+            path: RoutePaths.explore,
             pageBuilder: (context, state) => _fadePage(
               key: state.pageKey,
-              child: const SampleItemsScreen(),
+              child: const ExploreScreen(),
             ),
           ),
           GoRoute(
-            path: RoutePaths.settings,
+            path: RoutePaths.taskFeed,
             pageBuilder: (context, state) => _fadePage(
               key: state.pageKey,
-              child: const SettingsScreen(),
+              child: const TaskFeedScreen(),
+            ),
+          ),
+          GoRoute(
+            path: RoutePaths.profile,
+            pageBuilder: (context, state) => _fadePage(
+              key: state.pageKey,
+              child: const ProfileScreen(),
             ),
           ),
         ],
+      ),
+      // Auth & Onboarding (Out of Shell)
+      GoRoute(
+        path: RoutePaths.onboarding,
+        builder: (context, state) => const OnboardingScreen(),
+      ),
+      GoRoute(
+        path: RoutePaths.auth,
+        builder: (context, state) => const AuthScreen(),
+      ),
+      GoRoute(
+        path: RoutePaths.splash,
+        builder: (context, state) => const SplashScreen(),
+      ),
+      // Detail & Settings (Usually Pushed Over Shell)
+      GoRoute(
+        path: RoutePaths.detail,
+        builder: (context, state) => const TaskDetailScreen(),
+      ),
+      GoRoute(
+        path: RoutePaths.notifications,
+        builder: (context, state) => const NotificationScreen(),
+      ),
+      GoRoute(
+        path: RoutePaths.settings,
+        builder: (context, state) => const SettingsScreen(),
+      ),
+      GoRoute(
+        path: RoutePaths.searchResults,
+        builder: (context, state) => const SearchResultsScreen(),
       ),
     ],
   );

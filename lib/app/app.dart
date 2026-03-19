@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_template/l10n/gen/app_localizations.dart';
 
 import '../core/localization/locale_controller.dart';
-import '../core/theme/app_theme.dart';
+import '../core/theme/starkon_theme.dart';
 import '../core/theme/theme_mode_controller.dart';
 import 'router/app_router.dart';
 
@@ -19,8 +19,8 @@ class FlutterTemplateApp extends ConsumerWidget {
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.light(),
-      darkTheme: AppTheme.dark(),
+      theme: StarkonTheme.light(),
+      darkTheme: StarkonTheme.dark(),
       themeMode: themeMode,
       locale: locale,
       supportedLocales: AppLocaleSupport.supportedLocales,
