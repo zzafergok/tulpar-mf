@@ -17,9 +17,12 @@ class FakeAppPreferences implements AppPreferences {
     this.initialLocaleCode,
     this.initialThemeMode = ThemeMode.system,
     Map<String, String>? initialValues,
-  }) : _values = {...?initialValues};
+    Map<String, bool>? initialBools,
+  }) : _values = {...?initialValues},
+       _boolValues = {...?initialBools};
 
   final Map<String, String> _values;
+  final Map<String, bool> _boolValues;
   final String? initialLocaleCode;
   ThemeMode initialThemeMode;
 
@@ -37,11 +40,20 @@ class FakeAppPreferences implements AppPreferences {
   }
 
   @override
+  bool? getBool(String key) => _boolValues[key];
+
+  @override
   String? getString(String key) => _values[key];
 
   @override
   Future<void> remove(String key) async {
     _values.remove(key);
+    _boolValues.remove(key);
+  }
+
+  @override
+  Future<void> setBool(String key, bool value) async {
+    _boolValues[key] = value;
   }
 
   @override
