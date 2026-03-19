@@ -1,0 +1,285 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Turkish (`tr`).
+class AppLocalizationsTr extends AppLocalizations {
+  AppLocalizationsTr([String locale = 'tr']) : super(locale);
+
+  @override
+  String get appTitle => 'Flutter Template';
+
+  @override
+  String get overviewTitle => 'Mimari Genel Bakış';
+
+  @override
+  String get overviewMessage =>
+      'Bu template, uygulama kompozisyonunu, core modülleri ve feature katmanlarını birbirinden ayırır.';
+
+  @override
+  String get overviewPrimaryCta => 'Örnek feature aç';
+
+  @override
+  String get overviewSecondaryCta => 'Ayarları incele';
+
+  @override
+  String get dashboardHeroTitle =>
+      'Ciddi Flutter ürünleri için premium başlangıç yüzeyi.';
+
+  @override
+  String get dashboardHeroBody =>
+      'Editoryal yerleşim, rafine tema token\'ları ve modüler shell yapısı mevcut clean architecture sınırlarını bozmadan eklenir.';
+
+  @override
+  String get dashboardHeroStatLabel => 'Sistem erişilebilirlik güvencesi';
+
+  @override
+  String get dashboardArchitectureSectionTitle => 'Template nasıl dilimleniyor';
+
+  @override
+  String get dashboardRuntimeSectionTitle => 'Çalışma zamanı sinyalleri';
+
+  @override
+  String get dashboardAppLayerTitle => 'App kompozisyonu';
+
+  @override
+  String get dashboardAppLayerBody =>
+      'Bootstrap, routing, shell ve cross-cutting orkestrasyon app katmanında kalır.';
+
+  @override
+  String get dashboardCoreLayerTitle => 'Core primitive\'ler';
+
+  @override
+  String get dashboardCoreLayerBody =>
+      'Design token, failure, network, storage ve logging tekrar kullanılabilir ve vendor-neutral kalır.';
+
+  @override
+  String get dashboardFeatureLayerTitle => 'Feature modülleri';
+
+  @override
+  String get dashboardFeatureLayerBody =>
+      'Her capability kendi data, domain ve presentation akışını concern sınırlarını taşırmadan sahiplenir.';
+
+  @override
+  String get dashboardQualityTitle => 'Kalite bariyerleri';
+
+  @override
+  String get dashboardQualityBody =>
+      'Görsel katman daha premium hale gelirken mimari küçük ve orta ekipler için öngörülebilir kalır.';
+
+  @override
+  String get dashboardFeatureCardTitle => 'Riverpod State Management';
+
+  @override
+  String get dashboardFeatureCardBody =>
+      'Compile-safe ve provider tabanlı state yönetimi clean presentation sınırları boyunca çalışır.';
+
+  @override
+  String get dashboardModuleTitle => 'Modüler Tasarım';
+
+  @override
+  String get dashboardModuleBody =>
+      'Feature-first proje yapısı bağımsız geliştirme ve test akışını kolaylaştırır.';
+
+  @override
+  String get dashboardToolingTitle => 'Modern Tooling';
+
+  @override
+  String get dashboardToolingBody =>
+      'Riverpod codegen, go_router ve sıkı analiz kuralları baseline\'ı keskin tutar.';
+
+  @override
+  String get dashboardSecurityTitle => 'Core Güvenliği';
+
+  @override
+  String get dashboardSecurityBody =>
+      'Failure mapping, network abstraction ve storage sınırları entegrasyonları öngörülebilir kılar.';
+
+  @override
+  String get dashboardPerformanceTitle => 'Performans için Tasarlandı';
+
+  @override
+  String get dashboardPerformanceBody =>
+      'Her bileşen mobil, masaüstü ve web üzerinde temiz kaydırma ve dayanıklı kompozisyon için ayarlandı.';
+
+  @override
+  String get dashboardPerformancePointOne => 'Jank üretmeyen animasyonlar';
+
+  @override
+  String get dashboardPerformancePointTwo => 'Optimize asset yükleme';
+
+  @override
+  String get dashboardPerformancePointThree =>
+      'Native hissi veren etkileşimler';
+
+  @override
+  String get dashboardFlavorChipLabel => 'Ortam';
+
+  @override
+  String get dashboardDemoChipLabel => 'Demo veri';
+
+  @override
+  String get dashboardTestsChipLabel => 'Analyze + test hazır';
+
+  @override
+  String get sampleItemsTitle => 'Örnek Kayıtlar';
+
+  @override
+  String get sampleItemsDescription =>
+      'Clean architecture, cache, Dio ve Riverpod akışını gösteren generic feature.';
+
+  @override
+  String get sampleItemsCollectionTitle => 'Koleksiyon';
+
+  @override
+  String get sampleItemsCollectionEyebrow =>
+      'Template içindeki generic örnek feature üzerine kurulmuş ürün hissi veren koleksiyon yüzeyi.';
+
+  @override
+  String get sampleItemsExploreLabel => 'Kataloğu Keşfet';
+
+  @override
+  String sampleItemsResultsLabel(int count) {
+    return '$count seçili kayıt';
+  }
+
+  @override
+  String get sampleItemsActionPrimary => 'Detayları gör';
+
+  @override
+  String get sampleItemsActionSecondary => 'Anlatıyı oku';
+
+  @override
+  String get sampleItemsSuggestedLabel => 'Senin için önerilenler';
+
+  @override
+  String get sampleItemsSearchHint => 'Örnek kayıt ara';
+
+  @override
+  String get sampleItemsEmptyTitle => 'Kayıt bulunamadı';
+
+  @override
+  String get sampleItemsEmptyMessage =>
+      'Farklı bir arama deneyin veya uzak veriyi yenileyin.';
+
+  @override
+  String get sampleItemsErrorTitle => 'Örnek kayıtlar yüklenemedi';
+
+  @override
+  String get sampleItemsErrorMessage =>
+      'Repository geçerli bir sonuç üretemedi.';
+
+  @override
+  String get settingsTitle => 'Ayarlar';
+
+  @override
+  String get settingsHeroBody =>
+      'Uygulama yüzeyini kişiselleştirirken app-level ayarları feature logic\'ten ayrı tutun.';
+
+  @override
+  String get settingsAccountSectionTitle => 'Hesap';
+
+  @override
+  String get settingsProfileName => 'Template Sahibi';
+
+  @override
+  String get settingsProfileSubtitle => '2026\'dan beri premium başlangıç';
+
+  @override
+  String get settingsSecurityTitle => 'Güvenlik ve Gizlilik';
+
+  @override
+  String get settingsSecuritySubtitle =>
+      'Core güvenlik varsayılanları aktif kalır';
+
+  @override
+  String get settingsThemeVisionSectionTitle => 'Tema ve Görünüm';
+
+  @override
+  String get settingsThemeHint => 'Açık ve koyu mod arasında geçiş yapın';
+
+  @override
+  String get settingsLocaleHint => 'Tercih ettiğiniz dili seçin';
+
+  @override
+  String get settingsNotificationsSectionTitle => 'Bildirimler';
+
+  @override
+  String get settingsNotificationsTitle => 'Push Bildirimleri';
+
+  @override
+  String get settingsNotificationsSubtitle =>
+      'Yeni curated kayıtları için uyarılar';
+
+  @override
+  String get settingsInformationSectionTitle => 'Bilgiler';
+
+  @override
+  String get settingsTermsTitle => 'Kullanım Şartları';
+
+  @override
+  String get settingsVersionTitle => 'Uygulama Sürümü';
+
+  @override
+  String get settingsLatestLabel => 'Güncel';
+
+  @override
+  String get settingsResetLabel => 'Yerel tercihleri sıfırla';
+
+  @override
+  String get settingsRuntimeSectionTitle => 'Çalışma zamanı kontrolleri';
+
+  @override
+  String get settingsRuntimeMessage =>
+      'Ortam, demo veri ve logging ayarları app concern olarak kalır; feature modülleri generic kalır.';
+
+  @override
+  String get themeSectionTitle => 'Tema';
+
+  @override
+  String get localeSectionTitle => 'Dil';
+
+  @override
+  String get themeSystem => 'Sistem';
+
+  @override
+  String get themeLight => 'Açık';
+
+  @override
+  String get themeDark => 'Koyu';
+
+  @override
+  String get localeEnglish => 'İngilizce';
+
+  @override
+  String get localeTurkish => 'Türkçe';
+
+  @override
+  String get retry => 'Tekrar dene';
+
+  @override
+  String get pullToRefresh => 'Yenilemek için çek';
+
+  @override
+  String get enabledLabel => 'Aktif';
+
+  @override
+  String get disabledLabel => 'Pasif';
+
+  @override
+  String get flavorLabel => 'Ortam';
+
+  @override
+  String get loggingLabel => 'Logging';
+
+  @override
+  String get useDemoDataLabel => 'Demo veri';
+
+  @override
+  String get yesLabel => 'Evet';
+
+  @override
+  String get noLabel => 'Hayır';
+}
