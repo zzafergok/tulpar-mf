@@ -1,13 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../core/config/app_config.dart';
-import '../../core/theme/app_color_tokens.dart';
-import '../../core/theme/app_radius.dart';
 import '../../core/theme/app_spacing.dart';
-import '../../core/widgets/app_badge.dart';
-import '../../core/widgets/app_section_card.dart';
 import '../router/app_routes.dart';
 
 class AppShell extends StatelessWidget {
@@ -21,30 +16,26 @@ class AppShell extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final hasSidebar = constraints.maxWidth >= 1120;
+        final isWide = constraints.maxWidth >= 1120;
         final destinations = [
           _ShellDestination(
+            id: 'home',
             label: 'Home',
-            icon: Icons.home_max_outlined,
-            selectedIcon: Icons.home_max_rounded,
+            icon: Icons.home_outlined,
+            selectedIcon: Icons.home_rounded,
             isSelected: location == const OverviewRoute().location,
             onTap: () => const OverviewRoute().go(context),
           ),
           _ShellDestination(
+            id: 'collection',
             label: 'Collection',
-            icon: Icons.search_rounded,
+            icon: Icons.search_outlined,
             selectedIcon: Icons.search_rounded,
             isSelected: location == const SampleItemsRoute().location,
             onTap: () => const SampleItemsRoute().go(context),
           ),
           _ShellDestination(
-            label: 'Documentation',
-            icon: Icons.bookmark_outline_rounded,
-            selectedIcon: Icons.bookmark_rounded,
-            isSelected: false,
-            onTap: () => _showDocumentationSheet(context),
-          ),
-          _ShellDestination(
+            id: 'settings',
             label: 'Settings',
             icon: Icons.person_outline_rounded,
             selectedIcon: Icons.person_rounded,
@@ -53,81 +44,49 @@ class AppShell extends StatelessWidget {
           ),
         ];
 
-        return Scaffold(
-          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-          drawer: hasSidebar
-              ? null
-              : Drawer(
-                  width: 320,
-                  child: SafeArea(
-                    child: _NavigationMenu(destinations: destinations),
-                  ),
-                ),
-          appBar: hasSidebar
-              ? null
-              : const PreferredSize(
-                  preferredSize: Size.fromHeight(64),
-                  child: _MobileTopBar(),
-                ),
-          body: Stack(
-            children: [
-              if (hasSidebar)
-                Positioned.fill(
-                  child: Row(
-                    children: [
-                      const _SidebarGlow(),
-                      SizedBox(
-                        width: 320,
-                        child: SafeArea(
-                          child: _NavigationMenu(destinations: destinations),
-                        ),
-                      ),
-                      Expanded(
-                        child: SafeArea(
-                          child: Align(
-                            alignment: Alignment.topCenter,
-                            child: ConstrainedBox(
-                              constraints: const BoxConstraints(maxWidth: 1080),
-                              child: Padding(
-                                padding: const EdgeInsets.fromLTRB(
-                                  AppSpacing.xl,
-                                  AppSpacing.xl,
-                                  AppSpacing.xl,
-                                  AppSpacing.xl,
-                                ),
-                                child: child,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                )
-              else
-                SafeArea(
-                  top: false,
-                  child: Align(
-                    alignment: Alignment.topCenter,
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 720),
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(
-                          AppSpacing.lg,
-                          AppSpacing.lg,
-                          AppSpacing.lg,
-                          0,
-                        ),
-                        child: child,
-                      ),
-                    ),
-                  ),
-                ),
-            ],
+        final theme = Theme.of(context);
+        final isDark = theme.brightness == Brightness.dark;
+
+        return AnnotatedRegion<SystemUiOverlayStyle>(
+          value: SystemUiOverlayStyle(
+            statusBarColor: Colors.transparent,
+            statusBarIconBrightness: isDark
+                ? Brightness.light
+                : Brightness.dark,
+            statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
+            systemNavigationBarColor: Colors.transparent,
+            systemNavigationBarIconBrightness: isDark
+                ? Brightness.light
+                : Brightness.dark,
           ),
-          bottomNavigationBar: hasSidebar
-              ? null
-              : _MobileBottomNav(destinations: destinations),
+          child: Scaffold(
+            backgroundColor: theme.scaffoldBackgroundColor,
+            appBar: isWide
+                ? _DesktopTopBar(destinations: destinations)
+                : const _MobileTopBar(),
+            body: SafeArea(
+              top: false,
+              bottom: false,
+              child: Align(
+                alignment: Alignment.topCenter,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: isWide ? 1120 : 720),
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(
+                      isWide ? AppSpacing.xl : AppSpacing.lg,
+                      isWide ? AppSpacing.xl : AppSpacing.md,
+                      isWide ? AppSpacing.xl : AppSpacing.lg,
+                      0,
+                    ),
+                    child: child,
+                  ),
+                ),
+              ),
+            ),
+            bottomNavigationBar: isWide
+                ? null
+                : _MobileBottomNav(destinations: destinations),
+          ),
         );
       },
     );
@@ -136,6 +95,7 @@ class AppShell extends StatelessWidget {
 
 class _ShellDestination {
   const _ShellDestination({
+    required this.id,
     required this.label,
     required this.icon,
     required this.selectedIcon,
@@ -143,6 +103,7 @@ class _ShellDestination {
     required this.onTap,
   });
 
+  final String id;
   final String label;
   final IconData icon;
   final IconData selectedIcon;
@@ -150,48 +111,118 @@ class _ShellDestination {
   final VoidCallback onTap;
 }
 
-class _MobileTopBar extends StatelessWidget {
+class _MobileTopBar extends StatelessWidget implements PreferredSizeWidget {
   const _MobileTopBar();
 
   @override
+  Size get preferredSize => const Size.fromHeight(61);
+
+  @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 64,
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surface,
-        border: Border(
-          bottom: BorderSide(
-            color: Theme.of(context).dividerColor.withValues(alpha: 0.10),
+    final theme = Theme.of(context);
+
+    return AppBar(
+      automaticallyImplyLeading: false,
+      toolbarHeight: 60,
+      backgroundColor: theme.scaffoldBackgroundColor.withValues(
+        alpha: theme.brightness == Brightness.dark ? 0.96 : 0.98,
+      ),
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      titleSpacing: AppSpacing.lg,
+      title: Text(
+        'Curated',
+        style: theme.textTheme.titleLarge?.copyWith(
+          fontSize: 18,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+      bottom: PreferredSize(
+        preferredSize: const Size.fromHeight(1),
+        child: Divider(
+          height: 1,
+          color: theme.dividerColor.withValues(alpha: 0.08),
+        ),
+      ),
+    );
+  }
+}
+
+class _DesktopTopBar extends StatelessWidget implements PreferredSizeWidget {
+  const _DesktopTopBar({required this.destinations});
+
+  final List<_ShellDestination> destinations;
+
+  @override
+  Size get preferredSize => const Size.fromHeight(73);
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return AppBar(
+      automaticallyImplyLeading: false,
+      toolbarHeight: 72,
+      backgroundColor: theme.scaffoldBackgroundColor.withValues(
+        alpha: theme.brightness == Brightness.dark ? 0.96 : 0.98,
+      ),
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      titleSpacing: AppSpacing.xl,
+      title: Text('Curated', style: theme.textTheme.headlineSmall),
+      actions: [
+        Padding(
+          padding: const EdgeInsets.only(right: AppSpacing.xl),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (final destination in destinations) ...[
+                _DesktopNavItem(destination: destination),
+                const SizedBox(width: AppSpacing.sm),
+              ],
+            ],
           ),
         ),
-      ),
-      child: SafeArea(
-        bottom: false,
-        child: Row(
-          children: [
-            Builder(
-              builder: (context) {
-                return IconButton(
-                  onPressed: Scaffold.of(context).openDrawer,
-                  icon: const Icon(Icons.menu_rounded),
-                );
-              },
-            ),
-            const SizedBox(width: AppSpacing.sm),
-            Expanded(
-              child: Text(
-                'Curated',
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-            ),
-            IconButton(
-              onPressed: () => _showDocumentationSheet(context),
-              icon: const Icon(Icons.shopping_bag_outlined),
-            ),
-          ],
+      ],
+      bottom: PreferredSize(
+        preferredSize: const Size.fromHeight(1),
+        child: Divider(
+          height: 1,
+          color: theme.dividerColor.withValues(alpha: 0.08),
         ),
       ),
+    );
+  }
+}
+
+class _DesktopNavItem extends StatelessWidget {
+  const _DesktopNavItem({required this.destination});
+
+  final _ShellDestination destination;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return TextButton(
+      key: Key('top-nav-${destination.id}'),
+      onPressed: destination.onTap,
+      style: TextButton.styleFrom(
+        foregroundColor: destination.isSelected
+            ? theme.colorScheme.primary
+            : theme.colorScheme.onSurface.withValues(alpha: 0.64),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.md,
+          vertical: 14,
+        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        backgroundColor: destination.isSelected
+            ? theme.colorScheme.primary.withValues(alpha: 0.08)
+            : Colors.transparent,
+      ),
+      child: Text(destination.label),
     );
   }
 }
@@ -203,28 +234,38 @@ class _MobileBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.lg,
-        AppSpacing.sm,
-        AppSpacing.lg,
-        AppSpacing.lg,
-      ),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surface,
-        border: Border(
-          top: BorderSide(
-            color: Theme.of(context).dividerColor.withValues(alpha: 0.10),
-          ),
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    return SafeArea(
+      top: false,
+      minimum: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+      child: Container(
+        key: const Key('shell-bottom-nav'),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.sm,
+          vertical: AppSpacing.sm,
         ),
-      ),
-      child: SafeArea(
-        top: false,
+        decoration: BoxDecoration(
+          color: theme.colorScheme.surface.withValues(
+            alpha: isDark ? 0.94 : 0.98,
+          ),
+          borderRadius: BorderRadius.circular(28),
+          border: Border.all(
+            color: theme.dividerColor.withValues(alpha: isDark ? 0.18 : 0.08),
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: isDark ? 0.28 : 0.06),
+              blurRadius: 24,
+              offset: const Offset(0, 10),
+            ),
+          ],
+        ),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             for (final destination in destinations)
-              _BottomNavItem(destination: destination),
+              Expanded(child: _BottomNavItem(destination: destination)),
           ],
         ),
       ),
@@ -242,246 +283,64 @@ class _BottomNavItem extends StatelessWidget {
     final theme = Theme.of(context);
     final color = destination.isSelected
         ? theme.colorScheme.primary
-        : theme.textTheme.bodyMedium?.color;
+        : theme.colorScheme.onSurface.withValues(alpha: 0.45);
 
-    return IconButton(
-      key: Key('nav-${destination.label.toLowerCase()}'),
-      onPressed: destination.onTap,
-      icon: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            destination.isSelected
-                ? destination.selectedIcon
-                : destination.icon,
-            color: color,
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 180),
-            width: 4,
-            height: 4,
-            decoration: BoxDecoration(
-              color: destination.isSelected
-                  ? theme.colorScheme.primary
-                  : Colors.transparent,
-              shape: BoxShape.circle,
+    return Semantics(
+      button: true,
+      selected: destination.isSelected,
+      label: destination.label,
+      child: Tooltip(
+        message: destination.label,
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            key: Key('nav-${destination.id}'),
+            onTap: destination.onTap,
+            borderRadius: BorderRadius.circular(22),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 220),
+                    curve: Curves.easeOutCubic,
+                    width: destination.isSelected ? 52 : 44,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: destination.isSelected
+                          ? theme.colorScheme.primary.withValues(alpha: 0.12)
+                          : Colors.transparent,
+                      borderRadius: BorderRadius.circular(18),
+                    ),
+                    alignment: Alignment.center,
+                    child: Icon(
+                      destination.isSelected
+                          ? destination.selectedIcon
+                          : destination.icon,
+                      color: color,
+                      size: 22,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 220),
+                    curve: Curves.easeOutCubic,
+                    width: destination.isSelected ? 6 : 0,
+                    height: 6,
+                    decoration: BoxDecoration(
+                      color: destination.isSelected
+                          ? theme.colorScheme.primary
+                          : Colors.transparent,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _NavigationMenu extends StatelessWidget {
-  const _NavigationMenu({required this.destinations});
-
-  final List<_ShellDestination> destinations;
-
-  @override
-  Widget build(BuildContext context) {
-    final config = ProviderScope.containerOf(
-      context,
-      listen: false,
-    ).read(appConfigProvider);
-
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.lg,
-        AppSpacing.xl,
-        AppSpacing.lg,
-        AppSpacing.lg,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('THE CURATOR', style: Theme.of(context).textTheme.headlineSmall),
-          const SizedBox(height: 48),
-          for (final destination in destinations) ...[
-            _DrawerItem(destination: destination),
-            const SizedBox(height: AppSpacing.md),
-          ],
-          const Spacer(),
-          Divider(
-            color: Theme.of(context).dividerColor.withValues(alpha: 0.10),
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          Row(
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(AppRadius.xl),
-                child: Image.asset(
-                  'assets/design/profile_avatar.jpg',
-                  width: 56,
-                  height: 56,
-                  fit: BoxFit.cover,
-                ),
-              ),
-              const SizedBox(width: AppSpacing.md),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Template Owner',
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    const SizedBox(height: AppSpacing.xxs),
-                    Text(
-                      config.appName,
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-                  ],
-                ),
-              ),
-              Icon(
-                Icons.more_vert_rounded,
-                color: Theme.of(context).textTheme.bodyMedium?.color,
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.xl),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  'BUILD PROTOCOL',
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-              ),
-              const Text('v1.2.0'),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _DrawerItem extends StatelessWidget {
-  const _DrawerItem({required this.destination});
-
-  final _ShellDestination destination;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final color = destination.isSelected
-        ? theme.colorScheme.primary
-        : theme.textTheme.bodyMedium?.color;
-
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: destination.onTap,
-        borderRadius: BorderRadius.circular(AppRadius.lg),
-        child: Ink(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.lg,
-            vertical: AppSpacing.md,
-          ),
-          decoration: BoxDecoration(
-            color: destination.isSelected
-                ? theme.colorScheme.primary.withValues(alpha: 0.08)
-                : Colors.transparent,
-            borderRadius: BorderRadius.circular(AppRadius.lg),
-          ),
-          child: Row(
-            children: [
-              Icon(
-                destination.isSelected
-                    ? destination.selectedIcon
-                    : destination.icon,
-                color: color,
-              ),
-              const SizedBox(width: AppSpacing.md),
-              Expanded(
-                child: Text(
-                  destination.label,
-                  style: theme.textTheme.headlineSmall?.copyWith(
-                    fontSize: 18,
-                    color: color,
-                  ),
-                ),
-              ),
-            ],
-          ),
         ),
       ),
     );
   }
-}
-
-class _SidebarGlow extends StatelessWidget {
-  const _SidebarGlow();
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: 24,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              AppColorTokens.brand.withValues(alpha: 0.05),
-              AppColorTokens.accent.withValues(alpha: 0.04),
-              AppColorTokens.brandSecondary.withValues(alpha: 0.05),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-void _showDocumentationSheet(BuildContext context) {
-  showModalBottomSheet<void>(
-    context: context,
-    showDragHandle: true,
-    builder: (context) {
-      return SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Documentation',
-                style: Theme.of(context).textTheme.headlineSmall,
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              Text(
-                'Use README.md for setup, flavors, code generation, analysis, and test commands.',
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-              const SizedBox(height: AppSpacing.lg),
-              const AppBadge(
-                label: 'flutter analyze',
-                icon: Icons.terminal_rounded,
-                tone: AppBadgeTone.primary,
-              ),
-              const SizedBox(height: AppSpacing.xs),
-              const AppBadge(
-                label: 'flutter test',
-                icon: Icons.check_circle_outline_rounded,
-                tone: AppBadgeTone.neutral,
-              ),
-              const SizedBox(height: AppSpacing.lg),
-              AppSectionCard(
-                boxShadow: const [],
-                child: Text(
-                  'Flavor: ${ProviderScope.containerOf(context, listen: false).read(appConfigProvider).flavor.name}',
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    },
-  );
 }

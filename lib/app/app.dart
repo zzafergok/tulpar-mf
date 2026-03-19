@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_template/l10n/gen/app_localizations.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../core/localization/locale_controller.dart';
 import '../core/theme/app_theme.dart';
@@ -13,7 +12,6 @@ class FlutterTemplateApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    GoogleFonts.config.allowRuntimeFetching = false;
     final themeMode = ref.watch(themeModeControllerProvider);
     final locale = ref.watch(localeControllerProvider);
     final router = ref.watch(goRouterProvider);

@@ -131,25 +131,25 @@ abstract class AppLocalizations {
   /// No description provided for @dashboardHeroTitle.
   ///
   /// In en, this message translates to:
-  /// **'Premium starter surface for serious Flutter products.'**
+  /// **'Modern Architecture for Serious Products'**
   String get dashboardHeroTitle;
 
   /// No description provided for @dashboardHeroBody.
   ///
   /// In en, this message translates to:
-  /// **'Editorial layout, refined theme tokens, and a modular shell live on top of the existing clean architecture without changing the app\'s core boundaries.'**
+  /// **'A flagship Flutter foundation engineered for scale. Built with uncompromising standards for performance, maintainability, and architectural integrity.'**
   String get dashboardHeroBody;
 
   /// No description provided for @dashboardHeroStatLabel.
   ///
   /// In en, this message translates to:
-  /// **'System uptime guarantee'**
+  /// **'System Uptime Guarantee'**
   String get dashboardHeroStatLabel;
 
   /// No description provided for @dashboardArchitectureSectionTitle.
   ///
   /// In en, this message translates to:
-  /// **'How the template is sliced'**
+  /// **'Core Pattern'**
   String get dashboardArchitectureSectionTitle;
 
   /// No description provided for @dashboardRuntimeSectionTitle.
@@ -323,7 +323,7 @@ abstract class AppLocalizations {
   /// No description provided for @sampleItemsCollectionEyebrow.
   ///
   /// In en, this message translates to:
-  /// **'A product-grade content collection built on the template\'s generic sample feature.'**
+  /// **'Refined selections for the modern minimalist. Discover pieces that define architectural elegance.'**
   String get sampleItemsCollectionEyebrow;
 
   /// No description provided for @sampleItemsExploreLabel.
@@ -359,7 +359,7 @@ abstract class AppLocalizations {
   /// No description provided for @sampleItemsSearchHint.
   ///
   /// In en, this message translates to:
-  /// **'Search sample items'**
+  /// **'Search by name or category...'**
   String get sampleItemsSearchHint;
 
   /// No description provided for @sampleItemsEmptyTitle.
@@ -395,7 +395,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsHeroBody.
   ///
   /// In en, this message translates to:
-  /// **'Adjust the app surface and keep app-level switches separate from feature logic.'**
+  /// **'Refine your digital experience with architectural precision. Manage your account, visual themes, and localization.'**
   String get settingsHeroBody;
 
   /// No description provided for @settingsAccountSectionTitle.
@@ -407,13 +407,13 @@ abstract class AppLocalizations {
   /// No description provided for @settingsProfileName.
   ///
   /// In en, this message translates to:
-  /// **'Template Owner'**
+  /// **'Julian Sterling'**
   String get settingsProfileName;
 
   /// No description provided for @settingsProfileSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Premium starter since 2026'**
+  /// **'Premium Member since 2023'**
   String get settingsProfileSubtitle;
 
   /// No description provided for @settingsSecurityTitle.

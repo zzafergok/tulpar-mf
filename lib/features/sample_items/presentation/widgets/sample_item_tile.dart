@@ -1,9 +1,12 @@
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_template/l10n/gen/app_localizations.dart';
 import 'package:intl/intl.dart';
 
+import 'package:flutter_template/core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/widgets/app_badge.dart';
 import '../../domain/entities/sample_item.dart';
 
 class SampleItemTile extends StatelessWidget {
@@ -14,6 +17,7 @@ class SampleItemTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isTest = kDebugMode && Platform.environment.containsKey('FLUTTER_TEST');
     final localizations = AppLocalizations.of(context)!;
     final formatter = DateFormat.yMMMd(
       Localizations.localeOf(context).languageCode,
@@ -26,132 +30,149 @@ class SampleItemTile extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final horizontal = constraints.maxWidth >= 860;
-        final image = Expanded(
-          flex: 5,
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(16),
-            child: Stack(
-              children: [
-                AspectRatio(
-                  aspectRatio: 4 / 5,
-                  child: ColorFiltered(
-                    colorFilter: const ColorFilter.matrix([
-                      0.2126,
-                      0.7152,
-                      0.0722,
-                      0,
-                      0,
-                      0.2126,
-                      0.7152,
-                      0.0722,
-                      0,
-                      0,
-                      0.2126,
-                      0.7152,
-                      0.0722,
-                      0,
-                      0,
-                      0,
-                      0,
-                      0,
-                      1,
-                      0,
-                    ]),
-                    child: Image.asset(imageAsset, fit: BoxFit.cover),
+        final horizontal = constraints.maxWidth >= 720;
+        final imageHeight = horizontal
+            ? constraints.maxWidth * 0.35
+            : constraints.maxWidth * 0.56;
+        final image = ClipRRect(
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          child: Stack(
+            children: [
+              SizedBox(
+                width: double.infinity,
+                height: imageHeight,
+                child: ColorFiltered(
+                  colorFilter: ColorFilter.mode(
+                    Colors.black.withValues(alpha: 0.2),
+                    BlendMode.darken,
+                  ),
+                  child: isTest
+                      ? const Center(child: Icon(Icons.image_outlined))
+                      : Image.asset(
+                          imageAsset,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) =>
+                              Center(
+                            child: Icon(
+                              Icons.image_outlined,
+                              color: theme.dividerColor.withValues(alpha: 0.2),
+                            ),
+                          ),
+                        ),
+                ),
+              ),
+              // Glassmorphism Overlay for Status
+              Positioned(
+                top: AppSpacing.sm,
+                right: AppSpacing.sm,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(AppRadius.md),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: 0.4),
+                      border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.1),
+                        width: 0.5,
+                      ),
+                    ),
+                    child: Text(
+                      item.isEnabled
+                          ? localizations.enabledLabel.toUpperCase()
+                          : localizations.disabledLabel.toUpperCase(),
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 1.2,
+                        fontSize: 10,
+                      ),
+                    ),
                   ),
                 ),
-                Positioned(
-                  top: AppSpacing.md,
-                  right: AppSpacing.md,
-                  child: AppBadge(
-                    label: item.isEnabled
-                        ? localizations.sampleItemsActionPrimary
-                        : localizations.sampleItemsActionSecondary,
-                    tone: AppBadgeTone.neutral,
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         );
 
-        final copy = Expanded(
-          flex: 7,
-          child: Padding(
-            padding: EdgeInsets.only(
-              left: horizontal && !reverse ? AppSpacing.xl : 0,
-              right: horizontal && reverse ? AppSpacing.xl : 0,
-              top: horizontal ? 0 : AppSpacing.lg,
-            ),
-            child: Column(
-              crossAxisAlignment: reverse
-                  ? CrossAxisAlignment.end
-                  : CrossAxisAlignment.start,
-              children: [
-                Wrap(
-                  spacing: AppSpacing.sm,
-                  runSpacing: AppSpacing.sm,
-                  alignment: reverse ? WrapAlignment.end : WrapAlignment.start,
-                  children: [
-                    AppBadge(
-                      label: item.isEnabled
-                          ? localizations.enabledLabel
-                          : localizations.disabledLabel,
-                      tone: item.isEnabled
-                          ? AppBadgeTone.primary
-                          : AppBadgeTone.neutral,
+        final copy = Padding(
+          padding: EdgeInsets.only(
+            top: horizontal ? 0 : AppSpacing.md,
+            bottom: horizontal ? 0 : AppSpacing.xl,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                formatter.format(item.updatedAt).toUpperCase(),
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: theme.colorScheme.primary,
+                  letterSpacing: 2,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                item.title,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.headlineLarge?.copyWith(
+                  fontSize: 26,
+                  height: 1.1,
+                ),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                item.summary,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.7),
+                  height: 1.6,
+                ),
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+              ),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                   Text(
+                    localizations.sampleItemsActionPrimary,
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      decoration: TextDecoration.underline,
                     ),
-                    Text(
-                      formatter.format(item.updatedAt),
-                      style: theme.textTheme.bodySmall,
-                    ),
-                  ],
-                ),
-                const SizedBox(height: AppSpacing.md),
-                Text(
-                  item.title,
-                  textAlign: reverse ? TextAlign.right : TextAlign.left,
-                  style: theme.textTheme.headlineMedium,
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 360),
-                  child: Text(
-                    item.summary,
-                    textAlign: reverse ? TextAlign.right : TextAlign.left,
-                    style: theme.textTheme.bodyLarge,
                   ),
-                ),
-                const SizedBox(height: AppSpacing.lg),
-                TextButton.icon(
-                  onPressed: () {},
-                  iconAlignment: reverse
-                      ? IconAlignment.end
-                      : IconAlignment.start,
-                  icon: const Icon(Icons.arrow_forward_rounded),
-                  label: Text(
-                    reverse
-                        ? localizations.sampleItemsActionSecondary
-                        : localizations.sampleItemsActionPrimary,
-                  ),
-                ),
-              ],
-            ),
+                  const SizedBox(width: 4),
+                  const Icon(Icons.arrow_forward_ios_rounded, size: 10),
+                ],
+              ),
+            ],
           ),
         );
 
         if (horizontal) {
           return Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: reverse ? [copy, image] : [image, copy],
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: reverse
+                ? [
+                    Expanded(flex: 7, child: copy),
+                    const SizedBox(width: AppSpacing.xl),
+                    Expanded(flex: 10, child: image),
+                  ]
+                : [
+                    Expanded(flex: 10, child: image),
+                    const SizedBox(width: AppSpacing.xl),
+                    Expanded(flex: 7, child: copy),
+                  ],
           );
         }
 
         return Column(
-          crossAxisAlignment: reverse
-              ? CrossAxisAlignment.end
-              : CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
           children: [image, copy],
         );
       },

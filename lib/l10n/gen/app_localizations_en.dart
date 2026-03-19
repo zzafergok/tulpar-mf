@@ -25,18 +25,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get overviewSecondaryCta => 'Inspect settings';
 
   @override
-  String get dashboardHeroTitle =>
-      'Premium starter surface for serious Flutter products.';
+  String get dashboardHeroTitle => 'Modern Architecture for Serious Products';
 
   @override
   String get dashboardHeroBody =>
-      'Editorial layout, refined theme tokens, and a modular shell live on top of the existing clean architecture without changing the app\'s core boundaries.';
+      'A flagship Flutter foundation engineered for scale. Built with uncompromising standards for performance, maintainability, and architectural integrity.';
 
   @override
-  String get dashboardHeroStatLabel => 'System uptime guarantee';
+  String get dashboardHeroStatLabel => 'System Uptime Guarantee';
 
   @override
-  String get dashboardArchitectureSectionTitle => 'How the template is sliced';
+  String get dashboardArchitectureSectionTitle => 'Core Pattern';
 
   @override
   String get dashboardRuntimeSectionTitle => 'Runtime signals';
@@ -134,7 +133,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sampleItemsCollectionEyebrow =>
-      'A product-grade content collection built on the template\'s generic sample feature.';
+      'Refined selections for the modern minimalist. Discover pieces that define architectural elegance.';
 
   @override
   String get sampleItemsExploreLabel => 'Explore Catalog';
@@ -154,7 +153,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sampleItemsSuggestedLabel => 'Suggested for you';
 
   @override
-  String get sampleItemsSearchHint => 'Search sample items';
+  String get sampleItemsSearchHint => 'Search by name or category...';
 
   @override
   String get sampleItemsEmptyTitle => 'No items found';
@@ -175,16 +174,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsHeroBody =>
-      'Adjust the app surface and keep app-level switches separate from feature logic.';
+      'Refine your digital experience with architectural precision. Manage your account, visual themes, and localization.';
 
   @override
   String get settingsAccountSectionTitle => 'Account';
 
   @override
-  String get settingsProfileName => 'Template Owner';
+  String get settingsProfileName => 'Julian Sterling';
 
   @override
-  String get settingsProfileSubtitle => 'Premium starter since 2026';
+  String get settingsProfileSubtitle => 'Premium Member since 2023';
 
   @override
   String get settingsSecurityTitle => 'Security & Privacy';

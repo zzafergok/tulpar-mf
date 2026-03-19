@@ -20,18 +20,45 @@ final goRouterProvider = Provider<GoRouter>((ref) {
         routes: [
           GoRoute(
             path: RoutePaths.overview,
-            builder: (context, state) => const DashboardScreen(),
+            pageBuilder: (context, state) => _fadePage(
+              key: state.pageKey,
+              child: const DashboardScreen(),
+            ),
           ),
           GoRoute(
             path: RoutePaths.sampleItems,
-            builder: (context, state) => const SampleItemsScreen(),
+            pageBuilder: (context, state) => _fadePage(
+              key: state.pageKey,
+              child: const SampleItemsScreen(),
+            ),
           ),
           GoRoute(
             path: RoutePaths.settings,
-            builder: (context, state) => const SettingsScreen(),
+            pageBuilder: (context, state) => _fadePage(
+              key: state.pageKey,
+              child: const SettingsScreen(),
+            ),
           ),
         ],
       ),
     ],
   );
 });
+
+CustomTransitionPage<void> _fadePage({
+  required LocalKey key,
+  required Widget child,
+}) {
+  return CustomTransitionPage<void>(
+    key: key,
+    child: child,
+    transitionDuration: const Duration(milliseconds: 220),
+    reverseTransitionDuration: const Duration(milliseconds: 150),
+    transitionsBuilder: (context, animation, secondaryAnimation, child) {
+      return FadeTransition(
+        opacity: CurvedAnimation(parent: animation, curve: Curves.easeIn),
+        child: child,
+      );
+    },
+  );
+}

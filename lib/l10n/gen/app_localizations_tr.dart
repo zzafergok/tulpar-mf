@@ -25,18 +25,17 @@ class AppLocalizationsTr extends AppLocalizations {
   String get overviewSecondaryCta => 'Ayarları incele';
 
   @override
-  String get dashboardHeroTitle =>
-      'Ciddi Flutter ürünleri için premium başlangıç yüzeyi.';
+  String get dashboardHeroTitle => 'Ciddi Ürünler İçin Modern Mimari';
 
   @override
   String get dashboardHeroBody =>
-      'Editoryal yerleşim, rafine tema token\'ları ve modüler shell yapısı mevcut clean architecture sınırlarını bozmadan eklenir.';
+      'Ölçeklenebilirlik için tasarlanmış amiral gemisi bir Flutter temeli. Performans, sürdürülebilirlik ve mimari bütünlük için tavizsiz standartlarla inşa edildi.';
 
   @override
-  String get dashboardHeroStatLabel => 'Sistem erişilebilirlik güvencesi';
+  String get dashboardHeroStatLabel => 'Sistem Erişilebilirlik Güvencesi';
 
   @override
-  String get dashboardArchitectureSectionTitle => 'Template nasıl dilimleniyor';
+  String get dashboardArchitectureSectionTitle => 'Core Pattern';
 
   @override
   String get dashboardRuntimeSectionTitle => 'Çalışma zamanı sinyalleri';
@@ -74,7 +73,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get dashboardFeatureCardBody =>
-      'Compile-safe ve provider tabanlı state yönetimi clean presentation sınırları boyunca çalışır.';
+      'Clean presentation sınırları boyunca çalışan compile-safe ve provider tabanlı state yönetimi.';
 
   @override
   String get dashboardModuleTitle => 'Modüler Tasarım';
@@ -135,7 +134,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get sampleItemsCollectionEyebrow =>
-      'Template içindeki generic örnek feature üzerine kurulmuş ürün hissi veren koleksiyon yüzeyi.';
+      'Modern minimalistler için rafine seçimler. Mimari zarafeti tanımlayan parçaları keşfedin.';
 
   @override
   String get sampleItemsExploreLabel => 'Kataloğu Keşfet';
@@ -155,7 +154,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get sampleItemsSuggestedLabel => 'Senin için önerilenler';
 
   @override
-  String get sampleItemsSearchHint => 'Örnek kayıt ara';
+  String get sampleItemsSearchHint => 'İsim veya kategoriye göre ara...';
 
   @override
   String get sampleItemsEmptyTitle => 'Kayıt bulunamadı';
@@ -176,16 +175,16 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsHeroBody =>
-      'Uygulama yüzeyini kişiselleştirirken app-level ayarları feature logic\'ten ayrı tutun.';
+      'Dijital deneyiminizi mimari bir hassasiyetle geliştirin. Hesabınızı, görsel temalarınızı ve yerelleştirmenizi yönetin.';
 
   @override
   String get settingsAccountSectionTitle => 'Hesap';
 
   @override
-  String get settingsProfileName => 'Template Sahibi';
+  String get settingsProfileName => 'Julian Sterling';
 
   @override
-  String get settingsProfileSubtitle => '2026\'dan beri premium başlangıç';
+  String get settingsProfileSubtitle => '2023\'ten beri Premium Üye';
 
   @override
   String get settingsSecurityTitle => 'Güvenlik ve Gizlilik';

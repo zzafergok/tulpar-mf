@@ -29,9 +29,10 @@ class AppTheme {
       textTheme: AppTypography.textTheme(Brightness.light),
       splashFactory: InkRipple.splashFactory,
       appBarTheme: const AppBarTheme(
-        backgroundColor: AppColorTokens.lightSurface,
+        backgroundColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
+        shadowColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
         foregroundColor: AppColorTokens.ink,
       ),
@@ -156,9 +157,10 @@ class AppTheme {
       textTheme: AppTypography.textTheme(Brightness.dark),
       splashFactory: InkRipple.splashFactory,
       appBarTheme: const AppBarTheme(
-        backgroundColor: AppColorTokens.darkSurface,
+        backgroundColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
+        shadowColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
         foregroundColor: AppColorTokens.darkInk,
       ),
@@ -166,8 +168,8 @@ class AppTheme {
         color: AppColorTokens.darkSurface,
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.xl),
-          side: const BorderSide(color: Color(0x332A3648)),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          side: const BorderSide(color: AppColorTokens.darkBorder),
         ),
       ),
       dividerTheme: const DividerThemeData(
@@ -179,32 +181,32 @@ class AppTheme {
         fillColor: AppColorTokens.darkSurface,
         hintStyle: const TextStyle(color: AppColorTokens.darkInkMuted),
         contentPadding: const EdgeInsets.symmetric(
-          horizontal: 18,
-          vertical: 16,
+          horizontal: 16,
+          vertical: 14,
         ),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.xl),
-          borderSide: const BorderSide(color: Color(0x332A3648)),
+          borderRadius: BorderRadius.circular(AppRadius.md),
+          borderSide: const BorderSide(color: AppColorTokens.darkBorder),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.xl),
-          borderSide: const BorderSide(color: Color(0x332A3648)),
+          borderRadius: BorderRadius.circular(AppRadius.md),
+          borderSide: const BorderSide(color: AppColorTokens.darkBorder),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.xl),
+          borderRadius: BorderRadius.circular(AppRadius.md),
           borderSide: const BorderSide(color: AppColorTokens.brand, width: 1.2),
         ),
       ),
       chipTheme: ChipThemeData(
-        side: const BorderSide(color: Color(0x332A3648)),
+        side: const BorderSide(color: AppColorTokens.darkBorder),
         backgroundColor: AppColorTokens.darkSurfaceRaised,
-        selectedColor: const Color(0x332F63FF),
+        selectedColor: AppColorTokens.brand.withValues(alpha: 0.2),
         labelStyle: const TextStyle(
           color: AppColorTokens.darkInk,
           fontWeight: FontWeight.w600,
         ),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.pill),
+          borderRadius: BorderRadius.circular(AppRadius.md),
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
@@ -212,19 +214,19 @@ class AppTheme {
           backgroundColor: AppColorTokens.brand,
           foregroundColor: Colors.white,
           elevation: 0,
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadius.xl),
+            borderRadius: BorderRadius.circular(AppRadius.md),
           ),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColorTokens.darkInk,
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-          side: const BorderSide(color: Color(0x332A3648)),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+          side: const BorderSide(color: AppColorTokens.darkBorder),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadius.xl),
+            borderRadius: BorderRadius.circular(AppRadius.md),
           ),
         ),
       ),
@@ -232,7 +234,7 @@ class AppTheme {
         style: TextButton.styleFrom(
           foregroundColor: AppColorTokens.brand,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadius.pill),
+            borderRadius: BorderRadius.circular(AppRadius.md),
           ),
         ),
       ),
@@ -241,7 +243,7 @@ class AppTheme {
           foregroundColor: AppColorTokens.darkInk,
           backgroundColor: AppColorTokens.darkSurfaceRaised,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadius.pill),
+            borderRadius: BorderRadius.circular(AppRadius.md),
             side: const BorderSide(color: AppColorTokens.darkBorder),
           ),
         ),

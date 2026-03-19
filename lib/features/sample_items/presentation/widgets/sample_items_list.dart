@@ -15,7 +15,7 @@ class SampleItemsList extends StatelessWidget {
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.only(bottom: AppSpacing.xxl),
       itemCount: items.length,
-      separatorBuilder: (_, __) => const SizedBox(height: AppSpacing.xl),
+      separatorBuilder: (_, __) => const SizedBox(height: AppSpacing.xxl),
       itemBuilder: (context, index) {
         return SampleItemTile(item: items[index], index: index);
       },

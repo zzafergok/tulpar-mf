@@ -1,88 +1,92 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import 'app_color_tokens.dart';
 
 class AppTypography {
   static TextTheme textTheme(Brightness brightness) {
+    final baseTheme = ThemeData(
+      brightness: brightness,
+      useMaterial3: true,
+    ).textTheme;
     final baseColor = brightness == Brightness.dark
         ? AppColorTokens.darkInk
         : AppColorTokens.ink;
     final secondaryColor = brightness == Brightness.dark
         ? AppColorTokens.darkInkMuted
         : AppColorTokens.inkMuted;
-    final bodyTheme = GoogleFonts.interTextTheme();
 
-    return bodyTheme.copyWith(
-      displaySmall: GoogleFonts.plusJakartaSans(
+    return baseTheme.copyWith(
+      displaySmall: baseTheme.displaySmall?.copyWith(
         fontSize: 56,
         fontWeight: FontWeight.w800,
-        height: 0.95,
-        letterSpacing: -2.4,
+        height: 0.90,
+        letterSpacing: -3,
         color: baseColor,
       ),
-      headlineLarge: GoogleFonts.plusJakartaSans(
+      headlineLarge: baseTheme.headlineLarge?.copyWith(
         fontSize: 40,
         fontWeight: FontWeight.w800,
-        height: 0.98,
-        letterSpacing: -1.8,
+        height: 0.95,
+        letterSpacing: -2.2,
         color: baseColor,
       ),
-      headlineMedium: GoogleFonts.plusJakartaSans(
+      headlineMedium: baseTheme.headlineMedium?.copyWith(
         fontSize: 28,
         fontWeight: FontWeight.w800,
-        height: 1.02,
-        letterSpacing: -1.2,
+        height: 1,
+        letterSpacing: -1.6,
         color: baseColor,
       ),
-      headlineSmall: GoogleFonts.plusJakartaSans(
+      headlineSmall: baseTheme.headlineSmall?.copyWith(
         fontSize: 22,
         fontWeight: FontWeight.w700,
-        height: 1.08,
-        letterSpacing: -0.6,
+        height: 1.05,
+        letterSpacing: -1,
         color: baseColor,
       ),
-      titleLarge: bodyTheme.titleLarge?.copyWith(
+      titleLarge: baseTheme.titleLarge?.copyWith(
         fontSize: 20,
         fontWeight: FontWeight.w700,
         height: 1.2,
+        letterSpacing: -0.5,
         color: baseColor,
       ),
-      titleMedium: bodyTheme.titleMedium?.copyWith(
+      titleMedium: baseTheme.titleMedium?.copyWith(
         fontSize: 16,
         fontWeight: FontWeight.w600,
         height: 1.28,
+        letterSpacing: -0.2,
         color: baseColor,
       ),
-      titleSmall: bodyTheme.titleSmall?.copyWith(
+      titleSmall: baseTheme.titleSmall?.copyWith(
         fontSize: 14,
         fontWeight: FontWeight.w600,
         height: 1.35,
         color: baseColor,
       ),
-      bodyLarge: bodyTheme.bodyLarge?.copyWith(
+      bodyLarge: baseTheme.bodyLarge?.copyWith(
         fontSize: 16,
         fontWeight: FontWeight.w400,
         height: 1.5,
         color: baseColor,
       ),
-      bodyMedium: bodyTheme.bodyMedium?.copyWith(
+      bodyMedium: baseTheme.bodyMedium?.copyWith(
         fontSize: 14,
         fontWeight: FontWeight.w400,
         height: 1.55,
         color: secondaryColor,
       ),
-      bodySmall: bodyTheme.bodySmall?.copyWith(
+      bodySmall: baseTheme.bodySmall?.copyWith(
         fontSize: 12,
         fontWeight: FontWeight.w500,
         height: 1.45,
         color: secondaryColor,
       ),
-      labelLarge: bodyTheme.labelLarge?.copyWith(
+      labelLarge: baseTheme.labelLarge?.copyWith(
         fontSize: 14,
         fontWeight: FontWeight.w600,
         height: 1.1,
-        letterSpacing: 0.1,
+        letterSpacing: 0.2,
         color: baseColor,
       ),
     );

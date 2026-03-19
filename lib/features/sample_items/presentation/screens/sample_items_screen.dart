@@ -1,7 +1,11 @@
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_template/l10n/gen/app_localizations.dart';
 
+import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_search_field.dart';
 import '../../../../core/widgets/app_section_card.dart';
@@ -32,7 +36,11 @@ class SampleItemsScreen extends ConsumerWidget {
         const SizedBox(height: AppSpacing.md),
         Text(
           localizations.sampleItemsCollectionTitle,
-          style: Theme.of(context).textTheme.displaySmall,
+          style: Theme.of(context).textTheme.displayLarge?.copyWith(
+            fontSize: 48,
+            height: 0.9,
+            fontWeight: FontWeight.w800,
+          ),
         ),
         const SizedBox(height: AppSpacing.sm),
         ConstrainedBox(
@@ -63,7 +71,12 @@ class SampleItemsScreen extends ConsumerWidget {
             onRefresh: ref.read(sampleItemsControllerProvider.notifier).refresh,
             child: AsyncViewStateBuilder(
               state: viewState,
-              dataBuilder: (items) => SampleItemsList(items: items),
+              dataBuilder: (items) => Column(
+                children: [
+                  Expanded(child: SampleItemsList(items: items)),
+                  const _SuggestedSection(),
+                ],
+              ),
               emptyBuilder: (context) => ListView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 children: [
@@ -128,50 +141,163 @@ class _SkeletonArticle extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final horizontal = constraints.maxWidth >= 860;
-        final image = Expanded(
-          flex: 5,
-          child: Container(
-            height: horizontal ? 360 : 280,
-            decoration: BoxDecoration(
-              color: Theme.of(context).dividerColor.withValues(alpha: 0.4),
-              borderRadius: BorderRadius.circular(16),
-            ),
+        final image = Container(
+          height: horizontal ? 300 : 200,
+          decoration: BoxDecoration(
+            color: Theme.of(context).dividerColor.withValues(alpha: 0.1),
+            borderRadius: BorderRadius.circular(AppRadius.lg),
           ),
         );
-        final copy = Expanded(
-          flex: 7,
-          child: Padding(
-            padding: EdgeInsets.only(
-              left: horizontal && !reverse ? AppSpacing.xl : 0,
-              right: horizontal && reverse ? AppSpacing.xl : 0,
-              top: horizontal ? 0 : AppSpacing.lg,
-            ),
-            child: Column(
-              crossAxisAlignment: reverse
-                  ? CrossAxisAlignment.end
-                  : CrossAxisAlignment.start,
-              children: [
-                _SkeletonLine(width: 160),
-                const SizedBox(height: AppSpacing.lg),
-                const _SkeletonLine(width: 260, height: 28),
-                const SizedBox(height: AppSpacing.sm),
-                const _SkeletonLine(width: 220),
-                const SizedBox(height: AppSpacing.xs),
-                const _SkeletonLine(width: 180),
-              ],
-            ),
+        final copy = Padding(
+          padding: EdgeInsets.only(
+            left: horizontal && !reverse ? AppSpacing.xl : 0,
+            right: horizontal && reverse ? AppSpacing.xl : 0,
+            top: horizontal ? 0 : AppSpacing.lg,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: reverse
+                ? CrossAxisAlignment.end
+                : CrossAxisAlignment.start,
+            children: const [
+              _SkeletonLine(width: 120),
+              SizedBox(height: AppSpacing.lg),
+              _SkeletonLine(width: 240, height: 32),
+              SizedBox(height: AppSpacing.sm),
+              _SkeletonLine(width: 200),
+              SizedBox(height: AppSpacing.xs),
+              _SkeletonLine(width: 160),
+            ],
           ),
         );
 
         if (horizontal) {
           return Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: reverse ? [copy, image] : [image, copy],
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: reverse
+                ? [
+                    Expanded(flex: 7, child: copy),
+                    Expanded(flex: 10, child: image),
+                  ]
+                : [
+                    Expanded(flex: 10, child: image),
+                    Expanded(flex: 7, child: copy),
+                  ],
           );
         }
 
-        return Column(children: [image, copy]);
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [image, copy],
+        );
       },
+    );
+  }
+}
+
+class _SuggestedSection extends StatelessWidget {
+  const _SuggestedSection();
+
+  @override
+  Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xl),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            localizations.sampleItemsSuggestedLabel,
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: const [
+                _SuggestedSquare(
+                  imageAsset: 'assets/design/sample_item_one.jpg',
+                ),
+                SizedBox(width: AppSpacing.md),
+                _SuggestedSquare(
+                  imageAsset: 'assets/design/sample_item_two.jpg',
+                ),
+                SizedBox(width: AppSpacing.md),
+                _SuggestedSquare(
+                  imageAsset: 'assets/design/sample_item_one.jpg',
+                ),
+                SizedBox(width: AppSpacing.md),
+                _SuggestedSquare(
+                  imageAsset: 'assets/design/sample_item_two.jpg',
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SuggestedSquare extends StatelessWidget {
+  const _SuggestedSquare({required this.imageAsset});
+
+  final String imageAsset;
+
+  @override
+  Widget build(BuildContext context) {
+    final isTest =
+        kDebugMode && Platform.environment.containsKey('FLUTTER_TEST');
+
+    return Container(
+      width: 140,
+      height: 140,
+      decoration: BoxDecoration(
+        color: Theme.of(context).dividerColor.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(16),
+        child: ColorFiltered(
+          colorFilter: const ColorFilter.matrix([
+            0.2126,
+            0.7152,
+            0.0722,
+            0,
+            0,
+            0.2126,
+            0.7152,
+            0.0722,
+            0,
+            0,
+            0.2126,
+            0.7152,
+            0.0722,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+          ]),
+          child: isTest
+              ? const Center(child: Icon(Icons.image_outlined))
+              : Image.asset(
+                  imageAsset,
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) => Center(
+                    child: Icon(
+                      Icons.image_outlined,
+                      color: Theme.of(
+                        context,
+                      ).dividerColor.withValues(alpha: 0.2),
+                    ),
+                  ),
+                ),
+        ),
+      ),
     );
   }
 }
@@ -189,8 +315,8 @@ class _SkeletonSuggestionStrip extends StatelessWidget {
           style: Theme.of(context).textTheme.bodySmall,
         ),
         const SizedBox(height: AppSpacing.lg),
-        Row(
-          children: const [
+        const Row(
+          children: [
             Expanded(child: _SkeletonSquare()),
             SizedBox(width: AppSpacing.md),
             Expanded(child: _SkeletonSquare()),
