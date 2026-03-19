@@ -34,7 +34,7 @@ final class SampleItemsControllerProvider
 }
 
 String _$sampleItemsControllerHash() =>
-    r'1b65426c9a3302d318203599b3f59e40f5904f97';
+    r'ed33bb3aa51888f652a38d9b554bf16b1a849161';
 
 abstract class _$SampleItemsController
     extends $AsyncNotifier<List<SampleItem>> {

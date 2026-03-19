@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_template/l10n/gen/app_localizations.dart';
 import '../../../../core/localization/locale_controller.dart';
+import '../../../../core/storage/notifications_preference_controller.dart';
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/system_ui_style.dart';
 import '../../../../core/theme/theme_mode_controller.dart';
+import '../../../../shared/widgets/atomic_components/starkon_switch.dart';
 import '../../../../shared/widgets/modals/selection_modal.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -13,20 +17,29 @@ class SettingsScreen extends ConsumerWidget {
     final theme = Theme.of(context);
     final tokens = theme.tokens;
     final spacing = theme.spacing;
+    final l10n = AppLocalizations.of(context)!;
     final currentThemeMode = ref.watch(themeModeControllerProvider);
     final currentLocale = ref.watch(localeControllerProvider);
+    final notificationsEnabled = ref.watch(
+      notificationsPreferenceControllerProvider,
+    );
+    final modalThemeSelection = _themeModalSelection(
+      currentThemeMode,
+      theme.brightness,
+    );
 
     return Scaffold(
       backgroundColor: tokens.bgPrimary,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
+        systemOverlayStyle: starkonSystemUiOverlayStyle(theme),
         leading: IconButton(
           onPressed: () => Navigator.pop(context),
           icon: Icon(Icons.arrow_back, color: tokens.textSecondary),
         ),
         title: Text(
-          'Settings',
+          l10n.settingsTitle,
           style: theme.textTheme.headlineSmall?.copyWith(
             color: tokens.accentPrimary,
             fontWeight: FontWeight.w800,
@@ -47,81 +60,133 @@ class SettingsScreen extends ConsumerWidget {
           children: [
             // Profile Quick Card
             _buildProfileCard(context),
-            
+
             SizedBox(height: spacing.s10),
-            
-            
+
             // Preferences Section
             _buildSectionHeader(context, 'PREFERENCES'),
             _buildSettingsGroup(
               context,
               children: [
                 _buildSettingsRow(
-                  context, 
-                  icon: Icons.dark_mode_outlined, 
-                  label: 'Theme', 
-                  valueWidget: _buildBadge(tokens, currentThemeMode.name.toUpperCase()),
+                  context,
+                  icon: Icons.dark_mode_outlined,
+                  label: l10n.themeSectionTitle,
+                  valueWidget: _buildBadge(
+                    tokens,
+                    _themeModeLabel(l10n, currentThemeMode).toUpperCase(),
+                  ),
                   onTap: () async {
-                    final selected = await SelectionModal.show<ThemeMode>(
-                      context,
-                      title: 'Appearance',
-                      options: [
-                        const SelectionOption(label: 'System Default', value: ThemeMode.system, icon: Icons.settings_brightness),
-                        const SelectionOption(label: 'Light Mode', value: ThemeMode.light, icon: Icons.light_mode_outlined),
-                        const SelectionOption(label: 'Dark Mode', value: ThemeMode.dark, icon: Icons.dark_mode_outlined),
-                      ],
-                      currentSelection: currentThemeMode,
-                    );
+                    final selected =
+                        await ThemeAwareBottomSheet.show<ThemeMode>(
+                          context,
+                          title: l10n.settingsThemeVisionSectionTitle,
+                          options: [
+                            SelectionOption(
+                              label: l10n.themeLight,
+                              value: ThemeMode.light,
+                              icon: Icons.light_mode_outlined,
+                            ),
+                            SelectionOption(
+                              label: l10n.themeDark,
+                              value: ThemeMode.dark,
+                              icon: Icons.dark_mode_outlined,
+                            ),
+                          ],
+                          currentSelection: modalThemeSelection,
+                        );
                     if (selected != null) {
-                      ref.read(themeModeControllerProvider.notifier).update(selected);
+                      await ref
+                          .read(themeModeControllerProvider.notifier)
+                          .update(selected);
                     }
                   },
                 ),
                 _buildSettingsRow(
-                  context, 
-                  icon: Icons.notifications_outlined, 
-                  label: 'Notifications',
+                  context,
+                  icon: Icons.notifications_outlined,
+                  label: l10n.settingsNotificationsSectionTitle,
+                  valueWidget: StarkonSwitch(
+                    value: notificationsEnabled,
+                    onChanged: (value) {
+                      ref
+                          .read(
+                            notificationsPreferenceControllerProvider.notifier,
+                          )
+                          .update(value);
+                    },
+                  ),
+                  showChevron: false,
+                  onTap: () {
+                    ref
+                        .read(
+                          notificationsPreferenceControllerProvider.notifier,
+                        )
+                        .toggle();
+                  },
                 ),
                 _buildSettingsRow(
-                  context, 
-                  icon: Icons.language_outlined, 
-                  label: 'Language', 
-                  value: currentLocale.languageCode == 'en' ? 'English' : 'Türkçe',
+                  context,
+                  icon: Icons.language_outlined,
+                  label: l10n.localeSectionTitle,
+                  value: _localeLabel(currentLocale),
                   onTap: () async {
-                    final selected = await SelectionModal.show<Locale>(
+                    final selected = await ThemeAwareBottomSheet.show<Locale>(
                       context,
-                      title: 'Language',
+                      title: l10n.localeSectionTitle,
                       options: [
-                        const SelectionOption(label: 'English', value: Locale('en'), icon: Icons.language),
-                        const SelectionOption(label: 'Türkçe', value: Locale('tr'), icon: Icons.language),
+                        const SelectionOption(
+                          label: 'English',
+                          value: Locale('en'),
+                          icon: Icons.language,
+                        ),
+                        const SelectionOption(
+                          label: 'Türkçe',
+                          value: Locale('tr'),
+                          icon: Icons.language,
+                        ),
                       ],
                       currentSelection: currentLocale,
                     );
                     if (selected != null) {
-                      ref.read(localeControllerProvider.notifier).update(selected);
+                      await ref
+                          .read(localeControllerProvider.notifier)
+                          .update(selected);
                     }
                   },
                 ),
               ],
             ),
-            
+
             SizedBox(height: spacing.s8),
-            
+
             // Support Section
             _buildSectionHeader(context, 'SUPPORT'),
             _buildSettingsGroup(
               context,
               children: [
-                _buildSettingsRow(context, icon: Icons.help_outline, label: 'Help Center', isExternal: true),
-                _buildSettingsRow(context, icon: Icons.star_outline, label: 'Rate App'),
-                _buildSettingsRow(context, icon: Icons.info_outline, label: 'About', valueWidget: _buildBadge(tokens, 'v2.4.0', isPrimary: true)),
+                _buildSettingsRow(
+                  context,
+                  icon: Icons.help_outline,
+                  label: 'Help Center',
+                  isExternal: true,
+                ),
+                _buildSettingsRow(
+                  context,
+                  icon: Icons.star_outline,
+                  label: 'Rate App',
+                ),
+                _buildSettingsRow(
+                  context,
+                  icon: Icons.info_outline,
+                  label: 'About',
+                  valueWidget: _buildBadge(tokens, 'v2.4.0', isPrimary: true),
+                ),
               ],
             ),
-            
+
             SizedBox(height: spacing.s10),
-            
-            // Danger Zone
-            _buildSectionHeader(context, 'DANGER ZONE', isError: true),
+
             Container(
               decoration: BoxDecoration(
                 color: tokens.bgSecondary.withValues(alpha: 0.5),
@@ -129,29 +194,17 @@ class SettingsScreen extends ConsumerWidget {
                 border: Border.all(color: Colors.red.withValues(alpha: 0.1)),
               ),
               child: _buildSettingsRow(
-                context, 
-                icon: Icons.logout, 
-                label: 'Sign Out', 
+                context,
+                icon: Icons.logout,
+                label: 'Sign Out',
                 labelColor: Colors.redAccent,
                 value: 'EXIT SESSION',
                 valueColor: Colors.red.withValues(alpha: 0.4),
                 showChevron: false,
               ),
             ),
-            
+
             SizedBox(height: spacing.s12),
-            
-            // Footer
-            Center(
-              child: Text(
-                'DESIGNED BY STARKON LABS © 2024',
-                style: theme.textTheme.labelSmall?.copyWith(
-                  color: tokens.textTertiary.withValues(alpha: 0.4),
-                  letterSpacing: 4,
-                  fontSize: 8,
-                ),
-              ),
-            ),
           ],
         ),
       ),
@@ -178,7 +231,9 @@ class SettingsScreen extends ConsumerWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
               image: const DecorationImage(
-                image: NetworkImage('https://lh3.googleusercontent.com/aida-public/AB6AXuBOS1QcNDGmX3C8TLPKjdfev-YZjX4L6FltsHvp9zl3frztZJ-JeYsh3eWV1IV_mzpNuOHQy7RwEtSHqK8s62sj4ZA2hT7zNuO9g6rvEHwoMDfeNaLBQkKxygAL3BEpdS2DjkKQ8_ce0LkkSj6dM6j8RQY3oGWMTWf8gzmNKpKTTRwdTYSxUG1Rwfo_KVMRS_BvAZNheVX-sJiPLcjzHxFQBoz6ywQojz5F4zlaierBLH-5eFaU_2MNgWCIc5UmgzglORqolldqE8E'),
+                image: NetworkImage(
+                  'https://lh3.googleusercontent.com/aida-public/AB6AXuBOS1QcNDGmX3C8TLPKjdfev-YZjX4L6FltsHvp9zl3frztZJ-JeYsh3eWV1IV_mzpNuOHQy7RwEtSHqK8s62sj4ZA2hT7zNuO9g6rvEHwoMDfeNaLBQkKxygAL3BEpdS2DjkKQ8_ce0LkkSj6dM6j8RQY3oGWMTWf8gzmNKpKTTRwdTYSxUG1Rwfo_KVMRS_BvAZNheVX-sJiPLcjzHxFQBoz6ywQojz5F4zlaierBLH-5eFaU_2MNgWCIc5UmgzglORqolldqE8E',
+                ),
                 fit: BoxFit.cover,
               ),
             ),
@@ -190,7 +245,9 @@ class SettingsScreen extends ConsumerWidget {
               children: [
                 Text(
                   'Alex Sterling',
-                  style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 Text(
                   'alex@starkon.io',
@@ -208,7 +265,11 @@ class SettingsScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildSectionHeader(BuildContext context, String title, {bool isError = false}) {
+  Widget _buildSectionHeader(
+    BuildContext context,
+    String title, {
+    bool isError = false,
+  }) {
     final theme = Theme.of(context);
     final tokens = theme.tokens;
     return Padding(
@@ -216,7 +277,9 @@ class SettingsScreen extends ConsumerWidget {
       child: Text(
         title,
         style: theme.textTheme.labelSmall?.copyWith(
-          color: isError ? Colors.red.withValues(alpha: 0.6) : tokens.textTertiary,
+          color: isError
+              ? Colors.red.withValues(alpha: 0.6)
+              : tokens.textTertiary,
           fontWeight: FontWeight.w800,
           letterSpacing: 2,
           fontSize: 10,
@@ -225,16 +288,22 @@ class SettingsScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildSettingsGroup(BuildContext context, {required List<Widget> children}) {
+  Widget _buildSettingsGroup(
+    BuildContext context, {
+    required List<Widget> children,
+  }) {
     final tokens = Theme.of(context).tokens;
-    List<Widget> separatedChildren = [];
+    final separatedChildren = <Widget>[];
     for (var i = 0; i < children.length; i++) {
       separatedChildren.add(children[i]);
       if (i < children.length - 1) {
         separatedChildren.add(
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Divider(color: tokens.borderDefault.withValues(alpha: 0.3), height: 1),
+            child: Divider(
+              color: tokens.borderDefault.withValues(alpha: 0.3),
+              height: 1,
+            ),
           ),
         );
       }
@@ -264,9 +333,9 @@ class SettingsScreen extends ConsumerWidget {
   }) {
     final theme = Theme.of(context);
     final tokens = theme.tokens;
-    
+
     return InkWell(
-      onTap: onTap ?? () {},
+      onTap: onTap,
       borderRadius: BorderRadius.circular(20),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -308,11 +377,17 @@ class SettingsScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildBadge(StarkonColors tokens, String text, {bool isPrimary = false}) {
+  Widget _buildBadge(
+    StarkonColors tokens,
+    String text, {
+    bool isPrimary = false,
+  }) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(
-        color: isPrimary ? tokens.accentPrimary.withValues(alpha: 0.1) : tokens.bgPrimary,
+        color: isPrimary
+            ? tokens.accentPrimary.withValues(alpha: 0.1)
+            : tokens.bgPrimary,
         borderRadius: BorderRadius.circular(4),
       ),
       child: Text(
@@ -326,5 +401,26 @@ class SettingsScreen extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  String _themeModeLabel(AppLocalizations l10n, ThemeMode mode) {
+    return switch (mode) {
+      ThemeMode.system => l10n.themeSystem,
+      ThemeMode.light => l10n.themeLight,
+      ThemeMode.dark => l10n.themeDark,
+    };
+  }
+
+  ThemeMode _themeModalSelection(ThemeMode mode, Brightness brightness) {
+    if (mode != ThemeMode.system) return mode;
+
+    return brightness == Brightness.dark ? ThemeMode.dark : ThemeMode.light;
+  }
+
+  String _localeLabel(Locale locale) {
+    return switch (locale.languageCode) {
+      'tr' => 'Türkçe',
+      _ => 'English',
+    };
   }
 }

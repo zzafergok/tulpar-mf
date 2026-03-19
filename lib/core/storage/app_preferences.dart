@@ -5,8 +5,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 abstract interface class AppPreferences {
   String? get localeCode;
   ThemeMode get themeMode;
+  bool? getBool(String key);
   String? getString(String key);
 
+  Future<void> setBool(String key, bool value);
   Future<void> setLocaleCode(String? value);
   Future<void> setThemeMode(ThemeMode themeMode);
   Future<void> setString(String key, String value);
@@ -35,7 +37,15 @@ class SharedPreferencesAppPreferences implements AppPreferences {
   }
 
   @override
+  bool? getBool(String key) => _preferences.getBool(key);
+
+  @override
   String? getString(String key) => _preferences.getString(key);
+
+  @override
+  Future<void> setBool(String key, bool value) async {
+    await _preferences.setBool(key, value);
+  }
 
   @override
   Future<void> setLocaleCode(String? value) async {

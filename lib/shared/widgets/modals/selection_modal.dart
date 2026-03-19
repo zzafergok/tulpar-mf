@@ -1,31 +1,181 @@
-import 'package:flutter/material.dart';
-import '../../../core/theme/design_tokens.dart';
+import 'dart:ui' show clampDouble;
 
+import 'package:flutter/material.dart';
+import 'package:flutter/physics.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+/// Seçim satırlarında kullanılacak ortak option modeli.
 class SelectionOption<T> {
+  const SelectionOption({required this.label, required this.value, this.icon});
+
   final String label;
   final T value;
   final IconData? icon;
-
-  const SelectionOption({
-    required this.label,
-    required this.value,
-    this.icon,
-  });
 }
 
-class SelectionModal<T> extends StatelessWidget {
+enum BottomSheetColorToken {
+  sheetBackground,
+  itemDefaultBackground,
+  itemDefaultBorder,
+  itemSelectedBackground,
+  itemSelectedBorder,
+  iconContainerDefault,
+  iconColorDefault,
+  iconContainerSelected,
+  iconColorSelected,
+  textDefault,
+  textSelected,
+  checkmark,
+  dragHandle,
+  title,
+  closeButtonBackground,
+  closeButtonIcon,
+  scrim,
+}
+
+/// Bottom sheet giriş animasyonunda kullanılan özel spring eğrisi.
+class _BottomSheetSpringCurve extends Curve {
+  const _BottomSheetSpringCurve();
+
+  static final SpringSimulation _simulation = SpringSimulation(
+    const SpringDescription(mass: 1, stiffness: 380, damping: 29.24),
+    0,
+    1,
+    0,
+  );
+
+  @override
+  double transformInternal(double t) {
+    return clampDouble(_simulation.x(t * 0.28), 0, 1);
+  }
+}
+
+/// Bottom sheet için özel route. Dış alana tıklanınca dismiss işlemini burada yönetiyoruz.
+class _ThemeAwareBottomSheetRoute<T> extends PopupRoute<T> {
+  _ThemeAwareBottomSheetRoute({
+    required this.builder,
+    required this.barrierTint,
+  });
+
+  final WidgetBuilder builder;
+  final Color barrierTint;
+
+  @override
+  Duration get transitionDuration => const Duration(milliseconds: 280);
+
+  @override
+  Duration get reverseTransitionDuration => const Duration(milliseconds: 220);
+
+  @override
+  bool get barrierDismissible => false;
+
+  @override
+  Color get barrierColor => barrierTint;
+
+  @override
+  String? get barrierLabel => 'Dismiss';
+
+  @override
+  Widget buildPage(
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+  ) {
+    return builder(context);
+  }
+
+  @override
+  Widget buildTransitions(
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
+    final curvedAnimation = CurvedAnimation(
+      parent: animation,
+      curve: const _BottomSheetSpringCurve(),
+      reverseCurve: Curves.easeIn,
+    );
+
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => Navigator.of(context).maybePop(),
+          ),
+        ),
+        Align(
+          alignment: Alignment.bottomCenter,
+          child: SlideTransition(
+            position: Tween<Offset>(
+              begin: const Offset(0, 1),
+              end: Offset.zero,
+            ).animate(curvedAnimation),
+            child: child,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Tema farkındalığı olan, kompakt ve tekrar kullanılabilir seçim bottom sheet'i.
+class ThemeAwareBottomSheet<T> extends StatelessWidget {
+  const ThemeAwareBottomSheet({
+    required this.title,
+    required this.options,
+    required this.currentSelection,
+    required this.onSelected,
+    super.key,
+  });
+
   final String title;
   final List<SelectionOption<T>> options;
   final T currentSelection;
   final ValueChanged<T> onSelected;
 
-  const SelectionModal({
-    super.key,
-    required this.title,
-    required this.options,
-    required this.currentSelection,
-    required this.onSelected,
-  });
+  /// Light tema için bottom sheet'e özel renk haritası.
+  static const Map<BottomSheetColorToken, Color> lightTokens = {
+    BottomSheetColorToken.sheetBackground: Color(0xFFFFFFFF),
+    BottomSheetColorToken.itemDefaultBackground: Color(0xFFF5F4F2),
+    BottomSheetColorToken.itemDefaultBorder: Color(0x00000000),
+    BottomSheetColorToken.itemSelectedBackground: Color(0xFFEEECFB),
+    BottomSheetColorToken.itemSelectedBorder: Color(0xFF7C6FEE),
+    BottomSheetColorToken.iconContainerDefault: Color(0xFFEBEBEB),
+    BottomSheetColorToken.iconColorDefault: Color(0xFF6B6A80),
+    BottomSheetColorToken.iconContainerSelected: Color(0xFFDDD9F8),
+    BottomSheetColorToken.iconColorSelected: Color(0xFF5B52D4),
+    BottomSheetColorToken.textDefault: Color(0xFF3D3C52),
+    BottomSheetColorToken.textSelected: Color(0xFF1A1A2E),
+    BottomSheetColorToken.checkmark: Color(0xFF7C6FEE),
+    BottomSheetColorToken.dragHandle: Color(0xFFD0CFC8),
+    BottomSheetColorToken.title: Color(0xFF1A1A2E),
+    BottomSheetColorToken.closeButtonBackground: Color(0xFFF0EEE9),
+    BottomSheetColorToken.closeButtonIcon: Color(0xFF6B6A80),
+    BottomSheetColorToken.scrim: Color(0x59000000),
+  };
+
+  /// Dark tema için tamamen ayrı ve daha yumuşak bir renk haritası.
+  static const Map<BottomSheetColorToken, Color> darkTokens = {
+    BottomSheetColorToken.sheetBackground: Color(0xFF1C1B26),
+    BottomSheetColorToken.itemDefaultBackground: Color(0xFF252435),
+    BottomSheetColorToken.itemDefaultBorder: Color(0x0FFFFFFF),
+    BottomSheetColorToken.itemSelectedBackground: Color(0xFF302D52),
+    BottomSheetColorToken.itemSelectedBorder: Color(0x8C7C6FEE),
+    BottomSheetColorToken.iconContainerDefault: Color(0xFF2E2D3E),
+    BottomSheetColorToken.iconColorDefault: Color(0xFF7A7990),
+    BottomSheetColorToken.iconContainerSelected: Color(0xFF3D3960),
+    BottomSheetColorToken.iconColorSelected: Color(0xFFA89EF0),
+    BottomSheetColorToken.textDefault: Color(0xFF8F8EA8),
+    BottomSheetColorToken.textSelected: Color(0xFFE8E7F5),
+    BottomSheetColorToken.checkmark: Color(0xFFA89EF0),
+    BottomSheetColorToken.dragHandle: Color(0x26FFFFFF),
+    BottomSheetColorToken.title: Color(0xFFE8E7F5),
+    BottomSheetColorToken.closeButtonBackground: Color(0xFF2A2938),
+    BottomSheetColorToken.closeButtonIcon: Color(0xFF8F8EA8),
+    BottomSheetColorToken.scrim: Color(0xA6000000),
+  };
 
   static Future<T?> show<T>(
     BuildContext context, {
@@ -33,134 +183,309 @@ class SelectionModal<T> extends StatelessWidget {
     required List<SelectionOption<T>> options,
     required T currentSelection,
   }) {
-    return showModalBottomSheet<T>(
-      context: context,
-      backgroundColor: Colors.transparent,
-      isScrollControlled: true,
-      builder: (context) => SelectionModal<T>(
-        title: title,
-        options: options,
-        currentSelection: currentSelection,
-        onSelected: (value) => Navigator.pop(context, value),
+    return _showRoute<T>(
+      context,
+      title: title,
+      options: options,
+      currentSelection: currentSelection,
+    );
+  }
+
+  static Future<T?> _showRoute<T>(
+    BuildContext context, {
+    required String title,
+    required List<SelectionOption<T>> options,
+    required T currentSelection,
+    Brightness? brightnessOverride,
+  }) {
+    final inheritedTheme = Theme.of(context);
+    final effectiveBrightness = brightnessOverride ?? inheritedTheme.brightness;
+    final tokens = _tokensFor(effectiveBrightness);
+    final themedData = inheritedTheme.copyWith(brightness: effectiveBrightness);
+
+    return Navigator.of(context).push<T>(
+      _ThemeAwareBottomSheetRoute<T>(
+        barrierTint: tokens[BottomSheetColorToken.scrim]!,
+        builder: (routeContext) {
+          return Theme(
+            data: themedData,
+            child: ThemeAwareBottomSheet<T>(
+              title: title,
+              options: options,
+              currentSelection: currentSelection,
+              onSelected: (value) => Navigator.of(routeContext).pop(value),
+            ),
+          );
+        },
       ),
     );
+  }
+
+  static Map<BottomSheetColorToken, Color> _tokensFor(Brightness brightness) {
+    return brightness == Brightness.dark ? darkTokens : lightTokens;
+  }
+
+  Color _token(
+    Map<BottomSheetColorToken, Color> tokens,
+    BottomSheetColorToken key,
+  ) {
+    return tokens[key]!;
   }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final tokens = theme.tokens;
+    final brightness = Theme.of(context).brightness;
+    final tokens = _tokensFor(brightness);
+    final bottomInset = MediaQuery.paddingOf(context).bottom;
 
-    return Container(
-      decoration: BoxDecoration(
-        color: tokens.bgPrimary,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.4),
-            blurRadius: 40,
-            spreadRadius: 10,
-          ),
-        ],
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const SizedBox(height: 12),
-          // Drag Handle
-          Container(
-            width: 40,
-            height: 4,
-            decoration: BoxDecoration(
-              color: tokens.textTertiary.withValues(alpha: 0.2),
-              borderRadius: BorderRadius.circular(2),
-            ),
-          ),
-          const SizedBox(height: 24),
-          // Title
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return Material(
+      color: _token(tokens, BottomSheetColorToken.sheetBackground),
+      borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+      clipBehavior: Clip.antiAlias,
+      child: SizedBox(
+        width: MediaQuery.sizeOf(context).width,
+        child: SafeArea(
+          top: false,
+          bottom: false,
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(20, 8, 20, 16 + bottomInset),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  title,
-                  style: theme.textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: -0.5,
+                // Sürükleme tutamacı.
+                Center(
+                  child: Container(
+                    width: 32,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: _token(tokens, BottomSheetColorToken.dragHandle),
+                      borderRadius: BorderRadius.circular(100),
+                    ),
                   ),
                 ),
-                IconButton(
-                  onPressed: () => Navigator.pop(context),
-                  icon: Icon(Icons.close, color: tokens.textSecondary),
+                const SizedBox(height: 12),
+
+                // Başlık ve kapatma aksiyonu.
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        title,
+                        style: GoogleFonts.inter(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w600,
+                          color: _token(tokens, BottomSheetColorToken.title),
+                          height: 1.2,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    SizedBox(
+                      width: 32,
+                      height: 32,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: _token(
+                            tokens,
+                            BottomSheetColorToken.closeButtonBackground,
+                          ),
+                          shape: BoxShape.circle,
+                        ),
+                        child: IconButton(
+                          padding: EdgeInsets.zero,
+                          splashRadius: 16,
+                          onPressed: () => Navigator.of(context).maybePop(),
+                          icon: Icon(
+                            Icons.close,
+                            size: 18,
+                            color: _token(
+                              tokens,
+                              BottomSheetColorToken.closeButtonIcon,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+
+                // Seçenek listesi. Column kullanarak gereksiz dikey boşluğu önlüyoruz.
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (var index = 0; index < options.length; index++) ...[
+                      _ThemeAwareBottomSheetOption<T>(
+                        option: options[index],
+                        isSelected: options[index].value == currentSelection,
+                        tokens: tokens,
+                        onTap: () => onSelected(options[index].value),
+                      ),
+                      if (index != options.length - 1)
+                        const SizedBox(height: 6),
+                    ],
+                  ],
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 16),
-          // Options List
-          Flexible(
-            child: ListView.separated(
-              shrinkWrap: true,
-              physics: const BouncingScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(24, 8, 24, 40),
-              itemCount: options.length,
-              separatorBuilder: (context, index) => const SizedBox(height: 12),
-              itemBuilder: (context, index) {
-                final option = options[index];
-                final isSelected = option.value == currentSelection;
-
-                return InkWell(
-                  onTap: () => onSelected(option.value),
-                  borderRadius: BorderRadius.circular(20),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 200),
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
-                    decoration: BoxDecoration(
-                      color: isSelected 
-                        ? tokens.accentPrimary.withValues(alpha: 0.08)
-                        : tokens.bgSecondary.withValues(alpha: 0.5),
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(
-                        color: isSelected 
-                          ? tokens.accentPrimary.withValues(alpha: 0.3)
-                          : tokens.borderDefault.withValues(alpha: 0.3),
-                        width: isSelected ? 1.5 : 1,
-                      ),
-                    ),
-                    child: Row(
-                      children: [
-                        if (option.icon != null) ...[
-                          Icon(
-                            option.icon,
-                            color: isSelected ? tokens.accentPrimary : tokens.textSecondary,
-                            size: 22,
-                          ),
-                          const SizedBox(width: 16),
-                        ],
-                        Text(
-                          option.label,
-                          style: theme.textTheme.bodyLarge?.copyWith(
-                            color: isSelected ? tokens.textPrimary : tokens.textSecondary,
-                            fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                          ),
-                        ),
-                        const Spacer(),
-                        if (isSelected)
-                          Icon(
-                            Icons.check_circle_rounded,
-                            color: tokens.accentPrimary,
-                            size: 20,
-                          ),
-                      ],
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
+}
+
+/// Seçim satırını tüm token geçişleriyle birlikte çizen yardımcı widget.
+class _ThemeAwareBottomSheetOption<T> extends StatelessWidget {
+  const _ThemeAwareBottomSheetOption({
+    required this.option,
+    required this.isSelected,
+    required this.tokens,
+    required this.onTap,
+  });
+
+  final SelectionOption<T> option;
+  final bool isSelected;
+  final Map<BottomSheetColorToken, Color> tokens;
+  final VoidCallback onTap;
+
+  Color _token(BottomSheetColorToken key) => tokens[key]!;
+
+  @override
+  Widget build(BuildContext context) {
+    final borderRadius = BorderRadius.circular(14);
+
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 150),
+      switchInCurve: Curves.easeOut,
+      switchOutCurve: Curves.easeOut,
+      transitionBuilder: (child, animation) {
+        return FadeTransition(opacity: animation, child: child);
+      },
+      child: InkWell(
+        key: ValueKey<String>('${option.label}-$isSelected'),
+        onTap: onTap,
+        borderRadius: borderRadius,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 150),
+          curve: Curves.easeOut,
+          height: 52,
+          padding: const EdgeInsets.only(left: 12, right: 16),
+          decoration: BoxDecoration(
+            color: isSelected
+                ? _token(BottomSheetColorToken.itemSelectedBackground)
+                : _token(BottomSheetColorToken.itemDefaultBackground),
+            borderRadius: borderRadius,
+            border: Border.all(
+              color: isSelected
+                  ? _token(BottomSheetColorToken.itemSelectedBorder)
+                  : _token(BottomSheetColorToken.itemDefaultBorder),
+              width: isSelected ? 1.5 : 1,
+            ),
+          ),
+          child: Row(
+            children: [
+              // İkon kapsülü.
+              if (option.icon != null) ...[
+                Container(
+                  width: 32,
+                  height: 32,
+                  decoration: BoxDecoration(
+                    color: isSelected
+                        ? _token(BottomSheetColorToken.iconContainerSelected)
+                        : _token(BottomSheetColorToken.iconContainerDefault),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  alignment: Alignment.center,
+                  child: Icon(
+                    option.icon,
+                    size: 18,
+                    color: isSelected
+                        ? _token(BottomSheetColorToken.iconColorSelected)
+                        : _token(BottomSheetColorToken.iconColorDefault),
+                  ),
+                ),
+                const SizedBox(width: 12),
+              ],
+
+              // Option etiketi.
+              Expanded(
+                child: Text(
+                  option.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.inter(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w500,
+                    color: isSelected
+                        ? _token(BottomSheetColorToken.textSelected)
+                        : _token(BottomSheetColorToken.textDefault),
+                    height: 1.2,
+                  ),
+                ),
+              ),
+
+              // Seçili durumda trailing check işareti.
+              SizedBox(
+                width: 16,
+                height: 16,
+                child: isSelected
+                    ? Icon(
+                        Icons.check_rounded,
+                        size: 16,
+                        color: _token(BottomSheetColorToken.checkmark),
+                      )
+                    : null,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Light preview için örnek helper.
+Future<ThemeMode?> showLightThemePreview(BuildContext context) {
+  return ThemeAwareBottomSheet._showRoute<ThemeMode>(
+    context,
+    title: 'Tema ve Görünüm',
+    options: const [
+      SelectionOption(
+        label: 'Açık',
+        value: ThemeMode.light,
+        icon: Icons.light_mode_outlined,
+      ),
+      SelectionOption(
+        label: 'Koyu',
+        value: ThemeMode.dark,
+        icon: Icons.dark_mode_outlined,
+      ),
+    ],
+    currentSelection: ThemeMode.light,
+    brightnessOverride: Brightness.light,
+  );
+}
+
+/// Dark preview için örnek helper.
+Future<ThemeMode?> showDarkThemePreview(BuildContext context) {
+  return ThemeAwareBottomSheet._showRoute<ThemeMode>(
+    context,
+    title: 'Tema ve Görünüm',
+    options: const [
+      SelectionOption(
+        label: 'Açık',
+        value: ThemeMode.light,
+        icon: Icons.light_mode_outlined,
+      ),
+      SelectionOption(
+        label: 'Koyu',
+        value: ThemeMode.dark,
+        icon: Icons.dark_mode_outlined,
+      ),
+    ],
+    currentSelection: ThemeMode.dark,
+    brightnessOverride: Brightness.dark,
+  );
 }

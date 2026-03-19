@@ -14,6 +14,7 @@ class HomeScreen extends StatelessWidget {
     final theme = Theme.of(context);
     final tokens = theme.tokens;
     final spacing = theme.spacing;
+    final sectionGap = spacing.s10;
 
     return Scaffold(
       appBar: StarkonAppBar(
@@ -24,7 +25,7 @@ class HomeScreen extends StatelessWidget {
               height: 40,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(color: tokens.borderStrong, width: 1),
+                border: Border.all(color: tokens.borderStrong),
                 image: const DecorationImage(
                   image: NetworkImage('https://i.pravatar.cc/150?u=starkon'),
                   fit: BoxFit.cover,
@@ -38,7 +39,9 @@ class HomeScreen extends StatelessWidget {
               children: [
                 Text(
                   'Good morning,',
-                  style: theme.textTheme.labelSmall?.copyWith(color: tokens.textSecondary),
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: tokens.textSecondary,
+                  ),
                 ),
                 Text(
                   'Designer',
@@ -55,7 +58,10 @@ class HomeScreen extends StatelessWidget {
           IconButton(
             icon: Badge(
               backgroundColor: tokens.accentTertiary,
-              child: Icon(Icons.notifications_none_rounded, color: tokens.textPrimary),
+              child: Icon(
+                Icons.notifications_none_rounded,
+                color: tokens.textPrimary,
+              ),
             ),
             onPressed: () => context.push(RoutePaths.notifications),
           ),
@@ -67,7 +73,9 @@ class HomeScreen extends StatelessWidget {
         ],
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.only(bottom: 120), // Space for minimal bottom nav
+        padding: const EdgeInsets.only(
+          bottom: 120,
+        ), // Space for minimal bottom nav
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -124,10 +132,15 @@ class HomeScreen extends StatelessWidget {
                           ),
                           SizedBox(height: spacing.s4),
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 4,
+                            ),
                             decoration: BoxDecoration(
                               color: Colors.white.withValues(alpha: 0.2),
-                              borderRadius: BorderRadius.circular(spacing.radiusFull),
+                              borderRadius: BorderRadius.circular(
+                                spacing.radiusFull,
+                              ),
                             ),
                             child: Text(
                               'EFFICIENCY +14%',
@@ -147,7 +160,7 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
 
-            SizedBox(height: spacing.s10),
+            SizedBox(height: sectionGap),
 
             // Recent Activity Section
             _SectionHeader(title: 'Recent Activity'),
@@ -162,61 +175,87 @@ class HomeScreen extends StatelessWidget {
                     icon: Icons.auto_awesome,
                     iconColor: tokens.accentSecondary,
                     title: 'Brand Identity System',
-                    subtitle: 'Refining the obsidian palette for the Starkon design ecosystem.',
+                    subtitle:
+                        'Refining the obsidian palette for the Starkon design ecosystem.',
                     time: '2m ago',
-                    width: 280,
                   ),
                   SizedBox(width: spacing.s4),
                   _ActivityCard(
                     icon: Icons.layers_rounded,
                     iconColor: tokens.accentPrimary,
                     title: 'UI Components Audit',
-                    subtitle: 'Standardizing button radiuses across mobile components.',
+                    subtitle:
+                        'Standardizing button radiuses across mobile components.',
                     time: '45m ago',
-                    width: 280,
                   ),
                   SizedBox(width: spacing.s4),
                   _ActivityCard(
                     icon: Icons.storage_rounded,
                     iconColor: tokens.accentTertiary,
                     title: 'Data Pulse Sync',
-                    subtitle: 'Establishing live telemetry endpoints for the analytics view.',
+                    subtitle:
+                        'Establishing live telemetry endpoints for the analytics view.',
                     time: '3h ago',
-                    width: 280,
                   ),
                 ],
               ),
             ),
 
-            SizedBox(height: spacing.s10),
+            SizedBox(height: sectionGap),
 
             // Quick Actions Section
             _SectionHeader(title: 'Quick Actions'),
-            SizedBox(height: spacing.s4),
+            SizedBox(height: sectionGap),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: spacing.s6),
-              child: GridView.count(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                crossAxisCount: 2,
-                mainAxisSpacing: spacing.s4,
-                crossAxisSpacing: spacing.s4,
-                childAspectRatio: 1.8,
-                children: [
-                  _QuickActionTile(
-                    icon: Icons.add_rounded, 
-                    label: 'Add Task', 
-                    color: tokens.accentPrimary,
-                    onTap: () => AddTaskModal.show(context),
-                  ),
-                  _QuickActionTile(icon: Icons.calendar_today_rounded, label: 'Calendar', color: tokens.accentSecondary),
-                  _QuickActionTile(icon: Icons.center_focus_strong_rounded, label: 'Focus', color: tokens.accentTertiary),
-                  _QuickActionTile(icon: Icons.analytics_rounded, label: 'Analytics', color: Colors.indigoAccent),
-                ],
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final itemWidth = (constraints.maxWidth - spacing.s4) / 2;
+
+                  return Wrap(
+                    spacing: spacing.s4,
+                    runSpacing: spacing.s3,
+                    children: [
+                      SizedBox(
+                        width: itemWidth,
+                        child: _QuickActionTile(
+                          icon: Icons.add_rounded,
+                          label: 'Add Task',
+                          color: tokens.accentPrimary,
+                          onTap: () => AddTaskModal.show(context),
+                        ),
+                      ),
+                      SizedBox(
+                        width: itemWidth,
+                        child: _QuickActionTile(
+                          icon: Icons.calendar_today_rounded,
+                          label: 'Calendar',
+                          color: tokens.accentSecondary,
+                        ),
+                      ),
+                      SizedBox(
+                        width: itemWidth,
+                        child: _QuickActionTile(
+                          icon: Icons.center_focus_strong_rounded,
+                          label: 'Focus',
+                          color: tokens.accentTertiary,
+                        ),
+                      ),
+                      SizedBox(
+                        width: itemWidth,
+                        child: _QuickActionTile(
+                          icon: Icons.analytics_rounded,
+                          label: 'Analytics',
+                          color: Colors.indigoAccent,
+                        ),
+                      ),
+                    ],
+                  );
+                },
               ),
             ),
 
-            SizedBox(height: spacing.s10),
+            SizedBox(height: spacing.s4),
 
             // Your Stats Section
             _SectionHeader(title: 'Your Stats'),
@@ -225,16 +264,28 @@ class HomeScreen extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: spacing.s6),
               child: Row(
                 children: [
-                  _StatTile(label: 'COMPLETED', value: '42', color: tokens.accentSecondary),
+                  _StatTile(
+                    label: 'COMPLETED',
+                    value: '42',
+                    color: tokens.accentSecondary,
+                  ),
                   SizedBox(width: spacing.s4),
-                  _StatTile(label: 'ACTIVE', value: '8', color: tokens.accentPrimary),
+                  _StatTile(
+                    label: 'ACTIVE',
+                    value: '8',
+                    color: tokens.accentPrimary,
+                  ),
                   SizedBox(width: spacing.s4),
-                  _StatTile(label: 'SCORE', value: '98', color: tokens.accentTertiary),
+                  _StatTile(
+                    label: 'SCORE',
+                    value: '98',
+                    color: tokens.accentTertiary,
+                  ),
                 ],
               ),
             ),
 
-            SizedBox(height: spacing.s10),
+            SizedBox(height: sectionGap),
 
             // Priority Tasks Section
             _SectionHeader(title: 'Priority Tasks'),
@@ -321,7 +372,6 @@ class _ActivityCard extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.time,
-    this.width = 280,
   });
 
   final IconData icon;
@@ -329,7 +379,6 @@ class _ActivityCard extends StatelessWidget {
   final String title;
   final String subtitle;
   final String time;
-  final double width;
 
   @override
   Widget build(BuildContext context) {
@@ -338,7 +387,7 @@ class _ActivityCard extends StatelessWidget {
     final spacing = theme.spacing;
 
     return BentoCard(
-      width: width,
+      width: 280,
       padding: EdgeInsets.all(spacing.s5),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -389,7 +438,12 @@ class _ActivityCard extends StatelessWidget {
 }
 
 class _QuickActionTile extends StatelessWidget {
-  const _QuickActionTile({required this.icon, required this.label, required this.color, this.onTap});
+  const _QuickActionTile({
+    required this.icon,
+    required this.label,
+    required this.color,
+    this.onTap,
+  });
   final IconData icon;
   final String label;
   final Color color;
@@ -398,26 +452,39 @@ class _QuickActionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final tokens = theme.tokens;
     final spacing = theme.spacing;
 
     return BentoCard(
-      padding: EdgeInsets.symmetric(horizontal: spacing.s4),
+      padding: EdgeInsets.symmetric(
+        horizontal: spacing.s4,
+        vertical: spacing.s3,
+      ),
       onTap: onTap ?? () {},
+      backgroundColor: tokens.surfaceRaised.withValues(alpha: 0.72),
       child: Row(
         children: [
           Container(
-            padding: const EdgeInsets.all(8),
+            width: 44,
+            height: 44,
             decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.15),
+              color: color.withValues(alpha: 0.18),
               borderRadius: BorderRadius.circular(spacing.radiusLg),
+              border: Border.all(color: color.withValues(alpha: 0.12)),
             ),
             child: Icon(icon, color: color, size: 20),
           ),
           SizedBox(width: spacing.s3),
-          Text(
-            label,
-            style: theme.textTheme.labelMedium?.copyWith(
-              fontWeight: FontWeight.w700,
+          Expanded(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: tokens.textPrimary,
+                letterSpacing: -0.2,
+              ),
             ),
           ),
         ],
@@ -427,7 +494,11 @@ class _QuickActionTile extends StatelessWidget {
 }
 
 class _StatTile extends StatelessWidget {
-  const _StatTile({required this.label, required this.value, required this.color});
+  const _StatTile({
+    required this.label,
+    required this.value,
+    required this.color,
+  });
   final String label;
   final String value;
   final Color color;
@@ -503,58 +574,62 @@ class _PriorityTaskItem extends StatelessWidget {
       onTap: () => context.push(RoutePaths.detail),
       child: Container(
         padding: EdgeInsets.all(spacing.s5),
-      decoration: BoxDecoration(
-        color: tokens.surfaceDefault,
-        borderRadius: BorderRadius.vertical(
-          top: isFirst ? Radius.circular(spacing.radius2xl) : Radius.zero,
-          bottom: isLast ? Radius.circular(spacing.radius2xl) : Radius.zero,
-        ),
-        border: Border(
-          bottom: isLast ? BorderSide.none : BorderSide(color: tokens.borderDefault),
-        ),
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 10,
-            height: 10,
-            decoration: BoxDecoration(
-              color: color,
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: color.withValues(alpha: 0.4),
-                  blurRadius: 10,
-                ),
-              ],
-            ),
+        decoration: BoxDecoration(
+          color: tokens.surfaceDefault,
+          borderRadius: BorderRadius.vertical(
+            top: isFirst ? Radius.circular(spacing.radius2xl) : Radius.zero,
+            bottom: isLast ? Radius.circular(spacing.radius2xl) : Radius.zero,
           ),
-          SizedBox(width: spacing.s4),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: isDimmed ? tokens.textTertiary : tokens.textPrimary,
-                    decoration: isDimmed ? TextDecoration.lineThrough : null,
-                  ),
-                ),
-                SizedBox(height: 2),
-                Text(
-                  '$project • $time',
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    color: tokens.textTertiary,
-                    fontFamily: 'Geist Mono',
-                    fontSize: 9,
-                    letterSpacing: 0.5,
-                  ),
-                ),
-              ],
-            ),
+          border: Border(
+            bottom: isLast
+                ? BorderSide.none
+                : BorderSide(color: tokens.borderDefault),
           ),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 10,
+              height: 10,
+              decoration: BoxDecoration(
+                color: color,
+                shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                    color: color.withValues(alpha: 0.4),
+                    blurRadius: 10,
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(width: spacing.s4),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: isDimmed
+                          ? tokens.textTertiary
+                          : tokens.textPrimary,
+                      decoration: isDimmed ? TextDecoration.lineThrough : null,
+                    ),
+                  ),
+                  SizedBox(height: 2),
+                  Text(
+                    '$project • $time',
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: tokens.textTertiary,
+                      fontFamily: 'Geist Mono',
+                      fontSize: 9,
+                      letterSpacing: 0.5,
+                    ),
+                  ),
+                ],
+              ),
+            ),
             Icon(Icons.more_vert_rounded, color: tokens.textTertiary, size: 18),
           ],
         ),

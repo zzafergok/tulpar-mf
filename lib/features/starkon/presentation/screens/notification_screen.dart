@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/system_ui_style.dart';
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
@@ -22,6 +23,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
+        systemOverlayStyle: starkonSystemUiOverlayStyle(theme),
         leading: IconButton(
           onPressed: () => Navigator.pop(context),
           icon: Icon(Icons.menu, color: tokens.textSecondary),
@@ -69,30 +71,32 @@ class _NotificationScreenState extends State<NotificationScreen> {
               ),
             ],
           ),
-          
+
           SizedBox(height: spacing.s8),
-          
+
           // Notification Items
           _buildNotificationItem(
             context,
             isUnread: true,
-            imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDhLVKtA6qBOiVZUQAJJdxuafP7uCPYaDtAZPfFWY1W0UBvPylUe3EvgxT1vuSxbgQaEbH1j563l27DMb0jSCWhD9Bt9ZnoZtCf-zfmkaQcgiafn04WznQN6XfN_4S4QDAKdoidQkxSUWiqHGfzEVLtcQaAqlMBL729G7Bcr8I3iX6UkqDTyzvwL3wzxFtX1erdU_QP6FQYN7uDapnekhd1l3lNjgBqSsdoyB03FyLATgxRlWPqoLVYawrOmBxiEg3ni7Nn2Q_drBM',
+            imageUrl:
+                'https://lh3.googleusercontent.com/aida-public/AB6AXuDhLVKtA6qBOiVZUQAJJdxuafP7uCPYaDtAZPfFWY1W0UBvPylUe3EvgxT1vuSxbgQaEbH1j563l27DMb0jSCWhD9Bt9ZnoZtCf-zfmkaQcgiafn04WznQN6XfN_4S4QDAKdoidQkxSUWiqHGfzEVLtcQaAqlMBL729G7Bcr8I3iX6UkqDTyzvwL3wzxFtX1erdU_QP6FQYN7uDapnekhd1l3lNjgBqSsdoyB03FyLATgxRlWPqoLVYawrOmBxiEg3ni7Nn2Q_drBM',
             title: 'Alex Rivera',
             action: ' liked your presentation',
             time: '2M AGO',
             subtext: '"The obsidian design language is stunning..."',
           ),
-          
+
           _buildNotificationItem(
             context,
             isUnread: false,
-            imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB6ixMSNwHNkjJz3mdvA_qWBxA30pPs6A6r8fVenKJijzjNixPjshDWl9kBmTHkUmlD-PhlCCB0gLp8E0DhixDmUpWBfbc0gZGX7Vp4m8PuoVVMCiQgp8Ta7Be8FDRp2BPn_4HE0qN914AmxR8mo0duR-lBrnaQY7FZpuNDgWO3akYC9m8GjlcieWwkEd-Nxo-cQHH5I1y_o-bRUypIedK041vt0tv1WjUUVdEcCD1KCwUNCvqYfEad3rTi86Hav8_wM2YHjfMuGoQ',
+            imageUrl:
+                'https://lh3.googleusercontent.com/aida-public/AB6AXuB6ixMSNwHNkjJz3mdvA_qWBxA30pPs6A6r8fVenKJijzjNixPjshDWl9kBmTHkUmlD-PhlCCB0gLp8E0DhixDmUpWBfbc0gZGX7Vp4m8PuoVVMCiQgp8Ta7Be8FDRp2BPn_4HE0qN914AmxR8mo0duR-lBrnaQY7FZpuNDgWO3akYC9m8GjlcieWwkEd-Nxo-cQHH5I1y_o-bRUypIedK041vt0tv1WjUUVdEcCD1KCwUNCvqYfEad3rTi86Hav8_wM2YHjfMuGoQ',
             title: 'Sarah Chen',
             action: ' shared a new file with you',
             time: '1H AGO',
             subtext: 'Brand_Guidelines_v2.fig',
           ),
-          
+
           _buildNotificationItem(
             context,
             isUnread: true,
@@ -103,17 +107,18 @@ class _NotificationScreenState extends State<NotificationScreen> {
             time: '4H AGO',
             subtext: 'San Francisco, United States',
           ),
-          
+
           _buildNotificationItem(
             context,
             isUnread: false,
-            imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBUjzREp6jQENzI6vKnVlafgj2H-4_9-9CdWEmZDO6rWEgTFbQWRjcoshbFQ0w6prLvCw3izUSVXdojqZ2JohlgkKGbu6A81Gmr1nM5rJ3pcUlQJ7FtnYj794wWDHZXmweT44HFi5GB2-R3SpSshEJtY0MN4x489KzS435-8px-MUpJyPbTrAemBp1qFTqKBArY0taq8ZscFJDjScAhf0-BWRDSBkn79WsUDsEMhEhGmL_NfgtYT_Ch-Km51Psacfg7NjfFgpAVp2U',
+            imageUrl:
+                'https://lh3.googleusercontent.com/aida-public/AB6AXuBUjzREp6jQENzI6vKnVlafgj2H-4_9-9CdWEmZDO6rWEgTFbQWRjcoshbFQ0w6prLvCw3izUSVXdojqZ2JohlgkKGbu6A81Gmr1nM5rJ3pcUlQJ7FtnYj794wWDHZXmweT44HFi5GB2-R3SpSshEJtY0MN4x489KzS435-8px-MUpJyPbTrAemBp1qFTqKBArY0taq8ZscFJDjScAhf0-BWRDSBkn79WsUDsEMhEhGmL_NfgtYT_Ch-Km51Psacfg7NjfFgpAVp2U',
             title: 'Marcus T.',
             action: ' mentioned you in a comment',
             time: 'YESTERDAY',
             subtext: '@designer can we check the contrast here?',
           ),
-          
+
           // Empty State illustration (As a spacer suggestion for scroll)
           SizedBox(height: spacing.s12),
           Center(
@@ -126,18 +131,27 @@ class _NotificationScreenState extends State<NotificationScreen> {
                     color: tokens.bgSecondary,
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(Icons.notifications_off, size: 40, color: tokens.textTertiary.withValues(alpha: 0.3)),
+                  child: Icon(
+                    Icons.notifications_off,
+                    size: 40,
+                    color: tokens.textTertiary.withValues(alpha: 0.3),
+                  ),
                 ),
                 SizedBox(height: spacing.s6),
                 Text(
                   'All caught up',
-                  style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 SizedBox(height: spacing.s2),
                 Text(
                   "You've cleared your inbox. No new\nnotifications to display at this time.",
                   textAlign: TextAlign.center,
-                  style: theme.textTheme.bodySmall?.copyWith(color: tokens.textSecondary, height: 1.5),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: tokens.textSecondary,
+                    height: 1.5,
+                  ),
                 ),
               ],
             ),
@@ -160,9 +174,15 @@ class _NotificationScreenState extends State<NotificationScreen> {
         decoration: BoxDecoration(
           color: isSelected ? tokens.bgPrimary : Colors.transparent,
           borderRadius: BorderRadius.circular(8),
-          boxShadow: isSelected 
-            ? [BoxShadow(color: Colors.black.withValues(alpha: 0.2), blurRadius: 4, offset: const Offset(0, 2))]
-            : null,
+          boxShadow: isSelected
+              ? [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.2),
+                    blurRadius: 4,
+                    offset: const Offset(0, 2),
+                  ),
+                ]
+              : null,
         ),
         child: Text(
           label,
@@ -178,17 +198,17 @@ class _NotificationScreenState extends State<NotificationScreen> {
   Widget _buildNotificationItem(
     BuildContext context, {
     required bool isUnread,
-    String? imageUrl,
-    IconData? icon,
-    Color? iconColor,
     required String title,
     required String action,
     required String time,
     required String subtext,
+    String? imageUrl,
+    IconData? icon,
+    Color? iconColor,
   }) {
     final theme = Theme.of(context);
     final tokens = theme.tokens;
-    
+
     return Container(
       margin: const EdgeInsets.only(bottom: 2),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -233,10 +253,16 @@ class _NotificationScreenState extends State<NotificationScreen> {
                   width: 40,
                   height: 40,
                   decoration: BoxDecoration(
-                    color: (iconColor ?? tokens.accentPrimary).withValues(alpha: 0.1),
+                    color: (iconColor ?? tokens.accentPrimary).withValues(
+                      alpha: 0.1,
+                    ),
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(icon, size: 20, color: iconColor ?? tokens.accentPrimary),
+                  child: Icon(
+                    icon,
+                    size: 20,
+                    color: iconColor ?? tokens.accentPrimary,
+                  ),
                 ),
               const SizedBox(width: 14),
               // Content
@@ -253,7 +279,12 @@ class _NotificationScreenState extends State<NotificationScreen> {
                             text: TextSpan(
                               style: theme.textTheme.bodyMedium,
                               children: [
-                                TextSpan(text: title, style: const TextStyle(fontWeight: FontWeight.w700)),
+                                TextSpan(
+                                  text: title,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
                                 TextSpan(text: action),
                               ],
                             ),
