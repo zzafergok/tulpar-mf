@@ -34,6 +34,16 @@ class StarkonColors extends ThemeExtension<StarkonColors> {
     required this.borderDefault,
     required this.borderStrong,
     required this.borderAccent,
+    required this.taskSwipeArchiveBackground,
+    required this.taskSwipeDeleteBackground,
+    required this.taskSwipeActionBorder,
+    required this.taskFilterSheetBackground,
+    required this.taskFilterChipSelectedText,
+    required this.taskFilterChipUnselectedText,
+    required this.taskFilterChipSelectedBackground,
+    required this.taskFilterChipUnselectedBackground,
+    required this.taskFilterChipSelectedBorder,
+    required this.taskFilterChipUnselectedBorder,
   });
 
   final Color bgPrimary;
@@ -67,6 +77,16 @@ class StarkonColors extends ThemeExtension<StarkonColors> {
   final Color borderDefault;
   final Color borderStrong;
   final Color borderAccent;
+  final Color taskSwipeArchiveBackground;
+  final Color taskSwipeDeleteBackground;
+  final Color taskSwipeActionBorder;
+  final Color taskFilterSheetBackground;
+  final Color taskFilterChipSelectedText;
+  final Color taskFilterChipUnselectedText;
+  final Color taskFilterChipSelectedBackground;
+  final Color taskFilterChipUnselectedBackground;
+  final Color taskFilterChipSelectedBorder;
+  final Color taskFilterChipUnselectedBorder;
 
   @override
   StarkonColors copyWith({
@@ -101,6 +121,16 @@ class StarkonColors extends ThemeExtension<StarkonColors> {
     Color? borderDefault,
     Color? borderStrong,
     Color? borderAccent,
+    Color? taskSwipeArchiveBackground,
+    Color? taskSwipeDeleteBackground,
+    Color? taskSwipeActionBorder,
+    Color? taskFilterSheetBackground,
+    Color? taskFilterChipSelectedText,
+    Color? taskFilterChipUnselectedText,
+    Color? taskFilterChipSelectedBackground,
+    Color? taskFilterChipUnselectedBackground,
+    Color? taskFilterChipSelectedBorder,
+    Color? taskFilterChipUnselectedBorder,
   }) {
     return StarkonColors(
       bgPrimary: bgPrimary ?? this.bgPrimary,
@@ -121,7 +151,8 @@ class StarkonColors extends ThemeExtension<StarkonColors> {
       accentPrimarySubtle: accentPrimarySubtle ?? this.accentPrimarySubtle,
       accentPrimaryDim: accentPrimaryDim ?? this.accentPrimaryDim,
       accentSecondary: accentSecondary ?? this.accentSecondary,
-      accentSecondarySubtle: accentSecondarySubtle ?? this.accentSecondarySubtle,
+      accentSecondarySubtle:
+          accentSecondarySubtle ?? this.accentSecondarySubtle,
       accentTertiary: accentTertiary ?? this.accentTertiary,
       accentTertiarySubtle: accentTertiarySubtle ?? this.accentTertiarySubtle,
       semanticSuccess: semanticSuccess ?? this.semanticSuccess,
@@ -134,6 +165,28 @@ class StarkonColors extends ThemeExtension<StarkonColors> {
       borderDefault: borderDefault ?? this.borderDefault,
       borderStrong: borderStrong ?? this.borderStrong,
       borderAccent: borderAccent ?? this.borderAccent,
+      taskSwipeArchiveBackground:
+          taskSwipeArchiveBackground ?? this.taskSwipeArchiveBackground,
+      taskSwipeDeleteBackground:
+          taskSwipeDeleteBackground ?? this.taskSwipeDeleteBackground,
+      taskSwipeActionBorder:
+          taskSwipeActionBorder ?? this.taskSwipeActionBorder,
+      taskFilterSheetBackground:
+          taskFilterSheetBackground ?? this.taskFilterSheetBackground,
+      taskFilterChipSelectedText:
+          taskFilterChipSelectedText ?? this.taskFilterChipSelectedText,
+      taskFilterChipUnselectedText:
+          taskFilterChipUnselectedText ?? this.taskFilterChipUnselectedText,
+      taskFilterChipSelectedBackground:
+          taskFilterChipSelectedBackground ??
+          this.taskFilterChipSelectedBackground,
+      taskFilterChipUnselectedBackground:
+          taskFilterChipUnselectedBackground ??
+          this.taskFilterChipUnselectedBackground,
+      taskFilterChipSelectedBorder:
+          taskFilterChipSelectedBorder ?? this.taskFilterChipSelectedBorder,
+      taskFilterChipUnselectedBorder:
+          taskFilterChipUnselectedBorder ?? this.taskFilterChipUnselectedBorder,
     );
   }
 
@@ -156,22 +209,96 @@ class StarkonColors extends ThemeExtension<StarkonColors> {
       textInverse: Color.lerp(textInverse, other.textInverse, t)!,
       textOnAccent: Color.lerp(textOnAccent, other.textOnAccent, t)!,
       accentPrimary: Color.lerp(accentPrimary, other.accentPrimary, t)!,
-      accentPrimarySubtle: Color.lerp(accentPrimarySubtle, other.accentPrimarySubtle, t)!,
-      accentPrimaryDim: Color.lerp(accentPrimaryDim, other.accentPrimaryDim, t)!,
+      accentPrimarySubtle: Color.lerp(
+        accentPrimarySubtle,
+        other.accentPrimarySubtle,
+        t,
+      )!,
+      accentPrimaryDim: Color.lerp(
+        accentPrimaryDim,
+        other.accentPrimaryDim,
+        t,
+      )!,
       accentSecondary: Color.lerp(accentSecondary, other.accentSecondary, t)!,
-      accentSecondarySubtle: Color.lerp(accentSecondarySubtle, other.accentSecondarySubtle, t)!,
+      accentSecondarySubtle: Color.lerp(
+        accentSecondarySubtle,
+        other.accentSecondarySubtle,
+        t,
+      )!,
       accentTertiary: Color.lerp(accentTertiary, other.accentTertiary, t)!,
-      accentTertiarySubtle: Color.lerp(accentTertiarySubtle, other.accentTertiarySubtle, t)!,
+      accentTertiarySubtle: Color.lerp(
+        accentTertiarySubtle,
+        other.accentTertiarySubtle,
+        t,
+      )!,
       semanticSuccess: Color.lerp(semanticSuccess, other.semanticSuccess, t)!,
       semanticError: Color.lerp(semanticError, other.semanticError, t)!,
       semanticWarning: Color.lerp(semanticWarning, other.semanticWarning, t)!,
       semanticInfo: Color.lerp(semanticInfo, other.semanticInfo, t)!,
-      semanticSuccessBg: Color.lerp(semanticSuccessBg, other.semanticSuccessBg, t)!,
+      semanticSuccessBg: Color.lerp(
+        semanticSuccessBg,
+        other.semanticSuccessBg,
+        t,
+      )!,
       semanticErrorBg: Color.lerp(semanticErrorBg, other.semanticErrorBg, t)!,
-      semanticWarningBg: Color.lerp(semanticWarningBg, other.semanticWarningBg, t)!,
+      semanticWarningBg: Color.lerp(
+        semanticWarningBg,
+        other.semanticWarningBg,
+        t,
+      )!,
       borderDefault: Color.lerp(borderDefault, other.borderDefault, t)!,
       borderStrong: Color.lerp(borderStrong, other.borderStrong, t)!,
       borderAccent: Color.lerp(borderAccent, other.borderAccent, t)!,
+      taskSwipeArchiveBackground: Color.lerp(
+        taskSwipeArchiveBackground,
+        other.taskSwipeArchiveBackground,
+        t,
+      )!,
+      taskSwipeDeleteBackground: Color.lerp(
+        taskSwipeDeleteBackground,
+        other.taskSwipeDeleteBackground,
+        t,
+      )!,
+      taskSwipeActionBorder: Color.lerp(
+        taskSwipeActionBorder,
+        other.taskSwipeActionBorder,
+        t,
+      )!,
+      taskFilterSheetBackground: Color.lerp(
+        taskFilterSheetBackground,
+        other.taskFilterSheetBackground,
+        t,
+      )!,
+      taskFilterChipSelectedText: Color.lerp(
+        taskFilterChipSelectedText,
+        other.taskFilterChipSelectedText,
+        t,
+      )!,
+      taskFilterChipUnselectedText: Color.lerp(
+        taskFilterChipUnselectedText,
+        other.taskFilterChipUnselectedText,
+        t,
+      )!,
+      taskFilterChipSelectedBackground: Color.lerp(
+        taskFilterChipSelectedBackground,
+        other.taskFilterChipSelectedBackground,
+        t,
+      )!,
+      taskFilterChipUnselectedBackground: Color.lerp(
+        taskFilterChipUnselectedBackground,
+        other.taskFilterChipUnselectedBackground,
+        t,
+      )!,
+      taskFilterChipSelectedBorder: Color.lerp(
+        taskFilterChipSelectedBorder,
+        other.taskFilterChipSelectedBorder,
+        t,
+      )!,
+      taskFilterChipUnselectedBorder: Color.lerp(
+        taskFilterChipUnselectedBorder,
+        other.taskFilterChipUnselectedBorder,
+        t,
+      )!,
     );
   }
 
@@ -207,6 +334,16 @@ class StarkonColors extends ThemeExtension<StarkonColors> {
     borderDefault: Colors.white.withValues(alpha: 0.07),
     borderStrong: Colors.white.withValues(alpha: 0.14),
     borderAccent: const Color(0xFF7C6FEE),
+    taskSwipeArchiveBackground: const Color(0xFFE8900A),
+    taskSwipeDeleteBackground: const Color(0xFFC0324F),
+    taskSwipeActionBorder: Colors.white.withValues(alpha: 0.08),
+    taskFilterSheetBackground: const Color(0xFF1C1B26),
+    taskFilterChipSelectedText: const Color(0xFFA89EF0),
+    taskFilterChipUnselectedText: const Color(0xFF8F8EA8),
+    taskFilterChipSelectedBackground: const Color(0x337C6FEE),
+    taskFilterChipUnselectedBackground: const Color(0xFF252434),
+    taskFilterChipSelectedBorder: const Color(0xFF7C6FEE),
+    taskFilterChipUnselectedBorder: Colors.white.withValues(alpha: 0.08),
   );
 
   static StarkonColors light = StarkonColors(
@@ -241,6 +378,16 @@ class StarkonColors extends ThemeExtension<StarkonColors> {
     borderDefault: Colors.black.withValues(alpha: 0.07),
     borderStrong: Colors.black.withValues(alpha: 0.14),
     borderAccent: const Color(0xFF5B52D4),
+    taskSwipeArchiveBackground: const Color(0xFFD6840B),
+    taskSwipeDeleteBackground: const Color(0xFFB94A61),
+    taskSwipeActionBorder: Colors.black.withValues(alpha: 0.08),
+    taskFilterSheetBackground: const Color(0xFFF3F1EC),
+    taskFilterChipSelectedText: const Color(0xFF5B52D4),
+    taskFilterChipUnselectedText: const Color(0xFF6B6A80),
+    taskFilterChipSelectedBackground: const Color(0x1F5B52D4),
+    taskFilterChipUnselectedBackground: const Color(0xFFEBEBEB),
+    taskFilterChipSelectedBorder: const Color(0xFF5B52D4),
+    taskFilterChipUnselectedBorder: Colors.black.withValues(alpha: 0.08),
   );
 }
 
@@ -347,9 +494,9 @@ class StarkonSpacing extends ThemeExtension<StarkonSpacing> {
 
   double? lerpDouble(num? a, num? b, double t) {
     if (a == null && b == null) return null;
-    a ??= 0.0;
-    b ??= 0.0;
-    return a + (b - a) * t;
+    final safeA = a ?? 0.0;
+    final safeB = b ?? 0.0;
+    return safeA + (safeB - safeA) * t;
   }
 
   static const StarkonSpacing standard = StarkonSpacing(

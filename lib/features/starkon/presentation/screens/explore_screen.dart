@@ -24,6 +24,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
   int _selectedTopicIndex = 0;
   int _selectedTabIndex = 0;
+  String _searchQuery = '';
 
   late final List<_ExploreItem> _items = [
     const _ExploreItem(
@@ -90,12 +91,18 @@ class _ExploreScreenState extends State<ExploreScreen> {
   List<_ExploreItem> get _filteredItems {
     final selectedTopic = _topics[_selectedTopicIndex];
     final selectedTab = _tabs[_selectedTabIndex];
+    final query = _searchQuery.trim().toLowerCase();
 
     return _items.where((item) {
       final topicMatches =
           selectedTopic == 'All Topics' || item.topic == selectedTopic;
       final tabMatches = item.tab == selectedTab;
-      return topicMatches && tabMatches;
+      final queryMatches =
+          query.isEmpty ||
+          item.title.toLowerCase().contains(query) ||
+          item.meta.toLowerCase().contains(query) ||
+          item.topic.toLowerCase().contains(query);
+      return topicMatches && tabMatches && queryMatches;
     }).toList();
   }
 
@@ -168,18 +175,24 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       SizedBox(width: spacing.s3),
                       Expanded(
                         child: TextField(
-                          style: theme.textTheme.bodyMedium,
+                          onChanged: (value) {
+                            setState(() {
+                              _searchQuery = value;
+                            });
+                          },
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: tokens.textPrimary,
+                          ),
                           decoration: InputDecoration(
                             hintText: 'Search tutorials & inspiration...',
                             hintStyle: theme.textTheme.bodyMedium?.copyWith(
-                              color: tokens.textTertiary,
+                              color: tokens.textSecondary,
                             ),
                             border: InputBorder.none,
                             isDense: true,
                           ),
                         ),
                       ),
-                      Icon(Icons.mic_none_rounded, color: tokens.textTertiary),
                     ],
                   ),
                 ),
@@ -235,7 +248,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     crossAxisCount: 2,
                     mainAxisSpacing: spacing.s4,
                     crossAxisSpacing: spacing.s4,
-                    childAspectRatio: 0.75,
+                    childAspectRatio: 0.68,
                   ),
                   delegate: SliverChildBuilderDelegate((context, index) {
                     return _ExploreCard(item: filteredItems[index]);
@@ -396,13 +409,18 @@ class _TabItem extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
+        splashFactory: NoSplash.splashFactory,
+        highlightColor: Colors.transparent,
+        splashColor: Colors.transparent,
+        hoverColor: Colors.transparent,
+        overlayColor: const WidgetStatePropertyAll(Colors.transparent),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
               label,
               style: theme.textTheme.labelMedium?.copyWith(
-                color: isSelected ? tokens.accentPrimary : tokens.textTertiary,
+                color: isSelected ? tokens.textPrimary : tokens.textSecondary,
                 fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
               ),
             ),
@@ -414,6 +432,13 @@ class _TabItem extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: tokens.accentPrimary,
                   borderRadius: BorderRadius.circular(spacing.radiusFull),
+                  boxShadow: [
+                    BoxShadow(
+                      color: tokens.accentPrimary.withValues(alpha: 0.2),
+                      blurRadius: 10,
+                      offset: const Offset(0, 2),
+                    ),
+                  ],
                 ),
               )
             else
@@ -441,20 +466,23 @@ class _ExploreCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
+          AspectRatio(
+            aspectRatio: 1,
             child: Stack(
               children: [
-                Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(spacing.radiusXl),
-                    border: Border.all(
-                      color: tokens.borderDefault.withValues(alpha: 0.5),
-                    ),
-                    image: DecorationImage(
-                      image: NetworkImage(
-                        'https://picsum.photos/seed/${item.imageSeed}/400/500',
+                Positioned.fill(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(spacing.radiusXl),
+                      border: Border.all(
+                        color: tokens.borderDefault.withValues(alpha: 0.5),
                       ),
-                      fit: BoxFit.cover,
+                      image: DecorationImage(
+                        image: NetworkImage(
+                          'https://picsum.photos/seed/${item.imageSeed}/400/500',
+                        ),
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
                 ),
@@ -508,23 +536,34 @@ class _ExploreCard extends StatelessWidget {
             ),
           ),
           SizedBox(height: spacing.s3),
-          Text(
-            item.title,
-            style: theme.textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.w800,
-              height: 1.2,
-            ),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          ),
-          SizedBox(height: 2),
-          Text(
-            item.meta.toUpperCase(),
-            style: theme.textTheme.labelSmall?.copyWith(
-              color: tokens.textTertiary,
-              fontSize: 9,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0.5,
+          SizedBox(
+            height: 62,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Text(
+                    item.title,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: tokens.textPrimary,
+                      fontWeight: FontWeight.w800,
+                      height: 1.2,
+                    ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                SizedBox(height: spacing.s1),
+                Text(
+                  item.meta.toUpperCase(),
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: tokens.textSecondary,
+                    fontSize: 9,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.5,
+                  ),
+                ),
+              ],
             ),
           ),
         ],

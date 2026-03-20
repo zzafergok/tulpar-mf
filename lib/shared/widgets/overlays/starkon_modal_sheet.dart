@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
+
 import '../../../core/theme/design_tokens.dart';
+import '../modals/selection_modal.dart';
 import '../atomic_components/starkon_button.dart';
 
 class StarkonModalSheet extends StatelessWidget {
   const StarkonModalSheet({
-    super.key,
     required this.title,
     required this.child,
     this.primaryActionLabel,
     this.onPrimaryAction,
+    super.key,
   });
 
   final String title;
@@ -23,19 +25,31 @@ class StarkonModalSheet extends StatelessWidget {
     String? primaryActionLabel,
     VoidCallback? onPrimaryAction,
   }) {
-    final tokens = Theme.of(context).tokens;
-
-    return showModalBottomSheet<T>(
+    return showCustom<T>(
       context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      barrierColor: tokens.bgScrim,
-      builder: (context) => StarkonModalSheet(
+      builder: (_) => StarkonModalSheet(
         title: title,
         primaryActionLabel: primaryActionLabel,
         onPrimaryAction: onPrimaryAction,
         child: child,
       ),
+    );
+  }
+
+  static Future<T?> showCustom<T>({
+    required BuildContext context,
+    required WidgetBuilder builder,
+    Color? barrierColor,
+  }) {
+    final tokens = Theme.of(context).tokens;
+
+    // Ortak custom modal route'unu burada merkezileştiriyoruz; boylece
+    // ekranlar sistem bottom sheet yerine her zaman ayni overlay katmanini
+    // kullanip bottom navigation alanini da tamamen ortebiliyor.
+    return ThemeAwareBottomSheet.showCustom<T>(
+      context,
+      barrierTint: barrierColor ?? tokens.bgScrim,
+      builder: builder,
     );
   }
 

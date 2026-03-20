@@ -191,6 +191,44 @@ class ThemeAwareBottomSheet<T> extends StatelessWidget {
     );
   }
 
+  /// Mevcut custom bottom sheet route'unu generik icerikler icin de aciyoruz.
+  /// Boylece sistem `showModalBottomSheet` yerine ayni overlay katmanini
+  /// kullanip alt navigation bar'in da scrim altinda kalmasini garanti ediyoruz.
+  static Future<T?> showCustom<T>(
+    BuildContext context, {
+    required WidgetBuilder builder,
+    bool useRootNavigator = false,
+    Color? barrierTint,
+    Brightness? brightnessOverride,
+    bool showHeader = true,
+    String? title,
+    EdgeInsetsGeometry? contentPadding,
+    double maxHeightFactor = 0.6,
+  }) {
+    final inheritedTheme = Theme.of(context);
+    final effectiveBrightness = brightnessOverride ?? inheritedTheme.brightness;
+    final tokens = _tokensFor(effectiveBrightness);
+    final themedData = inheritedTheme.copyWith(brightness: effectiveBrightness);
+
+    return Navigator.of(context, rootNavigator: useRootNavigator).push<T>(
+      _ThemeAwareBottomSheetRoute<T>(
+        barrierTint: barrierTint ?? tokens[BottomSheetColorToken.scrim]!,
+        builder: (routeContext) {
+          return Theme(
+            data: themedData,
+            child: _ThemeAwareBottomSheetShell(
+              title: title,
+              showHeader: showHeader,
+              contentPadding: contentPadding,
+              maxHeightFactor: maxHeightFactor,
+              child: builder(routeContext),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
   static Future<T?> _showRoute<T>(
     BuildContext context, {
     required String title,
@@ -201,23 +239,20 @@ class ThemeAwareBottomSheet<T> extends StatelessWidget {
     final inheritedTheme = Theme.of(context);
     final effectiveBrightness = brightnessOverride ?? inheritedTheme.brightness;
     final tokens = _tokensFor(effectiveBrightness);
-    final themedData = inheritedTheme.copyWith(brightness: effectiveBrightness);
 
-    return Navigator.of(context).push<T>(
-      _ThemeAwareBottomSheetRoute<T>(
-        barrierTint: tokens[BottomSheetColorToken.scrim]!,
-        builder: (routeContext) {
-          return Theme(
-            data: themedData,
-            child: ThemeAwareBottomSheet<T>(
-              title: title,
-              options: options,
-              currentSelection: currentSelection,
-              onSelected: (value) => Navigator.of(routeContext).pop(value),
-            ),
-          );
-        },
-      ),
+    return showCustom<T>(
+      context,
+      builder: (routeContext) {
+        return ThemeAwareBottomSheet<T>(
+          title: title,
+          options: options,
+          currentSelection: currentSelection,
+          onSelected: (value) => Navigator.of(routeContext).pop(value),
+        );
+      },
+      barrierTint: _tokenFor(tokens, BottomSheetColorToken.scrim),
+      brightnessOverride: effectiveBrightness,
+      title: title,
     );
   }
 
@@ -225,7 +260,7 @@ class ThemeAwareBottomSheet<T> extends StatelessWidget {
     return brightness == Brightness.dark ? darkTokens : lightTokens;
   }
 
-  Color _token(
+  static Color _tokenFor(
     Map<BottomSheetColorToken, Color> tokens,
     BottomSheetColorToken key,
   ) {
@@ -236,10 +271,50 @@ class ThemeAwareBottomSheet<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final brightness = Theme.of(context).brightness;
     final tokens = _tokensFor(brightness);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (var index = 0; index < options.length; index++) ...[
+          _ThemeAwareBottomSheetOption<T>(
+            option: options[index],
+            isSelected: options[index].value == currentSelection,
+            tokens: tokens,
+            onTap: () => onSelected(options[index].value),
+          ),
+          if (index != options.length - 1) const SizedBox(height: 6),
+        ],
+      ],
+    );
+  }
+}
+
+class _ThemeAwareBottomSheetShell extends StatelessWidget {
+  const _ThemeAwareBottomSheetShell({
+    required this.child,
+    this.title,
+    this.showHeader = true,
+    this.contentPadding,
+    this.maxHeightFactor = 0.6,
+  });
+
+  final Widget child;
+  final String? title;
+  final bool showHeader;
+  final EdgeInsetsGeometry? contentPadding;
+  final double maxHeightFactor;
+
+  @override
+  Widget build(BuildContext context) {
+    final brightness = Theme.of(context).brightness;
+    final tokens = ThemeAwareBottomSheet._tokensFor(brightness);
     final bottomInset = MediaQuery.paddingOf(context).bottom;
 
     return Material(
-      color: _token(tokens, BottomSheetColorToken.sheetBackground),
+      key: const Key('theme-aware-bottom-sheet-shell'),
+      color: ThemeAwareBottomSheet._tokenFor(
+        tokens,
+        BottomSheetColorToken.sheetBackground,
+      ),
       borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
       clipBehavior: Clip.antiAlias,
       child: SizedBox(
@@ -248,84 +323,97 @@ class ThemeAwareBottomSheet<T> extends StatelessWidget {
           top: false,
           bottom: false,
           child: Padding(
-            padding: EdgeInsets.fromLTRB(20, 8, 20, 16 + bottomInset),
+            padding: EdgeInsets.only(bottom: bottomInset),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Sürükleme tutamacı.
-                Center(
-                  child: Container(
-                    width: 32,
-                    height: 4,
-                    decoration: BoxDecoration(
-                      color: _token(tokens, BottomSheetColorToken.dragHandle),
-                      borderRadius: BorderRadius.circular(100),
-                    ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Center(
+                        child: Container(
+                          width: 32,
+                          height: 4,
+                          decoration: BoxDecoration(
+                            color: ThemeAwareBottomSheet._tokenFor(
+                              tokens,
+                              BottomSheetColorToken.dragHandle,
+                            ),
+                            borderRadius: BorderRadius.circular(100),
+                          ),
+                        ),
+                      ),
+                      if (showHeader) ...[
+                        const SizedBox(height: 12),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                title ?? '',
+                                style: GoogleFonts.inter(
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w600,
+                                  color: ThemeAwareBottomSheet._tokenFor(
+                                    tokens,
+                                    BottomSheetColorToken.title,
+                                  ),
+                                  height: 1.2,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            SizedBox(
+                              width: 32,
+                              height: 32,
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  color: ThemeAwareBottomSheet._tokenFor(
+                                    tokens,
+                                    BottomSheetColorToken.closeButtonBackground,
+                                  ),
+                                  shape: BoxShape.circle,
+                                ),
+                                child: IconButton(
+                                  padding: EdgeInsets.zero,
+                                  splashRadius: 16,
+                                  onPressed: () =>
+                                      Navigator.of(context).maybePop(),
+                                  icon: Icon(
+                                    Icons.close,
+                                    size: 18,
+                                    color: ThemeAwareBottomSheet._tokenFor(
+                                      tokens,
+                                      BottomSheetColorToken.closeButtonIcon,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ],
                   ),
                 ),
-                const SizedBox(height: 12),
-
-                // Başlık ve kapatma aksiyonu.
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        title,
-                        style: GoogleFonts.inter(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w600,
-                          color: _token(tokens, BottomSheetColorToken.title),
-                          height: 1.2,
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxHeight: MediaQuery.sizeOf(context).height *
+                        maxHeightFactor,
+                  ),
+                  child: Padding(
+                    padding: contentPadding ??
+                        EdgeInsets.fromLTRB(
+                          20,
+                          showHeader ? 10 : 16,
+                          20,
+                          16,
                         ),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    SizedBox(
-                      width: 32,
-                      height: 32,
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: _token(
-                            tokens,
-                            BottomSheetColorToken.closeButtonBackground,
-                          ),
-                          shape: BoxShape.circle,
-                        ),
-                        child: IconButton(
-                          padding: EdgeInsets.zero,
-                          splashRadius: 16,
-                          onPressed: () => Navigator.of(context).maybePop(),
-                          icon: Icon(
-                            Icons.close,
-                            size: 18,
-                            color: _token(
-                              tokens,
-                              BottomSheetColorToken.closeButtonIcon,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-
-                // Seçenek listesi. Column kullanarak gereksiz dikey boşluğu önlüyoruz.
-                Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    for (var index = 0; index < options.length; index++) ...[
-                      _ThemeAwareBottomSheetOption<T>(
-                        option: options[index],
-                        isSelected: options[index].value == currentSelection,
-                        tokens: tokens,
-                        onTap: () => onSelected(options[index].value),
-                      ),
-                      if (index != options.length - 1)
-                        const SizedBox(height: 6),
-                    ],
-                  ],
+                    child: child,
+                  ),
                 ),
               ],
             ),

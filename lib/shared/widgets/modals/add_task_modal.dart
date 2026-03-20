@@ -1,209 +1,250 @@
 import 'package:flutter/material.dart';
-import '../../../core/theme/design_tokens.dart';
 
-class AddTaskModal extends StatelessWidget {
+import '../../../core/theme/design_tokens.dart';
+import 'selection_modal.dart';
+
+class AddTaskModal extends StatefulWidget {
   const AddTaskModal({super.key});
 
   static Future<void> show(BuildContext context) {
-    return showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (context) => const AddTaskModal(),
+    return ThemeAwareBottomSheet.showCustom<void>(
+      context,
+      useRootNavigator: true,
+      barrierTint: Colors.black.withValues(alpha: 0.60),
+      title: 'Add New Task',
+      contentPadding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+      maxHeightFactor: 0.72,
+      builder: (_) => const AddTaskModal(),
     );
+  }
+
+  @override
+  State<AddTaskModal> createState() => _AddTaskModalState();
+}
+
+class _AddTaskModalState extends State<AddTaskModal> {
+  final TextEditingController _titleController = TextEditingController();
+  final TextEditingController _descriptionController = TextEditingController();
+
+  @override
+  void dispose() {
+    _titleController.dispose();
+    _descriptionController.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final tokens = theme.tokens;
-    final spacing = theme.spacing;
-    final bottomInset = MediaQuery.of(context).viewInsets.bottom;
-
-    return Container(
-      height: MediaQuery.of(context).size.height * 0.75,
-      decoration: BoxDecoration(
-        color: tokens.bgSecondary,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.5),
-            blurRadius: 40,
-            offset: const Offset(0, -8),
-          ),
-        ],
-      ),
-      child: Column(
-        children: [
-          // Drag Handle
-          const SizedBox(height: 12),
-          Container(
-            width: 36,
-            height: 4,
-            decoration: BoxDecoration(
-              color: tokens.borderStrong.withValues(alpha: 0.4),
-              borderRadius: BorderRadius.circular(2),
+    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
+    return AnimatedPadding(
+      duration: const Duration(milliseconds: 180),
+      curve: Curves.easeOut,
+      padding: EdgeInsets.only(bottom: bottomInset),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _TaskInputField(
+              controller: _titleController,
+              hintText: 'What needs to be done?',
+              maxLines: 1,
+              minLines: 1,
             ),
-          ),
-          
-          // Header
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Add New Task',
-                  style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+            const SizedBox(height: 10),
+            _TaskInputField(
+              controller: _descriptionController,
+              hintText: 'Add details...',
+              maxLines: 4,
+              minLines: 3,
+              height: 88,
+            ),
+            const SizedBox(height: 14),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: const [
+                _TaskMetaPill(
+                  icon: Icons.calendar_today_rounded,
+                  label: 'Set Due Date',
+                  tone: _TaskMetaTone.info,
                 ),
-                IconButton(
-                  onPressed: () => Navigator.pop(context),
-                  icon: Container(
-                    padding: const EdgeInsets.all(6),
-                    decoration: BoxDecoration(
-                      color: tokens.bgPrimary.withValues(alpha: 0.5),
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(Icons.close, size: 18, color: tokens.textSecondary),
-                  ),
+                _TaskMetaPill(
+                  icon: Icons.flag_rounded,
+                  label: 'Priority',
+                  tone: _TaskMetaTone.warning,
+                ),
+                _TaskMetaPill(
+                  icon: Icons.label_rounded,
+                  label: 'Label',
+                  tone: _TaskMetaTone.accent,
                 ),
               ],
             ),
-          ),
-          
-          Expanded(
-            child: SingleChildScrollView(
-              padding: EdgeInsets.fromLTRB(24, 16, 24, spacing.s8 + bottomInset),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Title Input
-                  _buildLabel(tokens, 'TASK TITLE'),
-                  const SizedBox(height: 8),
-                  _buildInput(tokens, hintText: 'What needs to be done?'),
-                  
-                  const SizedBox(height: 24),
-                  
-                  // Description Input
-                  _buildLabel(tokens, 'DESCRIPTION'),
-                  const SizedBox(height: 8),
-                  _buildInput(tokens, hintText: 'Add more details...', isMultiline: true),
-                  
-                  const SizedBox(height: 32),
-                  
-                  // Chips
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Row(
-                      children: [
-                        _buildChip(context, icon: Icons.calendar_today_outlined, label: 'Set Due Date', color: tokens.accentPrimary),
-                        const SizedBox(width: 12),
-                        _buildChip(context, icon: Icons.flag_outlined, label: 'Priority', color: const Color(0xFF41E4C0)),
-                        const SizedBox(width: 12),
-                        _buildChip(context, icon: Icons.label_outline, label: 'Label', color: const Color(0xFFFFB961)),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          
-          // Sticky Bottom Action
-          Container(
-            padding: EdgeInsets.fromLTRB(24, 16, 24, 32 + bottomInset),
-            decoration: BoxDecoration(
-              color: tokens.bgSecondary,
-              border: Border(top: BorderSide(color: tokens.borderDefault.withValues(alpha: 0.3))),
-            ),
-            child: SizedBox(
-              width: double.infinity,
-              height: 56,
-              child: ElevatedButton(
-                onPressed: () => Navigator.pop(context),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: tokens.accentPrimary,
-                  foregroundColor: tokens.bgPrimary,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                  elevation: 0,
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Icon(Icons.add_task, size: 20),
-                    const SizedBox(width: 12),
-                    Text(
-                      'Create Task',
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w800,
-                        color: tokens.bgPrimary,
+            const SizedBox(height: 20),
+            ValueListenableBuilder<TextEditingValue>(
+              valueListenable: _titleController,
+              builder: (context, value, _) {
+                final isEnabled = value.text.trim().isNotEmpty;
+                return SizedBox(
+                  width: double.infinity,
+                  height: 52,
+                  child: FilledButton.icon(
+                    // CTA'yi baslik bosken disable ediyoruz; boylece sheet
+                    // kapansa bile anlamsiz/eksik task olusumu daha UI
+                    // seviyesinde engelleniyor.
+                    onPressed: isEnabled
+                        ? () => Navigator.of(context).pop()
+                        : null,
+                    iconAlignment: IconAlignment.end,
+                    style: FilledButton.styleFrom(
+                      // Primary CTA'larda tam doygun accent kullaniyoruz;
+                      // daha soluk tonlar sadece arka plan tint'leri icin.
+                      backgroundColor: tokens.borderAccent,
+                      disabledBackgroundColor: tokens.borderAccent.withValues(
+                        alpha: 0.35,
+                      ),
+                      foregroundColor: Colors.white,
+                      disabledForegroundColor: Colors.white.withValues(
+                        alpha: 0.45,
+                      ),
+                      elevation: 0,
+                      shadowColor: tokens.borderAccent.withValues(alpha: 0.35),
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
                       ),
                     ),
-                  ],
-                ),
-              ),
+                    icon: const Icon(Icons.arrow_forward_rounded, size: 16),
+                    label: Text(
+                      'Add Task',
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 15,
+                      ),
+                    ),
+                  ),
+                );
+              },
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
+}
 
-  Widget _buildLabel(StarkonColors tokens, String text) {
-    return Text(
-      text,
-      style: TextStyle(
-        color: tokens.accentPrimary.withValues(alpha: 0.7),
-        fontSize: 10,
-        fontWeight: FontWeight.w800,
-        letterSpacing: 2,
-      ),
-    );
-  }
+class _TaskInputField extends StatelessWidget {
+  const _TaskInputField({
+    required this.controller,
+    required this.hintText,
+    required this.maxLines,
+    required this.minLines,
+    this.height = 52,
+  });
 
-  Widget _buildInput(StarkonColors tokens, {required String hintText, bool isMultiline = false}) {
-    return Container(
-      decoration: BoxDecoration(
-        color: tokens.bgPrimary.withValues(alpha: 0.5),
-        borderRadius: BorderRadius.circular(16),
-      ),
+  final TextEditingController controller;
+  final String hintText;
+  final int maxLines;
+  final int minLines;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final tokens = theme.tokens;
+    final borderRadius = BorderRadius.circular(12);
+
+    return SizedBox(
+      height: height,
       child: TextField(
-        maxLines: isMultiline ? 4 : 1,
+        controller: controller,
+        minLines: minLines,
+        maxLines: maxLines,
+        cursorColor: tokens.borderAccent,
+        style: theme.textTheme.bodyMedium?.copyWith(
+          color: tokens.textPrimary,
+          fontSize: 14,
+        ),
         decoration: InputDecoration(
           hintText: hintText,
-          hintStyle: TextStyle(color: tokens.textTertiary.withValues(alpha: 0.5), fontSize: 15),
-          contentPadding: const EdgeInsets.all(16),
-          border: InputBorder.none,
+          hintStyle: theme.textTheme.bodyMedium?.copyWith(
+            color: tokens.textTertiary,
+            fontSize: maxLines == 1 ? 14 : 13,
+          ),
+          filled: true,
+          fillColor: tokens.surfaceSunken,
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 14,
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: borderRadius,
+            borderSide: BorderSide(
+              color: Colors.white.withValues(alpha: 0.08),
+            ),
+          ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16),
-            borderSide: BorderSide(color: tokens.accentPrimary.withValues(alpha: 0.3)),
+            borderRadius: borderRadius,
+            borderSide: BorderSide(color: tokens.borderAccent, width: 1.5),
+          ),
+          border: OutlineInputBorder(
+            borderRadius: borderRadius,
+            borderSide: BorderSide(
+              color: Colors.white.withValues(alpha: 0.08),
+            ),
           ),
         ),
-        style: const TextStyle(fontSize: 15),
       ),
     );
   }
+}
 
-  Widget _buildChip(BuildContext context, {required IconData icon, required String label, required Color color}) {
-    final tokens = Theme.of(context).tokens;
+enum _TaskMetaTone { info, warning, accent }
+
+class _TaskMetaPill extends StatelessWidget {
+  const _TaskMetaPill({
+    required this.icon,
+    required this.label,
+    required this.tone,
+  });
+
+  final IconData icon;
+  final String label;
+  final _TaskMetaTone tone;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final tokens = theme.tokens;
+
+    final iconColor = switch (tone) {
+      _TaskMetaTone.info => tokens.semanticInfo,
+      _TaskMetaTone.warning => tokens.semanticWarning,
+      _TaskMetaTone.accent => tokens.accentPrimaryDim,
+    };
+
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      height: 32,
+      padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
-        color: tokens.bgPrimary.withValues(alpha: 0.7),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: tokens.borderDefault.withValues(alpha: 0.2)),
+        color: tokens.taskFilterChipUnselectedBackground,
+        borderRadius: BorderRadius.circular(100),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 18, color: color),
-          const SizedBox(width: 8),
+          Icon(icon, size: 14, color: iconColor),
+          const SizedBox(width: 6),
           Text(
             label,
-            style: const TextStyle(
+            style: theme.textTheme.labelMedium?.copyWith(
+              color: tokens.taskFilterChipUnselectedText,
+              fontWeight: FontWeight.w500,
               fontSize: 12,
-              fontWeight: FontWeight.w600,
-              fontFamily: 'GeistMono',
             ),
           ),
         ],
