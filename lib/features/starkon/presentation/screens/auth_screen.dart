@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../../app/router/app_routes.dart';
 import '../../../../core/theme/design_tokens.dart';
-import '../../../../shared/widgets/atomic_components/starkon_button.dart';
+import '../../../../core/widgets/index.dart';
 
 class AuthScreen extends StatelessWidget {
   const AuthScreen({super.key});
@@ -19,7 +20,6 @@ class AuthScreen extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: spacing.s8),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               const Spacer(flex: 2),
               

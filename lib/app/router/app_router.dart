@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/config/app_config.dart';
+import '../../features/explorer/explorer_screen.dart';
 import '../../features/starkon/presentation/screens/home_screen.dart';
 import '../../features/starkon/presentation/screens/explore_screen.dart';
 import '../../features/starkon/presentation/screens/profile_screen.dart';
@@ -54,6 +56,14 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               child: const ProfileScreen(),
             ),
           ),
+          if (AppConfig.showExplorer)
+            GoRoute(
+              path: RoutePaths.componentExplorer,
+              pageBuilder: (context, state) => _fadePage(
+                key: state.pageKey,
+                child: const ExplorerScreen(),
+              ),
+            ),
         ],
       ),
       // Auth & Onboarding (Out of Shell)

@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/router/app_routes.dart';
 import '../../../../core/theme/design_tokens.dart';
-import '../../../../shared/widgets/navigation/starkon_app_bar.dart';
+import '../../../../core/widgets/index.dart';
 
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});
@@ -222,8 +222,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
               pinned: true,
               delegate: _CategoryTabsDelegate(
                 backgroundColor: tokens.bgPrimary,
-                tokens: tokens,
-                spacing: spacing,
                 tabs: _tabs,
                 selectedIndex: _selectedTabIndex,
                 onSelected: _selectTab,
@@ -325,16 +323,12 @@ class _FilterChip extends StatelessWidget {
 class _CategoryTabsDelegate extends SliverPersistentHeaderDelegate {
   _CategoryTabsDelegate({
     required this.backgroundColor,
-    required this.tokens,
-    required this.spacing,
     required this.tabs,
     required this.selectedIndex,
     required this.onSelected,
   });
 
   final Color backgroundColor;
-  final StarkonColors tokens;
-  final StarkonSpacing spacing;
   final List<String> tabs;
   final int selectedIndex;
   final ValueChanged<int> onSelected;
@@ -345,31 +339,11 @@ class _CategoryTabsDelegate extends SliverPersistentHeaderDelegate {
     double shrinkOffset,
     bool overlapsContent,
   ) {
-    return ColoredBox(
-      color: backgroundColor,
-      child: Column(
-        children: [
-          Expanded(
-            child: Row(
-              children: [
-                for (var i = 0; i < tabs.length; i++)
-                  Expanded(
-                    child: _TabItem(
-                      label: tabs[i],
-                      isSelected: i == selectedIndex,
-                      tokens: tokens,
-                      onTap: () => onSelected(i),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          Container(
-            height: 1,
-            color: tokens.borderDefault.withValues(alpha: 0.45),
-          ),
-        ],
-      ),
+    return AppTabBar(
+      backgroundColor: backgroundColor,
+      tabs: tabs,
+      selectedIndex: selectedIndex,
+      onSelected: onSelected,
     );
   }
 
@@ -384,69 +358,6 @@ class _CategoryTabsDelegate extends SliverPersistentHeaderDelegate {
     return oldDelegate.selectedIndex != selectedIndex ||
         oldDelegate.backgroundColor != backgroundColor ||
         oldDelegate.tabs.length != tabs.length;
-  }
-}
-
-class _TabItem extends StatelessWidget {
-  const _TabItem({
-    required this.label,
-    required this.isSelected,
-    required this.tokens,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool isSelected;
-  final StarkonColors tokens;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final spacing = theme.spacing;
-
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        splashFactory: NoSplash.splashFactory,
-        highlightColor: Colors.transparent,
-        splashColor: Colors.transparent,
-        hoverColor: Colors.transparent,
-        overlayColor: const WidgetStatePropertyAll(Colors.transparent),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              label,
-              style: theme.textTheme.labelMedium?.copyWith(
-                color: isSelected ? tokens.textPrimary : tokens.textSecondary,
-                fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-              ),
-            ),
-            if (isSelected)
-              Container(
-                margin: const EdgeInsets.only(top: 8),
-                height: 3,
-                width: 24,
-                decoration: BoxDecoration(
-                  color: tokens.accentPrimary,
-                  borderRadius: BorderRadius.circular(spacing.radiusFull),
-                  boxShadow: [
-                    BoxShadow(
-                      color: tokens.accentPrimary.withValues(alpha: 0.2),
-                      blurRadius: 10,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
-                ),
-              )
-            else
-              const SizedBox(height: 11),
-          ],
-        ),
-      ),
-    );
   }
 }
 

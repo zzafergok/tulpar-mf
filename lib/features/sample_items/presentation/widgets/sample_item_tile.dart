@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_template/l10n/gen/app_localizations.dart';
 import 'package:intl/intl.dart';
 
-import 'package:flutter_template/core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/entities/sample_item.dart';
 
@@ -35,7 +34,7 @@ class SampleItemTile extends StatelessWidget {
             ? constraints.maxWidth * 0.35
             : constraints.maxWidth * 0.56;
         final image = ClipRRect(
-          borderRadius: BorderRadius.circular(AppRadius.lg),
+          borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
           child: Stack(
             children: [
               SizedBox(
@@ -66,7 +65,7 @@ class SampleItemTile extends StatelessWidget {
                 top: AppSpacing.sm,
                 right: AppSpacing.sm,
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(AppRadius.md),
+                  borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
                   child: Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 10,

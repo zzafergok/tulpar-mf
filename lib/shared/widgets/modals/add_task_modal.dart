@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/design_tokens.dart';
-import 'selection_modal.dart';
+import '../../../core/widgets/index.dart';
 
 class AddTaskModal extends StatefulWidget {
   const AddTaskModal({super.key});
 
   static Future<void> show(BuildContext context) {
-    return ThemeAwareBottomSheet.showCustom<void>(
+    // ✓ Nav bar kapsama doğrulandı — 2026-03-20
+    return AppBottomSheet.showCustom<void>(
       context,
-      useRootNavigator: true,
-      barrierTint: Colors.black.withValues(alpha: 0.60),
       title: 'Add New Task',
       contentPadding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
       maxHeightFactor: 0.72,
@@ -37,61 +36,56 @@ class _AddTaskModalState extends State<AddTaskModal> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final tokens = theme.tokens;
-    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
-    return AnimatedPadding(
-      duration: const Duration(milliseconds: 180),
-      curve: Curves.easeOut,
-      padding: EdgeInsets.only(bottom: bottomInset),
-      child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _TaskInputField(
-              controller: _titleController,
-              hintText: 'What needs to be done?',
-              maxLines: 1,
-              minLines: 1,
-            ),
-            const SizedBox(height: 10),
-            _TaskInputField(
-              controller: _descriptionController,
-              hintText: 'Add details...',
-              maxLines: 4,
-              minLines: 3,
-              height: 88,
-            ),
-            const SizedBox(height: 14),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: const [
-                _TaskMetaPill(
-                  icon: Icons.calendar_today_rounded,
-                  label: 'Set Due Date',
-                  tone: _TaskMetaTone.info,
-                ),
-                _TaskMetaPill(
-                  icon: Icons.flag_rounded,
-                  label: 'Priority',
-                  tone: _TaskMetaTone.warning,
-                ),
-                _TaskMetaPill(
-                  icon: Icons.label_rounded,
-                  label: 'Label',
-                  tone: _TaskMetaTone.accent,
-                ),
-              ],
-            ),
-            const SizedBox(height: 20),
-            ValueListenableBuilder<TextEditingValue>(
-              valueListenable: _titleController,
-              builder: (context, value, _) {
-                final isEnabled = value.text.trim().isNotEmpty;
-                return SizedBox(
-                  width: double.infinity,
-                  height: 52,
-                  child: FilledButton.icon(
+    return SingleChildScrollView(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _TaskInputField(
+            controller: _titleController,
+            hintText: 'What needs to be done?',
+            maxLines: 1,
+            minLines: 1,
+          ),
+          const SizedBox(height: 10),
+          _TaskInputField(
+            controller: _descriptionController,
+            hintText: 'Add details...',
+            maxLines: 4,
+            minLines: 3,
+            height: 88,
+          ),
+          const SizedBox(height: 14),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: const [
+              _TaskMetaPill(
+                icon: Icons.calendar_today_rounded,
+                label: 'Set Due Date',
+                tone: _TaskMetaTone.info,
+              ),
+              _TaskMetaPill(
+                icon: Icons.flag_rounded,
+                label: 'Priority',
+                tone: _TaskMetaTone.warning,
+              ),
+              _TaskMetaPill(
+                icon: Icons.label_rounded,
+                label: 'Label',
+                tone: _TaskMetaTone.accent,
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          ValueListenableBuilder<TextEditingValue>(
+            valueListenable: _titleController,
+            builder: (context, value, _) {
+              final isEnabled = value.text.trim().isNotEmpty;
+              return SizedBox(
+                width: double.infinity,
+                height: 52,
+                child: FilledButton.icon(
                     // CTA'yi baslik bosken disable ediyoruz; boylece sheet
                     // kapansa bile anlamsiz/eksik task olusumu daha UI
                     // seviyesinde engelleniyor.
@@ -125,12 +119,11 @@ class _AddTaskModalState extends State<AddTaskModal> {
                         fontSize: 15,
                       ),
                     ),
-                  ),
-                );
-              },
-            ),
-          ],
-        ),
+                ),
+              );
+            },
+          ),
+        ],
       ),
     );
   }

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+
 import '../../../../core/theme/design_tokens.dart';
-import '../../../../shared/widgets/atomic_components/starkon_card.dart';
-import '../../../../shared/widgets/navigation/starkon_app_bar.dart';
+import '../../../../core/widgets/index.dart';
 
 class ListFeedScreen extends StatelessWidget {
   const ListFeedScreen({super.key});
@@ -47,7 +47,6 @@ class ListFeedScreen extends StatelessWidget {
               // Handle dismiss
             },
             child: StarkonCard(
-              type: StarkonCardType.standard,
               padding: EdgeInsets.zero,
               child: Padding(
                 padding: EdgeInsets.all(spacing.s4),
@@ -148,7 +147,6 @@ class _FilterChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(spacing.radiusFull),
         border: Border.all(
           color: isSelected ? tokens.accentPrimary : tokens.borderDefault,
-          width: 1,
         ),
       ),
       child: Center(

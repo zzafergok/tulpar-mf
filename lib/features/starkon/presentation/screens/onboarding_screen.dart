@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../../app/router/app_routes.dart';
 import '../../../../core/theme/design_tokens.dart';
-import '../../../../shared/widgets/atomic_components/starkon_button.dart';
+import '../../../../core/widgets/index.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});

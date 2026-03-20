@@ -4,10 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/router/app_routes.dart';
 import '../../../../core/theme/design_tokens.dart';
-import '../../../../core/widgets/app_slidable_item.dart';
+import '../../../../core/widgets/index.dart';
 import '../../../../shared/widgets/modals/add_task_modal.dart';
-import '../../../../shared/widgets/modals/selection_modal.dart';
-import '../../../../shared/widgets/navigation/starkon_app_bar.dart';
 
 const _bottomNavHeight = 64.0;
 const _fabSize = 50.0;
@@ -36,16 +34,18 @@ class _TaskFeedScreenState extends State<TaskFeedScreen> {
   }
 
   Future<void> _openFilters() async {
+    // ✓ Nav bar kapsama doğrulandı — 2026-03-20
     final nextFilters = await ThemeAwareBottomSheet.showCustom<_TaskFilterState>(
       context,
-      useRootNavigator: true,
-      barrierTint: Colors.black.withValues(alpha: 0.60),
       showHeader: false,
       title: 'Filters',
       contentPadding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
       maxHeightFactor: 0.8,
       builder: (context) =>
-          _TaskFilterBottomSheet(initialFilters: _controller.filters),
+          _TaskFilterBottomSheet
+          (
+            initialFilters: _controller.filters,
+          ),
     );
 
     if (nextFilters != null) {
@@ -930,7 +930,8 @@ class _TaskEmptyState extends StatelessWidget {
 }
 
 class _TaskFilterBottomSheet extends StatefulWidget {
-  const _TaskFilterBottomSheet({required this.initialFilters});
+  const _TaskFilterBottomSheet
+  ({required this.initialFilters});
 
   final _TaskFilterState initialFilters;
 

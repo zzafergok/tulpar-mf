@@ -1,0 +1,297 @@
+import 'package:flutter/material.dart';
+
+import '../../theme/app_colors.dart';
+import '../../theme/app_spacing.dart';
+
+/// Form, arama ve modal girişlerini tek bir alan bileşeni altında toplar.
+///
+/// Etiket, hata, leading/trailing ikon, kontrollü değer ve arama temizleme
+/// davranışlarını destekler. Auth, search, settings ve task modal ekranlarında
+/// kullanılması hedeflenir.
+class AppTextField extends StatefulWidget {
+  const AppTextField({
+    super.key,
+    this.label = '',
+    this.controller,
+    this.value,
+    this.hintText,
+    this.obscureText = false,
+    this.keyboardType,
+    this.textInputAction,
+    this.onChanged,
+    this.onSubmitted,
+    this.errorText,
+    this.leading,
+    this.trailing,
+    this.height = 52,
+    this.isSearch = false,
+    this.enableClearAction = false,
+    this.maxLines = 1,
+    this.minLines = 1,
+    this.enabled = true,
+    this.readOnly = false,
+    this.onTap,
+  });
+
+  const AppTextField.search({
+    super.key,
+    this.label = '',
+    this.controller,
+    this.value,
+    this.hintText = 'Search...',
+    this.onChanged,
+    this.onSubmitted,
+    this.leading = const Icon(Icons.search, size: 18),
+    this.trailing,
+    this.height = 48,
+    this.enableClearAction = true,
+    this.maxLines = 1,
+    this.minLines = 1,
+    this.enabled = true,
+    this.readOnly = false,
+    this.onTap,
+  })  : isSearch = true,
+        obscureText = false,
+        keyboardType = TextInputType.text,
+        textInputAction = TextInputAction.search,
+        errorText = null;
+
+  final String label;
+  final TextEditingController? controller;
+  final String? value;
+  final String? hintText;
+  final bool obscureText;
+  final TextInputType? keyboardType;
+  final TextInputAction? textInputAction;
+  final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onSubmitted;
+  final String? errorText;
+  final Widget? leading;
+  final Widget? trailing;
+  final double height;
+  final bool isSearch;
+  final bool enableClearAction;
+  final int maxLines;
+  final int minLines;
+  final bool enabled;
+  final bool readOnly;
+  final VoidCallback? onTap;
+
+  @override
+  State<AppTextField> createState() => _AppTextFieldState();
+}
+
+class _AppTextFieldState extends State<AppTextField> {
+  late final TextEditingController _fallbackController;
+  late final FocusNode _focusNode;
+  bool _isFocused = false;
+
+  TextEditingController get _controller =>
+      widget.controller ?? _fallbackController;
+
+  @override
+  void initState() {
+    super.initState();
+    _fallbackController = TextEditingController(text: widget.value ?? '');
+    _focusNode = FocusNode()..addListener(_handleFocusChange);
+  }
+
+  @override
+  void didUpdateWidget(covariant AppTextField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.controller == null &&
+        widget.value != null &&
+        widget.value != _controller.text) {
+      _controller.value = TextEditingValue(
+        text: widget.value!,
+        selection: TextSelection.collapsed(offset: widget.value!.length),
+      );
+    }
+  }
+
+  void _handleFocusChange() {
+    setState(() => _isFocused = _focusNode.hasFocus);
+  }
+
+  @override
+  void dispose() {
+    _fallbackController.dispose();
+    _focusNode
+      ..removeListener(_handleFocusChange)
+      ..dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colors;
+    final spacing = theme.spacing;
+    final effectiveTrailing = _buildTrailing(colors, spacing);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (widget.label.isNotEmpty && !widget.isSearch) ...[
+          Text(
+            widget.label,
+            style: theme.textTheme.labelLarge?.copyWith(
+              color: colors.textSecondary,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+          SizedBox(height: spacing.s2),
+        ],
+        AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          height: widget.maxLines > 1 ? null : widget.height,
+          decoration: BoxDecoration(
+            color: widget.enabled
+                ? (widget.isSearch
+                      ? colors.surfaceRaised
+                      : colors.surfaceSunken)
+                : colors.surfaceRaised.withValues(alpha: 0.7),
+            borderRadius: BorderRadius.circular(
+              widget.isSearch ? spacing.radiusFull : spacing.radiusMd,
+            ),
+            border: Border.all(
+              color: !widget.enabled
+                  ? colors.borderDefault.withValues(alpha: 0.6)
+                  : widget.errorText != null
+                  ? colors.semanticError
+                  : _isFocused
+                      ? colors.borderAccent
+                      : colors.borderDefault,
+              width: _isFocused ? 1.5 : 1,
+            ),
+          ),
+          padding: EdgeInsets.symmetric(horizontal: spacing.s4),
+          child: Row(
+            crossAxisAlignment: widget.maxLines > 1
+                ? CrossAxisAlignment.start
+                : CrossAxisAlignment.center,
+            children: [
+              if (widget.leading != null) ...[
+                Padding(
+                  padding: EdgeInsets.only(top: widget.maxLines > 1 ? 14 : 0),
+                  child: IconTheme(
+                    data: IconThemeData(
+                      color: colors.textTertiary,
+                      size: 20,
+                    ),
+                    child: widget.leading!,
+                  ),
+                ),
+                SizedBox(width: spacing.s2),
+              ],
+              Expanded(
+                child: TextField(
+                  controller: _controller,
+                  focusNode: _focusNode,
+                  obscureText: widget.obscureText,
+                  keyboardType: widget.keyboardType,
+                  textInputAction: widget.textInputAction,
+                  enabled: widget.enabled,
+                  readOnly: widget.readOnly,
+                  onTap: widget.onTap,
+                  onChanged: widget.onChanged,
+                  onSubmitted: widget.onSubmitted,
+                  maxLines: widget.maxLines,
+                  minLines: widget.minLines,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: widget.enabled
+                        ? colors.textPrimary
+                        : colors.textTertiary,
+                  ),
+                  cursorColor: colors.accentPrimary,
+                  decoration: InputDecoration(
+                    hintText: widget.hintText,
+                    hintStyle: theme.textTheme.bodyMedium?.copyWith(
+                      color: colors.textTertiary,
+                    ),
+                    border: InputBorder.none,
+                    isDense: true,
+                    contentPadding: EdgeInsets.symmetric(
+                      vertical: widget.maxLines > 1 ? 14 : 0,
+                    ),
+                  ),
+                ),
+              ),
+              if (effectiveTrailing != null) ...[
+                SizedBox(width: spacing.s2),
+                IconTheme(
+                  data: IconThemeData(color: colors.textSecondary, size: 20),
+                  child: effectiveTrailing,
+                ),
+              ],
+            ],
+          ),
+        ),
+        if (widget.errorText != null) ...[
+          SizedBox(height: spacing.s1),
+          Text(
+            widget.errorText!,
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: colors.semanticError,
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget? _buildTrailing(AppColors colors, AppSpacingTheme spacing) {
+    if (widget.trailing != null) return widget.trailing;
+    if (!widget.enableClearAction || _controller.text.isEmpty) return null;
+
+    return IconButton(
+      onPressed: () {
+        _controller.clear();
+        widget.onChanged?.call('');
+        setState(() {});
+      },
+      icon: const Icon(Icons.close_rounded),
+      splashRadius: spacing.s4,
+      color: colors.textSecondary,
+    );
+  }
+}
+
+class StarkonInput extends AppTextField {
+  const StarkonInput({
+    required super.label,
+    super.controller,
+    super.hintText,
+    super.obscureText,
+    super.keyboardType,
+    super.textInputAction,
+    super.onChanged,
+    super.onSubmitted,
+    super.errorText,
+    super.height,
+    super.maxLines,
+    super.minLines,
+    super.enabled,
+    super.readOnly,
+    super.onTap,
+    Widget? prefixIcon,
+    Widget? suffixIcon,
+    super.key,
+  }) : super(leading: prefixIcon, trailing: suffixIcon);
+
+  const StarkonInput.search({
+    super.label = '',
+    super.controller,
+    super.value,
+    super.hintText = 'Search...',
+    super.onChanged,
+    super.onSubmitted,
+    Widget? prefixIcon = const Icon(Icons.search, size: 18),
+    Widget? suffixIcon,
+    super.height = 48,
+    super.enabled = true,
+    super.readOnly = false,
+    super.onTap,
+    super.key,
+  }) : super.search(leading: prefixIcon, trailing: suffixIcon);
+}

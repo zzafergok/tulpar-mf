@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_template/l10n/gen/app_localizations.dart';
+
 import '../../../../core/localization/locale_controller.dart';
 import '../../../../core/storage/notifications_preference_controller.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/system_ui_style.dart';
 import '../../../../core/theme/theme_mode_controller.dart';
-import '../../../../shared/widgets/atomic_components/starkon_switch.dart';
-import '../../../../shared/widgets/modals/selection_modal.dart';
+import '../../../../core/widgets/index.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -77,6 +77,7 @@ class SettingsScreen extends ConsumerWidget {
                     _themeModeLabel(l10n, currentThemeMode).toUpperCase(),
                   ),
                   onTap: () async {
+                    // ✓ Nav bar kapsama doğrulandı — 2026-03-20
                     final selected =
                         await ThemeAwareBottomSheet.show<ThemeMode>(
                           context,
@@ -106,7 +107,7 @@ class SettingsScreen extends ConsumerWidget {
                   context,
                   icon: Icons.notifications_outlined,
                   label: l10n.settingsNotificationsSectionTitle,
-                  valueWidget: StarkonSwitch(
+                  valueWidget: AppSwitch(
                     value: notificationsEnabled,
                     onChanged: (value) {
                       ref
@@ -131,6 +132,7 @@ class SettingsScreen extends ConsumerWidget {
                   label: l10n.localeSectionTitle,
                   value: _localeLabel(currentLocale),
                   onTap: () async {
+                    // ✓ Nav bar kapsama doğrulandı — 2026-03-20
                     final selected = await ThemeAwareBottomSheet.show<Locale>(
                       context,
                       title: l10n.localeSectionTitle,

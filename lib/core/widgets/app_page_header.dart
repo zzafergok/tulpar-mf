@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_spacing.dart';
-import 'app_badge.dart';
+import 'primitive/app_badge.dart';
 
 class AppPageHeader extends StatelessWidget {
   const AppPageHeader({

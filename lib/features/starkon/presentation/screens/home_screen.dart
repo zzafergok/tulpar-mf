@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../../app/router/app_routes.dart';
 import '../../../../core/theme/design_tokens.dart';
-import '../../../../shared/widgets/bento_card.dart';
-import '../../../../shared/widgets/navigation/starkon_app_bar.dart';
+import '../../../../core/widgets/index.dart';
 import '../../../../shared/widgets/modals/add_task_modal.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -386,7 +386,7 @@ class _ActivityCard extends StatelessWidget {
     final tokens = theme.tokens;
     final spacing = theme.spacing;
 
-    return BentoCard(
+    return AppCard(
       width: 280,
       padding: EdgeInsets.all(spacing.s5),
       child: Column(
@@ -455,7 +455,7 @@ class _QuickActionTile extends StatelessWidget {
     final tokens = theme.tokens;
     final spacing = theme.spacing;
 
-    return BentoCard(
+    return AppCard(
       padding: EdgeInsets.symmetric(
         horizontal: spacing.s4,
         vertical: spacing.s3,

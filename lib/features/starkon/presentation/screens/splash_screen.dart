@@ -73,7 +73,7 @@ class _SplashScreenState extends State<SplashScreen> {
             .animate()
             .scale(
               begin: const Offset(0.8, 0.8),
-              end: const Offset(1.0, 1.0),
+              end: const Offset(1, 1),
               duration: 300.ms,
               curve: Curves.easeOutBack,
             )

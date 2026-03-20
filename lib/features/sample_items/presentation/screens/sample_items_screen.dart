@@ -5,13 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_template/l10n/gen/app_localizations.dart';
 
-import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/widgets/app_search_field.dart';
-import '../../../../core/widgets/app_section_card.dart';
-import '../../../../core/widgets/app_state_panel.dart';
-import '../../../../core/widgets/async_view_state.dart';
-import '../../../../core/widgets/async_view_state_builder.dart';
+import '../../../../core/widgets/index.dart';
 import '../../domain/entities/sample_item.dart';
 import '../notifiers/sample_items_controller.dart';
 import '../notifiers/sample_items_search_query.dart';
@@ -56,8 +51,8 @@ class SampleItemsScreen extends ConsumerWidget {
           style: Theme.of(context).textTheme.bodySmall,
         ),
         const SizedBox(height: AppSpacing.sm),
-        AppSectionCard(
-          child: AppSearchField(
+        AppCard(
+          child: AppTextField.search(
             value: query,
             hintText: localizations.sampleItemsSearchHint,
             onChanged: ref.read(sampleItemsSearchQueryProvider.notifier).update,
@@ -145,7 +140,7 @@ class _SkeletonArticle extends StatelessWidget {
           height: horizontal ? 300 : 200,
           decoration: BoxDecoration(
             color: Theme.of(context).dividerColor.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(AppRadius.lg),
+            borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
           ),
         );
         final copy = Padding(

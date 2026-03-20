@@ -1,0 +1,79 @@
+import 'package:flutter/material.dart';
+
+import '../../theme/app_colors.dart';
+import '../../theme/app_spacing.dart';
+
+/// Filtre ve etiket seçimlerini ortak görsel dil ile sunar.
+///
+/// Explore, task filter, list filter ve tag benzeri yüzeylerde kullanılması
+/// hedeflenir. Seçili ve seçili olmayan durumlar animasyonlu biçimde değişir.
+class AppChip extends StatelessWidget {
+  const AppChip({
+    required this.label,
+    super.key,
+    this.isSelected = false,
+    this.onTap,
+    this.leading,
+  });
+
+  final String label;
+  final bool isSelected;
+  final VoidCallback? onTap;
+  final Widget? leading;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colors;
+    final spacing = theme.spacing;
+
+    return GestureDetector(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        curve: Curves.easeOut,
+        padding: EdgeInsets.symmetric(
+          horizontal: spacing.s4,
+          vertical: spacing.s2,
+        ),
+        decoration: BoxDecoration(
+          color: isSelected
+              ? colors.taskFilterChipSelectedBackground
+              : colors.taskFilterChipUnselectedBackground,
+          borderRadius: BorderRadius.circular(spacing.radiusFull),
+          border: Border.all(
+            color: isSelected
+                ? colors.taskFilterChipSelectedBorder
+                : colors.taskFilterChipUnselectedBorder,
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (leading != null) ...[
+              IconTheme(
+                data: IconThemeData(
+                  color: isSelected
+                      ? colors.taskFilterChipSelectedText
+                      : colors.taskFilterChipUnselectedText,
+                  size: 16,
+                ),
+                child: leading!,
+              ),
+              SizedBox(width: spacing.s2),
+            ],
+            Text(
+              label,
+              style: theme.textTheme.labelMedium?.copyWith(
+                color: isSelected
+                    ? colors.taskFilterChipSelectedText
+                    : colors.taskFilterChipUnselectedText,
+                fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

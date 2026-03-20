@@ -1,49 +1,44 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'flavor.dart';
 
+/// Uygulama genelinde environment ve compile-time flag'leri taşır.
+///
+/// Network, logging ve debug-only araçlar aynı merkezden okunur. Explorer
+/// sekmesi yalnızca debug modda görünür, fakat diğer config alanları flavor
+/// bazlı olarak bootstrap sırasında override edilir.
 class AppConfig {
   const AppConfig({
     required this.flavor,
-    required this.appName,
     required this.apiBaseUrl,
     required this.enableLogging,
     required this.useDemoData,
   });
 
   factory AppConfig.forFlavor(Flavor flavor) {
-    return switch (flavor) {
-      Flavor.development => const AppConfig(
-        flavor: Flavor.development,
-        appName: 'Flutter Template Dev',
-        apiBaseUrl: 'https://example.dev/api',
-        enableLogging: true,
-        useDemoData: true,
-      ),
-      Flavor.staging => const AppConfig(
-        flavor: Flavor.staging,
-        appName: 'Flutter Template Staging',
-        apiBaseUrl: 'https://example.staging/api',
-        enableLogging: true,
-        useDemoData: true,
-      ),
-      Flavor.production => const AppConfig(
-        flavor: Flavor.production,
-        appName: 'Flutter Template',
-        apiBaseUrl: 'https://example.com/api',
-        enableLogging: false,
-        useDemoData: true,
-      ),
-    };
+    return AppConfig(
+      flavor: flavor,
+      apiBaseUrl: switch (flavor) {
+        Flavor.development => 'https://dev.api.local',
+        Flavor.staging => 'https://staging.api.local',
+        Flavor.production => 'https://api.local',
+      },
+      enableLogging: flavor != Flavor.production,
+      useDemoData: flavor == Flavor.development,
+    );
   }
 
   final Flavor flavor;
-  final String appName;
   final String apiBaseUrl;
   final bool enableLogging;
   final bool useDemoData;
+
+  // Bu flag sadece debug modda true olur.
+  // Release build'lerde Explorer tab tamamen gizlenir.
+  static const bool showExplorer = kDebugMode;
 }
 
 final appConfigProvider = Provider<AppConfig>(
-  (_) => throw UnimplementedError('AppConfig must be overridden in bootstrap.'),
+  (ref) => AppConfig.forFlavor(Flavor.development),
 );

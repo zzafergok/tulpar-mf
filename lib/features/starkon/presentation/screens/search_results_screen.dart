@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
+
 import '../../../../core/theme/design_tokens.dart';
-import '../../../../shared/widgets/atomic_components/starkon_input.dart';
-import '../../../../shared/widgets/atomic_components/starkon_skeleton.dart';
-import '../../../../shared/widgets/navigation/starkon_app_bar.dart';
-import '../../../../shared/widgets/list/starkon_list_tile.dart';
+import '../../../../core/widgets/index.dart';
 
 class SearchResultsScreen extends StatefulWidget {
   const SearchResultsScreen({super.key});

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 class RoutePaths {
   static const home = '/';
   static const explore = '/explore';
+  static const componentExplorer = '/component-explorer';
   static const saved = '/saved';
   static const profile = '/profile';
   static const detail = '/detail';

@@ -1,11 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../../app/router/app_routes.dart';
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/widgets/index.dart';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
+
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  static const _tabs = ['Posts', 'Completed', 'Saved'];
+  int _selectedTabIndex = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -157,22 +167,15 @@ class ProfileScreen extends StatelessWidget {
           SliverToBoxAdapter(
             child: Padding(
               padding: EdgeInsets.only(top: spacing.s10, bottom: spacing.s4),
-              child: DefaultTabController(
-                length: 3,
-                child: TabBar(
-                  isScrollable: false,
-                  indicatorColor: tokens.accentPrimary,
-                  indicatorSize: TabBarIndicatorSize.label,
-                  labelColor: tokens.accentPrimary,
-                  unselectedLabelColor: tokens.textSecondary,
-                  dividerColor: Colors.transparent,
-                  labelStyle: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
-                  tabs: const [
-                    Tab(text: 'Posts'),
-                    Tab(text: 'Completed'),
-                    Tab(text: 'Saved'),
-                  ],
-                ),
+              child: AppTabBar(
+                backgroundColor: tokens.bgPrimary,
+                tabs: _tabs,
+                selectedIndex: _selectedTabIndex,
+                onSelected: (index) {
+                  setState(() {
+                    _selectedTabIndex = index;
+                  });
+                },
               ),
             ),
           ),

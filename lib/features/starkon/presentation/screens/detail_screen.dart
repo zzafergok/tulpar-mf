@@ -1,8 +1,9 @@
 import 'dart:ui';
+
 import 'package:flutter/material.dart';
+
 import '../../../../core/theme/design_tokens.dart';
-import '../../../../shared/widgets/atomic_components/starkon_button.dart';
-import '../../../../shared/widgets/atomic_components/starkon_card.dart';
+import '../../../../core/widgets/index.dart';
 
 class DetailScreen extends StatelessWidget {
   const DetailScreen({super.key});
