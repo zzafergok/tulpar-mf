@@ -35,6 +35,9 @@ import 'demos/app_tab_bar_demo.dart';
 import 'demos/app_text_field_demo.dart';
 import 'demos/app_theme_wrapper_demo.dart';
 import 'demos/app_time_picker_demo.dart';
+import 'demos/foundation_auth_demo.dart';
+import 'demos/foundation_error_demo.dart';
+import 'demos/foundation_pager_demo.dart';
 
 /// Explorer içindeki kategori ve demo eşleşmelerinin tek kaynak dosyasıdır.
 ///
@@ -310,6 +313,30 @@ final List<ExplorerCategory> explorerRegistry = List.unmodifiable([
         description: 'Tekli ve range slider kullanımını gösterir.',
         icon: Icons.tune_rounded,
         demoBuilder: (_) => const AppSliderDemo(),
+      ),
+    ],
+  ),
+  ExplorerCategory(
+    name: 'Foundation',
+    icon: Icons.layers_outlined,
+    components: [
+      ComponentEntry(
+        name: 'Authentication',
+        description: 'Auth state, redirect logic ve guard mekanizmasını sunar.',
+        icon: Icons.vpn_key_outlined,
+        demoBuilder: (_) => const FoundationAuthDemo(),
+      ),
+      ComponentEntry(
+        name: 'Pagination',
+        description: 'PaginatedController ile sonsuz kaydırma akışını gösterir.',
+        icon: Icons.list_alt_rounded,
+        demoBuilder: (_) => const FoundationPagerDemo(),
+      ),
+      ComponentEntry(
+        name: 'Global Error',
+        description: 'Sistem genelindeki hataların merkezi yakalanışını sergiler.',
+        icon: Icons.bug_report_outlined,
+        demoBuilder: (_) => const FoundationErrorDemo(),
       ),
     ],
   ),
