@@ -1,6 +1,6 @@
 {
-    "name": "Flutter Template",
-    "short_name": "Flutter Template",
+    "name": "YOUR_APP_NAME",
+    "short_name": "YOUR_APP_NAME",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

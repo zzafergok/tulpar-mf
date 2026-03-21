@@ -19,16 +19,21 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   int _calculateSelectedIndex(BuildContext context) {
-    final location = GoRouterState.of(context).uri.path;
-    if (location.startsWith(RoutePaths.explore)) return 1;
-    if (location.startsWith(RoutePaths.taskFeed)) return 2;
-    if (location.startsWith(RoutePaths.sampleItems)) return 3;
-    if (location.startsWith(RoutePaths.profile)) return 4;
+    final location =
+        GoRouterState.of(context).uri.path.replaceAll(RegExp(r'\/$'), '');
+
+    if (location == RoutePaths.explore.replaceAll(RegExp(r'\/$'), '')) return 1;
+    if (location == RoutePaths.taskFeed.replaceAll(RegExp(r'\/$'), '')) return 2;
+    if (location == RoutePaths.sampleItems.replaceAll(RegExp(r'\/$'), '')) {
+      return 3;
+    }
+    if (location == RoutePaths.profile.replaceAll(RegExp(r'\/$'), '')) return 4;
     if (AppConfig.showExplorer &&
-        location.startsWith(RoutePaths.componentExplorer)) {
+        location ==
+            RoutePaths.componentExplorer.replaceAll(RegExp(r'\/$'), '')) {
       return 5;
     }
-    if (location.startsWith(RoutePaths.home)) return 0;
+    if (location == RoutePaths.home.replaceAll(RegExp(r'\/$'), '')) return 0;
     return 0;
   }
 
