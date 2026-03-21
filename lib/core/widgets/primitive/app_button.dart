@@ -22,6 +22,7 @@ class AppButton extends StatefulWidget {
     this.leading,
     this.height = 52,
     this.padding,
+    this.semanticsLabel,
   });
 
   const AppButton.primary({
@@ -33,6 +34,7 @@ class AppButton extends StatefulWidget {
     this.leading,
     this.height = 52,
     this.padding,
+    this.semanticsLabel,
   }) : variant = AppButtonVariant.primary;
 
   const AppButton.secondary({
@@ -44,6 +46,7 @@ class AppButton extends StatefulWidget {
     this.leading,
     this.height = 52,
     this.padding,
+    this.semanticsLabel,
   }) : variant = AppButtonVariant.secondary;
 
   const AppButton.ghost({
@@ -55,6 +58,7 @@ class AppButton extends StatefulWidget {
     this.leading,
     this.height = 52,
     this.padding,
+    this.semanticsLabel,
   }) : variant = AppButtonVariant.ghost;
 
   const AppButton.icon({
@@ -66,6 +70,7 @@ class AppButton extends StatefulWidget {
     this.leading,
     this.height = 48,
     this.padding,
+    this.semanticsLabel,
   }) : variant = AppButtonVariant.icon;
 
   final VoidCallback? onPressed;
@@ -76,6 +81,7 @@ class AppButton extends StatefulWidget {
   final Widget? leading;
   final double height;
   final EdgeInsetsGeometry? padding;
+  final String? semanticsLabel;
 
   @override
   State<AppButton> createState() => _AppButtonState();
@@ -83,6 +89,14 @@ class AppButton extends StatefulWidget {
 
 class _AppButtonState extends State<AppButton> {
   bool _isPressed = false;
+
+  String? _getSemanticsLabel() {
+    if (widget.semanticsLabel != null) return widget.semanticsLabel;
+    if (widget.child is Text) {
+      return (widget.child as Text).data;
+    }
+    return null;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -129,24 +143,30 @@ class _AppButtonState extends State<AppButton> {
         setState(() => _isPressed = false);
       },
       onTap: widget.isLoading ? null : widget.onPressed,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 100),
-        curve: Curves.easeInOut,
-        transform: _isPressed
-            ? Matrix4.diagonal3Values(0.97, 0.97, 1)
-            : Matrix4.identity(),
-        transformAlignment: Alignment.center,
-        height: widget.height,
-        width: widget.isFullWidth ? double.infinity : null,
-        padding: widget.padding ?? EdgeInsets.symmetric(horizontal: spacing.s6),
-        decoration: _decoration(colors, spacing),
-        child: Center(
-          child: DefaultTextStyle.merge(
-            style: theme.textTheme.titleMedium?.copyWith(
-              color: _foreground(colors),
-              fontWeight: FontWeight.w600,
+      child: Semantics(
+        button: true,
+        enabled: widget.onPressed != null,
+        label: _getSemanticsLabel(),
+        onTap: widget.onPressed,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 100),
+          curve: Curves.easeInOut,
+          transform: _isPressed
+              ? Matrix4.diagonal3Values(0.97, 0.97, 1)
+              : Matrix4.identity(),
+          transformAlignment: Alignment.center,
+          height: widget.height,
+          width: widget.isFullWidth ? double.infinity : null,
+          padding: widget.padding ?? EdgeInsets.symmetric(horizontal: spacing.s6),
+          decoration: _decoration(colors, spacing),
+          child: Center(
+            child: DefaultTextStyle.merge(
+              style: theme.textTheme.titleMedium?.copyWith(
+                color: _foreground(colors),
+                fontWeight: FontWeight.w600,
+              ),
+              child: content,
             ),
-            child: content,
           ),
         ),
       ),

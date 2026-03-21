@@ -54,15 +54,27 @@ class AppBottomNavBar extends StatelessWidget {
                 final item = items[index];
                 final isSelected = index == currentIndex;
 
-                return GestureDetector(
-                  onTap: () => onTap(index),
-                  behavior: HitTestBehavior.opaque,
-                  child: _NavItemIcon(
-                    item: item,
-                    isSelected: isSelected,
-                    activeColor: colors.accentPrimary,
-                    inactiveColor: colors.textTertiary,
-                    subtleAccent: colors.accentPrimarySubtle,
+                var semanticsLabel = item.label;
+                if (item.badgeCount != null && item.badgeCount! > 0) {
+                  semanticsLabel += ', ${item.badgeCount} unread';
+                } else if (item.showBadgeDot) {
+                  semanticsLabel += ', has notification';
+                }
+
+                return Semantics(
+                  button: true,
+                  selected: isSelected,
+                  label: semanticsLabel,
+                  child: GestureDetector(
+                    onTap: () => onTap(index),
+                    behavior: HitTestBehavior.opaque,
+                    child: _NavItemIcon(
+                      item: item,
+                      isSelected: isSelected,
+                      activeColor: colors.accentPrimary,
+                      inactiveColor: colors.textTertiary,
+                      subtleAccent: colors.accentPrimarySubtle,
+                    ),
                   ),
                 );
               }),

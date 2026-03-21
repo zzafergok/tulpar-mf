@@ -14,12 +14,14 @@ class AppSwitch extends StatelessWidget {
     super.key,
     this.enabled = true,
     this.activeColor,
+    this.semanticsLabel,
   });
 
   final bool value;
   final ValueChanged<bool> onChanged;
   final bool enabled;
   final Color? activeColor;
+  final String? semanticsLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -33,9 +35,11 @@ class AppSwitch extends StatelessWidget {
         : colors.borderStrong.withValues(alpha: 0.12);
 
     return Semantics(
+      label: semanticsLabel,
       button: true,
       toggled: value,
       enabled: isEnabled,
+      onTap: isEnabled ? () => onChanged(!value) : null,
       child: Opacity(
         opacity: isEnabled ? 1 : 0.45,
         child: GestureDetector(
