@@ -13,16 +13,27 @@ class AppLogInterceptor extends Interceptor {
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     if (_enableLogging) {
-      _logger.info('HTTP ${options.method} ${options.path}');
+      _logger.info('🌐 [REQUEST] ${options.method} ${options.uri}');
+      if (options.data != null) {
+        _logger.debug('📦 Data: ${options.data}');
+      }
     }
     super.onRequest(options, handler);
+  }
+
+  @override
+  void onResponse(Response<dynamic> response, ResponseInterceptorHandler handler) {
+    if (_enableLogging) {
+      _logger.info('✅ [RESPONSE] ${response.statusCode} ${response.requestOptions.uri}');
+    }
+    super.onResponse(response, handler);
   }
 
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) {
     if (_enableLogging) {
       _logger.error(
-        'HTTP error ${err.requestOptions.method} ${err.requestOptions.path}',
+        '❌ [ERROR] ${err.response?.statusCode} ${err.requestOptions.uri}',
         error: err,
         stackTrace: err.stackTrace,
       );

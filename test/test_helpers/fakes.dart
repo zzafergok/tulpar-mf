@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_template/core/config/app_config.dart';
 import 'package:flutter_template/core/config/flavor.dart';
@@ -34,6 +33,12 @@ class FakeAppPreferences implements AppPreferences {
   }
 
   @override
+  String? get accessToken => _values['accessToken'];
+
+  @override
+  String? get refreshToken => _values['refreshToken'];
+
+  @override
   bool? getBool(String key) => _boolValues[key];
 
   @override
@@ -57,6 +62,24 @@ class FakeAppPreferences implements AppPreferences {
       return;
     }
     _values['locale'] = value;
+  }
+
+  @override
+  Future<void> setAccessToken(String? value) async {
+    if (value == null) {
+      _values.remove('accessToken');
+      return;
+    }
+    _values['accessToken'] = value;
+  }
+
+  @override
+  Future<void> setRefreshToken(String? value) async {
+    if (value == null) {
+      _values.remove('refreshToken');
+      return;
+    }
+    _values['refreshToken'] = value;
   }
 
   @override

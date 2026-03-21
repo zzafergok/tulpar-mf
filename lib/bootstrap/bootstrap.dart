@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -30,6 +31,17 @@ Future<void> bootstrap({required AppConfig config}) async {
       stackTrace: details.stack,
     );
     unawaited(errorReporter.recordFlutterError(details));
+  };
+
+  // Modern PlatformDispatcher error handling (Flutter 3.3+)
+  PlatformDispatcher.instance.onError = (Object error, StackTrace stack) {
+    logger.error(
+      'PlatformDispatcher caught error.',
+      error: error,
+      stackTrace: stack,
+    );
+    unawaited(errorReporter.recordError(error, stack));
+    return true;
   };
 
   await runZonedGuarded(

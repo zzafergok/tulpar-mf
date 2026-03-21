@@ -1,18 +1,19 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_template/l10n/gen/app_localizations.dart';
-import '../../../../app/router/app_route_data.dart';
+import '../../../../core/auth/auth_state_provider.dart';
 import '../../../../core/theme/design_tokens.dart';
 
-class SplashScreen extends StatefulWidget {
+class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
 
   @override
-  State<SplashScreen> createState() => _SplashScreenState();
+  ConsumerState<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> {
+class _SplashScreenState extends ConsumerState<SplashScreen> {
   @override
   void initState() {
     super.initState();
@@ -22,7 +23,9 @@ class _SplashScreenState extends State<SplashScreen> {
   void _navigateToNext() {
     Timer(const Duration(milliseconds: 2500), () {
       if (mounted) {
-        const HomeRouteData().go(context);
+        // Auth state'i 'unauthenticated' (veya kayıtlıysa authenticated) durumuna çekiyoruz.
+        // Bu sayede GoRouter redirect mekanizması otomatik olarak Login veya Home'a yönlendirecek.
+        ref.read(authStateProvider.notifier).completeInitialCheck();
       }
     });
   }
