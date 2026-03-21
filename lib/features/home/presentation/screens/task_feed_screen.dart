@@ -8,6 +8,7 @@ import '../notifiers/task_feed_controller.dart';
 import '../notifiers/task_filter_controller.dart';
 import '../../domain/entities/task_filter.dart';
 import '../../domain/entities/task_item.dart';
+import '../../domain/services/task_filter_service.dart';
 import '../../../../shared/widgets/modals/add_task_modal.dart';
 
 const _bottomNavHeight = 64.0;
@@ -49,7 +50,10 @@ class TaskFeedScreen extends ConsumerWidget {
     final mediaPadding = MediaQuery.of(context).padding.bottom;
     final bottomNavInset = mediaPadding > 0 ? mediaPadding * 0.8 : spacing.s4;
     final fabBottomOffset = bottomNavInset + _bottomNavHeight + spacing.s2;
-    final visibleTasks = (taskFeedAsync.value ?? []).applyFilters(taskFilterState);
+    final visibleTasks = TaskFilterService.apply(
+      taskFeedAsync.value ?? [],
+      taskFilterState,
+    );
 
     return Scaffold(
       backgroundColor: tokens.bgPrimary,
