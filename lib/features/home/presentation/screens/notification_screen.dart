@@ -4,6 +4,9 @@ import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/system_ui_style.dart';
 import '../widgets/home_placeholders.dart';
 
+/// Showcase screen. Uses static/local data intentionally.
+/// To connect to a real data source, follow the sample_items feature pattern:
+/// provider → use case → repository → data source.
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
 

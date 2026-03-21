@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/widgets/index.dart';
 
+/// Showcase screen. Uses static/local data intentionally.
+/// To connect to a real data source, follow the sample_items feature pattern:
+/// provider → use case → repository → data source.
 class SearchResultsScreen extends StatefulWidget {
   const SearchResultsScreen({super.key});
 

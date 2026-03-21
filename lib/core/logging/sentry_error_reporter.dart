@@ -11,17 +11,12 @@ class SentryErrorReporter implements ErrorReporter {
     StackTrace stackTrace, {
     String? reason,
   }) async {
-    // TODO(maintainers): Initialize the Sentry SDK during bootstrap and forward
-    // unhandled zone errors here with the active environment, release, and
-    // user/session context attached before calling `captureException`.
-    throw UnimplementedError('Configure Sentry SDK integration before use.');
+    // TODO: Initialize Sentry SDK and implement before going to production.
+    // See: https://docs.sentry.io/platforms/flutter/
   }
 
   @override
   Future<void> recordFlutterError(FlutterErrorDetails details) async {
-    // TODO(maintainers): Map Flutter framework errors into Sentry events and
-    // attach widget library, information collector output, and fatal/non-fatal
-    // severity metadata before calling `captureException` or `captureMessage`.
-    throw UnimplementedError('Configure Sentry SDK integration before use.');
+    // TODO: Initialize Sentry SDK and implement before going to production.
   }
 }

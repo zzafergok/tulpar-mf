@@ -8,6 +8,9 @@ import '../../../../core/widgets/index.dart';
 import '../../../../shared/widgets/modals/add_task_modal.dart';
 import '../widgets/home_placeholders.dart';
 
+/// Showcase screen. Uses static/local data intentionally.
+/// To connect to a real data source, follow the sample_items feature pattern:
+/// provider → use case → repository → data source.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
