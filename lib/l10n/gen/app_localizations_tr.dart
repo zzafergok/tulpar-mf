@@ -532,4 +532,70 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get noLabel => 'Hayır';
+
+  @override
+  String get profileTabPosts => 'Gönderiler';
+
+  @override
+  String get profileTabCompleted => 'Tamamlanan';
+
+  @override
+  String get profileTabSaved => 'Kaydedilenler';
+
+  @override
+  String get profileStatProjects => 'Projeler';
+
+  @override
+  String get profileStatTasks => 'Görevler';
+
+  @override
+  String get profileStatScore => 'Skor';
+
+  @override
+  String get profilePlaceholderHandle => '@template_ops';
+
+  @override
+  String get profilePlaceholderName => 'Template Lideri';
+
+  @override
+  String get taskDetailHeroTitle => 'Tasarım Sistemi Yenilemesi';
+
+  @override
+  String get taskDetailChipDesign => 'TASARIM';
+
+  @override
+  String get taskDetailChipUrgent => 'ACİL';
+
+  @override
+  String get taskDetailChipPriority => 'YÜKSEK ÖNCELİK';
+
+  @override
+  String get taskDetailRelatedTasks => 'İlgili Görevler';
+
+  @override
+  String get taskDetailRelatedItemsCount => '04 Öğe';
+
+  @override
+  String get taskDetailActionMarkDone => 'Tamamlandı İşaretle';
+
+  @override
+  String get taskDetailActionShare => 'Paylaşım eylemi';
+
+  @override
+  String get taskDetailActionBookmark => 'Yer imlerine kaydedildi';
+
+  @override
+  String get taskDetailActionShowLess => 'Daha az göster';
+
+  @override
+  String get taskDetailActionReadMore => 'Daha fazla oku';
+
+  @override
+  String get taskDetailFeedbackMarkedDone =>
+      'Görev tamamlandı olarak işaretlendi';
+
+  @override
+  String localeControllerUnsupportedWarning(String code, String fallback) {
+    return 'Desteklenmeyen dil \"$code\" bulundu. \"$fallback\" diline dönülüyor.';
+  }
 }

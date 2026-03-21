@@ -1075,6 +1075,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No'**
   String get noLabel;
+
+  /// No description provided for @profileTabPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Posts'**
+  String get profileTabPosts;
+
+  /// No description provided for @profileTabCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get profileTabCompleted;
+
+  /// No description provided for @profileTabSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get profileTabSaved;
+
+  /// No description provided for @profileStatProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get profileStatProjects;
+
+  /// No description provided for @profileStatTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get profileStatTasks;
+
+  /// No description provided for @profileStatScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Score'**
+  String get profileStatScore;
+
+  /// No description provided for @profilePlaceholderHandle.
+  ///
+  /// In en, this message translates to:
+  /// **'@template_ops'**
+  String get profilePlaceholderHandle;
+
+  /// No description provided for @profilePlaceholderName.
+  ///
+  /// In en, this message translates to:
+  /// **'Template Lead'**
+  String get profilePlaceholderName;
+
+  /// No description provided for @taskDetailHeroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Design System Overhaul'**
+  String get taskDetailHeroTitle;
+
+  /// No description provided for @taskDetailChipDesign.
+  ///
+  /// In en, this message translates to:
+  /// **'DESIGN'**
+  String get taskDetailChipDesign;
+
+  /// No description provided for @taskDetailChipUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'URGENT'**
+  String get taskDetailChipUrgent;
+
+  /// No description provided for @taskDetailChipPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'HIGH PRIORITY'**
+  String get taskDetailChipPriority;
+
+  /// No description provided for @taskDetailRelatedTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Related Tasks'**
+  String get taskDetailRelatedTasks;
+
+  /// No description provided for @taskDetailRelatedItemsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'04 Items'**
+  String get taskDetailRelatedItemsCount;
+
+  /// No description provided for @taskDetailActionMarkDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as Done'**
+  String get taskDetailActionMarkDone;
+
+  /// No description provided for @taskDetailActionShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share action'**
+  String get taskDetailActionShare;
+
+  /// No description provided for @taskDetailActionBookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to bookmarks'**
+  String get taskDetailActionBookmark;
+
+  /// No description provided for @taskDetailActionShowLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get taskDetailActionShowLess;
+
+  /// No description provided for @taskDetailActionReadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Read more'**
+  String get taskDetailActionReadMore;
+
+  /// No description provided for @taskDetailFeedbackMarkedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Task marked as done'**
+  String get taskDetailFeedbackMarkedDone;
+
+  /// No description provided for @localeControllerUnsupportedWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsupported locale \"{code}\" found. Falling back to \"{fallback}\".'**
+  String localeControllerUnsupportedWarning(String code, String fallback);
 }
 
 class _AppLocalizationsDelegate

@@ -169,5 +169,36 @@
   "loggingLabel": "Logging",
   "useDemoDataLabel": "Demo data",
   "yesLabel": "Yes",
-  "noLabel": "No"
+  "noLabel": "No",
+  "profileTabPosts": "Posts",
+  "profileTabCompleted": "Completed",
+  "profileTabSaved": "Saved",
+  "profileStatProjects": "Projects",
+  "profileStatTasks": "Tasks",
+  "profileStatScore": "Score",
+  "profilePlaceholderHandle": "@template_ops",
+  "profilePlaceholderName": "Template Lead",
+  "taskDetailHeroTitle": "Design System Overhaul",
+  "taskDetailChipDesign": "DESIGN",
+  "taskDetailChipUrgent": "URGENT",
+  "taskDetailChipPriority": "HIGH PRIORITY",
+  "taskDetailRelatedTasks": "Related Tasks",
+  "taskDetailRelatedItemsCount": "04 Items",
+  "taskDetailActionMarkDone": "Mark as Done",
+  "taskDetailActionShare": "Share action",
+  "taskDetailActionBookmark": "Saved to bookmarks",
+  "taskDetailActionShowLess": "Show less",
+  "taskDetailActionReadMore": "Read more",
+  "taskDetailFeedbackMarkedDone": "Task marked as done",
+  "localeControllerUnsupportedWarning": "Unsupported locale \"{code}\" found. Falling back to \"{fallback}\".",
+  "@localeControllerUnsupportedWarning": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "fallback": {
+        "type": "String"
+      }
+    }
+  }
 }

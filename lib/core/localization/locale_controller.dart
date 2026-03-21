@@ -1,14 +1,13 @@
 import 'dart:ui';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_template/l10n/gen/app_localizations.dart';
 
 import '../logging/logging_providers.dart';
 import '../storage/app_preferences.dart';
 
 part 'locale_controller.g.dart';
 
-const _unsupportedLocaleWarningTemplate =
-    'Unsupported locale code "{code}" found in preferences. Falling back to "{fallback}".';
 
 class AppLocaleSupport {
   static const supportedLocales = [Locale('en'), Locale('tr')];
@@ -33,12 +32,14 @@ class LocaleController extends _$LocaleController {
       }
     }
 
+    final l10n = lookupAppLocalizations(fallbackLocale);
     ref
         .read(appLoggerProvider)
         .warning(
-          _unsupportedLocaleWarningTemplate
-              .replaceFirst('{code}', storedCode)
-              .replaceFirst('{fallback}', fallbackLocale.languageCode),
+          l10n.localeControllerUnsupportedWarning(
+            storedCode,
+            fallbackLocale.languageCode,
+          ),
         );
     return fallbackLocale;
   }

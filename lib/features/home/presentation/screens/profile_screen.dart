@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_template/l10n/gen/app_localizations.dart';
 import '../../../../app/router/app_route_data.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/widgets/index.dart';
@@ -16,7 +17,6 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  static const _tabs = ['Posts', 'Completed', 'Saved'];
   int _selectedTabIndex = 0;
 
   @override
@@ -24,6 +24,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final theme = Theme.of(context);
     final tokens = theme.tokens;
     final spacing = theme.spacing;
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: tokens.bgPrimary,
@@ -89,8 +90,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ),
                               color: tokens.bgPrimary,
                             ),
-                            child: const HomePlaceholderAvatar(
-                              label: 'Template Lead',
+                            child: HomePlaceholderAvatar(
+                              label: l10n.profilePlaceholderName,
                               size: 80,
                               showOnlineIndicator: true,
                             ),
@@ -99,14 +100,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                       const SizedBox(height: 16),
                       Text(
-                        'Template Lead',
+                        l10n.profilePlaceholderName,
                         style: theme.textTheme.headlineMedium?.copyWith(
                           fontWeight: FontWeight.w800,
                           letterSpacing: -1,
                         ),
                       ),
                       Text(
-                        '@template_ops',
+                        l10n.profilePlaceholderHandle,
                         style: theme.textTheme.bodyMedium?.copyWith(
                           color: tokens.textSecondary,
                         ),
@@ -142,11 +143,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
                 child: Row(
                   children: [
-                    _buildStatItem(context, '42', 'Projects'),
+                    _buildStatItem(context, '42', l10n.profileStatProjects),
                     _buildStatDivider(tokens),
-                    _buildStatItem(context, '1.2k', 'Tasks'),
+                    _buildStatItem(context, '1.2k', l10n.profileStatTasks),
                     _buildStatDivider(tokens),
-                    _buildStatItem(context, '98', 'Score'),
+                    _buildStatItem(context, '98', l10n.profileStatScore),
                   ],
                 ),
               ),
@@ -159,7 +160,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
               padding: EdgeInsets.only(top: spacing.s10, bottom: spacing.s4),
               child: AppTabBar(
                 backgroundColor: tokens.bgPrimary,
-                tabs: _tabs,
+                tabs: [
+                  l10n.profileTabPosts,
+                  l10n.profileTabCompleted,
+                  l10n.profileTabSaved,
+                ],
                 selectedIndex: _selectedTabIndex,
                 onSelected: (index) {
                   setState(() {

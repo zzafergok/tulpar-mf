@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_template/l10n/gen/app_localizations.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../widgets/home_placeholders.dart';
@@ -28,24 +29,25 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
     final theme = Theme.of(context);
     final spacing = theme.spacing;
     final screenTokens = _TaskDetailTokens.resolve(theme.brightness);
+    final l10n = AppLocalizations.of(context)!;
 
     // Bu ekranda tüm renk kararları tek bir semantic token kümesinden okunuyor.
     // Widget katmanı light/dark ayrımını bilmez; sadece resolve edilmiş token kullanır.
     final chips = [
       _TagPresentation(
-        label: 'DESIGN',
+        label: l10n.taskDetailChipDesign,
         backgroundColor: screenTokens.designChipBackground,
         borderColor: screenTokens.designChipBorder,
         textColor: screenTokens.designChipText,
       ),
       _TagPresentation(
-        label: 'URGENT',
+        label: l10n.taskDetailChipUrgent,
         backgroundColor: screenTokens.urgentChipBackground,
         borderColor: screenTokens.urgentChipBorder,
         textColor: screenTokens.urgentChipText,
       ),
       _TagPresentation(
-        label: 'HIGH PRIORITY',
+        label: l10n.taskDetailChipPriority,
         backgroundColor: screenTokens.priorityChipBackground,
         borderColor: screenTokens.priorityChipBorder,
         textColor: screenTokens.priorityChipText,
@@ -134,7 +136,7 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Design System Overhaul',
+                          l10n.taskDetailHeroTitle,
                           style: theme.textTheme.displayLarge?.copyWith(
                             fontSize: 32,
                             height: 1.04,
@@ -189,7 +191,9 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
                             ),
                           ),
                           label: Text(
-                            _isExpanded ? 'Show less' : 'Read more',
+                            _isExpanded
+                                ? l10n.taskDetailActionShowLess
+                                : l10n.taskDetailActionReadMore,
                             style: theme.textTheme.titleSmall?.copyWith(
                               color: screenTokens.readMoreColor,
                               fontWeight: FontWeight.w700,
@@ -202,7 +206,7 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             Text(
-                              'Related Tasks',
+                              l10n.taskDetailRelatedTasks,
                               style: theme.textTheme.titleMedium?.copyWith(
                                 fontSize: 17,
                                 fontWeight: FontWeight.w600,
@@ -210,7 +214,7 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
                               ),
                             ),
                             Text(
-                              '04 Items',
+                              l10n.taskDetailRelatedItemsCount,
                               style: theme.textTheme.bodyMedium?.copyWith(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w400,
@@ -297,7 +301,7 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
                         iconColor: screenTokens.secondaryButtonIcon,
                         icon: Icons.share_rounded,
                         radius: 14,
-                        onTap: () => _showFeedback(context, 'Share action'),
+                        onTap: () => _showFeedback(context, l10n.taskDetailActionShare),
                       ),
                       SizedBox(width: spacing.s3),
                       _RoundActionSurface(
@@ -309,15 +313,15 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
                         icon: Icons.bookmark_outline_rounded,
                         radius: 14,
                         onTap: () =>
-                            _showFeedback(context, 'Saved to bookmarks'),
+                            _showFeedback(context, l10n.taskDetailActionBookmark),
                       ),
                       SizedBox(width: spacing.s4),
                       Expanded(
                         child: _PrimaryCtaButton(
                           tokens: screenTokens,
-                          label: 'Mark as Done',
+                          label: l10n.taskDetailActionMarkDone,
                           onTap: () =>
-                              _showFeedback(context, 'Task marked as done'),
+                              _showFeedback(context, l10n.taskDetailFeedbackMarkedDone),
                         ),
                       ),
                     ],

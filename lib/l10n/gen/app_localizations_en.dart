@@ -527,4 +527,69 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noLabel => 'No';
+
+  @override
+  String get profileTabPosts => 'Posts';
+
+  @override
+  String get profileTabCompleted => 'Completed';
+
+  @override
+  String get profileTabSaved => 'Saved';
+
+  @override
+  String get profileStatProjects => 'Projects';
+
+  @override
+  String get profileStatTasks => 'Tasks';
+
+  @override
+  String get profileStatScore => 'Score';
+
+  @override
+  String get profilePlaceholderHandle => '@template_ops';
+
+  @override
+  String get profilePlaceholderName => 'Template Lead';
+
+  @override
+  String get taskDetailHeroTitle => 'Design System Overhaul';
+
+  @override
+  String get taskDetailChipDesign => 'DESIGN';
+
+  @override
+  String get taskDetailChipUrgent => 'URGENT';
+
+  @override
+  String get taskDetailChipPriority => 'HIGH PRIORITY';
+
+  @override
+  String get taskDetailRelatedTasks => 'Related Tasks';
+
+  @override
+  String get taskDetailRelatedItemsCount => '04 Items';
+
+  @override
+  String get taskDetailActionMarkDone => 'Mark as Done';
+
+  @override
+  String get taskDetailActionShare => 'Share action';
+
+  @override
+  String get taskDetailActionBookmark => 'Saved to bookmarks';
+
+  @override
+  String get taskDetailActionShowLess => 'Show less';
+
+  @override
+  String get taskDetailActionReadMore => 'Read more';
+
+  @override
+  String get taskDetailFeedbackMarkedDone => 'Task marked as done';
+
+  @override
+  String localeControllerUnsupportedWarning(String code, String fallback) {
+    return 'Unsupported locale \"$code\" found. Falling back to \"$fallback\".';
+  }
 }
