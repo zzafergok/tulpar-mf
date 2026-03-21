@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$TaskItem {
 
- String get id; String get title; String get subtitle; String get timeLabel; int get hour; IconData get icon; Color get iconColor; TaskPriority get priority; TaskWorkflowStatus get workflowStatus; bool get isCompleted;
+ String get id; String get title; String get subtitle; String get timeLabel; int get hour; String get iconKey; String get iconColorHex; TaskPriority get priority; TaskWorkflowStatus get workflowStatus; bool get isCompleted;
 /// Create a copy of TaskItem
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $TaskItemCopyWith<TaskItem> get copyWith => _$TaskItemCopyWithImpl<TaskItem>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TaskItem&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle)&&(identical(other.timeLabel, timeLabel) || other.timeLabel == timeLabel)&&(identical(other.hour, hour) || other.hour == hour)&&(identical(other.icon, icon) || other.icon == icon)&&(identical(other.iconColor, iconColor) || other.iconColor == iconColor)&&(identical(other.priority, priority) || other.priority == priority)&&(identical(other.workflowStatus, workflowStatus) || other.workflowStatus == workflowStatus)&&(identical(other.isCompleted, isCompleted) || other.isCompleted == isCompleted));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TaskItem&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle)&&(identical(other.timeLabel, timeLabel) || other.timeLabel == timeLabel)&&(identical(other.hour, hour) || other.hour == hour)&&(identical(other.iconKey, iconKey) || other.iconKey == iconKey)&&(identical(other.iconColorHex, iconColorHex) || other.iconColorHex == iconColorHex)&&(identical(other.priority, priority) || other.priority == priority)&&(identical(other.workflowStatus, workflowStatus) || other.workflowStatus == workflowStatus)&&(identical(other.isCompleted, isCompleted) || other.isCompleted == isCompleted));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,title,subtitle,timeLabel,hour,icon,iconColor,priority,workflowStatus,isCompleted);
+int get hashCode => Object.hash(runtimeType,id,title,subtitle,timeLabel,hour,iconKey,iconColorHex,priority,workflowStatus,isCompleted);
 
 @override
 String toString() {
-  return 'TaskItem(id: $id, title: $title, subtitle: $subtitle, timeLabel: $timeLabel, hour: $hour, icon: $icon, iconColor: $iconColor, priority: $priority, workflowStatus: $workflowStatus, isCompleted: $isCompleted)';
+  return 'TaskItem(id: $id, title: $title, subtitle: $subtitle, timeLabel: $timeLabel, hour: $hour, iconKey: $iconKey, iconColorHex: $iconColorHex, priority: $priority, workflowStatus: $workflowStatus, isCompleted: $isCompleted)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $TaskItemCopyWith<$Res>  {
   factory $TaskItemCopyWith(TaskItem value, $Res Function(TaskItem) _then) = _$TaskItemCopyWithImpl;
 @useResult
 $Res call({
- String id, String title, String subtitle, String timeLabel, int hour, IconData icon, Color iconColor, TaskPriority priority, TaskWorkflowStatus workflowStatus, bool isCompleted
+ String id, String title, String subtitle, String timeLabel, int hour, String iconKey, String iconColorHex, TaskPriority priority, TaskWorkflowStatus workflowStatus, bool isCompleted
 });
 
 
@@ -62,16 +62,16 @@ class _$TaskItemCopyWithImpl<$Res>
 
 /// Create a copy of TaskItem
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? subtitle = null,Object? timeLabel = null,Object? hour = null,Object? icon = null,Object? iconColor = null,Object? priority = null,Object? workflowStatus = null,Object? isCompleted = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? subtitle = null,Object? timeLabel = null,Object? hour = null,Object? iconKey = null,Object? iconColorHex = null,Object? priority = null,Object? workflowStatus = null,Object? isCompleted = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,subtitle: null == subtitle ? _self.subtitle : subtitle // ignore: cast_nullable_to_non_nullable
 as String,timeLabel: null == timeLabel ? _self.timeLabel : timeLabel // ignore: cast_nullable_to_non_nullable
 as String,hour: null == hour ? _self.hour : hour // ignore: cast_nullable_to_non_nullable
-as int,icon: null == icon ? _self.icon : icon // ignore: cast_nullable_to_non_nullable
-as IconData,iconColor: null == iconColor ? _self.iconColor : iconColor // ignore: cast_nullable_to_non_nullable
-as Color,priority: null == priority ? _self.priority : priority // ignore: cast_nullable_to_non_nullable
+as int,iconKey: null == iconKey ? _self.iconKey : iconKey // ignore: cast_nullable_to_non_nullable
+as String,iconColorHex: null == iconColorHex ? _self.iconColorHex : iconColorHex // ignore: cast_nullable_to_non_nullable
+as String,priority: null == priority ? _self.priority : priority // ignore: cast_nullable_to_non_nullable
 as TaskPriority,workflowStatus: null == workflowStatus ? _self.workflowStatus : workflowStatus // ignore: cast_nullable_to_non_nullable
 as TaskWorkflowStatus,isCompleted: null == isCompleted ? _self.isCompleted : isCompleted // ignore: cast_nullable_to_non_nullable
 as bool,
@@ -159,10 +159,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String subtitle,  String timeLabel,  int hour,  IconData icon,  Color iconColor,  TaskPriority priority,  TaskWorkflowStatus workflowStatus,  bool isCompleted)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String subtitle,  String timeLabel,  int hour,  String iconKey,  String iconColorHex,  TaskPriority priority,  TaskWorkflowStatus workflowStatus,  bool isCompleted)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TaskItem() when $default != null:
-return $default(_that.id,_that.title,_that.subtitle,_that.timeLabel,_that.hour,_that.icon,_that.iconColor,_that.priority,_that.workflowStatus,_that.isCompleted);case _:
+return $default(_that.id,_that.title,_that.subtitle,_that.timeLabel,_that.hour,_that.iconKey,_that.iconColorHex,_that.priority,_that.workflowStatus,_that.isCompleted);case _:
   return orElse();
 
 }
@@ -180,10 +180,10 @@ return $default(_that.id,_that.title,_that.subtitle,_that.timeLabel,_that.hour,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String subtitle,  String timeLabel,  int hour,  IconData icon,  Color iconColor,  TaskPriority priority,  TaskWorkflowStatus workflowStatus,  bool isCompleted)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String subtitle,  String timeLabel,  int hour,  String iconKey,  String iconColorHex,  TaskPriority priority,  TaskWorkflowStatus workflowStatus,  bool isCompleted)  $default,) {final _that = this;
 switch (_that) {
 case _TaskItem():
-return $default(_that.id,_that.title,_that.subtitle,_that.timeLabel,_that.hour,_that.icon,_that.iconColor,_that.priority,_that.workflowStatus,_that.isCompleted);case _:
+return $default(_that.id,_that.title,_that.subtitle,_that.timeLabel,_that.hour,_that.iconKey,_that.iconColorHex,_that.priority,_that.workflowStatus,_that.isCompleted);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -200,10 +200,10 @@ return $default(_that.id,_that.title,_that.subtitle,_that.timeLabel,_that.hour,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String subtitle,  String timeLabel,  int hour,  IconData icon,  Color iconColor,  TaskPriority priority,  TaskWorkflowStatus workflowStatus,  bool isCompleted)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String subtitle,  String timeLabel,  int hour,  String iconKey,  String iconColorHex,  TaskPriority priority,  TaskWorkflowStatus workflowStatus,  bool isCompleted)?  $default,) {final _that = this;
 switch (_that) {
 case _TaskItem() when $default != null:
-return $default(_that.id,_that.title,_that.subtitle,_that.timeLabel,_that.hour,_that.icon,_that.iconColor,_that.priority,_that.workflowStatus,_that.isCompleted);case _:
+return $default(_that.id,_that.title,_that.subtitle,_that.timeLabel,_that.hour,_that.iconKey,_that.iconColorHex,_that.priority,_that.workflowStatus,_that.isCompleted);case _:
   return null;
 
 }
@@ -215,7 +215,7 @@ return $default(_that.id,_that.title,_that.subtitle,_that.timeLabel,_that.hour,_
 
 
 class _TaskItem implements TaskItem {
-  const _TaskItem({required this.id, required this.title, required this.subtitle, required this.timeLabel, required this.hour, required this.icon, required this.iconColor, required this.priority, required this.workflowStatus, this.isCompleted = false});
+  const _TaskItem({required this.id, required this.title, required this.subtitle, required this.timeLabel, required this.hour, required this.iconKey, required this.iconColorHex, required this.priority, required this.workflowStatus, this.isCompleted = false});
   
 
 @override final  String id;
@@ -223,8 +223,8 @@ class _TaskItem implements TaskItem {
 @override final  String subtitle;
 @override final  String timeLabel;
 @override final  int hour;
-@override final  IconData icon;
-@override final  Color iconColor;
+@override final  String iconKey;
+@override final  String iconColorHex;
 @override final  TaskPriority priority;
 @override final  TaskWorkflowStatus workflowStatus;
 @override@JsonKey() final  bool isCompleted;
@@ -239,16 +239,16 @@ _$TaskItemCopyWith<_TaskItem> get copyWith => __$TaskItemCopyWithImpl<_TaskItem>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TaskItem&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle)&&(identical(other.timeLabel, timeLabel) || other.timeLabel == timeLabel)&&(identical(other.hour, hour) || other.hour == hour)&&(identical(other.icon, icon) || other.icon == icon)&&(identical(other.iconColor, iconColor) || other.iconColor == iconColor)&&(identical(other.priority, priority) || other.priority == priority)&&(identical(other.workflowStatus, workflowStatus) || other.workflowStatus == workflowStatus)&&(identical(other.isCompleted, isCompleted) || other.isCompleted == isCompleted));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TaskItem&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle)&&(identical(other.timeLabel, timeLabel) || other.timeLabel == timeLabel)&&(identical(other.hour, hour) || other.hour == hour)&&(identical(other.iconKey, iconKey) || other.iconKey == iconKey)&&(identical(other.iconColorHex, iconColorHex) || other.iconColorHex == iconColorHex)&&(identical(other.priority, priority) || other.priority == priority)&&(identical(other.workflowStatus, workflowStatus) || other.workflowStatus == workflowStatus)&&(identical(other.isCompleted, isCompleted) || other.isCompleted == isCompleted));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,title,subtitle,timeLabel,hour,icon,iconColor,priority,workflowStatus,isCompleted);
+int get hashCode => Object.hash(runtimeType,id,title,subtitle,timeLabel,hour,iconKey,iconColorHex,priority,workflowStatus,isCompleted);
 
 @override
 String toString() {
-  return 'TaskItem(id: $id, title: $title, subtitle: $subtitle, timeLabel: $timeLabel, hour: $hour, icon: $icon, iconColor: $iconColor, priority: $priority, workflowStatus: $workflowStatus, isCompleted: $isCompleted)';
+  return 'TaskItem(id: $id, title: $title, subtitle: $subtitle, timeLabel: $timeLabel, hour: $hour, iconKey: $iconKey, iconColorHex: $iconColorHex, priority: $priority, workflowStatus: $workflowStatus, isCompleted: $isCompleted)';
 }
 
 
@@ -259,7 +259,7 @@ abstract mixin class _$TaskItemCopyWith<$Res> implements $TaskItemCopyWith<$Res>
   factory _$TaskItemCopyWith(_TaskItem value, $Res Function(_TaskItem) _then) = __$TaskItemCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String title, String subtitle, String timeLabel, int hour, IconData icon, Color iconColor, TaskPriority priority, TaskWorkflowStatus workflowStatus, bool isCompleted
+ String id, String title, String subtitle, String timeLabel, int hour, String iconKey, String iconColorHex, TaskPriority priority, TaskWorkflowStatus workflowStatus, bool isCompleted
 });
 
 
@@ -276,16 +276,16 @@ class __$TaskItemCopyWithImpl<$Res>
 
 /// Create a copy of TaskItem
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? subtitle = null,Object? timeLabel = null,Object? hour = null,Object? icon = null,Object? iconColor = null,Object? priority = null,Object? workflowStatus = null,Object? isCompleted = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? subtitle = null,Object? timeLabel = null,Object? hour = null,Object? iconKey = null,Object? iconColorHex = null,Object? priority = null,Object? workflowStatus = null,Object? isCompleted = null,}) {
   return _then(_TaskItem(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,subtitle: null == subtitle ? _self.subtitle : subtitle // ignore: cast_nullable_to_non_nullable
 as String,timeLabel: null == timeLabel ? _self.timeLabel : timeLabel // ignore: cast_nullable_to_non_nullable
 as String,hour: null == hour ? _self.hour : hour // ignore: cast_nullable_to_non_nullable
-as int,icon: null == icon ? _self.icon : icon // ignore: cast_nullable_to_non_nullable
-as IconData,iconColor: null == iconColor ? _self.iconColor : iconColor // ignore: cast_nullable_to_non_nullable
-as Color,priority: null == priority ? _self.priority : priority // ignore: cast_nullable_to_non_nullable
+as int,iconKey: null == iconKey ? _self.iconKey : iconKey // ignore: cast_nullable_to_non_nullable
+as String,iconColorHex: null == iconColorHex ? _self.iconColorHex : iconColorHex // ignore: cast_nullable_to_non_nullable
+as String,priority: null == priority ? _self.priority : priority // ignore: cast_nullable_to_non_nullable
 as TaskPriority,workflowStatus: null == workflowStatus ? _self.workflowStatus : workflowStatus // ignore: cast_nullable_to_non_nullable
 as TaskWorkflowStatus,isCompleted: null == isCompleted ? _self.isCompleted : isCompleted // ignore: cast_nullable_to_non_nullable
 as bool,

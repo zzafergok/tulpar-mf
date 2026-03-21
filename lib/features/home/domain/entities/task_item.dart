@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import 'task_filter.dart';
@@ -13,8 +12,8 @@ abstract class TaskItem with _$TaskItem {
     required String subtitle,
     required String timeLabel,
     required int hour,
-    required IconData icon,
-    required Color iconColor,
+    required String iconKey,
+    required String iconColorHex,
     required TaskPriority priority,
     required TaskWorkflowStatus workflowStatus,
     @Default(false) bool isCompleted,

@@ -15,8 +15,8 @@ const _firstTask = TaskItem(
   subtitle: 'Publishing',
   timeLabel: '09:00 AM',
   hour: 9,
-  icon: Icons.edit_note_rounded,
-  iconColor: Color(0xFF7C6FEE),
+  iconKey: 'edit_note_rounded',
+  iconColorHex: '#7C6FEE',
   priority: TaskPriority.high,
   workflowStatus: TaskWorkflowStatus.inProgress,
 );
@@ -27,8 +27,8 @@ const _secondTask = TaskItem(
   subtitle: 'Operations',
   timeLabel: '02:30 PM',
   hour: 14,
-  icon: Icons.analytics_rounded,
-  iconColor: Color(0xFF22D3A5),
+  iconKey: 'analytics_rounded',
+  iconColorHex: '#22D3A5',
   priority: TaskPriority.medium,
   workflowStatus: TaskWorkflowStatus.notStarted,
 );

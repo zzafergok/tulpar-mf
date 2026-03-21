@@ -442,6 +442,38 @@ class _TaskCardState extends State<_TaskCard> {
     widget.onTap();
   }
 
+  IconData _resolveTaskIcon(String key) {
+    switch (key) {
+      case 'auto_awesome_rounded':
+        return Icons.auto_awesome_rounded;
+      case 'analytics_rounded':
+        return Icons.analytics_rounded;
+      case 'code_rounded':
+        return Icons.code_rounded;
+      case 'brush_rounded':
+        return Icons.brush_rounded;
+      case 'groups_rounded':
+        return Icons.groups_rounded;
+      case 'check_circle_rounded':
+        return Icons.check_circle_rounded;
+      case 'edit_note_rounded':
+        return Icons.edit_note_rounded;
+      default:
+        return Icons.task_alt_rounded;
+    }
+  }
+
+  Color _resolveTaskColor(String hex) {
+    try {
+      final buffer = StringBuffer();
+      if (hex.length == 6 || hex.length == 7) buffer.write('ff');
+      buffer.write(hex.replaceFirst('#', ''));
+      return Color(int.parse(buffer.toString(), radix: 16));
+    } catch (_) {
+      return Colors.grey;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -472,8 +504,6 @@ class _TaskCardState extends State<_TaskCard> {
           curve: Curves.easeInOut,
           height: double.infinity,
           padding: const EdgeInsets.symmetric(horizontal: 16),
-          // Kartin shape property'si yerine duz Container rengi kullaniyoruz;
-          // tum radius sahipligi distaki ClipRRect'te kalinca seam bozulmuyor.
           decoration: BoxDecoration(
             color: cardColor,
             border: Border.all(color: tokens.borderDefault),
@@ -493,17 +523,18 @@ class _TaskCardState extends State<_TaskCard> {
                       decoration: BoxDecoration(
                         color: isCompleted
                             ? tokens.textTertiary.withValues(alpha: 0.10)
-                            : widget.task.iconColor.withValues(alpha: 0.12),
+                            : _resolveTaskColor(widget.task.iconColorHex)
+                                .withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(10),
                       ),
                     ),
                     Icon(
                       isCompleted
                           ? Icons.check_circle_rounded
-                          : widget.task.icon,
+                          : _resolveTaskIcon(widget.task.iconKey),
                       color: isCompleted
                           ? tokens.semanticSuccess
-                          : widget.task.iconColor,
+                          : _resolveTaskColor(widget.task.iconColorHex),
                       size: 18,
                     ),
                   ],

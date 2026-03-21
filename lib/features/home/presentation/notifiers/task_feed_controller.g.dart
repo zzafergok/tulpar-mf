@@ -34,7 +34,7 @@ final class TaskFeedControllerProvider
 }
 
 String _$taskFeedControllerHash() =>
-    r'db18608cb2df7d3103f2912408141df5a7636daf';
+    r'5d698c0863ba5c70a840ae7af4d85922d00f98f9';
 
 abstract class _$TaskFeedController extends $AsyncNotifier<List<TaskItem>> {
   FutureOr<List<TaskItem>> build();
