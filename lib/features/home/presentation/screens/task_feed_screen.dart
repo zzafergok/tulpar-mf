@@ -5,6 +5,9 @@ import '../../../../app/router/app_route_data.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/widgets/index.dart';
 import '../notifiers/task_feed_controller.dart';
+import '../notifiers/task_filter_controller.dart';
+import '../../domain/entities/task_filter.dart';
+import '../../domain/entities/task_item.dart';
 import '../../../../shared/widgets/modals/add_task_modal.dart';
 
 const _bottomNavHeight = 64.0;
@@ -30,21 +33,23 @@ class TaskFeedScreen extends ConsumerWidget {
     );
 
     if (nextFilters != null) {
-      ref.read(taskFeedControllerProvider.notifier).setFilter(nextFilters);
+      ref.read(taskFilterControllerProvider.notifier).setFilter(nextFilters);
     }
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final taskFeedState = ref.watch(taskFeedControllerProvider);
+    final taskFeedAsync = ref.watch(taskFeedControllerProvider);
     final taskFeedController = ref.read(taskFeedControllerProvider.notifier);
+    final taskFilterState = ref.watch(taskFilterControllerProvider);
+    final taskFilterController = ref.read(taskFilterControllerProvider.notifier);
     final theme = Theme.of(context);
     final tokens = theme.tokens;
     final spacing = theme.spacing;
     final mediaPadding = MediaQuery.of(context).padding.bottom;
     final bottomNavInset = mediaPadding > 0 ? mediaPadding * 0.8 : spacing.s4;
     final fabBottomOffset = bottomNavInset + _bottomNavHeight + spacing.s2;
-    final visibleTasks = taskFeedState.visibleTasks;
+    final visibleTasks = (taskFeedAsync.value ?? []).applyFilters(taskFilterState);
 
     return Scaffold(
       backgroundColor: tokens.bgPrimary,
@@ -58,8 +63,8 @@ class TaskFeedScreen extends ConsumerWidget {
         ),
         actions: [
           _FilterActionButton(
-            hasActiveFilters: taskFeedState.hasActiveFilters,
-            onTap: () => _openFilters(context, ref, taskFeedState.filters),
+            hasActiveFilters: taskFilterState.hasActiveFilters,
+            onTap: () => _openFilters(context, ref, taskFilterState),
           ),
           IconButton(
             icon: Icon(
@@ -75,8 +80,8 @@ class TaskFeedScreen extends ConsumerWidget {
           Column(
             children: [
               _QuickFilterSection(
-                selectedFilter: taskFeedState.filters.quickFilter,
-                onSelected: taskFeedController.setQuickFilter,
+                selectedFilter: taskFilterState.quickFilter,
+                onSelected: taskFilterController.setQuickFilter,
               ),
               Expanded(
                 child: AnimatedSwitcher(
@@ -85,10 +90,10 @@ class TaskFeedScreen extends ConsumerWidget {
                   switchOutCurve: Curves.easeInOut,
                   child: visibleTasks.isEmpty
                       ? _TaskEmptyState(
-                          key: ValueKey(taskFeedState.filters.animationKey),
+                          key: ValueKey(taskFilterState.animationKey),
                         )
                       : _TaskList(
-                          key: ValueKey(taskFeedState.filters.animationKey),
+                          key: ValueKey(taskFilterState.animationKey),
                           tasks: visibleTasks,
                           bottomPadding:
                               bottomNavInset +
@@ -353,7 +358,7 @@ class _TaskList extends StatelessWidget {
     super.key,
   });
 
-  final List<TaskItemModel> tasks;
+  final List<TaskItem> tasks;
   final double bottomPadding;
   final ValueChanged<String> onToggleComplete;
   final ValueChanged<String> onArchiveTask;
@@ -417,7 +422,7 @@ class _TaskList extends StatelessWidget {
 class _TaskCard extends StatefulWidget {
   const _TaskCard({required this.task, required this.onTap});
 
-  final TaskItemModel task;
+  final TaskItem task;
   final VoidCallback onTap;
 
   @override

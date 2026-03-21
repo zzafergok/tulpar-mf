@@ -1,11 +1,15 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_template/core/theme/app_theme.dart';
 import 'package:flutter_template/features/home/presentation/notifiers/task_feed_controller.dart';
+import 'package:flutter_template/features/home/presentation/notifiers/task_filter_controller.dart';
+import 'package:flutter_template/features/home/domain/entities/task_filter.dart';
+import 'package:flutter_template/features/home/domain/entities/task_item.dart';
 import 'package:flutter_template/features/home/presentation/screens/task_feed_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-const _firstTask = TaskItemModel(
+const _firstTask = TaskItem(
   id: 'task-a',
   title: 'Write release notes',
   subtitle: 'Publishing',
@@ -17,7 +21,7 @@ const _firstTask = TaskItemModel(
   workflowStatus: TaskWorkflowStatus.inProgress,
 );
 
-const _secondTask = TaskItemModel(
+const _secondTask = TaskItem(
   id: 'task-b',
   title: 'Review analytics',
   subtitle: 'Operations',
@@ -32,13 +36,17 @@ const _secondTask = TaskItemModel(
 void main() {
   Future<void> pumpScreen(
     WidgetTester tester, {
-    required TaskFeedState initialState,
+    required AsyncValue<List<TaskItem>> initialFeedState,
+    TaskFilterState initialFilterState = const TaskFilterState(),
   }) async {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
           taskFeedControllerProvider.overrideWith(
-            () => _TestTaskFeedController(initialState),
+            () => _TestTaskFeedController(initialFeedState),
+          ),
+          taskFilterControllerProvider.overrideWith(
+            () => _TestTaskFilterController(initialFilterState),
           ),
         ],
         child: MaterialApp(
@@ -61,7 +69,7 @@ void main() {
   testWidgets('renders task list when tasks are present', (tester) async {
     await pumpScreen(
       tester,
-      initialState: const TaskFeedState(tasks: [_firstTask, _secondTask]),
+      initialFeedState: const AsyncData([_firstTask, _secondTask]),
     );
 
     expect(find.text(_firstTask.title), findsOneWidget);
@@ -71,10 +79,8 @@ void main() {
   testWidgets('shows empty state when no tasks match filter', (tester) async {
     await pumpScreen(
       tester,
-      initialState: const TaskFeedState(
-        tasks: [_firstTask, _secondTask],
-        filters: TaskFilterState(quickFilter: TaskQuickFilter.completed),
-      ),
+      initialFeedState: const AsyncData([_firstTask, _secondTask]),
+      initialFilterState: const TaskFilterState(quickFilter: TaskQuickFilter.completed),
     );
 
     expect(find.text('No tasks match these filters'), findsOneWidget);
@@ -85,13 +91,13 @@ void main() {
   testWidgets('toggles task completion on tap', (tester) async {
     await pumpScreen(
       tester,
-      initialState: const TaskFeedState(tasks: [_firstTask, _secondTask]),
+      initialFeedState: const AsyncData([_firstTask, _secondTask]),
     );
 
     final container = containerOf(tester);
 
     expect(
-      container.read(taskFeedControllerProvider).tasks.first.isCompleted,
+      container.read(taskFeedControllerProvider).value!.first.isCompleted,
       isFalse,
     );
 
@@ -101,7 +107,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-      container.read(taskFeedControllerProvider).tasks.first.isCompleted,
+      container.read(taskFeedControllerProvider).value!.first.isCompleted,
       isTrue,
     );
     expect(find.text('Done'), findsOneWidget);
@@ -110,7 +116,7 @@ void main() {
   testWidgets('filter badge appears when active filter is set', (tester) async {
     await pumpScreen(
       tester,
-      initialState: const TaskFeedState(tasks: [_firstTask, _secondTask]),
+      initialFeedState: const AsyncData([_firstTask, _secondTask]),
     );
 
     expect(find.byIcon(Icons.filter_list_rounded), findsOneWidget);
@@ -118,7 +124,7 @@ void main() {
 
     final container = containerOf(tester);
     container
-        .read(taskFeedControllerProvider.notifier)
+        .read(taskFilterControllerProvider.notifier)
         .setFilter(const TaskFilterState(priority: TaskPriority.high));
     await tester.pumpAndSettle();
 
@@ -127,10 +133,36 @@ void main() {
 }
 
 class _TestTaskFeedController extends TaskFeedController {
-  _TestTaskFeedController(this.initialState);
+  _TestTaskFeedController(this.initialFeedState);
 
-  final TaskFeedState initialState;
+  final AsyncValue<List<TaskItem>> initialFeedState;
 
   @override
-  TaskFeedState build() => initialState;
+  FutureOr<List<TaskItem>> build() => initialFeedState.value ?? [];
+
+  @override
+  Future<void> toggleComplete(String taskId) async {
+    final currentTasks = state.value ?? [];
+    final task = currentTasks.firstWhere((TaskItem t) => t.id == taskId);
+    final updatedTask = task.copyWith(isCompleted: !task.isCompleted);
+
+    state = AsyncData([
+      for (final t in currentTasks)
+        if (t.id == taskId) updatedTask else t,
+    ]);
+  }
+}
+
+class _TestTaskFilterController extends TaskFilterController {
+  _TestTaskFilterController(this.initialFilterState);
+
+  final TaskFilterState initialFilterState;
+
+  @override
+  TaskFilterState build() => initialFilterState;
+
+  @override
+  void setFilter(TaskFilterState nextFilters) {
+    state = nextFilters;
+  }
 }
