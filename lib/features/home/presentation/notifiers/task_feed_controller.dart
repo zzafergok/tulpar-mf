@@ -1,5 +1,8 @@
+import 'dart:async';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../../core/errors/failure_exception.dart';
+import '../../../../core/result/result.dart';
 import '../../domain/entities/task_filter.dart';
 import '../../domain/entities/task_item.dart';
 import '../providers/task_providers.dart';
@@ -10,8 +13,12 @@ part 'task_feed_controller.g.dart';
 class TaskFeedController extends _$TaskFeedController {
   @override
   FutureOr<List<TaskItem>> build() async {
-    final getTasksUseCase = ref.watch(getTasksUseCaseProvider);
-    return getTasksUseCase.execute();
+    final result = await ref.watch(getTasksUseCaseProvider).execute();
+    return switch (result) {
+      ResultSuccess<List<TaskItem>>(:final data) => data,
+      ResultFailure<List<TaskItem>>(:final failure) =>
+        throw FailureException(failure),
+    };
   }
 
   Future<void> toggleComplete(String taskId) async {
@@ -26,10 +33,14 @@ class TaskFeedController extends _$TaskFeedController {
           if (t.id == taskId) updatedTask else t,
       ]);
 
-      await ref.read(updateTaskUseCaseProvider).execute(updatedTask);
+      final result =
+          await ref.read(updateTaskUseCaseProvider).execute(updatedTask);
+
+      if (result is ResultFailure<void>) {
+        state = prev;
+      }
     } catch (e) {
       state = prev; // rollback
-      // Handle error if needed
     }
   }
 
@@ -42,9 +53,15 @@ class TaskFeedController extends _$TaskFeedController {
     final currentTasks = state.value ?? [];
     try {
       state = AsyncData(
-        currentTasks.where((TaskItem t) => t.id != taskId).toList(growable: false),
+        currentTasks
+            .where((TaskItem t) => t.id != taskId)
+            .toList(growable: false),
       );
-      await ref.read(deleteTaskUseCaseProvider).execute(taskId);
+      final result = await ref.read(deleteTaskUseCaseProvider).execute(taskId);
+
+      if (result is ResultFailure<void>) {
+        state = prev;
+      }
     } catch (e) {
       state = prev; // rollback
     }
