@@ -83,5 +83,5 @@ Before deploying your application to production, ensure you have completed the f
 1. **Application ID**: Update `applicationId` in `android/app/build.gradle.kts` and bundle identifier in Xcode.
 2. **Signing**: Configure production signing keys for Android (key.properties) and iOS (provisioning profiles).
 3. **App Name**: Set your real application name in `android/app/src/main/AndroidManifest.xml` (via strings.xml), `ios/Runner/Info.plist`, and `web/manifest.json`.
-4. **Sentry DSN**: Initialize Sentry with your project's DSN in the environment configuration.
+4. **Sentry DSN**: Pass your project's DSN as a build flag: `--dart-define=SENTRY_DSN=your_dsn_here`. See [docs/release-checklist.md](file:///Users/zafergok/Documents/github/AKIN/flutter-template/docs/release-checklist.md) for CI/CD setup.
 5. **API Base URL**: Update the API base URLs in `lib/core/config/app_config.dart` or environment-specific files to point to your production backend.

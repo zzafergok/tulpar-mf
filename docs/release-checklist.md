@@ -28,3 +28,15 @@ Complete the following before publishing to any app store.
 - [ ] Set correct version and build number in `pubspec.yaml`
 - [ ] Replace all placeholder assets (icons, splash screens)
 - [ ] Verify `AppConfig.forFlavor(Flavor.production)` points to the correct API base URL
+
+### Sentry Configuration
+
+Sentry is initialized using a DSN passed at build time via `--dart-define`.
+
+- **Build Command**: Inject the DSN using the following flag for all production builds:
+  `--dart-define=SENTRY_DSN=your_dsn_here`
+- **Development**: The DSN is intentionally blank for the `development` flavor. Local runs typically do not require Sentry.
+- **CI/CD Injection**:
+  - **GitHub Actions**: Pass as an argument from secrets: `flutter build ... --dart-define=SENTRY_DSN=${{ secrets.SENTRY_DSN }}`
+  - **Fastlane**: Access via environment variables: `sh "flutter build ... --dart-define=SENTRY_DSN=#{ENV['SENTRY_DSN']}"`
+- **Security**: **NEVER** commit the Sentry DSN to source control. Always inject it via environment secrets during the build process.
