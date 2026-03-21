@@ -83,10 +83,12 @@ class _AppCardState extends State<AppCard> {
             : Matrix4.identity(),
         transformAlignment: Alignment.center,
         decoration: BoxDecoration(
-          color: widget.backgroundColor ??
+          color:
+              widget.backgroundColor ??
               (_isPressed ? colors.surfaceRaised : colors.surfaceDefault),
           borderRadius: _borderRadius(spacing),
-          border: widget.border ??
+          border:
+              widget.border ??
               Border.all(
                 color: widget.variant == AppCardVariant.standard
                     ? colors.borderDefault
@@ -102,10 +104,7 @@ class _AppCardState extends State<AppCard> {
             ),
           ],
         ),
-        child: ClipRRect(
-          borderRadius: _borderRadius(spacing),
-          child: body,
-        ),
+        child: ClipRRect(borderRadius: _borderRadius(spacing), child: body),
       ),
     );
   }
@@ -116,7 +115,8 @@ class _AppCardState extends State<AppCard> {
     AppSpacingTheme spacing,
   ) {
     final content = Padding(
-      padding: widget.padding ??
+      padding:
+          widget.padding ??
           (widget.variant == AppCardVariant.stat
               ? EdgeInsets.zero
               : EdgeInsets.all(spacing.s4)),
@@ -218,7 +218,10 @@ class AppStatCard extends StatelessWidget {
     return AppCard(
       variant: AppCardVariant.stat,
       height: 80,
-      padding: EdgeInsets.symmetric(horizontal: spacing.s4, vertical: spacing.s3),
+      padding: EdgeInsets.symmetric(
+        horizontal: spacing.s4,
+        vertical: spacing.s3,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.center,
@@ -269,29 +272,6 @@ class AppStatCard extends StatelessWidget {
       ),
     );
   }
-}
-
-enum StarkonCardType { standard, media, stat }
-
-class StarkonCard extends AppCard {
-  StarkonCard({
-    required super.child,
-    super.key,
-    StarkonCardType type = StarkonCardType.standard,
-    super.onTap,
-    super.padding,
-    super.borderRadius,
-    super.backgroundColor,
-    super.border,
-    super.width,
-    super.height,
-  }) : super(
-          variant: switch (type) {
-            StarkonCardType.standard => AppCardVariant.standard,
-            StarkonCardType.media => AppCardVariant.media,
-            StarkonCardType.stat => AppCardVariant.stat,
-          },
-        );
 }
 
 class StarkonStatCard extends AppStatCard {

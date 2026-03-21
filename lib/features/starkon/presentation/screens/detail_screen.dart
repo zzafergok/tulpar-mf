@@ -28,7 +28,9 @@ class DetailScreen extends StatelessWidget {
                       height: 380,
                       decoration: BoxDecoration(
                         image: const DecorationImage(
-                          image: NetworkImage('https://picsum.photos/seed/detail/800/1200'),
+                          image: NetworkImage(
+                            'https://picsum.photos/seed/detail/800/1200',
+                          ),
                           fit: BoxFit.cover,
                         ),
                         boxShadow: [
@@ -66,9 +68,15 @@ class DetailScreen extends StatelessWidget {
                         children: [
                           Row(
                             children: [
-                              _MetaChip(label: 'Design', color: tokens.accentPrimary),
+                              _MetaChip(
+                                label: 'Design',
+                                color: tokens.accentPrimary,
+                              ),
                               const SizedBox(width: 8),
-                              _MetaChip(label: '2026', color: tokens.accentSecondary),
+                              _MetaChip(
+                                label: '2026',
+                                color: tokens.accentSecondary,
+                              ),
                             ],
                           ),
                           const SizedBox(height: 12),
@@ -85,7 +93,7 @@ class DetailScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              
+
               // Content
               SliverPadding(
                 padding: EdgeInsets.all(spacing.s6),
@@ -95,7 +103,9 @@ class DetailScreen extends StatelessWidget {
                       children: [
                         const CircleAvatar(
                           radius: 20,
-                          backgroundImage: NetworkImage('https://i.pravatar.cc/150?u=author'),
+                          backgroundImage: NetworkImage(
+                            'https://i.pravatar.cc/150?u=author',
+                          ),
                         ),
                         const SizedBox(width: 12),
                         Column(
@@ -107,12 +117,14 @@ class DetailScreen extends StatelessWidget {
                             ),
                             Text(
                               'Senior Product Designer',
-                              style: theme.textTheme.labelSmall?.copyWith(color: tokens.textSecondary),
+                              style: theme.textTheme.labelSmall?.copyWith(
+                                color: tokens.textSecondary,
+                              ),
                             ),
                           ],
                         ),
                         const Spacer(),
-                        StarkonButton.secondary(
+                        AppButton.secondary(
                           onPressed: () {},
                           height: 36,
                           padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -136,15 +148,18 @@ class DetailScreen extends StatelessWidget {
                       child: ListView.separated(
                         scrollDirection: Axis.horizontal,
                         itemCount: 4,
-                        separatorBuilder: (context, index) => SizedBox(width: spacing.s4),
+                        separatorBuilder: (context, index) =>
+                            SizedBox(width: spacing.s4),
                         itemBuilder: (context, index) {
                           return SizedBox(
                             width: 100,
-                            child: StarkonCard(
-                              type: StarkonCardType.media,
+                            child: AppCard(
+                              variant: AppCardVariant.media,
                               padding: EdgeInsets.zero,
                               child: ClipRRect(
-                                borderRadius: BorderRadius.circular(spacing.radiusMd),
+                                borderRadius: BorderRadius.circular(
+                                  spacing.radiusMd,
+                                ),
                                 child: Image.network(
                                   'https://picsum.photos/seed/${index + 100}/200/200',
                                   fit: BoxFit.cover,
@@ -161,7 +176,7 @@ class DetailScreen extends StatelessWidget {
               ),
             ],
           ),
-          
+
           // Floating Back Button
           Positioned(
             top: MediaQuery.of(context).padding.top + 12,
@@ -179,13 +194,17 @@ class DetailScreen extends StatelessWidget {
                       color: tokens.bgOverlay.withValues(alpha: 0.6),
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(Icons.arrow_back, color: tokens.textPrimary, size: 24),
+                    child: Icon(
+                      Icons.arrow_back,
+                      color: tokens.textPrimary,
+                      size: 24,
+                    ),
                   ),
                 ),
               ),
             ),
           ),
-          
+
           // Sticky Bottom Bar
           Positioned(
             bottom: 0,
@@ -195,33 +214,46 @@ class DetailScreen extends StatelessWidget {
               child: BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
                 child: Container(
-                  padding: EdgeInsets.fromLTRB(24, 16, 24, MediaQuery.of(context).padding.bottom + 16),
+                  padding: EdgeInsets.fromLTRB(
+                    24,
+                    16,
+                    24,
+                    MediaQuery.of(context).padding.bottom + 16,
+                  ),
                   decoration: BoxDecoration(
                     color: tokens.bgOverlay.withValues(alpha: 0.8),
-                    border: Border(top: BorderSide(color: tokens.borderDefault)),
+                    border: Border(
+                      top: BorderSide(color: tokens.borderDefault),
+                    ),
                   ),
                   child: Row(
                     children: [
                       SizedBox(
                         width: 52,
-                        child: StarkonButton.secondary(
+                        child: AppButton.secondary(
                           onPressed: () {},
                           padding: EdgeInsets.zero,
-                          child: Icon(Icons.favorite_border, color: tokens.textPrimary),
+                          child: Icon(
+                            Icons.favorite_border,
+                            color: tokens.textPrimary,
+                          ),
                         ),
                       ),
                       const SizedBox(width: 12),
                       SizedBox(
                         width: 52,
-                        child: StarkonButton.secondary(
+                        child: AppButton.secondary(
                           onPressed: () {},
                           padding: EdgeInsets.zero,
-                          child: Icon(Icons.share_outlined, color: tokens.textPrimary),
+                          child: Icon(
+                            Icons.share_outlined,
+                            color: tokens.textPrimary,
+                          ),
                         ),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
-                        child: StarkonButton.primary(
+                        child: AppButton.primary(
                           onPressed: () {},
                           child: const Text('Read Full Article'),
                         ),

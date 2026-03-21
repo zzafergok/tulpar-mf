@@ -19,17 +19,20 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   final List<OnboardingData> _slides = [
     const OnboardingData(
       title: 'Precision in Every Detail',
-      description: 'Experience a world-class interface designed for the speed of 2026.',
+      description:
+          'Experience a world-class interface designed for the speed of 2026.',
       icon: Icons.auto_awesome_outlined,
     ),
     const OnboardingData(
       title: 'Warmth Meets Technology',
-      description: 'A human-centric design language that breathes freely on your screen.',
+      description:
+          'A human-centric design language that breathes freely on your screen.',
       icon: Icons.wb_sunny_outlined,
     ),
     const OnboardingData(
       title: 'Ready to Begin?',
-      description: 'Join thousands of users who redefined their mobile experience.',
+      description:
+          'Join thousands of users who redefined their mobile experience.',
       icon: Icons.rocket_launch_outlined,
     ),
   ];
@@ -63,7 +66,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           height: MediaQuery.of(context).size.height * 0.45,
                           decoration: BoxDecoration(
                             color: tokens.accentPrimarySubtle,
-                            borderRadius: BorderRadius.circular(spacing.radius2xl),
+                            borderRadius: BorderRadius.circular(
+                              spacing.radius2xl,
+                            ),
                           ),
                           child: Center(
                             child: Icon(
@@ -93,7 +98,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 },
               ),
             ),
-            
+
             // Bottom Controls
             Padding(
               padding: EdgeInsets.all(spacing.s6),
@@ -110,20 +115,24 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         width: isSelected ? 24 : 8,
                         height: 8,
                         decoration: BoxDecoration(
-                          color: isSelected ? tokens.accentPrimary : tokens.borderStrong,
-                          borderRadius: BorderRadius.circular(spacing.radiusFull),
+                          color: isSelected
+                              ? tokens.accentPrimary
+                              : tokens.borderStrong,
+                          borderRadius: BorderRadius.circular(
+                            spacing.radiusFull,
+                          ),
                         ),
                       );
                     }),
                   ),
                   SizedBox(height: spacing.s8),
-                  
+
                   // Primary Action
                   Row(
                     children: [
                       if (_currentIndex < _slides.length - 1)
                         Expanded(
-                          child: StarkonButton.ghost(
+                          child: AppButton.ghost(
                             onPressed: () {
                               _pageController.animateToPage(
                                 _slides.length - 1,
@@ -134,10 +143,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             child: const Text('Skip'),
                           ),
                         ),
-                      
+
                       Expanded(
                         flex: _currentIndex == _slides.length - 1 ? 1 : 2,
-                        child: StarkonButton.primary(
+                        child: AppButton.primary(
                           onPressed: () {
                             if (_currentIndex < _slides.length - 1) {
                               _pageController.nextPage(
@@ -148,7 +157,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                               context.go(RoutePaths.auth);
                             }
                           },
-                          child: Text(_currentIndex == _slides.length - 1 ? 'Get Started' : 'Next'),
+                          child: Text(
+                            _currentIndex == _slides.length - 1
+                                ? 'Get Started'
+                                : 'Next',
+                          ),
                         ),
                       ),
                     ],

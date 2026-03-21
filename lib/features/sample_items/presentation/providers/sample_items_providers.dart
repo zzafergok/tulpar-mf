@@ -28,6 +28,7 @@ final sampleItemsRepositoryProvider = Provider<SampleItemsRepository>((ref) {
   return SampleItemsRepositoryImpl(
     remoteDataSource: ref.watch(sampleItemsRemoteDataSourceProvider),
     localDataSource: ref.watch(sampleItemsLocalDataSourceProvider),
+    preferences: ref.watch(appPreferencesProvider),
   );
 });
 

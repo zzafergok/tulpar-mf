@@ -25,84 +25,100 @@ class SampleItemsScreen extends ConsumerWidget {
         ? localizations.sampleItemsResultsLabel(viewState.data.length)
         : localizations.pullToRefresh;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const SizedBox(height: AppSpacing.md),
-        Text(
-          localizations.sampleItemsCollectionTitle,
-          style: Theme.of(context).textTheme.displayLarge?.copyWith(
-            fontSize: 48,
-            height: 0.9,
-            fontWeight: FontWeight.w800,
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.lg,
+            0,
+            AppSpacing.lg,
+            0,
           ),
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 560),
-          child: Text(
-            localizations.sampleItemsCollectionEyebrow,
-            style: Theme.of(context).textTheme.bodyLarge,
-          ),
-        ),
-        const SizedBox(height: AppSpacing.xl),
-        Text(
-          localizations.sampleItemsExploreLabel,
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        AppCard(
-          child: AppTextField.search(
-            value: query,
-            hintText: localizations.sampleItemsSearchHint,
-            onChanged: ref.read(sampleItemsSearchQueryProvider.notifier).update,
-          ),
-        ),
-        const SizedBox(height: AppSpacing.lg),
-        Text(resultsLabel, style: Theme.of(context).textTheme.bodySmall),
-        const SizedBox(height: AppSpacing.md),
-        Expanded(
-          child: RefreshIndicator(
-            onRefresh: ref.read(sampleItemsControllerProvider.notifier).refresh,
-            child: AsyncViewStateBuilder(
-              state: viewState,
-              dataBuilder: (items) => Column(
-                children: [
-                  Expanded(child: SampleItemsList(items: items)),
-                  const _SuggestedSection(),
-                ],
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: AppSpacing.md),
+              Text(
+                localizations.sampleItemsCollectionTitle,
+                style: Theme.of(context).textTheme.displayLarge?.copyWith(
+                  fontSize: 48,
+                  height: 0.9,
+                  fontWeight: FontWeight.w800,
+                ),
               ),
-              emptyBuilder: (context) => ListView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                children: [
-                  AppStatePanel(
-                    title: localizations.sampleItemsEmptyTitle,
-                    message: localizations.sampleItemsEmptyMessage,
-                    icon: Icons.inbox_outlined,
-                  ),
-                ],
+              const SizedBox(height: AppSpacing.sm),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 560),
+                child: Text(
+                  localizations.sampleItemsCollectionEyebrow,
+                  style: Theme.of(context).textTheme.bodyLarge,
+                ),
               ),
-              errorBuilder: (context, error) => ListView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                children: [
-                  AppStatePanel(
-                    title: localizations.sampleItemsErrorTitle,
-                    message: localizations.sampleItemsErrorMessage,
-                    icon: Icons.error_outline,
-                    action: FilledButton(
-                      onPressed: ref
-                          .read(sampleItemsControllerProvider.notifier)
-                          .refresh,
-                      child: Text(localizations.retry),
+              const SizedBox(height: AppSpacing.xl),
+              Text(
+                localizations.sampleItemsExploreLabel,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              AppCard(
+                child: AppTextField.search(
+                  value: query,
+                  hintText: localizations.sampleItemsSearchHint,
+                  onChanged: ref
+                      .read(sampleItemsSearchQueryProvider.notifier)
+                      .update,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              Text(resultsLabel, style: Theme.of(context).textTheme.bodySmall),
+              const SizedBox(height: AppSpacing.md),
+              Expanded(
+                child: RefreshIndicator(
+                  onRefresh: ref
+                      .read(sampleItemsControllerProvider.notifier)
+                      .refresh,
+                  child: AsyncViewStateBuilder(
+                    state: viewState,
+                    dataBuilder: (items) => Column(
+                      children: [
+                        Expanded(child: SampleItemsList(items: items)),
+                        const _SuggestedSection(),
+                      ],
                     ),
+                    emptyBuilder: (context) => ListView(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      children: [
+                        AppStatePanel(
+                          title: localizations.sampleItemsEmptyTitle,
+                          message: localizations.sampleItemsEmptyMessage,
+                          icon: Icons.inbox_outlined,
+                        ),
+                      ],
+                    ),
+                    errorBuilder: (context, error) => ListView(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      children: [
+                        AppStatePanel(
+                          title: localizations.sampleItemsErrorTitle,
+                          message: localizations.sampleItemsErrorMessage,
+                          icon: Icons.error_outline,
+                          action: FilledButton(
+                            onPressed: ref
+                                .read(sampleItemsControllerProvider.notifier)
+                                .refresh,
+                            child: Text(localizations.retry),
+                          ),
+                        ),
+                      ],
+                    ),
+                    loadingBuilder: (context) => const _LoadingCollection(),
                   ),
-                ],
+                ),
               ),
-              loadingBuilder: (context) => const _LoadingCollection(),
-            ),
+            ],
           ),
         ),
-      ],
+      ),
     );
   }
 }

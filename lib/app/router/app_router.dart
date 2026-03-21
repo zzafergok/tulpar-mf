@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/config/app_config.dart';
 import '../../features/explorer/explorer_screen.dart';
+import '../../features/sample_items/presentation/screens/sample_items_screen.dart';
 import '../../features/starkon/presentation/screens/home_screen.dart';
 import '../../features/starkon/presentation/screens/explore_screen.dart';
 import '../../features/starkon/presentation/screens/profile_screen.dart';
@@ -30,39 +31,34 @@ final goRouterProvider = Provider<GoRouter>((ref) {
         routes: [
           GoRoute(
             path: RoutePaths.home,
-            pageBuilder: (context, state) => _fadePage(
-              key: state.pageKey,
-              child: const HomeScreen(),
-            ),
+            pageBuilder: (context, state) =>
+                _fadePage(key: state.pageKey, child: const HomeScreen()),
           ),
           GoRoute(
             path: RoutePaths.explore,
-            pageBuilder: (context, state) => _fadePage(
-              key: state.pageKey,
-              child: const ExploreScreen(),
-            ),
+            pageBuilder: (context, state) =>
+                _fadePage(key: state.pageKey, child: const ExploreScreen()),
           ),
           GoRoute(
             path: RoutePaths.taskFeed,
-            pageBuilder: (context, state) => _fadePage(
-              key: state.pageKey,
-              child: const TaskFeedScreen(),
-            ),
+            pageBuilder: (context, state) =>
+                _fadePage(key: state.pageKey, child: const TaskFeedScreen()),
+          ),
+          GoRoute(
+            path: RoutePaths.sampleItems,
+            pageBuilder: (context, state) =>
+                _fadePage(key: state.pageKey, child: const SampleItemsScreen()),
           ),
           GoRoute(
             path: RoutePaths.profile,
-            pageBuilder: (context, state) => _fadePage(
-              key: state.pageKey,
-              child: const ProfileScreen(),
-            ),
+            pageBuilder: (context, state) =>
+                _fadePage(key: state.pageKey, child: const ProfileScreen()),
           ),
           if (AppConfig.showExplorer)
             GoRoute(
               path: RoutePaths.componentExplorer,
-              pageBuilder: (context, state) => _fadePage(
-                key: state.pageKey,
-                child: const ExplorerScreen(),
-              ),
+              pageBuilder: (context, state) =>
+                  _fadePage(key: state.pageKey, child: const ExplorerScreen()),
             ),
         ],
       ),

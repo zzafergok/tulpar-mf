@@ -86,13 +86,3 @@ class AppSwitch extends StatelessWidget {
     );
   }
 }
-
-class StarkonSwitch extends AppSwitch {
-  const StarkonSwitch({
-    required super.value,
-    required super.onChanged,
-    super.key,
-    super.enabled = true,
-    super.activeColor,
-  });
-}

@@ -50,11 +50,11 @@ class AppTextField extends StatefulWidget {
     this.enabled = true,
     this.readOnly = false,
     this.onTap,
-  })  : isSearch = true,
-        obscureText = false,
-        keyboardType = TextInputType.text,
-        textInputAction = TextInputAction.search,
-        errorText = null;
+  }) : isSearch = true,
+       obscureText = false,
+       keyboardType = TextInputType.text,
+       textInputAction = TextInputAction.search,
+       errorText = null;
 
   final String label;
   final TextEditingController? controller;
@@ -160,8 +160,8 @@ class _AppTextFieldState extends State<AppTextField> {
                   : widget.errorText != null
                   ? colors.semanticError
                   : _isFocused
-                      ? colors.borderAccent
-                      : colors.borderDefault,
+                  ? colors.borderAccent
+                  : colors.borderDefault,
               width: _isFocused ? 1.5 : 1,
             ),
           ),
@@ -175,10 +175,7 @@ class _AppTextFieldState extends State<AppTextField> {
                 Padding(
                   padding: EdgeInsets.only(top: widget.maxLines > 1 ? 14 : 0),
                   child: IconTheme(
-                    data: IconThemeData(
-                      color: colors.textTertiary,
-                      size: 20,
-                    ),
+                    data: IconThemeData(color: colors.textTertiary, size: 20),
                     child: widget.leading!,
                   ),
                 ),
@@ -255,43 +252,4 @@ class _AppTextFieldState extends State<AppTextField> {
       color: colors.textSecondary,
     );
   }
-}
-
-class StarkonInput extends AppTextField {
-  const StarkonInput({
-    required super.label,
-    super.controller,
-    super.hintText,
-    super.obscureText,
-    super.keyboardType,
-    super.textInputAction,
-    super.onChanged,
-    super.onSubmitted,
-    super.errorText,
-    super.height,
-    super.maxLines,
-    super.minLines,
-    super.enabled,
-    super.readOnly,
-    super.onTap,
-    Widget? prefixIcon,
-    Widget? suffixIcon,
-    super.key,
-  }) : super(leading: prefixIcon, trailing: suffixIcon);
-
-  const StarkonInput.search({
-    super.label = '',
-    super.controller,
-    super.value,
-    super.hintText = 'Search...',
-    super.onChanged,
-    super.onSubmitted,
-    Widget? prefixIcon = const Icon(Icons.search, size: 18),
-    Widget? suffixIcon,
-    super.height = 48,
-    super.enabled = true,
-    super.readOnly = false,
-    super.onTap,
-    super.key,
-  }) : super.search(leading: prefixIcon, trailing: suffixIcon);
 }

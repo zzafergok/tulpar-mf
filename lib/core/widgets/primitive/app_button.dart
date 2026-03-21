@@ -160,8 +160,8 @@ class _AppButtonState extends State<AppButton> {
           color: widget.onPressed == null
               ? colors.accentPrimaryDim.withValues(alpha: 0.5)
               : _isPressed
-                  ? colors.accentPrimaryDim
-                  : colors.accentPrimary,
+              ? colors.accentPrimaryDim
+              : colors.accentPrimary,
           borderRadius: BorderRadius.circular(spacing.radiusXl),
           boxShadow: [
             BoxShadow(
@@ -197,61 +197,4 @@ class _AppButtonState extends State<AppButton> {
         return colors.accentPrimary;
     }
   }
-}
-
-enum StarkonButtonType { primary, secondary, ghost, icon }
-
-class StarkonButton extends AppButton {
-  StarkonButton({
-    required super.onPressed,
-    required super.child,
-    super.key,
-    StarkonButtonType type = StarkonButtonType.primary,
-    super.isFullWidth,
-    super.isLoading,
-    Widget? icon,
-    super.height,
-    super.padding,
-  }) : super(
-          variant: switch (type) {
-            StarkonButtonType.primary => AppButtonVariant.primary,
-            StarkonButtonType.secondary => AppButtonVariant.secondary,
-            StarkonButtonType.ghost => AppButtonVariant.ghost,
-            StarkonButtonType.icon => AppButtonVariant.icon,
-          },
-          leading: icon,
-        );
-
-  const StarkonButton.primary({
-    required super.onPressed,
-    required super.child,
-    super.key,
-    super.isFullWidth,
-    super.isLoading,
-    Widget? icon,
-    super.height,
-    super.padding,
-  }) : super.primary(leading: icon);
-
-  const StarkonButton.secondary({
-    required super.onPressed,
-    required super.child,
-    super.key,
-    super.isFullWidth,
-    super.isLoading,
-    Widget? icon,
-    super.height,
-    super.padding,
-  }) : super.secondary(leading: icon);
-
-  const StarkonButton.ghost({
-    required super.onPressed,
-    required super.child,
-    super.key,
-    super.isFullWidth,
-    super.isLoading,
-    Widget? icon,
-    super.height,
-    super.padding,
-  }) : super.ghost(leading: icon);
 }

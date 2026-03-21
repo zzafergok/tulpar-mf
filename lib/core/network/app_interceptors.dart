@@ -37,7 +37,7 @@ class DemoDataInterceptor extends Interceptor {
 
   final AppConfig _config;
 
-  static const _sampleItems = [
+  static const List<Map<String, Object>> _sampleItems = <Map<String, Object>>[
     {
       'id': 'item-001',
       'title': 'Bootstrap application shell',

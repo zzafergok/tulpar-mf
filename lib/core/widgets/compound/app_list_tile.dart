@@ -81,7 +81,8 @@ class _TileBody extends StatelessWidget {
       splashColor: colors.accentPrimarySubtle,
       highlightColor: Colors.transparent,
       child: Padding(
-        padding: padding ??
+        padding:
+            padding ??
             EdgeInsets.symmetric(horizontal: spacing.s6, vertical: spacing.s3),
         child: Row(
           children: [
@@ -95,10 +96,7 @@ class _TileBody extends StatelessWidget {
                 ),
                 child: Center(
                   child: IconTheme(
-                    data: IconThemeData(
-                      color: colors.textSecondary,
-                      size: 20,
-                    ),
+                    data: IconThemeData(color: colors.textSecondary, size: 20),
                     child: leading!,
                   ),
                 ),
@@ -141,11 +139,7 @@ class _TileBody extends StatelessWidget {
               ),
             ] else if (onTap != null) ...[
               SizedBox(width: spacing.s4),
-              Icon(
-                Icons.chevron_right,
-                size: 20,
-                color: colors.textTertiary,
-              ),
+              Icon(Icons.chevron_right, size: 20, color: colors.textTertiary),
             ],
           ],
         ),
@@ -174,7 +168,10 @@ class AppGroupedListSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: spacing.s6, vertical: spacing.s2),
+          padding: EdgeInsets.symmetric(
+            horizontal: spacing.s6,
+            vertical: spacing.s2,
+          ),
           child: Text(
             title.toUpperCase(),
             style: theme.textTheme.labelSmall?.copyWith(
@@ -210,18 +207,6 @@ class AppGroupedListSection extends StatelessWidget {
       ],
     );
   }
-}
-
-class StarkonListTile extends AppListTile {
-  const StarkonListTile({
-    required super.title,
-    super.key,
-    super.subtitle,
-    super.leading,
-    super.trailing,
-    super.onTap,
-    super.padding,
-  });
 }
 
 class StarkonGroupedListSection extends AppGroupedListSection {

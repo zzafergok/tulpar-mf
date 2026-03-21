@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 class RoutePaths {
   static const home = '/';
   static const explore = '/explore';
+  static const sampleItems = '/sample-items';
   static const componentExplorer = '/component-explorer';
   static const saved = '/saved';
   static const profile = '/profile';
@@ -38,6 +39,13 @@ class ExploreRoute extends AppRouteInfo {
 
   @override
   String get location => RoutePaths.explore;
+}
+
+class SampleItemsRoute extends AppRouteInfo {
+  const SampleItemsRoute();
+
+  @override
+  String get location => RoutePaths.sampleItems;
 }
 
 class SettingsRoute extends AppRouteInfo {

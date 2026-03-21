@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_template/l10n/gen/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/config/app_config.dart';
@@ -20,10 +21,11 @@ class _AppShellState extends State<AppShell> {
     final location = GoRouterState.of(context).uri.path;
     if (location.startsWith(RoutePaths.explore)) return 1;
     if (location.startsWith(RoutePaths.taskFeed)) return 2;
-    if (location.startsWith(RoutePaths.profile)) return 3;
+    if (location.startsWith(RoutePaths.sampleItems)) return 3;
+    if (location.startsWith(RoutePaths.profile)) return 4;
     if (AppConfig.showExplorer &&
         location.startsWith(RoutePaths.componentExplorer)) {
-      return 4;
+      return 5;
     }
     if (location.startsWith(RoutePaths.home)) return 0;
     return 0;
@@ -41,9 +43,12 @@ class _AppShellState extends State<AppShell> {
         context.go(RoutePaths.taskFeed);
         return;
       case 3:
-        context.go(RoutePaths.profile);
+        context.go(RoutePaths.sampleItems);
         return;
       case 4:
+        context.go(RoutePaths.profile);
+        return;
+      case 5:
         if (AppConfig.showExplorer) {
           context.go(RoutePaths.componentExplorer);
         }
@@ -53,12 +58,17 @@ class _AppShellState extends State<AppShell> {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
     final selectedIndex = _calculateSelectedIndex(context);
     final theme = Theme.of(context);
     final items = <StarkonBottomNavItem>[
       const StarkonBottomNavItem(icon: Icon(Icons.home_filled), label: 'Home'),
       const StarkonBottomNavItem(icon: Icon(Icons.explore), label: 'Explore'),
       const StarkonBottomNavItem(icon: Icon(Icons.task_alt), label: 'Tasks'),
+      StarkonBottomNavItem(
+        icon: const Icon(Icons.grid_view_rounded),
+        label: localizations.sampleItemsTitle,
+      ),
       const StarkonBottomNavItem(icon: Icon(Icons.person), label: 'Profile'),
       if (AppConfig.showExplorer)
         const StarkonBottomNavItem(

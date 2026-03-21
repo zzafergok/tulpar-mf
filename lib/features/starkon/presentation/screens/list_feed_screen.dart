@@ -46,7 +46,7 @@ class ListFeedScreen extends StatelessWidget {
             onDismissed: (direction) {
               // Handle dismiss
             },
-            child: StarkonCard(
+            child: AppCard(
               padding: EdgeInsets.zero,
               child: Padding(
                 padding: EdgeInsets.all(spacing.s4),
@@ -59,7 +59,9 @@ class ListFeedScreen extends StatelessWidget {
                         color: tokens.bgTertiary,
                         borderRadius: BorderRadius.circular(spacing.radiusMd),
                         image: DecorationImage(
-                          image: NetworkImage('https://picsum.photos/seed/${index + 200}/200/200'),
+                          image: NetworkImage(
+                            'https://picsum.photos/seed/${index + 200}/200/200',
+                          ),
                           fit: BoxFit.cover,
                         ),
                       ),
@@ -76,7 +78,9 @@ class ListFeedScreen extends StatelessWidget {
                           const SizedBox(height: 4),
                           Text(
                             'A short description of the update that occurred in this specific item feed.',
-                            style: theme.textTheme.labelSmall?.copyWith(color: tokens.textSecondary),
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: tokens.textSecondary,
+                            ),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -89,10 +93,16 @@ class ListFeedScreen extends StatelessWidget {
                       children: [
                         Text(
                           '12:45',
-                          style: theme.textTheme.labelSmall?.copyWith(color: tokens.textTertiary),
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: tokens.textTertiary,
+                          ),
                         ),
                         const SizedBox(height: 12),
-                        Icon(Icons.more_vert, color: tokens.textTertiary, size: 20),
+                        Icon(
+                          Icons.more_vert,
+                          color: tokens.textTertiary,
+                          size: 20,
+                        ),
                       ],
                     ),
                   ],
@@ -113,7 +123,10 @@ class _FilterChipsRow extends StatelessWidget {
     return SizedBox(
       height: 60,
       child: ListView(
-        padding: EdgeInsets.symmetric(horizontal: spacing.s6, vertical: spacing.s2),
+        padding: EdgeInsets.symmetric(
+          horizontal: spacing.s6,
+          vertical: spacing.s2,
+        ),
         scrollDirection: Axis.horizontal,
         children: [
           _FilterChip(label: 'All', isSelected: true),

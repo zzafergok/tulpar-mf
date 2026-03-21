@@ -34,16 +34,21 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
 
     return Scaffold(
       appBar: StarkonAppBar(
-        title: const StarkonInput.search(hintText: 'Search for "Design"...'),
+        title: const AppTextField.search(hintText: 'Search for "Design"...'),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(60),
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: spacing.s6, vertical: spacing.s2),
+            padding: EdgeInsets.symmetric(
+              horizontal: spacing.s6,
+              vertical: spacing.s2,
+            ),
             child: Row(
               children: [
                 Text(
                   '142 results',
-                  style: theme.textTheme.labelSmall?.copyWith(color: tokens.textSecondary),
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: tokens.textSecondary,
+                  ),
                 ),
                 const Spacer(),
                 TextButton.icon(
@@ -51,7 +56,10 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
                   icon: Icon(Icons.sort, size: 18, color: tokens.accentPrimary),
                   label: Text(
                     'Sort',
-                    style: TextStyle(color: tokens.accentPrimary, fontWeight: FontWeight.w600),
+                    style: TextStyle(
+                      color: tokens.accentPrimary,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ],
@@ -73,7 +81,7 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
                 indent: spacing.s6,
               ),
               itemBuilder: (context, index) {
-                return StarkonListTile(
+                return AppListTile(
                   leading: Container(
                     width: 40,
                     height: 40,
@@ -81,7 +89,11 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
                       color: tokens.bgTertiary,
                       borderRadius: BorderRadius.circular(spacing.radiusSm),
                     ),
-                    child: Icon(Icons.insert_drive_file_outlined, color: tokens.textSecondary, size: 20),
+                    child: Icon(
+                      Icons.insert_drive_file_outlined,
+                      color: tokens.textSecondary,
+                      size: 20,
+                    ),
                   ),
                   title: Text('Search Result Item ${index + 1}'),
                   subtitle: Text('Category • 2026 Template'),

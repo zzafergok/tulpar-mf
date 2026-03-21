@@ -22,7 +22,7 @@ class AuthScreen extends StatelessWidget {
           child: Column(
             children: [
               const Spacer(flex: 2),
-              
+
               // Logo
               Container(
                 width: 72,
@@ -38,11 +38,15 @@ class AuthScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                child: const Icon(Icons.layers_outlined, color: Colors.white, size: 36),
+                child: const Icon(
+                  Icons.layers_outlined,
+                  color: Colors.white,
+                  size: 36,
+                ),
               ),
-              
+
               SizedBox(height: spacing.s10),
-              
+
               Text(
                 'Welcome to Starkon',
                 style: theme.textTheme.headlineMedium?.copyWith(
@@ -60,11 +64,11 @@ class AuthScreen extends StatelessWidget {
                 ),
                 textAlign: TextAlign.center,
               ),
-              
+
               const Spacer(flex: 3),
-              
+
               // Social Buttons (Vertical Stack for more prominence)
-              StarkonButton.secondary(
+              AppButton.secondary(
                 onPressed: () => context.go(RoutePaths.home),
                 isFullWidth: true,
                 child: Row(
@@ -77,7 +81,7 @@ class AuthScreen extends StatelessWidget {
                 ),
               ),
               SizedBox(height: spacing.s4),
-              StarkonButton.secondary(
+              AppButton.secondary(
                 onPressed: () => context.go(RoutePaths.home),
                 isFullWidth: true,
                 child: Row(
@@ -89,9 +93,9 @@ class AuthScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              
+
               SizedBox(height: spacing.s12),
-              
+
               // Privacy Info
               Text(
                 'By continuing, you agree to our\nTerms of Service and Privacy Policy',
@@ -102,7 +106,7 @@ class AuthScreen extends StatelessWidget {
                 ),
                 textAlign: TextAlign.center,
               ),
-              
+
               const SizedBox(height: 20),
             ],
           ),
