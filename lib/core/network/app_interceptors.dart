@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:dio/dio.dart';
 
-import '../config/app_config.dart';
 import '../logging/app_logger.dart';
 
 class AppLogInterceptor extends Interceptor {
@@ -33,9 +32,9 @@ class AppLogInterceptor extends Interceptor {
 }
 
 class DemoDataInterceptor extends Interceptor {
-  DemoDataInterceptor(this._config);
+  DemoDataInterceptor(this._useDemoData);
 
-  final AppConfig _config;
+  final bool _useDemoData;
 
   static const List<Map<String, Object>> _sampleItems = <Map<String, Object>>[
     {
@@ -67,7 +66,7 @@ class DemoDataInterceptor extends Interceptor {
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     final isSampleItemsRequest = options.path == '/sample-items';
 
-    if (!_config.useDemoData || !isSampleItemsRequest) {
+    if (!_useDemoData || !isSampleItemsRequest) {
       super.onRequest(options, handler);
       return;
     }

@@ -20,7 +20,7 @@ final dioProvider = Provider<Dio>((ref) {
   );
 
   dio.interceptors.addAll([
-    DemoDataInterceptor(config),
+    DemoDataInterceptor(config.useDemoData),
     AppLogInterceptor(logger, config.enableLogging),
   ]);
 

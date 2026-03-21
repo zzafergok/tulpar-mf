@@ -11,6 +11,9 @@ import '../widgets/explore_search_section.dart';
 import '../widgets/explore_topic_filters_section.dart';
 
 /// Showcase screen. Uses static/local data intentionally.
+///
+/// TODO: To connect to a real data source, follow the sample_items feature pattern:
+/// provider → use case → repository → data source.
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});
 
@@ -73,6 +76,26 @@ class _ExploreScreenState extends State<ExploreScreen> {
         color: tokens.bgPrimary,
         child: CustomScrollView(
           slivers: [
+            SliverToBoxAdapter(
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+                color: tokens.borderAccent.withValues(alpha: 0.1),
+                child: Row(
+                  children: [
+                    Icon(Icons.info_outline_rounded, size: 14, color: tokens.borderAccent),
+                    const SizedBox(width: 8),
+                    Text(
+                      'SHOWCASE ONLY: Using static demo data',
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: tokens.borderAccent,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
             SliverToBoxAdapter(
               child: ExploreSearchSection(
                 onSearchChanged: (val) => setState(() => _searchQuery = val),

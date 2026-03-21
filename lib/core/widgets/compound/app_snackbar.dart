@@ -18,8 +18,11 @@ class AppSnackbar {
     AppSnackbarVariant variant = AppSnackbarVariant.info,
   }) {
     _currentEntry?.remove();
+    _currentEntry = null;
 
-    final overlay = Overlay.of(context);
+    final overlayState = Overlay.maybeOf(context);
+    if (overlayState == null) return;
+
     final theme = Theme.of(context);
     final colors = theme.colors;
     final spacing = theme.spacing;
@@ -57,7 +60,7 @@ class AppSnackbar {
       ),
     );
 
-    overlay.insert(_currentEntry!);
+    overlayState.insert(_currentEntry!);
     Future<void>.delayed(const Duration(seconds: 3), () {
       _currentEntry?.remove();
       _currentEntry = null;

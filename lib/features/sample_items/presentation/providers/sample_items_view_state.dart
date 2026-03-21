@@ -10,7 +10,7 @@ final sampleItemsViewStateProvider = Provider<AsyncViewState<List<SampleItem>>>(
     final asyncItems = ref.watch(sampleItemsControllerProvider);
     final query = ref.watch(sampleItemsSearchQueryProvider).toLowerCase();
 
-    return asyncItems.whenData((items) {
+    return asyncItems.toViewState().mapData((items) {
       return items
           .where(
             (item) =>
@@ -19,6 +19,6 @@ final sampleItemsViewStateProvider = Provider<AsyncViewState<List<SampleItem>>>(
                 item.summary.toLowerCase().contains(query),
           )
           .toList(growable: false);
-    }).toViewState();
+    });
   },
 );

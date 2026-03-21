@@ -40,5 +40,8 @@ class AppConfig {
 }
 
 final appConfigProvider = Provider<AppConfig>(
-  (ref) => AppConfig.forFlavor(Flavor.development),
+  (_) => throw UnimplementedError(
+    'appConfigProvider must be overridden in bootstrap. '
+    'Use: appConfigProvider.overrideWithValue(config)',
+  ),
 );

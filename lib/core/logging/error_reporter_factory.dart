@@ -8,15 +8,11 @@ const String sentryDsn = String.fromEnvironment('SENTRY_DSN');
 /// Creates and initialises an appropriate [ErrorReporter] based on the current
 /// app flavor and environment configuration.
 Future<ErrorReporter> createAndInitialiseErrorReporter(AppConfig config) async {
-  final reporter = createErrorReporter(config);
-
-  if (config.flavor != Flavor.development && sentryDsn.isNotEmpty) {
-    // Only initialise Sentry if we are not in development and have a valid DSN.
-    // This prevents the SDK from starting up unnecessarily.
-    await SentryErrorReporter.initialise(dsn: sentryDsn);
+  if (config.flavor == Flavor.development || sentryDsn.isEmpty) {
+    return const NoopErrorReporter();
   }
-
-  return reporter;
+  await SentryErrorReporter.initialise(dsn: sentryDsn);
+  return const SentryErrorReporter(dsn: sentryDsn);
 }
 
 /// Creates an appropriate [ErrorReporter] based on the current app flavor.
@@ -24,7 +20,7 @@ Future<ErrorReporter> createAndInitialiseErrorReporter(AppConfig config) async {
 /// Returns [NoopErrorReporter] for the development flavor, and
 /// [SentryErrorReporter] for staging and production flavors.
 ErrorReporter createErrorReporter(AppConfig config) {
-  if (config.flavor == Flavor.development) {
+  if (config.flavor == Flavor.development || sentryDsn.isEmpty) {
     return const NoopErrorReporter();
   }
 

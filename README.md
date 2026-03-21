@@ -71,6 +71,15 @@ flutter run -t lib/main_production.dart
 4. Add new strings to `l10n/app_en.arb` and `l10n/app_tr.arb`.
 5. Run code generation again.
 
+## Naming Conventions (Riverpod 3.x)
+
+To maintain consistency, follow these naming standards for providers:
+
+- **Repositories**: `featureNameRepositoryProvider` (e.g., `productsRepositoryProvider`)
+- **Use Cases**: `actionNameUseCaseProvider` (e.g., `getProductsUseCaseProvider`)
+- **Controllers (Notifiers)**: Use the generated name from `@riverpod` (usually `classNameProvider`).
+- **View States**: `featureNameViewStateProvider` (e.g., `productsViewStateProvider`)
+
 ## Notes
 
 - The base template stays vendor-neutral on purpose.

@@ -1,21 +1,21 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_template/core/testing/test_flags.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_template/core/widgets/widget_providers.dart';
 import 'package:flutter_template/l10n/gen/app_localizations.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/entities/sample_item.dart';
 
-class SampleItemTile extends StatelessWidget {
+class SampleItemTile extends ConsumerWidget {
   const SampleItemTile({required this.item, required this.index, super.key});
 
   final SampleItem item;
   final int index;
 
   @override
-  Widget build(BuildContext context) {
-    final isTest = kDebugMode && isRunningInTest;
+  Widget build(BuildContext context, WidgetRef ref) {
+    final imageWidgetBuilder = ref.watch(imageWidgetBuilderProvider);
     final localizations = AppLocalizations.of(context)!;
     final formatter = DateFormat.yMMMd(
       Localizations.localeOf(context).languageCode,
@@ -44,19 +44,10 @@ class SampleItemTile extends StatelessWidget {
                     Colors.black.withValues(alpha: 0.2),
                     BlendMode.darken,
                   ),
-                  child: isTest
-                      ? const Center(child: Icon(Icons.image_outlined))
-                      : Image.asset(
-                          imageAsset,
-                          fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) =>
-                              Center(
-                            child: Icon(
-                              Icons.image_outlined,
-                              color: theme.dividerColor.withValues(alpha: 0.2),
-                            ),
-                          ),
-                        ),
+                  child: imageWidgetBuilder(
+                    imageAsset,
+                    fit: BoxFit.cover,
+                  ),
                 ),
               ),
               // Glassmorphism Overlay for Status

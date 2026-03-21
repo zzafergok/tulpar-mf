@@ -59,6 +59,28 @@ class _NotificationScreenState extends State<NotificationScreen> {
       body: ListView(
         padding: EdgeInsets.fromLTRB(spacing.s6, spacing.s4, spacing.s6, 100),
         children: [
+          Container(
+            width: double.infinity,
+            margin: const EdgeInsets.only(bottom: 16),
+            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+            decoration: BoxDecoration(
+              color: tokens.borderAccent.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Row(
+              children: [
+                Icon(Icons.info_outline_rounded, size: 14, color: tokens.borderAccent),
+                const SizedBox(width: 8),
+                Text(
+                  'SHOWCASE ONLY: Using static demo data',
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: tokens.borderAccent,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
           // Segmented Control
           Row(
             children: [

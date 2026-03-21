@@ -9,7 +9,7 @@ import 'package:flutter_template/core/logging/logging_providers.dart';
 import 'package:flutter_template/core/network/api_client.dart';
 import 'package:flutter_template/core/network/network_providers.dart';
 import 'package:flutter_template/core/storage/app_preferences.dart';
-import 'package:flutter_template/core/testing/test_flags.dart';
+import 'package:flutter_template/core/widgets/index.dart';
 import 'package:flutter_template/features/home/presentation/screens/auth_screen.dart';
 import 'package:flutter_template/features/home/presentation/screens/home_screen.dart';
 import 'package:flutter_template/features/home/presentation/screens/splash_screen.dart';
@@ -30,8 +30,6 @@ void main() {
   testWidgets('app launches, exits splash, and reaches the home shell', (
     tester,
   ) async {
-    isRunningInTest = true;
-
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -43,6 +41,7 @@ void main() {
           errorReporterProvider.overrideWithValue(const NoopErrorReporter()),
           apiClientProvider.overrideWithValue(ApiClient(Dio())),
           dioProvider.overrideWithValue(Dio()),
+          imageWidgetBuilderProvider.overrideWithValue(testImageWidgetBuilder),
         ],
         child: const FlutterTemplateApp(),
       ),

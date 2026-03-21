@@ -108,9 +108,14 @@ class _AppTextFieldState extends State<AppTextField> {
   @override
   void didUpdateWidget(covariant AppTextField oldWidget) {
     super.didUpdateWidget(oldWidget);
-    // 2. Replace manual sync with proper controlled/uncontrolled pattern
-    // Only update _fallbackController if widget is uncontrolled (controller == null)
-    // AND the incoming value differs AND the text field is NOT currently focused.
+
+    // Guard: controller mode should not change at runtime
+    assert(
+      (widget.controller == null) == (oldWidget.controller == null),
+      'AppTextField: switching between controlled and uncontrolled mode '
+      'is not supported. Decide at construction time.',
+    );
+
     if (widget.controller == null && widget.value != oldWidget.value) {
       final newValue = widget.value ?? '';
       if (newValue != _fallbackController.text && !_focusNode.hasFocus) {

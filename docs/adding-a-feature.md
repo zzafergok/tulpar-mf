@@ -2,16 +2,24 @@
 
 This guide explains how to add a new feature to the `flutter-template` project following the established feature-first clean architecture.
 
+> [!TIP]
+> Use the scaffold script `scripts/new_feature.sh` to generate the boiler-plate for a new feature automatically.
+>
+> ```bash
+> ./scripts/new_feature.sh products
+> ```
+
 We will use a hypothetical `Product` feature as an example.
 
 ## Step 1: Create the Domain Entity
 
-Create a new file `lib/features/products/domain/entities/product.dart`. Define the entity using `freezed` for immutability.
+Create a new file `lib/features/products/domain/entities/product.dart`. Define the entity using `freezed` for immutability and JSON compatibility if needed.
 
 ```dart
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'product.freezed.dart';
+part 'product.g.dart';
 
 @freezed
 sealed class Product with _$Product {
@@ -20,6 +28,8 @@ sealed class Product with _$Product {
     required String name,
     required double price,
   }) = _Product;
+
+  factory Product.fromJson(Map<String, dynamic> json) => _$ProductFromJson(json);
 }
 ```
 
@@ -38,13 +48,12 @@ abstract interface class ProductsRepository {
 
 ## Step 3: Implement the Data Layer
 
-Create the DTO, data sources, and JSON serialization.
+Create the DTO, data sources, and the **extension-based mapper**.
 
 ### DTO: `lib/features/products/data/models/product_dto.dart`
 
 ```dart
 import 'package:freezed_annotation/freezed_annotation.dart';
-import '../../domain/entities/product.dart';
 
 part 'product_dto.freezed.dart';
 part 'product_dto.g.dart';
@@ -58,18 +67,25 @@ sealed class ProductDto with _$ProductDto {
   }) = _ProductDto;
 
   factory ProductDto.fromJson(Map<String, dynamic> json) => _$ProductDtoFromJson(json);
-
-  Product toEntity() => Product(id: id, name: name, price: price);
 }
 ```
 
-### Data Sources
+### Mapper: `lib/features/products/data/mappers/product_mapper.dart`
 
-Implement `DioProductsRemoteDataSource` and `SharedPrefsProductsLocalDataSource` in `lib/features/products/data/data_sources/`.
+```dart
+import '../../domain/entities/product.dart';
+import '../models/product_dto.dart';
+
+extension ProductDtoMapper on ProductDto {
+  Product toEntity() {
+    return Product(id: id, name: name, price: price);
+  }
+}
+```
 
 ## Step 4: Implement the Repository
 
-Create `lib/features/products/data/repositories/products_repository_impl.dart`.
+Create `lib/features/products/data/repositories/products_repository_impl.dart`. Use `Result` and `mapErrorToFailure`.
 
 ```dart
 class ProductsRepositoryImpl implements ProductsRepository {
@@ -78,31 +94,38 @@ class ProductsRepositoryImpl implements ProductsRepository {
 
   @override
   Future<Result<List<Product>>> getProducts() async {
-    // Implementation using search/fetch logic
+    try {
+      final dtos = await remoteDataSource.fetchProducts();
+      return Result.success(dtos.map((e) => e.toEntity()).toList());
+    } catch (e) {
+      return Result.failure(mapErrorToFailure(e));
+    }
   }
 }
 ```
 
 ## Step 5: Write Use Cases
 
-Create `lib/features/products/domain/use_cases/get_products_use_case.dart`.
+Create `lib/features/products/domain/use_cases/get_products.dart`. Use the `call()` method pattern.
 
 ```dart
 class GetProductsUseCase {
   GetProductsUseCase(this.repository);
   final ProductsRepository repository;
 
-  Future<Result<List<Product>>> execute() => repository.getProducts();
+  Future<Result<List<Product>>> call() => repository.getProducts();
 }
 ```
 
 ## Step 6: Create Riverpod Providers
 
-Create `lib/features/products/presentation/providers/products_providers.dart`.
+Create `lib/features/products/presentation/providers/products_providers.dart`. Use standard naming conventions (e.g. `featureNameRepositoryProvider`).
 
 ```dart
 final productsRepositoryProvider = Provider<ProductsRepository>((ref) {
-  return ProductsRepositoryImpl(remoteDataSource: ref.watch(productsRemoteDataSourceProvider));
+  return ProductsRepositoryImpl(
+    remoteDataSource: ref.watch(productsRemoteDataSourceProvider),
+  );
 });
 
 final getProductsUseCaseProvider = Provider<GetProductsUseCase>((ref) {
@@ -119,22 +142,22 @@ Create `lib/features/products/presentation/notifiers/products_controller.dart`.
 class ProductsController extends _$ProductsController {
   @override
   Future<List<Product>> build() async {
-    final result = await ref.read(getProductsUseCaseProvider).execute();
-    return result.when(
-      success: (data) => data,
-      failure: (failure) => throw FailureException(failure),
-    );
+    final result = await ref.read(getProductsUseCaseProvider).call();
+    return switch (result) {
+      ResultSuccess(:final data) => data,
+      ResultFailure(:final failure) => throw FailureException(failure),
+    };
   }
 }
 ```
 
 ## Step 8: Create Derived View State
 
-Define the view state in `lib/features/products/presentation/providers/products_view_state.dart`.
+Define the view state in `lib/features/products/presentation/providers/products_view_state.dart`. Use `.toViewState()` which handles error and empty list mapping automatically.
 
 ```dart
 final productsViewStateProvider = Provider<AsyncViewState<List<Product>>>((ref) {
-  return ref.watch(productsControllerProvider).toAsyncViewState();
+  return ref.watch(productsControllerProvider).toViewState();
 });
 ```
 
@@ -150,7 +173,10 @@ class ProductsScreen extends ConsumerWidget {
     return Scaffold(
       body: AsyncViewStateBuilder(
         state: state,
-        dataBuilder: (products) => ListView(...),
+        dataBuilder: (products) => ListView.builder(
+          itemCount: products.length,
+          itemBuilder: (context, index) => ProductCard(product: products[index]),
+        ),
       ),
     );
   }
@@ -159,13 +185,9 @@ class ProductsScreen extends ConsumerWidget {
 
 ## Step 10: Register Route
 
-Update `lib/app/router/app_routes.dart` and `lib/app/router/app_route_data.dart`.
+Update `lib/app/router/app_route_data.dart` using typed routes.
 
-## Step 11: Localisation
-
-Add keys to `l10n/app_en.arb` and `l10n/app_tr.arb`.
-
-## Step 12: Run Code Generation
+## Step 11: Run Code Generation
 
 ```bash
 dart run build_runner build --delete-conflicting-outputs

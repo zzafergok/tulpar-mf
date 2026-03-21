@@ -11,3 +11,14 @@ sealed class AsyncViewState<T> with _$AsyncViewState<T> {
   const factory AsyncViewState.empty() = AsyncViewStateEmpty<T>;
   const factory AsyncViewState.error(Failure failure) = AsyncViewStateError<T>;
 }
+
+extension AsyncViewStateX<T> on AsyncViewState<T> {
+  AsyncViewState<R> mapData<R>(R Function(T data) mapper) {
+    return when(
+      loading: AsyncViewState<R>.loading,
+      data: (data) => AsyncViewState<R>.data(mapper(data)),
+      empty: AsyncViewState<R>.empty,
+      error: AsyncViewState<R>.error,
+    );
+  }
+}
