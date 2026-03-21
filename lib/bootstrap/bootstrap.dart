@@ -7,9 +7,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../app/app.dart';
 import '../core/config/app_config.dart';
 import '../core/logging/app_logger.dart';
-import '../core/logging/error_reporter.dart';
+import '../core/logging/error_reporter_factory.dart';
 import '../core/logging/logging_providers.dart';
 import '../core/logging/provider_observer.dart';
+import '../core/logging/sentry_error_reporter.dart';
 import '../core/storage/app_preferences.dart';
 
 Future<void> bootstrap({required AppConfig config}) async {
@@ -20,9 +21,9 @@ Future<void> bootstrap({required AppConfig config}) async {
   final logger = config.enableLogging
       ? ConsoleAppLogger()
       : const NoopAppLogger();
-  // To enable real crash reporting, replace this with `SentryErrorReporter()`
-  // after wiring the Sentry SDK and DSN in your environment-specific bootstrap.
-  const errorReporter = NoopErrorReporter();
+      
+  await SentryErrorReporter.initialise(dsn: sentryDsn);
+  final errorReporter = createErrorReporter(config);
 
   FlutterError.onError = (details) {
     logger.error(
