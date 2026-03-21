@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_template/l10n/gen/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
@@ -6,21 +7,37 @@ import '../../../../app/router/app_routes.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/widgets/index.dart';
 import '../../../../shared/widgets/modals/add_task_modal.dart';
+import '../../domain/entities/activity_item.dart';
+import '../../domain/entities/priority_task.dart';
+import '../providers/home_providers.dart';
 import '../widgets/home_placeholders.dart';
 
-/// Showcase screen. Uses static/local data intentionally.
-/// To connect to a real data source, follow the sample_items feature pattern:
-/// provider → use case → repository → data source.
-class HomeScreen extends StatelessWidget {
+// Icon registry: keeps the domain entity free of Flutter imports.
+const Map<String, IconData> _iconRegistry = {
+  'auto_awesome': Icons.auto_awesome,
+  'layers': Icons.layers_rounded,
+  'storage': Icons.storage_rounded,
+};
+
+IconData _resolveIcon(String key) =>
+    _iconRegistry[key] ?? Icons.circle_outlined;
+
+/// Home showcase screen.
+/// Data for "Recent Activity" and "Priority Tasks" are backed by real domain
+/// providers following the sample_items feature pattern.
+class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final tokens = theme.tokens;
     final spacing = theme.spacing;
     final sectionGap = spacing.s10;
     final l10n = AppLocalizations.of(context)!;
+
+    final activityState = ref.watch(recentActivityViewStateProvider);
+    final tasksState = ref.watch(priorityTasksViewStateProvider);
 
     return Scaffold(
       appBar: AppAppBar(
@@ -68,13 +85,12 @@ class HomeScreen extends StatelessWidget {
         ],
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.only(
-          bottom: 120,
-        ), // Space for minimal bottom nav
+        padding: const EdgeInsets.only(bottom: 120),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(height: spacing.s6),
+
             // Hero Section: Weekly Review
             Padding(
               padding: EdgeInsets.symmetric(horizontal: spacing.s6),
@@ -157,39 +173,46 @@ class HomeScreen extends StatelessWidget {
 
             SizedBox(height: sectionGap),
 
-            // Recent Activity Section
+            // Recent Activity Section — provider-backed
             _SectionHeader(title: l10n.homeRecentActivityTitle),
             SizedBox(height: spacing.s4),
-            SizedBox(
-              height: 160,
-              child: ListView(
-                padding: EdgeInsets.symmetric(horizontal: spacing.s6),
-                scrollDirection: Axis.horizontal,
-                children: [
-                  _ActivityCard(
-                    icon: Icons.auto_awesome,
-                    iconColor: tokens.accentSecondary,
-                    title: l10n.homeActivityOneTitle,
-                    subtitle: l10n.homeActivityOneSubtitle,
-                    time: l10n.homeActivityOneTime,
-                  ),
-                  SizedBox(width: spacing.s4),
-                  _ActivityCard(
-                    icon: Icons.layers_rounded,
-                    iconColor: tokens.accentPrimary,
-                    title: l10n.homeActivityTwoTitle,
-                    subtitle: l10n.homeActivityTwoSubtitle,
-                    time: l10n.homeActivityTwoTime,
-                  ),
-                  SizedBox(width: spacing.s4),
-                  _ActivityCard(
-                    icon: Icons.storage_rounded,
-                    iconColor: tokens.accentTertiary,
-                    title: l10n.homeActivityThreeTitle,
-                    subtitle: l10n.homeActivityThreeSubtitle,
-                    time: l10n.homeActivityThreeTime,
-                  ),
-                ],
+            AsyncViewStateBuilder<List<ActivityItem>>(
+              state: activityState,
+              loadingBuilder: (_) => SizedBox(
+                height: 160,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  padding: EdgeInsets.symmetric(horizontal: spacing.s6),
+                  children: [
+                    _ActivityCardSkeleton(spacing: spacing),
+                    SizedBox(width: spacing.s4),
+                    _ActivityCardSkeleton(spacing: spacing),
+                    SizedBox(width: spacing.s4),
+                    _ActivityCardSkeleton(spacing: spacing),
+                  ],
+                ),
+              ),
+              emptyBuilder: (_) => const SizedBox.shrink(),
+              errorBuilder: (_, __) => const SizedBox.shrink(),
+              dataBuilder: (items) => SizedBox(
+                height: 160,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  padding: EdgeInsets.symmetric(horizontal: spacing.s6),
+                  itemCount: items.length,
+                  separatorBuilder: (_, __) => SizedBox(width: spacing.s4),
+                  itemBuilder: (context, index) {
+                    final item = items[index];
+                    final accent = _accentForIndex(tokens, index);
+                    return _ActivityCard(
+                      icon: _resolveIcon(item.iconKey),
+                      iconColor: accent,
+                      title: item.title,
+                      subtitle: item.subtitle,
+                      time: item.timeAgo,
+                    );
+                  },
+                ),
               ),
             ),
 
@@ -249,7 +272,7 @@ class HomeScreen extends StatelessWidget {
 
             SizedBox(height: spacing.s4),
 
-            // Your Stats Section
+            // Stats Section (static — decorative summary)
             _SectionHeader(title: l10n.homeStatsTitle),
             SizedBox(height: spacing.s4),
             Padding(
@@ -279,41 +302,40 @@ class HomeScreen extends StatelessWidget {
 
             SizedBox(height: sectionGap),
 
-            // Priority Tasks Section
+            // Priority Tasks Section — provider-backed
             _SectionHeader(title: l10n.homePriorityTasksTitle),
             SizedBox(height: spacing.s4),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: spacing.s6),
-              child: Column(
-                children: [
-                  _PriorityTaskItem(
-                    title: l10n.homePriorityTaskOneTitle,
-                    project: l10n.homePriorityTaskOneProject,
-                    time: '09:00 AM',
-                    color: tokens.accentSecondary,
-                    isFirst: true,
+              child: AsyncViewStateBuilder<List<PriorityTask>>(
+                state: tasksState,
+                loadingBuilder: (_) => const Center(
+                  child: Padding(
+                    padding: EdgeInsets.all(24),
+                    child: CircularProgressIndicator(),
                   ),
-                  _PriorityTaskItem(
-                    title: l10n.homePriorityTaskTwoTitle,
-                    project: l10n.homePriorityTaskTwoProject,
-                    time: '11:30 AM',
-                    color: tokens.accentPrimary,
-                  ),
-                  _PriorityTaskItem(
-                    title: l10n.homePriorityTaskThreeTitle,
-                    project: l10n.homePriorityTaskThreeProject,
-                    time: '02:00 PM',
-                    color: tokens.accentTertiary,
-                  ),
-                  _PriorityTaskItem(
-                    title: l10n.homePriorityTaskFourTitle,
-                    project: l10n.homePriorityTaskFourProject,
-                    time: '04:30 PM',
-                    color: tokens.textTertiary.withValues(alpha: 0.3),
-                    isLast: true,
-                    isDimmed: true,
-                  ),
-                ],
+                ),
+                emptyBuilder: (_) => const SizedBox.shrink(),
+                errorBuilder: (_, __) => const SizedBox.shrink(),
+                dataBuilder: (tasks) => Column(
+                  children: tasks.asMap().entries.map((entry) {
+                    final index = entry.key;
+                    final task = entry.value;
+                    final color = task.isPriority
+                        ? _accentForIndex(tokens, index)
+                        : tokens.textTertiary.withValues(alpha: 0.3);
+
+                    return _PriorityTaskItem(
+                      title: task.title,
+                      project: task.project,
+                      time: task.scheduledTime,
+                      color: color,
+                      isFirst: index == 0,
+                      isLast: index == tasks.length - 1,
+                      isDimmed: !task.isPriority,
+                    );
+                  }).toList(),
+                ),
               ),
             ),
           ],
@@ -322,6 +344,19 @@ class HomeScreen extends StatelessWidget {
     );
   }
 }
+
+/// Returns an accent color cycling through the design token palette by index.
+Color _accentForIndex(AppColors tokens, int index) {
+  final palette = <Color>[
+    tokens.accentSecondary,
+    tokens.accentPrimary,
+    tokens.accentTertiary,
+    tokens.semanticInfo,
+  ];
+  return palette[index % palette.length];
+}
+
+// ─── Private section widgets ──────────────────────────────────────────────────
 
 class _SectionHeader extends StatelessWidget {
   const _SectionHeader({required this.title});
@@ -423,6 +458,72 @@ class _ActivityCard extends StatelessWidget {
             ),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ActivityCardSkeleton extends StatelessWidget {
+  const _ActivityCardSkeleton({required this.spacing});
+
+  final AppSpacingTheme spacing;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final shimmer = theme.dividerColor.withValues(alpha: 0.15);
+
+    return Container(
+      width: 280,
+      padding: EdgeInsets.all(spacing.s5),
+      decoration: BoxDecoration(
+        color: theme.cardColor,
+        borderRadius: BorderRadius.circular(spacing.radiusXl),
+        border: Border.all(color: theme.dividerColor.withValues(alpha: 0.1)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  color: shimmer,
+                  borderRadius: BorderRadius.circular(spacing.radiusLg),
+                ),
+              ),
+              Container(
+                width: 40,
+                height: 10,
+                decoration: BoxDecoration(
+                  color: shimmer,
+                  borderRadius: BorderRadius.circular(99),
+                ),
+              ),
+            ],
+          ),
+          const Spacer(),
+          Container(
+            height: 14,
+            width: 160,
+            decoration: BoxDecoration(
+              color: shimmer,
+              borderRadius: BorderRadius.circular(99),
+            ),
+          ),
+          SizedBox(height: spacing.s1),
+          Container(
+            height: 10,
+            width: 200,
+            decoration: BoxDecoration(
+              color: shimmer,
+              borderRadius: BorderRadius.circular(99),
+            ),
           ),
         ],
       ),
@@ -610,7 +711,7 @@ class _PriorityTaskItem extends StatelessWidget {
                       decoration: isDimmed ? TextDecoration.lineThrough : null,
                     ),
                   ),
-                  SizedBox(height: 2),
+                  const SizedBox(height: 2),
                   Text(
                     '$project • $time',
                     style: theme.textTheme.labelSmall?.copyWith(
