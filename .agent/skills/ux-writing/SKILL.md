@@ -1,468 +1,149 @@
 ---
 name: ux-writing
-description: Create user-centered, accessible interface copy (microcopy) for digital products including buttons, labels, error messages, notifications, forms, onboarding, empty states, success messages, and help text. Use when writing or editing any text that appears in apps, websites, or software interfaces, designing conversational flows, establishing voice and tone guidelines, auditing product content for consistency and usability, reviewing UI strings, or improving existing interface copy. Applies UX writing best practices based on four quality standards — purposeful, concise, conversational, and clear. Includes accessibility guidelines, research-backed benchmarks (sentence length, comprehension rates, reading levels), expanded error patterns, tone adaptation frameworks, and comprehensive reference materials.
+description: >
+  UX writing guide for mobile application interface copy (microcopy).
+  Button labels, error messages, empty state copy, notifications, onboarding
+  flows, form labels, headings, and App Store descriptions. Use when writing:
+  button text, error messages, push notification copy, onboarding copy,
+  empty screen copy, modal headings, form placeholders, loading state text,
+  success messages, App Store descriptions, tooltips, in-app messages,
+  or dialog box copy.
+version: 1.0.0
+allowed-tools: Read, Glob, Grep
 ---
 
-# UX Writing
+# UX Writing — Mobile Application Microcopy Guide
 
-Write clear, concise, user-centered interface copy (UX text/microcopy) for digital products and experiences. This skill provides frameworks, patterns, and best practices for creating text that helps users accomplish their goals.
+> Every word is a decision. The right word moves the user forward;
+> the wrong word stops them, confuses them, or makes them anxious.
 
-**Compatible with:** Claude Desktop, Claude Code, and Codex (CLI and IDE extensions)
+---
 
-**Note:** This skill works with Codex CLI/IDE, not ChatGPT. ChatGPT cannot install or use skills.
+## Four Core Principles
 
-## When to Use This Skill
+The quality of UX copy is measured against four questions. These questions should be run through for every new piece of text before it is finalised.
 
-Use this skill when:
+**Purposeful.** Does this text help the user reach their goal, or does it simply fill space? **Concise.** Can I communicate the same meaning with fewer words? **Conversational.** Would a real person say this to someone in front of them? **Clear.** Is there any possible way to misread this?
 
-- Writing interface copy (buttons, labels, titles, messages, forms)
-- Editing existing UX text for clarity and effectiveness
-- Creating error messages, notifications, or success messages
-- Designing conversational flows or onboarding experiences
-- Establishing voice and tone for a product
-- Auditing product content for consistency and usability
+---
 
-## Core UX Writing Principles
+## Copy Patterns
 
-### The Four Quality Standards
+### Headings
 
-Every piece of UX text should be:
+Headings tell the user where they are. They are written as noun phrases in sentence case. On screens that require an action, the heading clearly states what the task is.
 
-1. **Purposeful** — Helps users or the business achieve goals
-2. **Concise** — Uses the fewest words possible without losing meaning
-3. **Conversational** — Sounds natural and human, not robotic
-4. **Clear** — Unambiguous, accurate, and easy to understand
-
-### Key Best Practices
-
-**Conciseness**
-
-- Use 40-60 characters per line maximum
-- Every word must have a job
-- Break dense text into scannable chunks
-- Front-load important information
-
-**Clarity**
-
-- Use plain language (7th grade reading level for general, 10th for professional)
-- Avoid jargon, idioms, and technical terms
-- Use consistent terminology throughout
-- Choose meaningful, specific verbs
-
-**Conversational Tone**
-
-- Write how you speak
-- Use active voice 85% of the time
-- Include prepositions and articles
-- Avoid robotic phrasing
-
-**User-Centered**
-
-- Focus on user benefits, not features
-- Anticipate and answer user questions
-- Use second-person ("you") language
-- Match user's language and mental models
-
-## UX Text Patterns
-
-Apply these common patterns for interface elements.
-
-### Titles
-
-- **Purpose**: Orient users to where they are
-- **Format**: Noun phrases, sentence case
-- **Types**: Brand titles, content titles, category titles, task titles
-- **Examples**: "Account settings", "Your library", "Create new post"
+"Account settings" and "Choose a payment method" are effective headings. "Settings" is too broad. "Please make a selection" is unnecessarily formal.
 
 ### Buttons and Links
 
-- **Purpose**: Enable users to take action
-- **Format**: Active imperative verbs, sentence case
-- **Pattern**: `[Verb] [object]`
-- **Examples**: "Save changes", "Delete account", "View details"
-- **Avoid**: Generic labels like "OK", "Submit", "Click here"
+The verb-plus-object structure is used throughout. The button label names the action it triggers. Context-free labels such as "OK", "Yes", or "Next" are avoided.
+
+"Save changes", "Delete account", and "Proceed to payment" are clear button labels. "Submit" and "Confirm" often leave users uncertain about what will happen. For destructive actions such as deletion or cancellation, the label must clearly reflect the consequence — the user needs to know what they are about to lose.
 
 ### Error Messages
 
-- **Purpose**: Explain problem and provide solution
-- **Format**: Empathetic, clear, actionable
-- **Pattern**: `[What failed]. [Why/context]. [What to do].`
+An error message covers three things: what did not happen, the likely reason, and what the user can do next. The third element is the most important — without a recovery path, the user is stuck.
 
-**Error Message Types**
+```
+Poor:  "An error occurred."
+Good:  "Payment failed. Check your card details and try again."
 
-**Validation Errors (Inline)**
+Poor:  "Invalid input."
+Good:  "Email address must include @."
 
-- Show as user completes field or on blur
-- Brief, specific guidance to correct input
-- Pattern: `[Field] [specific requirement]`
-- Examples:
-  - "Email must include @"
-  - "Password must be at least 8 characters"
-  - "Choose a date in the future"
-- Timing: Real-time or on field exit
-- Location: Below or beside the field
+Poor:  "Request timed out."
+Good:  "Connection lost. Check your internet connection and try again."
+```
 
-**System Errors (Modal/Banner)**
+Error messages must never use language that blames the user, expose technical codes or jargon, or leave the user with no way to proceed.
 
-- Show when backend operations fail
-- Explain what happened and why
-- Pattern: `[Action failed]. [Likely cause]. [Recovery step].`
-- Examples:
-  - "Payment failed. Your card was declined. Try a different payment method."
-  - "Couldn't save changes. Connection lost. Reconnect and try again."
-  - "Upload failed. File is too large. Choose a file under 10MB."
-- Timing: Immediately after failure
-- Location: Modal dialog or prominent banner
+**Validation error (inline, below the field).** Short, specific, and neutral in tone. "Phone number must be 10 digits."
 
-**Blocking Errors (Full-screen)**
+**System error (modal or banner).** Empathetic, with a clear recovery step. "Something went wrong. Try again or contact us."
 
-- Prevent continued use until resolved
-- Clear explanation of blocker and resolution
-- Pattern: `[What's blocked]. [Why]. [Specific action needed].`
-- Examples:
-  - "Update required. This version is no longer supported. Update now to continue."
-  - "Subscription expired. Your account is paused. Renew subscription to restore access."
-  - "Verification needed. Confirm your email to access features. Check your inbox."
-- Timing: On app launch or feature access
-- Location: Full screen or large modal
-
-**Permission Errors**
-
-- Explain benefit before requesting permission
-- Pattern: `[User benefit]. [Permission needed].`
-- Examples:
-  - "Get notified when orders ship. Enable notifications."
-  - "Find nearby stores. Allow location access."
-  - "Back up your photos. Grant storage permission."
-- Timing: When feature is first used
-- Location: In context of the feature
-
-**What to Avoid**
-
-- Technical codes without explanation ("Error 403")
-- Blame language ("invalid input", "illegal character")
-- Robotic tone ("An error has occurred")
-- Dead ends (error with no recovery path)
-- Vague causes ("Something went wrong")
+**Blocking error (full screen).** Direct and unambiguous, presenting a single action. "Your session has ended. Sign in again to continue."
 
 ### Success Messages
 
-- **Purpose**: Confirm action completion
-- **Format**: Past tense, specific, encouraging
-- **Pattern**: `[Action] [result/benefit]`
-- **Examples**: "Changes saved", "Email sent", "Profile updated"
+Short, specific, and written in the past tense. The message confirms what happened and, where relevant, what it means.
 
-### Empty States
+"Saved", "Profile updated — your changes are live", and "Order received — estimated delivery: 3–5 business days" are all well-formed success messages. "The operation was completed successfully!" is unnecessarily long, and "Bravo!" is disproportionate.
 
-- **Purpose**: Guide users when content is absent
-- **Types**: First-use, user-cleared, error/no results
-- **Format**: Explanation + CTA to populate
-- **Example**: "No messages yet. Start a conversation to connect with your team."
+### Empty State Copy
 
-### Form Fields
+An empty screen should answer three questions: why is it empty, what can the user do, and what is the value of taking that action?
 
-- **Labels**: Clear noun phrases describing input ("Email address", "Phone number")
-- **Instructions**: Verb-first, explain why information is needed
-- **Placeholder**: Use sparingly, only for standard inputs like "name@example.com"
-- **Helper text**: Static, on-demand, or automatic based on importance
+"No favourites yet. Tap the heart icon on any product to save it here." and "Your inbox is clear. New messages will appear here." both follow this structure well. "No data found." and "Empty." provide no useful information and no path forward.
 
-### Notifications
+### Onboarding Copy
 
-- **Purpose**: Deliver timely, valuable information
-- **Types**: Action-required (intrusive), Passive (less intrusive)
-- **Format**: Verb-first title + contextual description
-- **Example**: "Update required. Install the latest version to continue."
+Each step communicates a single concept. The text is written to prompt action, not to teach. The user came to use the application, not to read about it.
 
-## Voice and Tone
+```
+Headline: "Create your first list"
+Body:     "Organising tasks into lists makes
+           it easier to stay focused."
+Button:   "Create a list"
+```
 
-### Voice (Consistent Brand Personality)
+Contrast this with: "This feature is a powerful organisational tool that helps you manage your tasks. Click the button below to continue." That approach overloads the user and buries the call to action.
 
-Voice is the consistent personality of the product. Establish voice using:
+### Push Notifications
 
-- **Concepts**: 3-5 key brand principles/values
-- **Voice characteristics**: Descriptive adjectives for each concept
-- **Do/Don't examples**: Concrete examples showing voice in action
+Value is presented first. Urgency is not manufactured unless a genuine deadline exists — artificial urgency is one of the most reliable causes of users disabling notifications.
 
-See references/voice-chart-template.md for creating a voice chart.
+"Your weekly report is ready." and "Your order has shipped." are value-forward notifications. "Come back! We miss you. 🥺" is manipulative. "Important notification!" communicates nothing.
 
-### Tone (Adaptive to Context)
+### Form Labels and Helper Text
 
-Tone is how voice adapts to specific situations. While voice remains constant, tone shifts based on user context and emotional state.
+Labels describe what goes in the field — they do not ask questions. Placeholders show an example format; they do not carry required information, because they disappear when the user begins typing.
 
-**Tone Variables**
+The label "Phone number" is correct. "Your phone number?" adds an unnecessary question mark. The placeholder "07XXX XXX XXX" illustrates the expected format correctly. Using "Phone number" as a placeholder simply repeats the label and adds no value. Helper text such as "Enter without the country code." provides specific, useful guidance. "This field is required." states the obvious and clutters the interface.
 
-- **Purpose**: Why user is seeing this text (information, action, confirmation)
-- **Context**: What user is trying to do (learning, completing task, recovering from error)
-- **Emotional state**: How user likely feels (frustrated, excited, confused, cautious)
-- **Stakes**: Impact of the action (low: changing theme, high: deleting account)
+---
 
-**Tone Adaptation by User Emotional State**
+## Copy Length Reference
 
-**Frustrated** (errors, failures, blockers)
+| Element                 | Limit                                |
+| ----------------------- | ------------------------------------ |
+| Button label            | 2–4 words (ideal), 6 words maximum   |
+| Screen heading          | 40 characters maximum                |
+| Error message           | 12–18 words (including the solution) |
+| Push notification title | 50 characters maximum                |
+| Push notification body  | 100 characters maximum               |
+| Empty state text        | 1–2 short sentences                  |
+| Onboarding step body    | 25 words maximum                     |
 
-- Empathetic and solution-focused
-- Acknowledge the problem without blame
-- Provide clear recovery path
-- Example: "Payment failed. Your card was declined. Try a different payment method."
-
-**Confused** (first use, complex features)
-
-- Patient and explanatory
-- Break down steps clearly
-- Provide context and guidance
-- Example: "Connect your bank to see spending insights. We'll guide you through it."
-
-**Confident** (routine tasks, return visits)
-
-- Efficient and direct
-- Minimal explanation
-- Quick confirmation
-- Example: "Saved"
-
-**Cautious** (high-stakes actions, data loss)
-
-- Serious and transparent
-- Clear consequences
-- Respectful of user's decision
-- Example: "Delete account? You'll lose all data and this can't be undone."
-
-**Successful** (completions, achievements)
-
-- Positive and encouraging
-- Proportional to achievement
-- Brief celebration
-- Example: "Profile updated. Your changes are live."
-
-**Tone Adaptation by Content Type**
-
-**Error messages**: Empathetic, reassuring, solution-focused
-
-- Never blame user
-- Explain what happened
-- Provide clear next step
-
-**Success messages**: Positive, specific, encouraging
-
-- Confirm what happened
-- Proportional to action importance
-- Brief and clear
-
-**Instructions**: Clear, direct, helpful
-
-- Front-load key action
-- Explain why when needed
-- Use simple steps
-
-**Onboarding**: Inviting, encouraging, concise
-
-- Welcome without overwhelming
-- Focus on value
-- Celebrate early wins
-
-**Confirmations**: Serious, transparent, respectful
-
-- Clear about consequences
-- No manipulation
-- Easy to back out
-
-**Empty states**: Hopeful, actionable, guiding
-
-- Explain why it's empty
-- Provide clear next action
-- Keep encouraging tone
+---
 
 ## Editing Process
 
-Edit UX text in four phases:
+Every piece of copy passes through four stages. The purpose check asks whether the text helps the user achieve their goal and what is lost if it is removed. The shortening stage asks whether the same meaning can be communicated with fewer words — "at this point in time" becomes "now", and "in order to" becomes "to". The voice test involves reading the text aloud to assess whether it sounds natural. The clarity check asks whether any interpretation other than the intended one is possible, and whether any technical term is present that the audience may not know.
 
-### Phase 1: Purposeful
+---
 
-- Does text help user achieve their goal?
-- Does text serve business objectives?
-- Is value to user clear?
-- Are concerns anticipated and addressed?
+## App Store Description Writing
 
-### Phase 2: Concise
+The first three lines of an App Store description appear before the "Read more" button. The majority of users never scroll past this point. The strongest value proposition must therefore appear here, accompanied by a call to action.
 
-- Remove unnecessary words
-- Combine redundant information
-- Ensure every word earns its space
-- Front-load important concepts
+The description structure follows this sequence: the opening sentence is a single-sentence value proposition, followed by three primary benefits framed as outcomes rather than features, and a closing line providing social proof or a call to action.
 
-### Phase 3: Conversational
+Keywords are embedded organically. On iOS, the title carries the highest-volume keyword and is limited to 30 characters. The subtitle holds the second-priority keyword and a supporting value statement, also within 30 characters.
 
-- Read aloud—would you say this?
-- Use active voice (unless passive is clearer)
-- Include natural connecting words
-- Avoid corporate jargon
+---
 
-### Phase 4: Clear
+## Accessibility
 
-- Use specific, accurate verbs
-- Maintain consistent terminology
-- Test readability (Hemingway Editor, Flesch-Kincaid)
-- Ensure unambiguous meaning
+All images must have a `semanticLabel`. The label describes the meaning of the image, not the image itself.
 
-## Workflow
+```dart
+// ❌ Wrong
+Image(semanticLabel: 'heart icon'),
 
-1. **Understand context**
-   - User goals and needs
-   - Business objectives
-   - Technical constraints
-   - Emotional state of user
+// ✅ Correct
+Image(semanticLabel: 'Add to favourites'),
+Image(semanticLabel: 'Remove from favourites'),
+```
 
-2. **Draft content**
-   - Start with conversation (what would you say?)
-   - Apply appropriate pattern
-   - Consider voice and tone
-   - Front-load important information
-
-3. **Edit iteratively**
-   - Phase 1: Purposeful
-   - Phase 2: Concise
-   - Phase 3: Conversational
-   - Phase 4: Clear
-
-4. **Test and measure**
-   - Review with team
-   - Test with users when possible
-   - Measure task completion, comprehension
-   - Iterate based on feedback
-
-## Accessibility in UX Writing
-
-Writing accessible content ensures all users, including those using assistive technology, can understand and interact with your product.
-
-### Core Accessibility Principles
-
-**Screen Reader Optimization**
-
-- Label all interactive elements explicitly ("Submit form" not just "Submit")
-- Write descriptive link text ("Read pricing details" not "Click here")
-- Structure error messages to work with screen readers (error + field label read together)
-- Use ARIA labels when visual context isn't sufficient
-
-**Cognitive Accessibility**
-
-- Target 8-14 words per sentence (8 words = 100% comprehension, 14 words = 90%)
-- Break complex information into scannable chunks
-- Use clear headings and logical hierarchy
-- Provide consistent, predictable patterns
-
-**Multi-Modal Communication**
-
-- Don't rely on color alone to convey meaning
-- Pair visual indicators with text ("Error: Email required" with red icon)
-- Provide text alternatives for icons and images
-- Ensure sufficient color contrast (WCAG AA minimum: 4.5:1)
-
-**Plain Language for All**
-
-- Target 7th-8th grade reading level for general audience
-- Define technical terms when first used
-- Avoid idioms, metaphors, and cultural references
-- Use common, everyday words
-
-### Accessible Pattern Examples
-
-**Buttons**
-
-- ❌ Poor: "Submit" (context missing for screen readers)
-- ✅ Good: "Submit application"
-
-**Links**
-
-- ❌ Poor: "Click here for more information"
-- ✅ Good: "Read our privacy policy"
-
-**Error Messages**
-
-- ❌ Poor: Red text showing "Invalid"
-- ✅ Good: "Error: Email must include @" (with error icon)
-
-**Form Labels**
-
-- ❌ Poor: Placeholder-only fields
-- ✅ Good: Visible label + optional placeholder
-
-## UX Text Benchmarks
-
-Use these research-backed metrics to create effective UX text.
-
-### Sentence Length Targets
-
-**By Content Type**
-
-- **Buttons/CTAs**: 2-4 words ideal, 6 word maximum
-- **Titles**: 3-6 words, 40 characters maximum
-- **Error messages**: 12-18 words (including solution)
-- **Instructions**: 20 words maximum, 14 ideal
-- **Body copy**: 15-20 words per sentence average
-- **Notifications**: 10-15 words for title + body
-
-**Comprehension Rates**
-
-- 8 words or fewer: 100% user comprehension
-- 14 words or fewer: 90% user comprehension
-- 25 words: Maximum before significant comprehension drop
-
-### Character and Line Length
-
-**Optimal Ranges**
-
-- **Line length**: 40-60 characters for maximum readability
-- **Button labels**: 15-25 characters
-- **Page titles**: 30-50 characters
-- **Notification titles**: 35-45 characters
-
-### Reading Level Guidelines
-
-**By Audience**
-
-- **General public**: 7th-8th grade (Flesch-Kincaid)
-- **Professional tools**: 9th-10th grade
-- **Technical products**: 10th-11th grade
-- **Specialized fields**: 11th-12th grade (only when necessary)
-
-**Testing Tools**
-
-- Hemingway Editor: Highlights complex sentences
-- Readable.com: Provides multiple readability scores
-- Microsoft Word: Built-in Flesch-Kincaid scoring
-
-## Common Mistakes to Avoid
-
-- Using passive voice excessively
-- Generic button labels ("Submit", "OK")
-- Blaming users in error messages
-- Overly clever humor in serious contexts
-- Inconsistent terminology
-- Hidden instructions or explanations
-- System-oriented language vs. user language
-- Too many words (not concise enough)
-- Robotic, corporate tone
-- Relying on color alone for meaning
-- Writing inaccessible link text ("Click here")
-
-## Quick Reference
-
-**Sentence case**: "Save your changes" (not "Save Your Changes")  
-**Active imperative for buttons**: "Delete account" (not "Account deletion")  
-**User-focused**: "Save time with shortcuts" (not "We offer shortcuts")  
-**Specific verbs**: "Delete" (not "Remove" when permanently deleting)  
-**Front-loaded**: "Password must be 8 characters" (not "Must be 8 characters for your password")
-
-## Resources
-
-This skill includes:
-
-- **references/accessibility-guidelines.md**: Comprehensive guide to writing accessible UX text for all users
-- **references/voice-chart-template.md**: Template for creating a product voice chart
-- **references/content-usability-checklist.md**: Comprehensive checklist for evaluating UX text quality
-- **references/patterns-detailed.md**: Extended examples of UX text patterns in different voices
-- **examples/real-world-improvements.md**: Before/after transformations with detailed analysis and scoring
-- **templates/error-message-template.md**: Fillable template for writing effective error messages
-- **templates/empty-state-template.md**: Guide for creating helpful empty states
-- **templates/onboarding-flow-template.md**: Framework for designing clear onboarding experiences
-- **docs/claude-figma-integration.md**: Guide for using this skill with Claude Code and Figma MCP
-- **docs/codex-figma-integration.md**: Guide for using this skill with Codex CLI/IDE and Figma MCP
+Colour must never be the sole carrier of information. Error states should always combine colour with an icon, text, or shape change. The minimum contrast ratio for body text under WCAG AA is 4.5:1.
