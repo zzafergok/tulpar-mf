@@ -31,6 +31,7 @@ Bu rapor hazırlanırken şu alanlar doğrulandı:
 - core widget/design system katmanı ve explorer eşleşmeleri
 - lokalizasyon yüzeyi ve hardcoded içerik dağılımı
 - test, integration ve static analysis çıktıları
+- Dart 3 özellikleri (sealed classes, pattern matching) ve Riverpod Generator kullanımı
 - Android, iOS, macOS ve web metadata hazırlığı
 
 ## 3. Mimari Topoloji
@@ -40,6 +41,7 @@ Bu rapor hazırlanırken şu alanlar doğrulandı:
 - `lib/main.dart` development entrypoint'ine yönleniyor.
 - Flavor bazlı girişler `lib/main_development.dart`, `lib/main_staging.dart`, `lib/main_production.dart` içinde tutuluyor.
 - `bootstrap()` shared preferences, logger ve error reporter bağımlılıklarını kurup `ProviderScope` içine override ediyor (`lib/bootstrap/bootstrap.dart:15-46`).
+- Tip güvenliği ve boilerplate azaltımı için `riverpod_generator` yoğun şekilde kullanılıyor; asenkron işlemler `AsyncValue.guard` ve `Result` (sealed class) pattern'i ile sarmalanıyor.
 - Global error yakalama `FlutterError.onError` ve `runZonedGuarded` ile tek noktadan yapılıyor (`lib/bootstrap/bootstrap.dart:25-60`).
 
 ### 3.2 Uygulama kabuğu
@@ -131,7 +133,7 @@ Kanıt:
 
 Bottom sheet davranışı net bir merkezi servis üstünden çözülmüş:
 
-- `BottomSheetService` custom `PopupRoute` açıyor (`lib/core/services/bottom_sheet_service.dart:25-81`)
+- `BottomSheetService` custom `PopupRoute` açıyor (`lib/core/services/bottom_sheet_service.dart:25-81`). Bu servis, rootNavigator kullanarak bottom navigation bar'ı tam kapsayacak şekilde overlay katmanında çalışıyor. Özel spring fiziği ve swipe-to-dismiss (GestureDetector + AnimationController) mantığı ile profesyonel bir deneyim sağlıyor.
 - `AppBottomSheet.showCustom()` bu servisi sarıyor (`lib/core/widgets/compound/app_bottom_sheet.dart:51-79`)
 - bu hat şu alanlarda kullanılıyor:
   - settings theme/language seçimleri
@@ -230,7 +232,7 @@ Ekranların işlevsel durumu:
 - `HomeScreen`, `ExploreScreen`, `ProfileScreen`, `NotificationScreen`, `SearchResultsScreen`, `AuthScreen`, `OnboardingScreen`, `SplashScreen`: büyük ölçüde hardcoded UI akışı
 - `TaskDetailScreen`: yoğun görsel tasarım taşıyor ama domain verisi yok
 
-Bu yüzden `home feature`, bugün için "ürün kabuğu + tasarımsal showcase" rolünde.
+Bu yüzden `home feature`, bugün için "ürün kabuğu + tasarımsal showcase" rolünde. Kod içindeki yorumlar (`home_screen.dart:11-13`) bu durumun bilinçli bir "design-first" yaklaşımı olduğunu ve servis bağlantısı için `sample_items` modelinin takip edilmesi gerektiğini açıkça belirtiyor.
 
 ### 5.5 `features/explorer/`
 
@@ -367,6 +369,8 @@ Test kapsama özeti:
   - core failure/network/storage
   - task feed widget davranışı
   - app launch splash -> auth -> home integration akışı
+- Mocking Stratejisi:
+  - Karmaşık mock kütüphaneleri yerine `test/test_helpers/fakes.dart` içinde temiz `Fake` implementasyonları (`FakeAppPreferences`, `FakeSampleItemsRepository`) kullanılmış. Bu, testlerin bakımını kolaylaştırıyor ve Riverpod override mekanizmasıyla mükemmel uyum sağlıyor.
 
 - zayıf:
   - `settings`, `home`, `explore`, `profile`, `notification`, `search_results`, `task_detail` için doğrudan widget coverage yok
@@ -538,7 +542,7 @@ Bu repo bugün üç farklı işi aynı anda yapıyor ve bunu fena yapmıyor:
 - sağlam bir referans feature (`sample_items`)
 - görsel olarak güçlü bir branded showcase (`home feature`)
 
-En büyük kazanım, temel mimari ve kalite kapısının şu an kırık olmaması. En büyük açık ise bu sağlam çekirdeğin aktif ürün yüzeyine eşit derecede uygulanmamış olması.
+En büyük kazanım, temel mimari ve kalite kapısının şu an kırık olmaması. En büyük açık ise bu sağlam çekirdeğin aktif ürün yüzeyine eşit derecede uygulanmamış olması. Ancak bu durum, projenin "design-first" prototipleme hızı ile "domain-driven" sağlamlık arasında bilinçli bir denge kurduğunu gösteriyor.
 
 Kısacası:
 
