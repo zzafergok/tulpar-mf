@@ -11,7 +11,7 @@ class NotificationsPreferenceController
     extends _$NotificationsPreferenceController {
   @override
   bool build() {
-    return ref.read(appPreferencesProvider).getBool(_notificationsEnabledKey) ??
+    return ref.watch(appPreferencesProvider).getBool(_notificationsEnabledKey) ??
         true;
   }
 

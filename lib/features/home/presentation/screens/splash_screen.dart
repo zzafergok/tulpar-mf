@@ -22,7 +22,7 @@ class _SplashScreenState extends State<SplashScreen> {
   void _navigateToNext() {
     Timer(const Duration(milliseconds: 2500), () {
       if (mounted) {
-        const AuthRouteData().go(context);
+        const HomeRouteData().go(context);
       }
     });
   }

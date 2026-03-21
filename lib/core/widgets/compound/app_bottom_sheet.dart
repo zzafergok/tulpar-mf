@@ -352,51 +352,7 @@ class _AppBottomSheetOption<T> extends StatelessWidget {
   }
 }
 
-class ThemeAwareBottomSheet<T> extends AppBottomSheet<T> {
-  const ThemeAwareBottomSheet({
-    required super.title,
-    required super.options,
-    required super.currentSelection,
-    required super.onSelected,
-    super.key,
-  });
 
-  static Future<T?> show<T>(
-    BuildContext context, {
-    required String title,
-    required List<SelectionOption<T>> options,
-    required T currentSelection,
-  }) {
-    return AppBottomSheet.show<T>(
-      context,
-      title: title,
-      options: options,
-      currentSelection: currentSelection,
-    );
-  }
-
-  static Future<T?> showCustom<T>(
-    BuildContext context, {
-    required WidgetBuilder builder,
-    bool useRootNavigator = false,
-    Color? barrierTint,
-    bool showHeader = true,
-    String? title,
-    EdgeInsetsGeometry? contentPadding,
-    double maxHeightFactor = 0.6,
-  }) {
-    return AppBottomSheet.showCustom<T>(
-      context,
-      builder: builder,
-      useRootNavigator: useRootNavigator,
-      barrierTint: barrierTint,
-      showHeader: showHeader,
-      title: title,
-      contentPadding: contentPadding,
-      maxHeightFactor: maxHeightFactor,
-    );
-  }
-}
 
 /// Başlık, içerik ve opsiyonel CTA ile genel amaçlı modal yüzeyi sunar.
 ///

@@ -32,7 +32,7 @@ class AppSnackbar {
       AppSnackbarVariant.info => colors.accentPrimary,
     };
 
-    _currentEntry = OverlayEntry(
+    final entry = OverlayEntry(
       builder: (context) => Positioned(
         left: spacing.s6,
         right: spacing.s6,
@@ -60,8 +60,10 @@ class AppSnackbar {
       ),
     );
 
-    overlayState.insert(_currentEntry!);
+    _currentEntry = entry;
+    overlayState.insert(entry);
     Future<void>.delayed(const Duration(seconds: 3), () {
+
       _currentEntry?.remove();
       _currentEntry = null;
     });

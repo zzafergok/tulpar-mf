@@ -18,6 +18,10 @@ Complete the following before publishing to any app store.
 
 - [ ] Update `PRODUCT_NAME` and `PRODUCT_BUNDLE_IDENTIFIER` in `macos/Runner/Configs/AppInfo.xcconfig`
 
+## Linux
+
+- [ ] Update `BINARY_NAME` and `APPLICATION_ID` in `linux/CMakeLists.txt`
+
 ## Web
 
 - [ ] Update `name`, `short_name`, and `description` in `web/manifest.json`

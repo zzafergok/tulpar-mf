@@ -128,7 +128,10 @@ class _AppDatePickerSheetState extends State<_AppDatePickerSheet> {
               SizedBox(height: spacing.s3),
               Row(
                 children: List.generate(7, (index) {
-                  final weekday = localizations.narrowWeekdays[index];
+                  // MaterialLocalizations.narrowWeekdays starts with Sunday (index 0).
+                  // We must shift it based on firstDayOfWeekIndex (0=Sun, 1=Mon, etc).
+                  final shiftedIndex = (index + localizations.firstDayOfWeekIndex) % 7;
+                  final weekday = localizations.narrowWeekdays[shiftedIndex];
                   return Expanded(
                     child: Center(
                       child: Text(

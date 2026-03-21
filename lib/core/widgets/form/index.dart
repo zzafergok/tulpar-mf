@@ -3,6 +3,7 @@
 export 'app_date_picker.dart';
 export 'app_time_picker.dart';
 export 'app_date_range_picker.dart';
+export 'app_range_slider.dart';
 export 'app_select.dart';
 export 'app_switch.dart';
 export 'app_radio.dart';

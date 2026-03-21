@@ -5,25 +5,9 @@ import '../../../../app/router/app_route_data.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/widgets/index.dart';
 import '../../../../l10n/gen/app_localizations.dart';
-import '../providers/home_providers.dart';
 import '../widgets/home_placeholders.dart';
-import '../widgets/priority_tasks_section.dart';
-import '../widgets/quick_actions_section.dart';
-import '../widgets/recent_activity_section.dart';
-import '../widgets/stats_section.dart';
-import '../widgets/weekly_review_hero.dart';
 
-// Icon registry: keeps the domain entity free of Flutter imports.
-const Map<String, IconData> _iconRegistry = {
-  'auto_awesome': Icons.auto_awesome,
-  'layers': Icons.layers_rounded,
-  'storage': Icons.storage_rounded,
-};
-
-IconData _resolveIcon(String key) =>
-    _iconRegistry[key] ?? Icons.circle_outlined;
-
-/// Home showcase screen.
+/// Simplified Home Screen.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -33,9 +17,6 @@ class HomeScreen extends ConsumerWidget {
     final tokens = theme.tokens;
     final spacing = theme.spacing;
     final l10n = AppLocalizations.of(context)!;
-
-    final activityState = ref.watch(recentActivityViewStateProvider);
-    final tasksState = ref.watch(priorityTasksViewStateProvider);
 
     return Scaffold(
       appBar: AppAppBar(
@@ -66,12 +47,9 @@ class HomeScreen extends ConsumerWidget {
         ),
         actions: [
           IconButton(
-            icon: Badge(
-              backgroundColor: tokens.accentTertiary,
-              child: Icon(
-                Icons.notifications_none_rounded,
-                color: tokens.textPrimary,
-              ),
+            icon: Icon(
+              Icons.notifications_none_rounded,
+              color: tokens.textPrimary,
             ),
             onPressed: () => const NotificationsRouteData().push<void>(context),
           ),
@@ -82,42 +60,43 @@ class HomeScreen extends ConsumerWidget {
           SizedBox(width: spacing.s2),
         ],
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.only(bottom: 120),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(height: spacing.s6),
-            const WeeklyReviewHero(),
-            SizedBox(height: spacing.s10),
-            RecentActivitySection(
-              activityState: activityState,
-              resolveIcon: _resolveIcon,
-              accentForIndex: (index) => _accentForIndex(tokens, index),
-            ),
-            SizedBox(height: spacing.s10),
-            const QuickActionsSection(),
-            SizedBox(height: spacing.s4),
-            const StatsSection(),
-            SizedBox(height: spacing.s10),
-            PriorityTasksSection(
-              tasksState: tasksState,
-              accentForIndex: (index) => _accentForIndex(tokens, index),
-            ),
-          ],
+      body: Center(
+        child: Padding(
+          padding: EdgeInsets.all(spacing.s10),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                Icons.auto_awesome_rounded,
+                size: 80,
+                color: tokens.accentPrimary,
+              ),
+              SizedBox(height: spacing.s6),
+              Text(
+                'Welcome to Flutter Template',
+                textAlign: TextAlign.center,
+                style: theme.textTheme.headlineMedium?.copyWith(
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: -1,
+                ),
+              ),
+              SizedBox(height: spacing.s4),
+              Text(
+                'This is your simplified production-grade starting point. Use the Explorer to see available components.',
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyLarge?.copyWith(
+                  color: tokens.textSecondary,
+                ),
+              ),
+              SizedBox(height: spacing.s10),
+              AppButton.primary(
+                onPressed: () => const ComponentExplorerRouteData().go(context),
+                child: const Text('View Components'),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
-}
-
-/// Returns an accent color cycling through the design token palette by index.
-Color _accentForIndex(AppColors tokens, int index) {
-  final palette = <Color>[
-    tokens.accentSecondary,
-    tokens.accentPrimary,
-    tokens.accentTertiary,
-    tokens.semanticInfo,
-  ];
-  return palette[index % palette.length];
 }

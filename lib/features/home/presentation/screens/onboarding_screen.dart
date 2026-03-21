@@ -150,7 +150,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 curve: Curves.easeInOut,
                               );
                             } else {
-                              const AuthRouteData().go(context);
+                              const HomeRouteData().go(context);
                             }
                           },
                           child: Text(

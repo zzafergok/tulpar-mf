@@ -14,6 +14,7 @@ class AppConfig {
     required this.apiBaseUrl,
     required this.enableLogging,
     required this.useDemoData,
+    required this.showExplorer,
   });
 
   factory AppConfig.forFlavor(Flavor flavor) {
@@ -26,6 +27,7 @@ class AppConfig {
       },
       enableLogging: flavor != Flavor.production,
       useDemoData: flavor == Flavor.development,
+      showExplorer: flavor != Flavor.production && kDebugMode,
     );
   }
 
@@ -33,10 +35,7 @@ class AppConfig {
   final String apiBaseUrl;
   final bool enableLogging;
   final bool useDemoData;
-
-  // Bu flag sadece debug modda true olur.
-  // Release build'lerde Explorer tab tamamen gizlenir.
-  static const bool showExplorer = kDebugMode;
+  final bool showExplorer;
 }
 
 final appConfigProvider = Provider<AppConfig>(

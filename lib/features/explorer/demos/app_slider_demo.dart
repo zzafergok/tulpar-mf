@@ -48,14 +48,14 @@ class _AppSliderDemoState extends State<AppSliderDemo> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                AppSlider(
+                AppRangeSlider(
                   max: 1000,
                   divisions: 10,
-                  rangeValue: _rangeValue,
+                  values: _rangeValue,
                   labelBuilder: _showValueLabel
                       ? (value) => '\$${value.round()}'
                       : null,
-                  onRangeChanged: (value) =>
+                  onChanged: (value) =>
                       setState(() => _rangeValue = value),
                 ),
                 Text(

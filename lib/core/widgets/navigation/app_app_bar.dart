@@ -34,36 +34,42 @@ class AppAppBar extends StatelessWidget implements PreferredSizeWidget {
     final theme = Theme.of(context);
     final colors = theme.colors;
 
+    final appBar = AppBar(
+      backgroundColor: Colors.transparent,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      systemOverlayStyle: appSystemUiOverlayStyle(theme),
+      leading: leading,
+      title: DefaultTextStyle.merge(
+        style:
+            (isLargeTitle
+                    ? theme.textTheme.headlineSmall
+                    : theme.textTheme.titleLarge)
+                ?.copyWith(
+                  color: colors.textPrimary,
+                  fontWeight: FontWeight.w700,
+                ),
+        child: title ?? const SizedBox.shrink(),
+      ),
+      actions: actions,
+      bottom: bottom,
+    );
+
+    final content = ColoredBox(
+      color: isTransparent
+          ? Colors.transparent
+          : colors.bgOverlay.withValues(alpha: showBlur ? 0.8 : 1),
+      child: appBar,
+    );
+
+    if (!showBlur) {
+      return ClipRect(child: content);
+    }
+
     return ClipRect(
       child: BackdropFilter(
-        filter: showBlur
-            ? ImageFilter.blur(sigmaX: 20, sigmaY: 20)
-            : ImageFilter.blur(),
-        child: ColoredBox(
-          color: isTransparent
-              ? Colors.transparent
-              : colors.bgOverlay.withValues(alpha: showBlur ? 0.8 : 1),
-          child: AppBar(
-            backgroundColor: Colors.transparent,
-            elevation: 0,
-            scrolledUnderElevation: 0,
-            systemOverlayStyle: appSystemUiOverlayStyle(theme),
-            leading: leading,
-            title: DefaultTextStyle.merge(
-              style:
-                  (isLargeTitle
-                          ? theme.textTheme.headlineSmall
-                          : theme.textTheme.titleLarge)
-                      ?.copyWith(
-                        color: colors.textPrimary,
-                        fontWeight: FontWeight.w700,
-                      ),
-              child: title ?? const SizedBox.shrink(),
-            ),
-            actions: actions,
-            bottom: bottom,
-          ),
-        ),
+        filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+        child: content,
       ),
     );
   }

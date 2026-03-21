@@ -9,7 +9,7 @@ part 'theme_mode_controller.g.dart';
 class ThemeModeController extends _$ThemeModeController {
   @override
   ThemeMode build() {
-    return ref.read(appPreferencesProvider).themeMode;
+    return ref.watch(appPreferencesProvider).themeMode;
   }
 
   Future<void> update(ThemeMode themeMode) async {

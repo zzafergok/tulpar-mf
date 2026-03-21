@@ -7,7 +7,7 @@ import '../../../../core/widgets/index.dart';
 import '../widgets/home_placeholders.dart';
 
 /// Showcase screen. Uses static/local data intentionally.
-/// To connect to a real data source, follow the sample_items feature pattern:
+/// To connect to a real data source, follow the standard Clean Architecture pattern:
 /// provider → use case → repository → data source.
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -121,30 +121,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
           const SliverToBoxAdapter(child: SizedBox(height: 80)),
 
-          SliverToBoxAdapter(
-            child: Container(
-              width: double.infinity,
-              margin: EdgeInsets.symmetric(horizontal: spacing.s6, vertical: spacing.s2),
-              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-              decoration: BoxDecoration(
-                color: tokens.borderAccent.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Row(
-                children: [
-                  Icon(Icons.info_outline_rounded, size: 14, color: tokens.borderAccent),
-                  const SizedBox(width: 8),
-                  Text(
-                    'SHOWCASE ONLY: Using static demo data',
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      color: tokens.borderAccent,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
 
           // Stats Row
           SliverToBoxAdapter(

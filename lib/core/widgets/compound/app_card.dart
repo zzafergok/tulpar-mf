@@ -73,38 +73,35 @@ class _AppCardState extends State<AppCard> {
         setState(() => _isPressed = false);
       },
       onTap: widget.onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 100),
-        curve: Curves.easeInOut,
-        width: widget.width,
-        height: widget.height,
-        transform: _isPressed
-            ? Matrix4.diagonal3Values(0.99, 0.99, 1)
-            : Matrix4.identity(),
-        transformAlignment: Alignment.center,
-        decoration: BoxDecoration(
-          color:
-              widget.backgroundColor ??
-              (_isPressed ? colors.surfaceRaised : colors.surfaceDefault),
-          borderRadius: _borderRadius(spacing),
-          border:
-              widget.border ??
-              Border.all(
-                color: widget.variant == AppCardVariant.standard
-                    ? colors.borderDefault
-                    : colors.borderStrong.withValues(alpha: 0.5),
+      child: AnimatedScale(
+        scale: _isPressed ? 0.98 : 1.0,
+        duration: const Duration(milliseconds: 120),
+        curve: Curves.easeOutCubic,
+        child: Container(
+          width: widget.width,
+          height: widget.height,
+          decoration: BoxDecoration(
+            color: widget.backgroundColor ??
+                (_isPressed ? colors.surfaceRaised : colors.surfaceDefault),
+            borderRadius: _borderRadius(spacing),
+            border: widget.border ??
+                Border.all(
+                  color: widget.variant == AppCardVariant.standard
+                      ? colors.borderDefault
+                      : colors.borderStrong.withValues(alpha: 0.5),
+                ),
+            boxShadow: [
+              BoxShadow(
+                color: colors.shadow.withValues(
+                  alpha: widget.variant == AppCardVariant.media ? 0.18 : 0.12,
+                ),
+                offset: const Offset(0, 8),
+                blurRadius: widget.variant == AppCardVariant.media ? 18 : 30,
               ),
-          boxShadow: [
-            BoxShadow(
-              color: colors.shadow.withValues(
-                alpha: widget.variant == AppCardVariant.media ? 0.18 : 0.12,
-              ),
-              offset: const Offset(0, 8),
-              blurRadius: widget.variant == AppCardVariant.media ? 18 : 30,
-            ),
-          ],
+            ],
+          ),
+          child: ClipRRect(borderRadius: _borderRadius(spacing), child: body),
         ),
-        child: ClipRRect(borderRadius: _borderRadius(spacing), child: body),
       ),
     );
   }

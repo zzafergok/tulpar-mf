@@ -87,19 +87,9 @@ class _TileBody extends StatelessWidget {
         child: Row(
           children: [
             if (leading != null) ...[
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: colors.surfaceRaised,
-                  shape: BoxShape.circle,
-                ),
-                child: Center(
-                  child: IconTheme(
-                    data: IconThemeData(color: colors.textSecondary, size: 20),
-                    child: leading!,
-                  ),
-                ),
+              IconTheme(
+                data: IconThemeData(color: colors.textSecondary, size: 20),
+                child: leading!,
               ),
               SizedBox(width: spacing.s4),
             ],

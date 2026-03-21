@@ -80,7 +80,7 @@ class SettingsScreen extends ConsumerWidget {
                   onTap: () async {
                     // ✓ Nav bar kapsama doğrulandı — 2026-03-20
                     final selected =
-                        await ThemeAwareBottomSheet.show<ThemeMode>(
+                        await AppBottomSheet.show<ThemeMode>(
                           context,
                           title: l10n.settingsThemeVisionSectionTitle,
                           options: [
@@ -134,7 +134,7 @@ class SettingsScreen extends ConsumerWidget {
                   value: _localeLabel(currentLocale),
                   onTap: () async {
                     // ✓ Nav bar kapsama doğrulandı — 2026-03-20
-                    final selected = await ThemeAwareBottomSheet.show<Locale>(
+                    final selected = await AppBottomSheet.show<Locale>(
                       context,
                       title: l10n.localeSectionTitle,
                       options: [

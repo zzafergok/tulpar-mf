@@ -10,7 +10,6 @@ import 'package:flutter_template/core/network/api_client.dart';
 import 'package:flutter_template/core/network/network_providers.dart';
 import 'package:flutter_template/core/storage/app_preferences.dart';
 import 'package:flutter_template/core/widgets/index.dart';
-import 'package:flutter_template/features/home/presentation/screens/auth_screen.dart';
 import 'package:flutter_template/features/home/presentation/screens/home_screen.dart';
 import 'package:flutter_template/features/home/presentation/screens/splash_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -20,9 +19,7 @@ import 'package:integration_test/integration_test.dart';
 import '../test/test_helpers/fakes.dart';
 
 const _splashTitleText = 'Flutter Template';
-const _authTitleText = 'Welcome to Flutter Template';
-const _authPrimaryActionText = 'Continue with Google';
-const _homeHeroTitleText = 'Weekly Review';
+const _homeGreetingText = 'Good morning,';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -55,15 +52,8 @@ void main() {
     await tester.pump(const Duration(milliseconds: 2600));
     await tester.pumpAndSettle();
 
-    expect(find.byType(AuthScreen), findsOneWidget);
-    expect(find.text(_authTitleText), findsOneWidget);
-    expect(find.text(_authPrimaryActionText), findsOneWidget);
-
-    await tester.tap(find.text(_authPrimaryActionText));
-    await tester.pumpAndSettle();
-
     expect(find.byType(AppShell), findsOneWidget);
     expect(find.byType(HomeScreen), findsOneWidget);
-    expect(find.text(_homeHeroTitleText), findsOneWidget);
+    expect(find.text(_homeGreetingText), findsOneWidget);
   });
 }

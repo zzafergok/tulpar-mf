@@ -73,12 +73,35 @@ flutter run -t lib/main_production.dart
 
 ## Naming Conventions (Riverpod 3.x)
 
-To maintain consistency, follow these naming standards for providers:
+To maintain consistency, follow these naming standards:
 
-- **Repositories**: `featureNameRepositoryProvider` (e.g., `productsRepositoryProvider`)
-- **Use Cases**: `actionNameUseCaseProvider` (e.g., `getProductsUseCaseProvider`)
-- **Controllers (Notifiers)**: Use the generated name from `@riverpod` (usually `classNameProvider`).
-- **View States**: `featureNameViewStateProvider` (e.g., `productsViewStateProvider`)
+| Layer | Provider Name | Example |
+| :--- | :--- | :--- |
+| **Data Source** | `featureNameRemoteDataSourceProvider` | `productsRemoteDataSourceProvider` |
+| **Repository** | `featureNameRepositoryProvider` | `productsRepositoryProvider` |
+| **Use Case** | `actionNameUseCaseProvider` | `getProductsUseCaseProvider` |
+| **Controller** | `featureNameControllerProvider` | `productsControllerProvider` (generated) |
+| **View State** | `featureNameViewStateProvider` | `productsViewStateProvider` |
+
+## Testing Patterns
+
+The template encourages the use of **Fakes** over complex Mocks for more reliable and readable tests.
+
+Available Fakes in `test/test_helpers/fakes.dart`:
+
+- `FakeSampleItemsRepository`: In-memory repository for the reference implementation.
+- `FakeSampleItemsRemoteDataSource`: Simulates network responses/errors.
+- `FakeAppPreferences`: In-memory persistence for theme and locale testing.
+
+Usage example:
+
+```dart
+final container = ProviderContainer(
+  overrides: [
+    sampleItemsRepositoryProvider.overrideWithValue(FakeSampleItemsRepository(Result.success(items))),
+  ],
+);
+```
 
 ## Notes
 
