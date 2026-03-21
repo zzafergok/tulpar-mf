@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/router/app_route_data.dart';
 import '../../../../core/theme/design_tokens.dart';
@@ -8,11 +7,11 @@ import '../../../../l10n/gen/app_localizations.dart';
 import '../widgets/home_placeholders.dart';
 
 /// Simplified Home Screen.
-class HomeScreen extends ConsumerWidget {
+class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final tokens = theme.tokens;
     final spacing = theme.spacing;
