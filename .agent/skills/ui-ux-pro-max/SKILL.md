@@ -1,348 +1,243 @@
 ---
-name: flutter-development
-description: Build beautiful cross-platform mobile apps with Flutter and Dart. Covers widgets, state management with Provider/BLoC, navigation, API integration, and material design.
+name: ui-ux-pro-max
+description: 'UI/UX design intelligence. 50 styles, 21 palettes, 50 font pairings, 20 charts, 8 stacks (React, Next.js, Vue, Svelte, SwiftUI, React Native, Flutter, Tailwind). Actions: plan, build, create, design, implement, review, fix, improve, optimize, enhance, refactor, check UI/UX code. Projects: website, landing page, dashboard, admin panel, e-commerce, SaaS, portfolio, blog, mobile app, .html, .tsx, .vue, .svelte. Elements: button, modal, navbar, sidebar, card, table, form, chart. Styles: glassmorphism, claymorphism, minimalism, brutalism, neumorphism, bento grid, dark mode, responsive, skeuomorphism, flat design. Topics: color palette, accessibility, animation, layout, typography, font pairing, spacing, hover, shadow, gradient.'
 ---
 
-# Flutter Development
+# UI/UX Pro Max - Design Intelligence
 
-## Overview
+Searchable database of UI styles, color palettes, font pairings, chart types, product recommendations, UX guidelines, and stack-specific best practices.
 
-Create high-performance, visually stunning mobile applications using Flutter with Dart language. Master widget composition, state management patterns, navigation, and API integration.
+## Prerequisites
 
-## When to Use
+Check if Python is installed:
 
-- Building iOS and Android apps with native performance
-- Designing custom UIs with Flutter's widget system
-- Implementing complex animations and visual effects
-- Rapid app development with hot reload
-- Creating consistent UX across platforms
-
-## Instructions
-
-### 1. **Project Structure & Navigation**
-
-```dart
-// pubspec.yaml
-name: my_flutter_app
-version: 1.0.0
-
-
-dependencies:
-  flutter:
-    sdk: flutter
-  provider: ^6.0.0
-  http: ^1.1.0
-  go_router: ^12.0.0
-
-
-// main.dart with GoRouter navigation
-import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-
-
-void main() {
-  runApp(const MyApp());
-}
-
-
-class MyApp extends StatelessWidget {
-  const MyApp({Key? key}) : super(key: key);
-
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp.router(
-      title: 'Flutter App',
-      theme: ThemeData(primarySwatch: Colors.blue, useMaterial3: true),
-      routerConfig: _router,
-    );
-  }
-}
-
-
-final GoRouter _router = GoRouter(
-  routes: <RouteBase>[
-    GoRoute(
-      path: '/',
-      builder: (context, state) => const HomeScreen(),
-      routes: [
-        GoRoute(
-          path: 'details/:id',
-          builder: (context, state) => DetailsScreen(
-            itemId: state.pathParameters['id']!
-          ),
-        ),
-      ],
-    ),
-    GoRoute(
-      path: '/profile',
-      builder: (context, state) => const ProfileScreen(),
-    ),
-  ],
-);
+```bash
+python3 --version || python --version
 ```
 
-### 2. **State Management with Provider**
+If Python is not installed, install it based on user's OS:
 
-```dart
-import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
-import 'dart:convert';
+**macOS:**
 
-
-class User {
-  final String id;
-  final String name;
-  final String email;
-
-
-  User({required this.id, required this.name, required this.email});
-
-
-  factory User.fromJson(Map<String, dynamic> json) {
-    return User(
-      id: json['id'],
-      name: json['name'],
-      email: json['email'],
-    );
-  }
-}
-
-
-class UserProvider extends ChangeNotifier {
-  User? _user;
-  bool _isLoading = false;
-  String? _error;
-
-
-  User? get user => _user;
-  bool get isLoading => _isLoading;
-  String? get error => _error;
-
-
-  Future<void> fetchUser(String userId) async {
-    _isLoading = true;
-    _error = null;
-    notifyListeners();
-
-
-    try {
-      final response = await http.get(
-        Uri.parse('https://api.example.com/users/$userId'),
-        headers: {'Content-Type': 'application/json'},
-      );
-
-
-      if (response.statusCode == 200) {
-        _user = User.fromJson(jsonDecode(response.body));
-      } else {
-        _error = 'Failed to fetch user';
-      }
-    } catch (e) {
-      _error = 'Error: ${e.toString()}';
-    } finally {
-      _isLoading = false;
-      notifyListeners();
-    }
-  }
-
-
-  void logout() {
-    _user = null;
-    notifyListeners();
-  }
-}
-
-
-class ItemsProvider extends ChangeNotifier {
-  List<Map<String, dynamic>> _items = [];
-
-
-  List<Map<String, dynamic>> get items => _items;
-
-
-  Future<void> fetchItems() async {
-    try {
-      final response = await http.get(
-        Uri.parse('https://api.example.com/items'),
-      );
-
-
-      if (response.statusCode == 200) {
-        _items = List<Map<String, dynamic>>.from(
-          jsonDecode(response.body) as List
-        );
-        notifyListeners();
-      }
-    } catch (e) {
-      print('Error fetching items: $e');
-    }
-  }
-}
+```bash
+brew install python3
 ```
 
-### 3. **Screens with Provider Integration**
+**Ubuntu/Debian:**
 
-```dart
-class HomeScreen extends StatefulWidget {
-  const HomeScreen({Key? key}) : super(key: key);
-
-
-  @override
-  State<HomeScreen> createState() => _HomeScreenState();
-}
-
-
-class _HomeScreenState extends State<HomeScreen> {
-  @override
-  void initState() {
-    super.initState();
-    Future.microtask(() {
-      Provider.of<ItemsProvider>(context, listen: false).fetchItems();
-    });
-  }
-
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Home Feed')),
-      body: Consumer<ItemsProvider>(
-        builder: (context, itemsProvider, child) {
-          if (itemsProvider.items.isEmpty) {
-            return const Center(child: Text('No items found'));
-          }
-          return ListView.builder(
-            itemCount: itemsProvider.items.length,
-            itemBuilder: (context, index) {
-              final item = itemsProvider.items[index];
-              return ItemCard(item: item);
-            },
-          );
-        },
-      ),
-    );
-  }
-}
-
-
-class ItemCard extends StatelessWidget {
-  final Map<String, dynamic> item;
-
-
-  const ItemCard({required this.item, Key? key}) : super(key: key);
-
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      margin: const EdgeInsets.all(8),
-      child: ListTile(
-        title: Text(item['title'] ?? 'Untitled'),
-        subtitle: Text(item['description'] ?? ''),
-        trailing: const Icon(Icons.arrow_forward),
-        onTap: () => context.go('/details/${item['id']}'),
-      ),
-    );
-  }
-}
-
-
-class DetailsScreen extends StatelessWidget {
-  final String itemId;
-
-
-  const DetailsScreen({required this.itemId, Key? key}) : super(key: key);
-
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Details')),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text('Item ID: $itemId', style: const TextStyle(fontSize: 18)),
-            const SizedBox(height: 16),
-            ElevatedButton(
-              onPressed: () => context.pop(),
-              child: const Text('Go Back'),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-
-class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({Key? key}) : super(key: key);
-
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Profile')),
-      body: Consumer<UserProvider>(
-        builder: (context, userProvider, child) {
-          if (userProvider.isLoading) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          if (userProvider.error != null) {
-            return Center(child: Text('Error: ${userProvider.error}'));
-          }
-          final user = userProvider.user;
-          if (user == null) {
-            return const Center(child: Text('No user data'));
-          }
-          return Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Name: ${user.name}', style: const TextStyle(fontSize: 18)),
-                Text('Email: ${user.email}', style: const TextStyle(fontSize: 16)),
-                const SizedBox(height: 16),
-                ElevatedButton(
-                  onPressed: () => userProvider.logout(),
-                  child: const Text('Logout'),
-                ),
-              ],
-            ),
-          );
-        },
-      ),
-    );
-  }
-}
+```bash
+sudo apt update && sudo apt install python3
 ```
 
-## Best Practices
+**Windows:**
 
-### ✅ DO
+```powershell
+winget install Python.Python.3.12
+```
 
-- Use widgets for every UI element
-- Implement proper state management
-- Use const constructors where possible
-- Dispose resources in state lifecycle
-- Test on multiple device sizes
-- Use meaningful widget names
-- Implement error handling
-- Use responsive design patterns
-- Test on both iOS and Android
-- Document custom widgets
+---
 
-### ❌ DON'T
+## How to Use This Skill
 
-- Build entire screens in build() method
-- Use setState for complex state logic
-- Make network calls in build()
-- Ignore platform differences
-- Create overly nested widget trees
-- Hardcode strings
-- Ignore performance warnings
-- Skip testing
-- Forget to handle edge cases
-- Deploy without thorough testing
+When user requests UI/UX work (design, build, create, implement, review, fix, improve), follow this workflow:
+
+### Step 1: Analyze User Requirements
+
+Extract key information from user request:
+
+- **Product type**: SaaS, e-commerce, portfolio, dashboard, landing page, etc.
+- **Style keywords**: minimal, playful, professional, elegant, dark mode, etc.
+- **Industry**: healthcare, fintech, gaming, education, etc.
+- **Stack**: React, Vue, Next.js, or default to `html-tailwind`
+
+### Step 2: Search Relevant Domains
+
+Use `search.py` multiple times to gather comprehensive information. Search until you have enough context.
+
+```bash
+python3 .claude/skills/ui-ux-pro-max/scripts/search.py "<keyword>" --domain <domain> [-n <max_results>]
+```
+
+**Recommended search order:**
+
+1. **Product** - Get style recommendations for product type
+2. **Style** - Get detailed style guide (colors, effects, frameworks)
+3. **Typography** - Get font pairings with Google Fonts imports
+4. **Color** - Get color palette (Primary, Secondary, CTA, Background, Text, Border)
+5. **Landing** - Get page structure (if landing page)
+6. **Chart** - Get chart recommendations (if dashboard/analytics)
+7. **UX** - Get best practices and anti-patterns
+8. **Stack** - Get stack-specific guidelines (default: html-tailwind)
+
+### Step 3: Stack Guidelines (Default: html-tailwind)
+
+If user doesn't specify a stack, **default to `html-tailwind`**.
+
+```bash
+python3 .claude/skills/ui-ux-pro-max/scripts/search.py "<keyword>" --stack html-tailwind
+```
+
+Available stacks: `html-tailwind`, `react`, `nextjs`, `vue`, `svelte`, `swiftui`, `react-native`, `flutter`
+
+---
+
+## Search Reference
+
+### Available Domains
+
+| Domain       | Use For                              | Example Keywords                                         |
+| ------------ | ------------------------------------ | -------------------------------------------------------- |
+| `product`    | Product type recommendations         | SaaS, e-commerce, portfolio, healthcare, beauty, service |
+| `style`      | UI styles, colors, effects           | glassmorphism, minimalism, dark mode, brutalism          |
+| `typography` | Font pairings, Google Fonts          | elegant, playful, professional, modern                   |
+| `color`      | Color palettes by product type       | saas, ecommerce, healthcare, beauty, fintech, service    |
+| `landing`    | Page structure, CTA strategies       | hero, hero-centric, testimonial, pricing, social-proof   |
+| `chart`      | Chart types, library recommendations | trend, comparison, timeline, funnel, pie                 |
+| `ux`         | Best practices, anti-patterns        | animation, accessibility, z-index, loading               |
+| `prompt`     | AI prompts, CSS keywords             | (style name)                                             |
+
+### Available Stacks
+
+| Stack           | Focus                                          |
+| --------------- | ---------------------------------------------- |
+| `html-tailwind` | Tailwind utilities, responsive, a11y (DEFAULT) |
+| `react`         | State, hooks, performance, patterns            |
+| `nextjs`        | SSR, routing, images, API routes               |
+| `vue`           | Composition API, Pinia, Vue Router             |
+| `svelte`        | Runes, stores, SvelteKit                       |
+| `swiftui`       | Views, State, Navigation, Animation            |
+| `react-native`  | Components, Navigation, Lists                  |
+| `flutter`       | Widgets, State, Layout, Theming                |
+
+---
+
+## Example Workflow
+
+**User request:** "Làm landing page cho dịch vụ chăm sóc da chuyên nghiệp"
+
+**AI should:**
+
+```bash
+# 1. Search product type
+python3 .claude/skills/ui-ux-pro-max/scripts/search.py "beauty spa wellness service" --domain product
+
+
+# 2. Search style (based on industry: beauty, elegant)
+python3 .claude/skills/ui-ux-pro-max/scripts/search.py "elegant minimal soft" --domain style
+
+
+# 3. Search typography
+python3 .claude/skills/ui-ux-pro-max/scripts/search.py "elegant luxury" --domain typography
+
+
+# 4. Search color palette
+python3 .claude/skills/ui-ux-pro-max/scripts/search.py "beauty spa wellness" --domain color
+
+
+# 5. Search landing page structure
+python3 .claude/skills/ui-ux-pro-max/scripts/search.py "hero-centric social-proof" --domain landing
+
+
+# 6. Search UX guidelines
+python3 .claude/skills/ui-ux-pro-max/scripts/search.py "animation" --domain ux
+python3 .claude/skills/ui-ux-pro-max/scripts/search.py "accessibility" --domain ux
+
+
+# 7. Search stack guidelines (default: html-tailwind)
+python3 .claude/skills/ui-ux-pro-max/scripts/search.py "layout responsive" --stack html-tailwind
+```
+
+**Then:** Synthesize all search results and implement the design.
+
+---
+
+## Tips for Better Results
+
+1. **Be specific with keywords** - "healthcare SaaS dashboard" > "app"
+2. **Search multiple times** - Different keywords reveal different insights
+3. **Combine domains** - Style + Typography + Color = Complete design system
+4. **Always check UX** - Search "animation", "z-index", "accessibility" for common issues
+5. **Use stack flag** - Get implementation-specific best practices
+6. **Iterate** - If first search doesn't match, try different keywords
+
+---
+
+## Common Rules for Professional UI
+
+These are frequently overlooked issues that make UI look unprofessional:
+
+### Icons & Visual Elements
+
+| Rule                       | Do                                              | Don't                                  |
+| -------------------------- | ----------------------------------------------- | -------------------------------------- |
+| **No emoji icons**         | Use SVG icons (Heroicons, Lucide, Simple Icons) | Use emojis like 🎨 🚀 ⚙️ as UI icons   |
+| **Stable hover states**    | Use color/opacity transitions on hover          | Use scale transforms that shift layout |
+| **Correct brand logos**    | Research official SVG from Simple Icons         | Guess or use incorrect logo paths      |
+| **Consistent icon sizing** | Use fixed viewBox (24x24) with w-6 h-6          | Mix different icon sizes randomly      |
+
+### Interaction & Cursor
+
+| Rule                   | Do                                                    | Don't                                        |
+| ---------------------- | ----------------------------------------------------- | -------------------------------------------- |
+| **Cursor pointer**     | Add `cursor-pointer` to all clickable/hoverable cards | Leave default cursor on interactive elements |
+| **Hover feedback**     | Provide visual feedback (color, shadow, border)       | No indication element is interactive         |
+| **Smooth transitions** | Use `transition-colors duration-200`                  | Instant state changes or too slow (>500ms)   |
+
+### Light/Dark Mode Contrast
+
+| Rule                      | Do                                  | Don't                                   |
+| ------------------------- | ----------------------------------- | --------------------------------------- |
+| **Glass card light mode** | Use `bg-white/80` or higher opacity | Use `bg-white/10` (too transparent)     |
+| **Text contrast light**   | Use `#0F172A` (slate-900) for text  | Use `#94A3B8` (slate-400) for body text |
+| **Muted text light**      | Use `#475569` (slate-600) minimum   | Use gray-400 or lighter                 |
+| **Border visibility**     | Use `border-gray-200` in light mode | Use `border-white/10` (invisible)       |
+
+### Layout & Spacing
+
+| Rule                     | Do                                  | Don't                                  |
+| ------------------------ | ----------------------------------- | -------------------------------------- |
+| **Floating navbar**      | Add `top-4 left-4 right-4` spacing  | Stick navbar to `top-0 left-0 right-0` |
+| **Content padding**      | Account for fixed navbar height     | Let content hide behind fixed elements |
+| **Consistent max-width** | Use same `max-w-6xl` or `max-w-7xl` | Mix different container widths         |
+
+---
+
+## Pre-Delivery Checklist
+
+Before delivering UI code, verify these items:
+
+### Visual Quality
+
+- [ ] No emojis used as icons (use SVG instead)
+- [ ] All icons from consistent icon set (Heroicons/Lucide)
+- [ ] Brand logos are correct (verified from Simple Icons)
+- [ ] Hover states don't cause layout shift
+- [ ] Use theme colors directly (bg-primary) not var() wrapper
+
+### Interaction
+
+- [ ] All clickable elements have `cursor-pointer`
+- [ ] Hover states provide clear visual feedback
+- [ ] Transitions are smooth (150-300ms)
+- [ ] Focus states visible for keyboard navigation
+
+### Light/Dark Mode
+
+- [ ] Light mode text has sufficient contrast (4.5:1 minimum)
+- [ ] Glass/transparent elements visible in light mode
+- [ ] Borders visible in both modes
+- [ ] Test both modes before delivery
+
+### Layout
+
+- [ ] Floating elements have proper spacing from edges
+- [ ] No content hidden behind fixed navbars
+- [ ] Responsive at 320px, 768px, 1024px, 1440px
+- [ ] No horizontal scroll on mobile
+
+### Accessibility
+
+- [ ] All images have alt text
+- [ ] Form inputs have labels
+- [ ] Color is not the only indicator
+- [ ] `prefers-reduced-motion` respected
