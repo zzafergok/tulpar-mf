@@ -51,57 +51,54 @@ class _ExplorerScreenState extends State<ExplorerScreen> {
     return Scaffold(
       backgroundColor: colors.bgPrimary,
       appBar: const AppAppBar(title: Text('Component Explorer')),
-      body: SafeArea(
-        top: false,
-        child: ListView(
-          padding: EdgeInsets.fromLTRB(spacing.s6, spacing.s4, spacing.s6, 128),
-          children: [
-            AppTextField.search(
-              hintText: 'Kategori veya component ara...',
-              onChanged: (value) => setState(() => _query = value),
-            ),
-            SizedBox(height: spacing.s4),
-            AppCard(
-              backgroundColor: colors.accentPrimarySubtle,
-              child: Row(
-                children: [
-                  Icon(Icons.widgets_outlined, color: colors.accentPrimary),
-                  SizedBox(width: spacing.s3),
-                  Expanded(
-                    child: Text(
-                      '$totalComponents components · ${categories.length} categories',
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        color: colors.textPrimary,
-                        fontWeight: FontWeight.w700,
-                      ),
+      body: ListView(
+        padding: EdgeInsets.fromLTRB(spacing.s6, spacing.s4, spacing.s6, 128),
+        children: [
+          AppTextField.search(
+            hintText: 'Kategori veya component ara...',
+            onChanged: (value) => setState(() => _query = value),
+          ),
+          SizedBox(height: spacing.s4),
+          AppCard(
+            backgroundColor: colors.accentPrimarySubtle,
+            child: Row(
+              children: [
+                Icon(Icons.widgets_outlined, color: colors.accentPrimary),
+                SizedBox(width: spacing.s3),
+                Expanded(
+                  child: Text(
+                    '$totalComponents components · ${categories.length} categories',
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: colors.textPrimary,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
-                ],
+                ),
+              ],
+            ),
+          ),
+          SizedBox(height: spacing.s4),
+          for (final category in categories) ...[
+            AppCard(
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) =>
+                        ExplorerCategoryScreen(category: category),
+                  ),
+                );
+              },
+              child: AppListTile(
+                padding: EdgeInsets.zero,
+                leading: Icon(category.icon),
+                title: Text(category.name),
+                subtitle: Text('${category.components.length} components'),
+                trailing: const Icon(Icons.chevron_right_rounded),
               ),
             ),
-            SizedBox(height: spacing.s4),
-            for (final category in categories) ...[
-              AppCard(
-                onTap: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) =>
-                          ExplorerCategoryScreen(category: category),
-                    ),
-                  );
-                },
-                child: AppListTile(
-                  padding: EdgeInsets.zero,
-                  leading: Icon(category.icon),
-                  title: Text(category.name),
-                  subtitle: Text('${category.components.length} components'),
-                  trailing: const Icon(Icons.chevron_right_rounded),
-                ),
-              ),
-              SizedBox(height: spacing.s3),
-            ],
+            SizedBox(height: spacing.s3),
           ],
-        ),
+        ],
       ),
     );
   }

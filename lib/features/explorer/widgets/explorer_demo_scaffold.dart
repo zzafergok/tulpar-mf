@@ -62,12 +62,9 @@ class ExplorerDemoScaffold extends ConsumerWidget {
       body: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () => FocusScope.of(context).unfocus(),
-        child: SafeArea(
-          top: false,
-          child: SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(24, 16, 24, bottomNavClearance),
-            child: child,
-          ),
+        child: SingleChildScrollView(
+          padding: EdgeInsets.fromLTRB(24, 16, 24, bottomNavClearance),
+          child: child,
         ),
       ),
     );

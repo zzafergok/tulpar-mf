@@ -39,54 +39,51 @@ class ExplorerCategoryScreen extends StatelessWidget {
         ),
         title: Text(category.name),
       ),
-      body: SafeArea(
-        top: false,
-        child: GridView.builder(
-          padding: EdgeInsets.fromLTRB(spacing.s6, spacing.s4, spacing.s6, 128),
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            crossAxisSpacing: spacing.s4,
-            mainAxisSpacing: spacing.s4,
-            childAspectRatio: 0.72,
-          ),
-          itemCount: category.components.length,
-          itemBuilder: (context, index) {
-            final component = category.components[index];
-
-            return AppCard(
-              onTap: () {
-                Navigator.of(
-                  context,
-                ).push(MaterialPageRoute<void>(builder: component.demoBuilder));
-              },
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(component.icon, size: 40, color: colors.accentPrimary),
-                  SizedBox(height: spacing.s4),
-                  Text(
-                    component.name,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      color: colors.textPrimary,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  SizedBox(height: spacing.s2),
-                  Text(
-                    component.description,
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: colors.textSecondary,
-                    ),
-                  ),
-                ],
-              ),
-            );
-          },
+      body: GridView.builder(
+        padding: EdgeInsets.fromLTRB(spacing.s6, spacing.s4, spacing.s6, 128),
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+          crossAxisSpacing: spacing.s4,
+          mainAxisSpacing: spacing.s4,
+          childAspectRatio: 0.72,
         ),
+        itemCount: category.components.length,
+        itemBuilder: (context, index) {
+          final component = category.components[index];
+
+          return AppCard(
+            onTap: () {
+              Navigator.of(
+                context,
+              ).push(MaterialPageRoute<void>(builder: component.demoBuilder));
+            },
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(component.icon, size: 40, color: colors.accentPrimary),
+                SizedBox(height: spacing.s4),
+                Text(
+                  component.name,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    color: colors.textPrimary,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                SizedBox(height: spacing.s2),
+                Text(
+                  component.description,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: colors.textSecondary,
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }
