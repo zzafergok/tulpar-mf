@@ -31,7 +31,8 @@ class AppTextField extends StatefulWidget {
     this.enabled = true,
     this.readOnly = false,
     this.onTap,
-  });
+  }) : // 4. Add an assert that maxLines >= minLines with a helpful error message.
+       assert(maxLines >= minLines, 'AppTextField: maxLines ($maxLines) must be greater than or equal to minLines ($minLines).');
 
   const AppTextField.search({
     super.key,
@@ -54,7 +55,9 @@ class AppTextField extends StatefulWidget {
        obscureText = false,
        keyboardType = TextInputType.text,
        textInputAction = TextInputAction.search,
-       errorText = null;
+       errorText = null,
+       // 4. Add an assert that maxLines >= minLines with a helpful error message.
+       assert(maxLines >= minLines, 'AppTextField: maxLines ($maxLines) must be greater than or equal to minLines ($minLines).');
 
   final String label;
   final TextEditingController? controller;
@@ -92,6 +95,12 @@ class _AppTextFieldState extends State<AppTextField> {
   @override
   void initState() {
     super.initState();
+    // 1. Add an assert in initState restricting controller/value combinations
+    assert(
+      widget.controller == null || widget.value == null,
+      'AppTextField: provide either controller or value, not both.',
+    );
+    
     _fallbackController = TextEditingController(text: widget.value ?? '');
     _focusNode = FocusNode()..addListener(_handleFocusChange);
   }
@@ -99,17 +108,23 @@ class _AppTextFieldState extends State<AppTextField> {
   @override
   void didUpdateWidget(covariant AppTextField oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.controller == null &&
-        widget.value != null &&
-        widget.value != _controller.text) {
-      _controller.value = TextEditingValue(
-        text: widget.value!,
-        selection: TextSelection.collapsed(offset: widget.value!.length),
-      );
+    // 2. Replace manual sync with proper controlled/uncontrolled pattern
+    // Only update _fallbackController if widget is uncontrolled (controller == null)
+    // AND the incoming value differs AND the text field is NOT currently focused.
+    if (widget.controller == null && widget.value != oldWidget.value) {
+      final newValue = widget.value ?? '';
+      if (newValue != _fallbackController.text && !_focusNode.hasFocus) {
+        _fallbackController.value = TextEditingValue(
+          text: newValue,
+          selection: TextSelection.collapsed(offset: newValue.length),
+        );
+      }
     }
   }
 
   void _handleFocusChange() {
+    // 3. Guard the focus listener callback with a mounted check
+    if (!mounted) return;
     setState(() => _isFocused = _focusNode.hasFocus);
   }
 
@@ -245,7 +260,10 @@ class _AppTextFieldState extends State<AppTextField> {
       onPressed: () {
         _controller.clear();
         widget.onChanged?.call('');
-        setState(() {});
+        // 5. Ensure _buildTrailing does not call setState if unmounted
+        if (mounted) {
+          setState(() {});
+        }
       },
       icon: const Icon(Icons.close_rounded),
       splashRadius: spacing.s4,
