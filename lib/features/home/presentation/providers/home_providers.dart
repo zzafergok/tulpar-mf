@@ -1,8 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/errors/failure.dart';
-import '../../../../core/errors/failure_exception.dart';
-import '../../../../core/widgets/async_view_state.dart';
+import '../../../../core/widgets/index.dart';
 import '../../data/repositories/in_memory_activity_repository.dart';
 import '../../data/repositories/in_memory_priority_tasks_repository.dart';
 import '../../domain/entities/activity_item.dart';
@@ -38,38 +36,10 @@ final getPriorityTasksUseCaseProvider = Provider<GetPriorityTasksUseCase>((ref) 
 
 final recentActivityViewStateProvider =
     Provider<AsyncViewState<List<ActivityItem>>>((ref) {
-  final asyncItems = ref.watch(recentActivityControllerProvider);
-  return asyncItems.when(
-    data: (items) {
-      if (items.isEmpty) return const AsyncViewState.empty();
-      return AsyncViewState.data(items);
-    },
-    loading: AsyncViewState<List<ActivityItem>>.loading,
-    error: (error, _) {
-      final failure = switch (error) {
-        FailureException(:final failure) => failure,
-        _ => Failure.unexpected(message: error.toString()),
-      };
-      return AsyncViewState.error(failure);
-    },
-  );
+  return ref.watch(recentActivityControllerProvider).toViewState();
 });
 
 final priorityTasksViewStateProvider =
     Provider<AsyncViewState<List<PriorityTask>>>((ref) {
-  final asyncTasks = ref.watch(priorityTasksControllerProvider);
-  return asyncTasks.when(
-    data: (tasks) {
-      if (tasks.isEmpty) return const AsyncViewState.empty();
-      return AsyncViewState.data(tasks);
-    },
-    loading: AsyncViewState<List<PriorityTask>>.loading,
-    error: (error, _) {
-      final failure = switch (error) {
-        FailureException(:final failure) => failure,
-        _ => Failure.unexpected(message: error.toString()),
-      };
-      return AsyncViewState.error(failure);
-    },
-  );
+  return ref.watch(priorityTasksControllerProvider).toViewState();
 });
