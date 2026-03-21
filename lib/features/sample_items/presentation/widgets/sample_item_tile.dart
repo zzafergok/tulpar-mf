@@ -1,7 +1,6 @@
-import 'dart:io';
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_template/core/testing/test_flags.dart';
 import 'package:flutter_template/l10n/gen/app_localizations.dart';
 import 'package:intl/intl.dart';
 
@@ -16,7 +15,7 @@ class SampleItemTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isTest = kDebugMode && Platform.environment.containsKey('FLUTTER_TEST');
+    final isTest = kDebugMode && isRunningInTest;
     final localizations = AppLocalizations.of(context)!;
     final formatter = DateFormat.yMMMd(
       Localizations.localeOf(context).languageCode,

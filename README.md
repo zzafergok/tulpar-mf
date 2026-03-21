@@ -40,7 +40,7 @@ flutter test integration_test
 ```
 
 > [!WARNING]
-> **Do not use `lib/main.dart` directly.** This file is a placeholder that throws an error. 
+> **Do not use `lib/main.dart` directly.** This file is a placeholder that throws an error.
 > To ensure the correct flavor configuration (API URLs, keys, etc.) is applied, you **MUST** specify a target using the `-t` flag.
 
 ### Run by environment
