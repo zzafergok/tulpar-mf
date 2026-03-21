@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_template/l10n/gen/app_localizations.dart';
-import 'package:go_router/go_router.dart';
-
-import '../../../../app/router/app_routes.dart';
+import '../../../../app/router/app_route_data.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/widgets/index.dart';
 
@@ -152,7 +150,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 curve: Curves.easeInOut,
                               );
                             } else {
-                              context.go(RoutePaths.auth);
+                              const AuthRouteData().go(context);
                             }
                           },
                           child: Text(

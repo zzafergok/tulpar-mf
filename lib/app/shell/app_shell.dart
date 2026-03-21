@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/config/app_config.dart';
 import '../../core/theme/system_ui_style.dart';
 import '../../core/widgets/index.dart';
+import '../router/app_route_data.dart';
 import '../router/app_routes.dart';
 
 class AppShell extends StatefulWidget {
@@ -34,23 +35,23 @@ class _AppShellState extends State<AppShell> {
   void _onItemTapped(int index, BuildContext context) {
     switch (index) {
       case 0:
-        context.go(RoutePaths.home);
+        const HomeRouteData().go(context);
         return;
       case 1:
-        context.go(RoutePaths.explore);
+        const ExploreRouteData().go(context);
         return;
       case 2:
-        context.go(RoutePaths.taskFeed);
+        const TaskFeedRouteData().go(context);
         return;
       case 3:
-        context.go(RoutePaths.sampleItems);
+        const SampleItemsRouteData().go(context);
         return;
       case 4:
-        context.go(RoutePaths.profile);
+        const ProfileRouteData().go(context);
         return;
       case 5:
         if (AppConfig.showExplorer) {
-          context.go(RoutePaths.componentExplorer);
+          const ComponentExplorerRouteData().go(context);
         }
         return;
     }

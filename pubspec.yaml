@@ -39,6 +39,7 @@ dev_dependencies:
   json_serializable: ^6.11.2
   riverpod_generator: 3.0.3
   very_good_analysis: ^6.0.0
+  go_router_builder: ^4.1.1
 
 flutter:
   uses-material-design: true

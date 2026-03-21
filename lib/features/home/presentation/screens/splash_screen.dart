@@ -2,9 +2,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_template/l10n/gen/app_localizations.dart';
-import 'package:go_router/go_router.dart';
+import '../../../../app/router/app_route_data.dart';
 import '../../../../core/theme/design_tokens.dart';
-import '../../../../app/router/app_routes.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -23,7 +22,7 @@ class _SplashScreenState extends State<SplashScreen> {
   void _navigateToNext() {
     Timer(const Duration(milliseconds: 2500), () {
       if (mounted) {
-        context.go(RoutePaths.auth);
+        const AuthRouteData().go(context);
       }
     });
   }

@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_template/l10n/gen/app_localizations.dart';
-import 'package:go_router/go_router.dart';
-
-import '../../../../app/router/app_routes.dart';
+import '../../../../app/router/app_route_data.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/widgets/index.dart';
 import '../widgets/home_placeholders.dart';
@@ -147,7 +145,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
               Icons.notifications_none_rounded,
               color: tokens.accentPrimary,
             ),
-            onPressed: () => context.push(RoutePaths.notifications),
+            onPressed: () => const NotificationsRouteData().push<void>(context),
           ),
         ],
       ),
@@ -402,7 +400,7 @@ class _ExploreCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return GestureDetector(
-      onTap: () => context.push(RoutePaths.detail),
+      onTap: () => const DetailRouteData(taskId: '1').push<void>(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

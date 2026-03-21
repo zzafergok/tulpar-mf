@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_template/l10n/gen/app_localizations.dart';
-import 'package:go_router/go_router.dart';
-
-import '../../../../app/router/app_routes.dart';
+import '../../../../app/router/app_route_data.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/widgets/index.dart';
 import '../../../../shared/widgets/modals/add_task_modal.dart';
@@ -75,11 +73,11 @@ class HomeScreen extends ConsumerWidget {
                 color: tokens.textPrimary,
               ),
             ),
-            onPressed: () => context.push(RoutePaths.notifications),
+            onPressed: () => const NotificationsRouteData().push<void>(context),
           ),
           IconButton(
             icon: Icon(Icons.settings_outlined, color: tokens.textPrimary),
-            onPressed: () => context.push(RoutePaths.settings),
+            onPressed: () => const SettingsRouteData().push<void>(context),
           ),
           SizedBox(width: spacing.s2),
         ],
@@ -665,7 +663,7 @@ class _PriorityTaskItem extends StatelessWidget {
     final spacing = theme.spacing;
 
     return GestureDetector(
-      onTap: () => context.push(RoutePaths.detail),
+      onTap: () => const DetailRouteData(taskId: '1').push<void>(context),
       child: Container(
         padding: EdgeInsets.all(spacing.s5),
         decoration: BoxDecoration(

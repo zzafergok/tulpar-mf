@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:go_router/go_router.dart';
-
-import '../../../../app/router/app_routes.dart';
+import '../../../../app/router/app_route_data.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/widgets/index.dart';
 import '../widgets/home_placeholders.dart';
@@ -55,7 +53,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   top: 16 + MediaQuery.of(context).padding.top,
                   right: 16,
                   child: IconButton(
-                    onPressed: () => context.push(RoutePaths.settings),
+                    onPressed: () => const SettingsRouteData().push<void>(context),
                     icon: Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(

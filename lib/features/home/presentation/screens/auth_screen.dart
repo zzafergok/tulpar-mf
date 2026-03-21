@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_template/l10n/gen/app_localizations.dart';
-import 'package:go_router/go_router.dart';
-
-import '../../../../app/router/app_routes.dart';
+import '../../../../app/router/app_route_data.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/widgets/index.dart';
 
@@ -71,7 +69,7 @@ class AuthScreen extends StatelessWidget {
 
               // Social Buttons (Vertical Stack for more prominence)
               AppButton.secondary(
-                onPressed: () => context.go(RoutePaths.home),
+                onPressed: () => const HomeRouteData().go(context),
                 isFullWidth: true,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -84,7 +82,7 @@ class AuthScreen extends StatelessWidget {
               ),
               SizedBox(height: spacing.s4),
               AppButton.secondary(
-                onPressed: () => context.go(RoutePaths.home),
+                onPressed: () => const HomeRouteData().go(context),
                 isFullWidth: true,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
