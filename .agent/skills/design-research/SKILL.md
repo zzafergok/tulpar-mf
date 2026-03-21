@@ -1,407 +1,360 @@
 ---
 name: design-research
-description: Conducts user experience research and analysis to inform design decisions. Reviews first-party and third-party user data, analyzes industry trends from UX and visual design perspectives, and plans user research studies. Creates personas, customer segments, design principles, design roadmaps, and research discussion guides.
-triggers:
-  keywords:
-    - 'user research'
-    - 'persona'
-    - 'personas'
-    - 'who are our users'
-    - 'who uses this'
-    - 'target audience'
-    - 'customer segments'
-    - 'design principles'
-    - 'user needs'
-    - 'pain points'
-    - 'jobs to be done'
-    - 'JTBD'
-    - 'user interviews'
-    - 'discussion guide'
-    - 'research plan'
-    - 'competitive analysis'
-    - 'understand the users'
-    - 'user data'
-    - 'analytics review'
-  contexts:
-    - 'Starting a new product or feature with unknown users'
-    - 'Have analytics, surveys, or interview data to analyze'
-    - 'Need to understand user motivations before designing'
-    - 'Planning user interviews or usability studies'
-    - 'Creating or updating personas'
-    - 'Defining design principles for a project'
-    - 'Analyzing competitor products from a UX perspective'
-  prerequisites:
-    - 'User data exists (analytics, surveys, interviews) OR planning to gather data'
-    - 'Design direction not yet established OR need to validate assumptions'
-  anti_triggers:
-    - 'Already have approved, recent personas for this project'
-    - 'In implementation/coding phase'
-    - 'Need visual mockups or prototypes (use design-concepts)'
-    - 'Need production specs (use design-production)'
-    - 'Reviewing built product (use design-qa)'
+description: >
+  Conducts user experience research to inform mobile product and design decisions.
+  Reviews user data and analytics, analyzes App Store reviews, plans user research
+  studies, and creates personas, customer segments, design principles, and
+  research discussion guides. Use when: understanding who your users are, why
+  they use the app, what jobs they're hiring the app to do, planning user
+  interviews, synthesizing existing feedback, or defining design principles
+  before starting UI work.
+
+  SCOPE BOUNDARY:
+  This skill answers "What should we build and for whom?" (research & strategy).
+  For "How should it look and feel?" use mobile-ui-ux.
+  For "How should we build it?" use mobile-architecture or flutter-implementation-planner.
+version: 2.0.0
 ---
 
-# Design - Research
+# Design Research — Mobile UX Research
 
-This skill guides Claude through comprehensive UX research processes using Jobs-to-be-Done (JTBD) methodology to understand user needs, behaviors, and contexts that inform design decisions.
+> Research informs design. Design informs development. Always in this order.
+> This skill produces insights, not interfaces.
 
-## Core Methodology
+---
 
-### Jobs-to-be-Done Framework
+## Skill Boundary
 
-Every research activity focuses on understanding what "job" users are hiring a product to do. Research uncovers:
+| Question                                     | Skill to Use                                           |
+| -------------------------------------------- | ------------------------------------------------------ |
+| **Who are our users and what do they need?** | ✅ **This skill** — design-research                    |
+| **How should the app look and feel?**        | → mobile-ui-ux                                         |
+| **How should we build this feature?**        | → mobile-architecture / flutter-implementation-planner |
+| **What should we build next?**               | → game-changing-features                               |
+| **How do we reach users?**                   | → mobile-gtm-strategy                                  |
+
+---
+
+## Core Methodology: Jobs-to-be-Done (JTBD)
+
+Every research activity focuses on understanding what "job" users are hiring the app to do.
+
+Research uncovers:
 
 - **Functional jobs**: The practical tasks users need to accomplish
 - **Emotional jobs**: How users want to feel or avoid feeling
 - **Social jobs**: How users want to be perceived by others
 - **Context**: The circumstances that trigger the job
 
-### Research Process
+---
 
-1. **Scoping & Planning**: Define research questions, identify what needs to be learned
-2. **Data Collection**: Gather existing data (analytics, support tickets, reviews) and plan new research
-3. **Analysis**: Identify patterns, pain points, and opportunities using JTBD lens
-4. **Synthesis**: Create actionable artifacts (personas, principles, roadmaps)
-5. **Validation**: Test assumptions and refine understanding
+## When to Start Here
 
-## Tool Usage Patterns
+Use this skill when:
 
-### Initial Information Gathering
+- Starting a new product or major feature — before any wireframes
+- User research or App Store review data exists but hasn't been synthesised
+- Existing personas feel outdated or were never based on actual users
+- Design decisions are being made from intuition rather than evidence
+- Planning to run user interviews or usability studies
 
-**Step 1: Inventory Available Resources**
-Before starting research, Claude should:
+Do NOT use this skill when:
 
-```
-1. Ask user what materials they have:
-   - Existing user data (analytics, surveys, interviews)
-   - Competitor research or industry reports
-   - Current product/website/app to review
-   - Business requirements or constraints
+- Personas and design principles already exist and are recent (< 6 months)
+- In active development sprint — come back after the sprint
+- The team needs visual mockups (use mobile-ui-ux)
 
+---
 
-2. Use `view` to check uploaded files
-3. Use `web_search` for industry trends and competitor analysis
-4. Use `web_fetch` to analyze competitor websites and apps
-```
+## Research Process
 
-**Step 2: Create Research Plan**
-Document what needs to be learned and how:
+### 1. Scoping & Planning
+
+**Before starting, inventory available resources:**
+
+- Existing user data (analytics, Firebase, Mixpanel, Amplitude)?
+- App Store reviews (export or scrape from AppFollow/Sensor Tower)?
+- Support tickets or user emails?
+- Previous user interviews or surveys?
+- Competitor apps with visible review patterns?
+
+**Define research questions:**
 
 ```markdown
-# Research Plan
-
 ## Research Questions
 
-- What jobs are users trying to accomplish?
+Primary:
+
+- What job are users hiring [app] to do?
+- When and where does this job typically arise?
 - What are current pain points and workarounds?
-- What contexts trigger the need for this solution?
 
-## Data Sources
+Secondary:
 
-- [ ] Analytics review (if provided)
-- [ ] User interviews (plan discussion guide)
-- [ ] Competitor analysis
-- [ ] Industry trend research
-
-## Timeline & Deliverables
+- Who is the user who gets the most value?
+- Who uses the app but shouldn't (wrong fit)?
+- What would make a user recommend this app?
 ```
 
-### Data Analysis Workflow
+### 2. App Store Review Analysis
 
-When reviewing user data:
+App Store reviews are free, abundant, and represent users who care enough to write. Mine them systematically.
 
-1. **Quantitative First**: Look at analytics, usage data, conversion metrics
-   - Use `view` to read CSV/Excel files
-   - Create summary analysis in markdown
-   - Identify behavioral patterns
+**What to look for:**
 
-2. **Qualitative Second**: Review interviews, support tickets, reviews
-   - Extract direct user quotes (always cite source)
-   - Identify recurring themes
-   - Map to JTBD framework
+- Patterns in 1–3 star reviews: What is consistently broken?
+- Patterns in 4–5 star reviews: What is genuinely valued?
+- Feature requests that appear 3+ times: What are users desperate for?
+- Comparison mentions: What competitors are they coming from?
 
-3. **Competitive Analysis**: Research how others solve similar jobs
-   - Use `web_search` for competitors: "best [category] apps 2025"
-   - Use `web_fetch` to analyze specific competitor sites
-   - Screenshot key interactions (if user provides URLs)
-   - Document strengths/weaknesses relative to user jobs
-
-### Creating Discussion Guides
-
-For planning user research studies:
+**Template:**
 
 ```markdown
-# User Interview Discussion Guide
+## App Store Review Analysis — [App Name]
+
+**Reviews analysed:** X (1-star: X, 2-star: X, 3-star: X, 4-star: X, 5-star: X)
+**Date range:** YYYY-MM to YYYY-MM
+
+### Top Pain Points (1–3 star reviews)
+
+1. [Issue] — mentioned X times — Example quote: "..."
+2. [Issue] — mentioned X times — Example quote: "..."
+
+### Top Delighters (4–5 star reviews)
+
+1. [Feature/Experience] — mentioned X times — Example quote: "..."
+2. [Feature/Experience] — mentioned X times — Example quote: "..."
+
+### Feature Requests (any rating)
+
+1. [Request] — mentioned X times
+
+### Competitive Mentions
+
+- Coming from: [competitor] (X mentions)
+- Switching to: [competitor] (X mentions)
+```
+
+### 3. Quantitative Data Analysis
+
+When analytics data is available:
+
+**Key mobile metrics to examine:**
+
+- Onboarding completion rate (which step has the biggest drop-off?)
+- Feature adoption (which features do <20% of users discover?)
+- Session length and frequency distribution
+- D1/D7/D30 retention by cohort and acquisition channel
+- Crash-to-review correlation
+
+**What the data tells us:**
+
+```markdown
+## Analytics Insights
+
+Drop-off point: [Step X] of onboarding — [Y]% complete past this point
+Implication: [What this suggests about user confusion or friction]
+
+Feature blindspot: [Feature Y] — only [Z]% of users have used it once
+Implication: [Discoverability issue or wrong ICP assumption]
+```
+
+### 4. User Interviews
+
+**Recruiting criteria:**
+
+- Users who actively use the app (not churned users for usability studies)
+- Users who churned (for retention research)
+- Users who fit the ICP but haven't downloaded yet (for acquisition research)
+- Minimum 5 interviews to find patterns; 8–12 for confidence
+
+**Discussion Guide Template:**
+
+```markdown
+# User Interview Discussion Guide — [Research Goal]
 
 ## Introduction (5 min)
 
 - Thank participant
-- Explain purpose and format
+- Explain purpose: "We're trying to understand how you use [app], not to evaluate you"
 - Get consent to record
 
 ## Context Questions (10 min)
 
-[Ask about their current situation and job-to-be-done]
+Walk me through the last time you [core app action].
 
-- Walk me through the last time you [relevant activity]
-- What triggered you to start looking for a solution?
-- What alternatives have you tried?
+- What were you trying to accomplish?
+- What triggered you to open the app then?
+- What alternatives did you consider?
 
-## Deep Dive (30 min)
+## Problem Exploration (20 min)
 
-[Focus on specific jobs and contexts]
+- What's the most frustrating part of [job-to-be-done] today?
+- How did you handle this before [app] existed?
+- If [app] disappeared tomorrow, what would you use instead?
+- What would have to be true for you to recommend this app to someone?
 
-- What would make this task easier/faster/better?
-- What's frustrating about current solutions?
-- What would success look like?
+## Feature Probing (if needed) (10 min)
+
+- [Specific hypothesis to test]
+- "Have you ever tried [feature X]?" → If no: why not / didn't know
 
 ## Closing (5 min)
 
-- Anything else important we should know?
-- Thank participant
+- Is there anything important we haven't covered?
+- Who else do you know who uses apps like this?
+- Can we follow up with you?
 ```
 
-## Quality Criteria
+### 5. Synthesis
 
-### Excellent Personas Include:
-
-- **Name and photo** (AI-generated or stock image)
-- **Demographics**: Age, location, role (only if relevant to JTBD)
-- **Jobs to be done**: 3-5 primary jobs they're trying to accomplish
-- **Pain points**: Current struggles and workarounds (with real quotes)
-- **Goals & motivations**: What success looks like for them
-- **Context**: When/where they experience the need
-- **Tech comfort level**: Relevant for product complexity decisions
-
-**Avoid**: Generic personas that don't tie to specific jobs, fictional fluff that doesn't inform design decisions
-
-### Excellent Design Principles:
-
-- **Specific to the project**: Not generic ("be simple"), but contextual ("Prioritize speed over options for first-time setup")
-- **Actionable**: Designers can use them to make decisions
-- **Tied to research insights**: Each principle comes from user data
-- **Memorable**: Short, clear, possibly with a tagline
-- **3-7 principles**: Enough to guide, not so many they're ignored
-
-**Example Format**:
+After data collection, identify patterns using JTBD framework:
 
 ```markdown
-## Design Principles
+## Synthesis Summary
 
-### 1. Progressive Disclosure Over Feature Parity
+### Core Jobs Identified
 
-_Show what users need now, not everything we can do_
-**Insight**: 73% of users abandoned setup because they felt overwhelmed by options they didn't understand yet.
+1. [Job statement: "When I [situation], I want to [motivation], so I can [outcome]"]
+   Evidence: [quote + data point]
 
-### 2. Forgiveness Over Prevention
+2. [Job statement]
+   Evidence: [quote + data point]
 
-_Make it easy to undo, not hard to do wrong_
-**Insight**: Users expressed anxiety about "breaking things" - they want to explore confidently.
+### Underserved Jobs (opportunity)
+
+1. [Job that current solution addresses poorly]
+   Evidence: [pattern from reviews/interviews]
+
+### Overserved Jobs (simplification opportunity)
+
+1. [Job that is more complex than it needs to be]
+   Evidence: [complexity complaints in reviews]
 ```
 
-### Excellent Customer Segments:
-
-- **Behavioral-based**: Grouped by how they use product, not just demographics
-- **JTBD-aligned**: Each segment has distinct primary jobs
-- **Sized**: Approximate % of user base (if data available)
-- **Named meaningfully**: "Power Users" not "Segment A"
-- **Actionable**: Each segment suggests different design approaches
-
-### Excellent Design Roadmaps:
-
-- **Insight-driven**: Each initiative ties to research finding
-- **Prioritized**: Uses framework (Impact/Effort, RICE, etc.)
-- **Timeline**: Realistic phases (Discovery → Concept → Build)
-- **Success metrics**: How we'll know if it worked
-- **Dependencies noted**: What needs to happen first
+---
 
 ## Deliverable Formats
 
-### File Organization
-
-**IMPORTANT: Organize all deliverables by feature/assignment in dated folders.**
-
-Each research project should be saved in its own folder with the feature name:
-`docs/design/{feature-name}-research-{MMDDYY}/`
-
-**Feature Name Guidelines:**
-
-- Use kebab-case (lowercase with hyphens)
-- Examples: `checkout-flow`, `user-profile`, `dashboard-redesign`, `search-filters`
-- Ask the user for the feature name if not provided
-- Suggest a name based on their description if needed
-
-**Examples:**
-
-- Checkout flow research on Oct 24, 2025: `docs/design/checkout-flow-research-102425/`
-- Dashboard redesign research on Nov 1, 2025: `docs/design/dashboard-redesign-research-110125/`
-- User profile iteration on Nov 15, 2025: `docs/design/user-profile-research-111525/`
-
-**Rationale:**
-
-- **Immediate clarity**: Know what feature each file relates to
-- **Version history**: Same feature can have multiple dated iterations
-- **No conflicts**: Different features can have same-named files
-- **Organized**: Related research artifacts stay together
-
-**Folder structure:**
+**File organisation:**
 
 ```
 docs/design/{feature-name}-research-{MMDDYY}/
 ├── {feature-name}-personas.md
 ├── {feature-name}-customer-segments.md
 ├── {feature-name}-design-principles.md
-├── {feature-name}-design-roadmap.md
 └── {feature-name}-research-discussion-guide.md
 ```
 
 ### Personas
 
-**Location**: `docs/design/{feature-name}-research-{MMDDYY}/`
-**File**: `{feature-name}-personas.md`
-**Format**: Markdown with clear sections for each persona
-**Include**: Photo/avatar, quote, jobs-to-be-done, pain points, goals, context
+**Quality criteria — a good persona includes:**
+
+- Name (fictional) and a one-sentence job title
+- Primary JTBD (the main reason they use the app)
+- Pain points with real user quotes (cite source: App Store review / interview)
+- Success criteria ("I know it's working when...")
+- Device and usage context (when/where they open the app)
+- Tech comfort level (relevant for feature complexity)
+
+**Template:**
+
+```markdown
+## [Name] — [Job Title / User Type]
+
+> "[Direct quote from a real user that captures this persona's mindset]"
+
+**Primary Job:** [One sentence — what they hire the app to do]
+
+**Context:** [When and where they use the app — commute, desk, before bed?]
+
+**Pain Points:**
+
+- [Pain 1] — User quote: "..." (source: App Store review, MM/YYYY)
+- [Pain 2] — User quote: "..."
+
+**What success looks like:**
+"[Outcome in their words]"
+
+**Tech comfort:** High / Medium / Low
+**Platform:** iOS / Android
+**Usage frequency:** Daily / Weekly / Event-triggered
+```
+
+**Avoid:** Generic demographics without JTBD. "Sarah, 34, lives in Seattle, likes yoga" tells designers nothing.
 
 ### Customer Segments
 
-**Location**: `docs/design/{feature-name}-research-{MMDDYY}/`
-**File**: `{feature-name}-customer-segments.md`
-**Format**: Markdown table + detailed descriptions
-**Include**: Segment name, size, primary jobs, characteristics, design implications
+Group users by behaviour, not demographics:
+
+```markdown
+## Customer Segments
+
+| Segment | Size (est.)  | Primary Job | Characteristics | Design Implications          |
+| ------- | ------------ | ----------- | --------------- | ---------------------------- |
+| [Name]  | ~X% of users | [JTBD]      | [Behaviours]    | [What this means for the UI] |
+```
 
 ### Design Principles
 
-**Location**: `docs/design/{feature-name}-research-{MMDDYY}/`
-**File**: `{feature-name}-design-principles.md`
-**Format**: Markdown with principle + insight + example
-**Include**: 3-7 principles, each with rationale from research
+**Quality criteria — good design principles:**
 
-### Design Roadmap
+- Specific to this product (not generic "be simple")
+- Tied to a research insight
+- Actionable (designers can use them to make decisions)
+- Can resolve disagreements ("which option follows our principles?")
+- 3–7 principles maximum
 
-**Location**: `docs/design/{feature-name}-research-{MMDDYY}/`
-**File**: `{feature-name}-design-roadmap.md`
-**Format**: Markdown with timeline visualization
-**Include**: Prioritized initiatives, rationale, timeline, success metrics
-
-### Research Discussion Guide
-
-**Location**: `docs/design/{feature-name}-research-{MMDDYY}/`
-**File**: `{feature-name}-research-discussion-guide.md`
-**Format**: Markdown with timing and question flow
-**Include**: Sections for intro, context, deep dive, closing
-
-## Examples
-
-### Good Research Question Progression
-
-❌ **Poor**: "What do users want?"
-✅ **Better**: "What job are users hiring our checkout for, and what's preventing them from completing it?"
-
-❌ **Poor**: "Is the UI confusing?"  
-✅ **Better**: "At what point in the flow do users get stuck, and what are they trying to accomplish when it happens?"
-
-### Good Persona Example (Excerpt)
+**Template:**
 
 ```markdown
-## Sarah Chen - The Efficiency Seeker
+## Design Principles — [Feature / Product]
 
-![Photo: Professional woman, 30s, laptop]
+### 1. [Principle Title]
 
-> "I need to get in, get my answer, and get back to my actual work. Every extra click costs me time I don't have."
+_[Tagline — one sentence that makes this memorable]_
 
-**Role**: Marketing Manager at mid-size SaaS company
-**Primary Jobs**:
-
-1. Quickly generate reports for stakeholder meetings (weekly)
-2. Compare campaign performance across channels (daily)
-3. Identify trending content topics (monthly)
-
-**Pain Points**:
-
-- Current tool requires 8 clicks to get to the data she needs
-- Switching between multiple dashboards wastes 15+ minutes per session
-- Can't customize views, so she recreates the same reports manually
-
-**Success Looks Like**:
-"Open app, see my key metrics immediately, export what I need in under 2 minutes."
+**Insight:** [What research finding does this come from?]
+**In practice:** [One example of this principle in action]
+**Not:** [What this principle rules out]
 ```
 
-## Common Pitfalls to Avoid
+---
 
-### ❌ Research Without Clear Questions
+## Common Pitfalls
 
-**Problem**: Gathering data without knowing what decisions it should inform
-**Instead**: Start with "What do we need to decide?" then ask "What must we learn to decide?"
+| Pitfall                           | Fix                                                                    |
+| --------------------------------- | ---------------------------------------------------------------------- |
+| **Solution-first research**       | Always start with "what problem?" before "what feature?"               |
+| **Demographic-only personas**     | Add JTBD, context, and real quotes                                     |
+| **Only interviewing happy users** | Include churned users for retention research                           |
+| **Ignoring App Store reviews**    | Free, abundant signal. Start there.                                    |
+| **Analysis paralysis**            | Timebox research. Initial insights after 5 interviews. Validate later. |
+| **Generic design principles**     | Each principle should be traceable to a specific finding               |
+| **Research that sits in a deck**  | Connect every finding to a design decision or backlog item             |
 
-### ❌ Personas That Are Just Demographics
+---
 
-**Problem**: "Sarah, 34, lives in Seattle, likes yoga" tells designers nothing useful
-**Instead**: Focus on jobs, contexts, pain points, and goals that inform design decisions
+## Handoff to Design
 
-### ❌ Analysis Paralysis
+After completing research, produce a brief handoff document:
 
-**Problem**: Spending weeks analyzing data without creating actionable insights
-**Instead**: Set a timebox, create initial insights, plan to validate and refine
+```markdown
+## Research → Design Handoff
 
-### ❌ Ignoring Negative Data
+**Key finding for designers:**
+[1–3 things every designer touching this feature must know]
 
-**Problem**: Only highlighting findings that support existing assumptions
-**Instead**: Actively look for disconfirming evidence and edge cases
+**Primary user:** [Persona name] doing [JTBD]
 
-### ❌ Generic Design Principles
+**Design principles to apply:**
 
-**Problem**: Principles like "Be simple" or "User-friendly" that could apply to anything
-**Instead**: Create specific principles tied to your research insights and project context
+1. [Principle 1]
+2. [Principle 2]
 
-### ❌ Creating Artifacts That Don't Get Used
+**Open questions for design to answer:**
 
-**Problem**: Beautiful personas that sit in a deck and never inform decisions
-**Instead**: Make artifacts scannable, actionable, and reference them in design reviews
+- [Question that research revealed but didn't resolve]
 
-### ❌ Skipping Context
-
-**Problem**: Understanding what users do without understanding when/why
-**Instead**: Always ask about the circumstances that trigger the job-to-be-done
-
-## Integration Points
-
-### Inputs from Other Teams
-
-- **Product/PM**: Product requirements, business goals, success metrics
-- **Data/Analytics**: Usage data, conversion metrics, user behavior patterns
-- **Support/Sales**: Customer pain points, common questions, feature requests
-- **Design Production**: Existing design systems or components to consider
-
-### Outputs for Other Teams
-
-- **Design Concepts**: Personas, design principles, key insights to inform concepts
-- **Design Production**: Research-backed requirements and user flows
-- **Product/PM**: Prioritized opportunities, user segments, roadmap recommendations
-- **Engineering**: Context on user needs that inform technical decisions
-
-### Related Skills
-
-When users mention sprints, backlogs, or product requirements, consider that PM skills may be available to coordinate with.
-
-## Tips for Best Results
-
-1. **Always start by asking what the user already has** - don't recreate existing research
-2. **Use real user quotes liberally** - they bring insights to life and build empathy
-3. **Create visual representations** when possible - journey maps, flow diagrams
-4. **Tie everything back to jobs-to-be-done** - this keeps research actionable
-5. **Be specific about confidence levels** - note when insights need more validation
-6. **Make artifacts scannable** - use headers, bullets, bold key insights
-7. **Include "So what?"** - always answer why each insight matters for design
-
-## Validation Checklist
-
-Before delivering research artifacts, verify:
-
-- [ ] Each insight ties to specific user data or quotes
-- [ ] Personas represent distinct jobs-to-be-done, not just demographics
-- [ ] Design principles are specific enough to resolve design debates
-- [ ] Roadmap priorities are justified by research findings
-- [ ] All deliverables are in markdown format in `/mnt/user-data/outputs/`
-- [ ] Artifacts are scannable and actionable for designers
-- [ ] Sources are cited for all data and quotes
-- [ ] Next steps or open questions are clearly identified
+**Next skill:** mobile-ui-ux → [specific component or flow to design first]
+```

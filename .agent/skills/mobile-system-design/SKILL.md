@@ -3,19 +3,19 @@ name: mobile-system-design
 description: >
   Mobile application-focused system design and architectural decision framework.
   Domain discovery with EventStorming, ADR (Architecture Decision Record)
-  templates, trade-off analysis, and mobile-backend integration architecture.
-  Use when: designing a new feature or service, making architecture decisions,
-  domain modelling, defining offline-first strategy, API design, push
-  notification architecture, feature flags, A/B test infrastructure, or
-  writing architecture documentation.
-version: 1.0.0
-allowed-tools: Read, Glob, Grep
+  templates, trade-off analysis, mobile-backend integration architecture,
+  and Mermaid-based C4 diagrams for documentation. Use when: designing a new
+  feature or service, making architecture decisions, domain modelling, defining
+  offline-first strategy, API design, push notification architecture, feature flags,
+  A/B test infrastructure, writing architecture documentation, or producing system
+  diagrams for stakeholders.
+version: 2.0.0
 ---
 
 # Mobile System Design
 
-> Architecture + EventStorming + ADR — structuring and documenting architectural
-> decisions for mobile applications and their backend services.
+> Architecture + EventStorming + ADR + Mermaid Diagrams — structuring and
+> documenting architectural decisions for mobile applications and their backend services.
 
 ---
 
@@ -28,14 +28,17 @@ Invoke this skill in the following situations:
 - When defining an offline-first, push notification, or sync strategy
 - When establishing an API contract between the backend and the mobile client
 - When formalising a technical debt or refactoring decision in writing
+- When producing architecture documentation for the team or stakeholders
 
 **Core principle:** Complexity is not introduced until it is proven necessary. The simplest working solution is always the first candidate.
 
 ---
 
-## Questions to Ask Before Starting
+## The Iron Laws of System Design Documentation
 
-Make no assumptions. If any of the following are unclear, ask first:
+### Law 1: ASK QUESTIONS — No Assumptions
+
+Never make "industry-standard assumptions" without asking first.
 
 | Question                                 | Affected Decision Area                        |
 | ---------------------------------------- | --------------------------------------------- |
@@ -46,13 +49,36 @@ Make no assumptions. If any of the following are unclear, ask first:
 | Is offline use a requirement?            | Sync, conflict resolution                     |
 | Team size?                               | Mono-repo vs multi-repo, ownership boundaries |
 
+### Law 2: MERMAID ONLY — No ASCII Diagrams
+
+All diagrams MUST use Mermaid format. No exceptions.
+
+- ❌ ASCII art diagrams
+- ❌ Text-based flowcharts
+- ✅ Mermaid flowcharts, ER diagrams, sequence diagrams, state charts
+
+### Law 3: EVENTSTORMING — Event-Driven Domain Discovery
+
+Use EventStorming methodology for domain analysis. Required before designing large features.
+
+### Law 4: DESIGN LEVEL — No Implementation Details
+
+Stay at the design abstraction level. No SQL schemas, Docker configs, or code snippets in architecture documents.
+
 ---
 
 ## Architectural Decision Process (4 Steps)
 
 ### Step 1 — Distinguish Requirements
 
-Functional requirements describe what the application must do: "Users must be able to save notification preferences." Non-functional requirements describe how it must do it: "Preferences must be readable while offline" or "Synchronisation must complete in under three seconds." Constraints define what cannot be done: "User data must not leave the country due to data residency regulations."
+**Functional:** What the application must do.
+`"Users must be able to save notification preferences."`
+
+**Non-functional:** How it must do it.
+`"Preferences must be readable while offline"` / `"Sync must complete under 3 seconds"`
+
+**Constraints:** What cannot be done.
+`"User data must not leave the country (data residency)"`
 
 ### Step 2 — Evaluate Alternatives
 
@@ -64,17 +90,17 @@ Decision: "Offline data synchronisation strategy"
 Option A — Last-Write-Wins (LWW)
   Pros:  Simple, no conflicts
   Cons:  Risk of data loss; user changes can be silently overwritten
-  When appropriate: When a single authoritative source exists
+  When:  Single authoritative source exists
 
 Option B — Operation-Based CRDT
   Pros:  Conflict-free merging, ideal for offline-first
   Cons:  Complex implementation, larger payload
-  When appropriate: Collaborative editing, note-taking applications
+  When:  Collaborative editing, note-taking applications
 
 Option C — Server-Authoritative Sync
   Pros:  Guaranteed consistency, straightforward to debug
   Cons:  Network dependency, latency
-  When appropriate: Financial data, security-critical operations
+  When:  Financial data, security-critical operations
 
 → Decision: Option C + optimistic UI (immediate user feedback)
 ```
@@ -83,7 +109,7 @@ Option C — Server-Authoritative Sync
 
 ### Step 4 — Review Outcomes
 
-Every ADR is revisited four to eight weeks later to assess whether the results met expectations.
+Every ADR is revisited 4–8 weeks later to assess whether results met expectations.
 
 ---
 
@@ -125,7 +151,7 @@ Negative / Accepted Trade-offs:
 
 ## Validation Criterion
 
-[How will we know in eight weeks that this decision was correct?]
+[How will we know in 8 weeks that this decision was correct?]
 ```
 
 ---
@@ -134,11 +160,18 @@ Negative / Accepted Trade-offs:
 
 EventStorming is used to understand a domain before designing a large feature. It is accessible to the entire team, not only to architects.
 
-### Colour Code (adapted for Mermaid)
+### Colour Code (Mermaid Implementation)
 
-Orange represents a domain event — something that happened in the past and cannot be undone. Blue represents a command — the action that triggered an event. Yellow represents an actor — the user or system that issued the command. Purple represents an aggregate — the business object that holds state. Pink represents a policy — the rule that connects an event to a command. Red represents a hotspot — an area of uncertainty or open questions.
+| Colour | Element      | Description                                           |
+| ------ | ------------ | ----------------------------------------------------- |
+| Orange | Domain Event | Something that happened in the past, cannot be undone |
+| Blue   | Command      | The action that triggered an event                    |
+| Yellow | Actor        | The user or system that issued the command            |
+| Green  | Aggregate    | The business object that holds state                  |
+| Pink   | Policy       | The rule that connects an event to a command          |
+| Red    | Hotspot      | Area of uncertainty or open questions                 |
 
-### Example: Application Onboarding Flow
+### Example: App Onboarding Flow
 
 ```mermaid
 flowchart LR
@@ -165,36 +198,122 @@ flowchart LR
 
 ---
 
+## C4 Diagram Templates (Mermaid)
+
+C4 diagrams communicate architecture at four levels. Choose the level appropriate to your audience.
+
+### Level 1 — System Context (All Stakeholders)
+
+```mermaid
+C4Context
+  title System Context — [App Name]
+
+  Person(user, "End User", "iOS / Android device owner")
+  Person(admin, "Administrator", "Manages content via web panel")
+
+  System(mobileApp, "[App Name]", "iOS & Android app built with Flutter")
+  System_Ext(pushService, "FCM / APNs", "Push notification delivery")
+  System_Ext(analytics, "Analytics", "Firebase / Mixpanel")
+  System_Ext(payment, "Payment Gateway", "Stripe / RevenueCat")
+
+  Rel(user, mobileApp, "Uses", "iOS / Android")
+  Rel(mobileApp, pushService, "Registers token", "HTTPS")
+  Rel(mobileApp, analytics, "Sends events", "HTTPS")
+  Rel(mobileApp, payment, "Initiates payment", "HTTPS/REST")
+```
+
+### Level 2 — Container (Technical Team)
+
+```mermaid
+C4Container
+  title Container Diagram — [App Name]
+
+  Person(user, "End User")
+
+  Container_Boundary(mobile, "Mobile Application") {
+    Container(flutterApp, "Flutter App", "Flutter 3.x / Dart",
+              "UI, state management, offline cache")
+    ContainerDb(localDb, "Local Storage", "Hive / SQLite",
+                "Offline data, user preferences")
+  }
+
+  Container_Boundary(backend, "Backend Services") {
+    Container(apiGateway, "API Gateway", "Nginx",
+              "Rate limiting, auth proxy, SSL termination")
+    Container(appServer, "Application Server", "Node.js / Go",
+              "Business logic, REST or GraphQL API")
+    ContainerDb(mainDb, "Primary Database", "PostgreSQL",
+                "Users, content, transaction data")
+    ContainerDb(cacheDb, "Cache", "Redis",
+                "Sessions, frequently accessed data")
+  }
+
+  Rel(user, flutterApp, "Interacts with")
+  Rel(flutterApp, localDb, "Reads / writes", "Hive API")
+  Rel(flutterApp, apiGateway, "API calls", "HTTPS/REST")
+  Rel(apiGateway, appServer, "Routes to", "HTTP")
+  Rel(appServer, mainDb, "Reads / writes", "SQL")
+  Rel(appServer, cacheDb, "Cache operations", "Redis protocol")
+```
+
+### File Organisation for Architecture Docs
+
+```
+docs/architecture/
+├── c4-context.md       → Level 1, all stakeholders
+├── c4-containers.md    → Level 2, technical team
+├── c4-components-auth.md  → Level 3, only for complex modules
+├── c4-deployment.md    → Level 4, DevOps
+└── adr/
+    ├── ADR-001-state-management.md
+    ├── ADR-002-offline-strategy.md
+    └── ADR-003-api-versioning.md
+```
+
+---
+
 ## Mobile Architecture Patterns
 
 ### Offline-First Strategy Selection
 
-Different application types call for different sync strategies. Content reading applications suit a cache-first approach, also known as Stale-While-Revalidate. Social and messaging applications work well with optimistic UI backed by an event queue. Financial and payment applications should be online-only, as security takes precedence over UX. Productivity applications such as note-taking or task management are well served by CRDT or an operation log. E-commerce shopping carts can use a local cart that syncs to the server on checkout.
+| App Type                    | Recommended Strategy                 |
+| --------------------------- | ------------------------------------ |
+| Content reading             | Cache-first (Stale-While-Revalidate) |
+| Social / messaging          | Optimistic UI + event queue          |
+| Financial / payment         | Online-only (security > UX)          |
+| Productivity (notes, tasks) | CRDT or operation log                |
+| E-commerce shopping cart    | Local cart, sync on checkout         |
 
 ### API Versioning Strategy
 
-API versioning is critical for mobile applications because the App Store approval process means users cannot be updated instantly.
+Mobile apps cannot be updated instantly — App Store review takes time. Rules:
 
-Maintain support for old clients for a minimum of six months. Adding new fields to a response is not a breaking change; deleting or renaming existing fields is. Use either URL versioning (`/v1/`, `/v2/`) or header-based versioning (`Accept: application/vnd.app.v2+json`). Provide advance warning for deprecated endpoints using the `Deprecation` and `Sunset` response headers.
+- Support old clients for **minimum 6 months**
+- Adding new response fields is **not** a breaking change
+- Deleting or renaming fields **is** breaking
+- Use URL versioning (`/v1/`, `/v2/`) or header versioning
+- Signal deprecation with `Deprecation` and `Sunset` response headers
 
 ### Push Notification Architecture
 
-```
-                    ┌──────────────┐
-                    │  Application │
-                    │   Backend    │
-                    └──────┬───────┘
-                           │ Register device token + user ID
-                    ┌──────▼───────┐
-                    │  FCM / APNs  │
-                    └──────┬───────┘
-           ┌───────────────┼───────────────┐
-    ┌──────▼──────┐  ┌─────▼──────┐  ┌────▼──────┐
-    │   Android   │  │    iOS     │  │    Web    │
-    └─────────────┘  └────────────┘  └───────────┘
+```mermaid
+flowchart TD
+  B[Application Backend]
+  F[FCM / APNs]
+  A[Android Device]
+  I[iOS Device]
+
+  B -->|Register device token + user ID| F
+  F --> A
+  F --> I
 ```
 
-On the mobile side: re-send the token to the backend on every session start (tokens can be refreshed); handle foreground, background, and terminated states; parse the deep link payload and navigate to the correct screen; keep user notification preferences in sync between the device and the backend.
+**Mobile-side rules:**
+
+- Re-send device token to backend on every session start
+- Handle foreground, background, and terminated states
+- Parse deep link payload and navigate to correct screen
+- Keep user notification preferences in sync
 
 ### Feature Flag Infrastructure
 
@@ -203,7 +322,7 @@ class FeatureFlagService {
   FeatureFlagService(this._remoteConfig);
   final RemoteConfig _remoteConfig;
 
-  // Default values always defined — works without a network connection
+  // Default values always defined — works without network
   static const _defaults = {
     'new_checkout_flow':  false,
     'ai_recommendations': false,
@@ -217,24 +336,38 @@ class FeatureFlagService {
     await _remoteConfig.fetchAndActivate();
   }
 }
-
-// Widget usage
-if (featureFlags.isEnabled('new_checkout_flow'))
-  const NewCheckoutScreen()
-else
-  const LegacyCheckoutScreen(),
 ```
 
 ---
 
 ## System Design Validation Checklist
 
-The following questions must be answered before any architectural decision is finalised.
+**Simplicity**
 
-**Simplicity.** Was a simpler alternative considered? Does the chosen level of complexity address a current requirement?
+- [ ] Was a simpler alternative considered?
+- [ ] Does the chosen complexity address a current requirement?
 
-**Data.** Has the offline scenario been defined? Is there a conflict resolution strategy? Is personal data handled in compliance with privacy regulations, and in which layer?
+**Data**
 
-**API and integration.** Has an API versioning strategy been determined? How long will old client support be maintained? Are timeout, retry, and circuit-breaker behaviours defined?
+- [ ] Has the offline scenario been defined?
+- [ ] Is there a conflict resolution strategy?
+- [ ] Is personal data handled per privacy regulations?
 
-**ADR.** Has the decision been written down? Are rejected alternatives and their rationale documented? Has a validation criterion been specified?
+**API and Integration**
+
+- [ ] Has an API versioning strategy been determined?
+- [ ] How long will old client support be maintained?
+- [ ] Are timeout, retry, and circuit-breaker behaviours defined?
+
+**ADR**
+
+- [ ] Has the decision been written down?
+- [ ] Are rejected alternatives and their rationale documented?
+- [ ] Has a validation criterion been specified?
+
+**Diagrams**
+
+- [ ] Are all diagrams in Mermaid format?
+- [ ] Is the diagram level appropriate for the audience?
+- [ ] Are external systems marked with `_Ext` suffix?
+- [ ] No implementation details in design artifacts?
