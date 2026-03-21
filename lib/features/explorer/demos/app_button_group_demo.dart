@@ -31,7 +31,9 @@ class _AppButtonGroupDemoState extends State<AppButtonGroupDemo> {
   Widget build(BuildContext context) {
     final selectedFormatCount = _formats.length;
     final selectedDays = _days.toList(growable: false)
-      ..sort((left, right) => _weekdayOrder(left).compareTo(_weekdayOrder(right)));
+      ..sort(
+        (left, right) => _weekdayOrder(left).compareTo(_weekdayOrder(right)),
+      );
 
     return ExplorerDemoScaffold(
       title: 'AppButtonGroup',
@@ -60,14 +62,19 @@ class _AppButtonGroupDemoState extends State<AppButtonGroupDemo> {
               ],
             ),
           ),
-          const ExplorerSectionHeader(title: 'Toggle Group (Multiple + Joined)'),
+          const ExplorerSectionHeader(
+            title: 'Toggle Group (Multiple + Joined)',
+          ),
           ExplorerDemoContainer(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 AppButtonGroup<int>(
                   items: const [
-                    AppButtonGroupItem(value: 0, icon: Icons.format_bold_rounded),
+                    AppButtonGroupItem(
+                      value: 0,
+                      icon: Icons.format_bold_rounded,
+                    ),
                     AppButtonGroupItem(
                       value: 1,
                       icon: Icons.format_italic_rounded,
@@ -137,12 +144,11 @@ class _AppButtonGroupDemoState extends State<AppButtonGroupDemo> {
                   layout: AppButtonGroupLayout.separated,
                   selectionMode: AppButtonGroupSelectionMode.multiple,
                   selectedValues: _days,
-                  onSelectionChanged: (values) => setState(() => _days = values),
+                  onSelectionChanged: (values) =>
+                      setState(() => _days = values),
                 ),
                 const SizedBox(height: 12),
-                Text(
-                  '${_days.length} gün seçili: ${selectedDays.join(', ')}',
-                ),
+                Text('${_days.length} gün seçili: ${selectedDays.join(', ')}'),
               ],
             ),
           ),
@@ -228,9 +234,7 @@ class _AppButtonGroupDemoState extends State<AppButtonGroupDemo> {
                         _interactiveSingle = !value;
                         if (_interactiveSingle &&
                             _interactiveSelection.length > 1) {
-                          _interactiveSelection = {
-                            _interactiveSelection.first,
-                          };
+                          _interactiveSelection = {_interactiveSelection.first};
                         }
                       });
                     },
@@ -268,10 +272,7 @@ class _AppButtonGroupDemoState extends State<AppButtonGroupDemo> {
 }
 
 class _StateRow extends StatelessWidget {
-  const _StateRow({
-    required this.label,
-    required this.child,
-  });
+  const _StateRow({required this.label, required this.child});
 
   final String label;
   final Widget child;
@@ -280,11 +281,7 @@ class _StateRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(label),
-        const SizedBox(height: 8),
-        child,
-      ],
+      children: [Text(label), const SizedBox(height: 8), child],
     );
   }
 }

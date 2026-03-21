@@ -136,7 +136,9 @@ class _NavItemIconState extends State<_NavItemIcon>
             duration: const Duration(milliseconds: 200),
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: widget.isSelected ? widget.subtleAccent : Colors.transparent,
+              color: widget.isSelected
+                  ? widget.subtleAccent
+                  : Colors.transparent,
               shape: BoxShape.circle,
             ),
             child: IconTheme(
@@ -152,11 +154,7 @@ class _NavItemIconState extends State<_NavItemIcon>
           ),
         ),
         if (widget.item.badgeCount != null && widget.item.badgeCount! > 0)
-          const Positioned(
-            top: 6,
-            right: 6,
-            child: SizedBox.shrink(),
-          ),
+          const Positioned(top: 6, right: 6, child: SizedBox.shrink()),
         if (widget.item.badgeCount != null && widget.item.badgeCount! > 0)
           Positioned(
             top: 6,
@@ -182,22 +180,4 @@ class AppBottomNavBarItem {
   final String label;
   final int? badgeCount;
   final bool showBadgeDot;
-}
-
-class StarkonBottomNav extends AppBottomNavBar {
-  const StarkonBottomNav({
-    required super.currentIndex,
-    required super.onTap,
-    required List<StarkonBottomNavItem> items,
-    super.key,
-  }) : super(items: items);
-}
-
-class StarkonBottomNavItem extends AppBottomNavBarItem {
-  const StarkonBottomNavItem({
-    required super.icon,
-    required super.label,
-    super.badgeCount,
-    super.showBadgeDot,
-  });
 }

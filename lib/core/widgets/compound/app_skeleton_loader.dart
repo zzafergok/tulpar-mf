@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_spacing.dart';
 import '../../theme/app_text_styles.dart';
-import 'app_skeleton_avatar.dart';
 import 'app_skeleton_box.dart';
 import 'app_skeleton_card.dart';
 import 'app_skeleton_list_item.dart';
@@ -22,20 +21,14 @@ class AppSkeletonLoader extends StatefulWidget {
     this.variant = AppSkeletonVariant.card,
   });
 
-  const AppSkeletonLoader.card({
-    super.key,
-    this.count = 1,
-  }) : variant = AppSkeletonVariant.card;
+  const AppSkeletonLoader.card({super.key, this.count = 1})
+    : variant = AppSkeletonVariant.card;
 
-  const AppSkeletonLoader.listItem({
-    super.key,
-    this.count = 1,
-  }) : variant = AppSkeletonVariant.listItem;
+  const AppSkeletonLoader.listItem({super.key, this.count = 1})
+    : variant = AppSkeletonVariant.listItem;
 
-  const AppSkeletonLoader.text({
-    super.key,
-    this.count = 1,
-  }) : variant = AppSkeletonVariant.text;
+  const AppSkeletonLoader.text({super.key, this.count = 1})
+    : variant = AppSkeletonVariant.text;
 
   final int count;
   final AppSkeletonVariant variant;
@@ -108,51 +101,4 @@ class AppSkeletonTextBlock extends StatelessWidget {
 
 class AppSkeletonListTile extends AppSkeletonListItem {
   const AppSkeletonListTile({super.key});
-}
-
-class StarkonSkeleton extends StatelessWidget {
-  const StarkonSkeleton({
-    super.key,
-    this.width,
-    this.height,
-    this.borderRadius,
-    this.isCircle = false,
-  });
-
-  const StarkonSkeleton.circle({
-    required double size,
-    super.key,
-  })  : width = size,
-        height = size,
-        borderRadius = AppSpacing.radiusFull,
-        isCircle = true;
-
-  const StarkonSkeleton.card({
-    super.key,
-    this.width,
-    this.height = 120,
-  })  : borderRadius = AppSpacing.radiusXl,
-        isCircle = false;
-
-  final double? width;
-  final double? height;
-  final double? borderRadius;
-  final bool isCircle;
-
-  @override
-  Widget build(BuildContext context) {
-    if (isCircle) {
-      return AppSkeletonAvatar(size: width ?? height ?? 40);
-    }
-
-    return AppSkeletonBox(
-      width: width ?? double.infinity,
-      height: height ?? 16,
-      borderRadius: borderRadius ?? AppSpacing.radiusMd,
-    );
-  }
-}
-
-class StarkonSkeletonListTile extends AppSkeletonListItem {
-  const StarkonSkeletonListTile({super.key});
 }

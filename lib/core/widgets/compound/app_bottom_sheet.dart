@@ -20,8 +20,7 @@ class SelectionOption<T> {
 /// üzerinden açılır. Navigasyon çubuğunu da scrim içinde bırakacak şekilde
 /// tasarlanmıştır.
 class AppBottomSheet<T> extends StatelessWidget {
-  const AppBottomSheet
-  ({
+  const AppBottomSheet({
     required this.title,
     required this.options,
     required this.currentSelection,
@@ -225,7 +224,8 @@ class _AppBottomSheetShell extends StatelessWidget {
                       maxHeight: mediaQuery.size.height * maxHeightFactor,
                     ),
                     child: SingleChildScrollView(
-                      padding: contentPadding ??
+                      padding:
+                          contentPadding ??
                           EdgeInsets.fromLTRB(
                             spacing.s5,
                             showHeader ? spacing.s2 + 2 : spacing.s4,
@@ -353,8 +353,7 @@ class _AppBottomSheetOption<T> extends StatelessWidget {
 }
 
 class ThemeAwareBottomSheet<T> extends AppBottomSheet<T> {
-  const ThemeAwareBottomSheet
-  ({
+  const ThemeAwareBottomSheet({
     required super.title,
     required super.options,
     required super.currentSelection,
@@ -454,32 +453,6 @@ class AppModalSheet extends StatelessWidget {
           ),
         ],
       ],
-    );
-  }
-}
-
-class StarkonModalSheet extends AppModalSheet {
-  const StarkonModalSheet({
-    required super.title,
-    required super.child,
-    super.key,
-    super.primaryActionLabel,
-    super.onPrimaryAction,
-  });
-
-  static Future<T?> show<T>({
-    required BuildContext context,
-    required String title,
-    required Widget child,
-    String? primaryActionLabel,
-    VoidCallback? onPrimaryAction,
-  }) {
-    return AppModalSheet.show<T>(
-      context: context,
-      title: title,
-      child: child,
-      primaryActionLabel: primaryActionLabel,
-      onPrimaryAction: onPrimaryAction,
     );
   }
 }

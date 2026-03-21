@@ -33,7 +33,8 @@ class _AppTabBarDemoState extends State<AppTabBarDemo> {
                 AppTabBar(
                   tabs: _tabs,
                   selectedIndex: _underlineIndex,
-                  onSelected: (index) => setState(() => _underlineIndex = index),
+                  onSelected: (index) =>
+                      setState(() => _underlineIndex = index),
                 ),
                 Padding(
                   padding: const EdgeInsets.all(16),

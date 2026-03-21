@@ -68,7 +68,10 @@ class AppBottomSheetDemo extends StatelessWidget {
                     maxHeightFactor: 0.72,
                     builder: (_) => Column(
                       children: [
-                        const AppTextField(label: 'Başlık', hintText: 'Görev adı'),
+                        const AppTextField(
+                          label: 'Başlık',
+                          hintText: 'Görev adı',
+                        ),
                         SizedBox(height: spacing.s4),
                         const AppTextField(
                           label: 'Açıklama',

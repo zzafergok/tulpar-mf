@@ -61,28 +61,28 @@ class _AppShellState extends State<AppShell> {
     final localizations = AppLocalizations.of(context)!;
     final selectedIndex = _calculateSelectedIndex(context);
     final theme = Theme.of(context);
-    final items = <StarkonBottomNavItem>[
-      const StarkonBottomNavItem(icon: Icon(Icons.home_filled), label: 'Home'),
-      const StarkonBottomNavItem(icon: Icon(Icons.explore), label: 'Explore'),
-      const StarkonBottomNavItem(icon: Icon(Icons.task_alt), label: 'Tasks'),
-      StarkonBottomNavItem(
+    final items = <AppBottomNavBarItem>[
+      const AppBottomNavBarItem(icon: Icon(Icons.home_filled), label: 'Home'),
+      const AppBottomNavBarItem(icon: Icon(Icons.explore), label: 'Explore'),
+      const AppBottomNavBarItem(icon: Icon(Icons.task_alt), label: 'Tasks'),
+      AppBottomNavBarItem(
         icon: const Icon(Icons.grid_view_rounded),
         label: localizations.sampleItemsTitle,
       ),
-      const StarkonBottomNavItem(icon: Icon(Icons.person), label: 'Profile'),
+      const AppBottomNavBarItem(icon: Icon(Icons.person), label: 'Profile'),
       if (AppConfig.showExplorer)
-        const StarkonBottomNavItem(
+        const AppBottomNavBarItem(
           icon: Icon(Icons.widgets_outlined),
           label: 'Explorer',
         ),
     ];
 
     return AnnotatedRegion(
-      value: starkonSystemUiOverlayStyle(theme),
+      value: appSystemUiOverlayStyle(theme),
       child: Scaffold(
         extendBody: true,
         body: widget.child,
-        bottomNavigationBar: StarkonBottomNav(
+        bottomNavigationBar: AppBottomNavBar(
           currentIndex: selectedIndex,
           onTap: (index) => _onItemTapped(index, context),
           items: items,

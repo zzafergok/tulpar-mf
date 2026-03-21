@@ -18,6 +18,9 @@ class AppTimePicker extends StatelessWidget {
     this.initialTime,
     this.use24HourFormat = false,
     this.labelText,
+    this.hintText = 'Select time',
+    this.sheetTitle,
+    this.applyLabel = 'Apply Time',
     this.enabled = true,
   });
 
@@ -25,6 +28,9 @@ class AppTimePicker extends StatelessWidget {
   final ValueChanged<TimeOfDay> onTimeSelected;
   final bool use24HourFormat;
   final String? labelText;
+  final String hintText;
+  final String? sheetTitle;
+  final String applyLabel;
   final bool enabled;
 
   @override
@@ -39,27 +45,23 @@ class AppTimePicker extends StatelessWidget {
         initialTime ?? TimeOfDay.now(),
         effective24HourFormat,
       ),
-      hintText: 'Saat seçin',
+      hintText: hintText,
       enabled: enabled,
       readOnly: true,
-      onTap: enabled
-          ? () => _openPicker(context, effective24HourFormat)
-          : null,
+      onTap: enabled ? () => _openPicker(context, effective24HourFormat) : null,
       trailing: const Icon(Icons.schedule_rounded),
     );
   }
 
-  Future<void> _openPicker(
-    BuildContext context,
-    bool use24Hour,
-  ) async {
+  Future<void> _openPicker(BuildContext context, bool use24Hour) async {
     final selected = await AppBottomSheet.showCustom<TimeOfDay>(
       context,
-      title: labelText ?? 'Saat Seç',
+      title: sheetTitle ?? labelText ?? 'Select Time',
       maxHeightFactor: 0.62,
       builder: (_) => _AppTimePickerSheet(
         initialTime: initialTime ?? TimeOfDay.now(),
         use24HourFormat: use24Hour,
+        applyLabel: applyLabel,
       ),
     );
 
@@ -68,11 +70,7 @@ class AppTimePicker extends StatelessWidget {
     }
   }
 
-  String _formatTime(
-    BuildContext context,
-    TimeOfDay time,
-    bool use24Hour,
-  ) {
+  String _formatTime(BuildContext context, TimeOfDay time, bool use24Hour) {
     final materialLocalizations = MaterialLocalizations.of(context);
     return materialLocalizations.formatTimeOfDay(
       time,
@@ -85,10 +83,12 @@ class _AppTimePickerSheet extends StatefulWidget {
   const _AppTimePickerSheet({
     required this.initialTime,
     required this.use24HourFormat,
+    required this.applyLabel,
   });
 
   final TimeOfDay initialTime;
   final bool use24HourFormat;
+  final String applyLabel;
 
   @override
   State<_AppTimePickerSheet> createState() => _AppTimePickerSheetState();
@@ -137,7 +137,9 @@ class _AppTimePickerSheetState extends State<_AppTimePickerSheet> {
                       : (index + 1).toString().padLeft(2, '0'),
                   onSelectedItemChanged: (index) {
                     setState(() {
-                      final hourValue = widget.use24HourFormat ? index : index + 1;
+                      final hourValue = widget.use24HourFormat
+                          ? index
+                          : index + 1;
                       if (widget.use24HourFormat) {
                         _hour = hourValue;
                       } else {
@@ -190,10 +192,10 @@ class _AppTimePickerSheetState extends State<_AppTimePickerSheet> {
         SizedBox(height: spacing.s6),
         AppButton.primary(
           isFullWidth: true,
-          onPressed: () => Navigator.of(context).pop(
-            TimeOfDay(hour: _hour, minute: _minute),
-          ),
-          child: const Text('Saati Uygula'),
+          onPressed: () => Navigator.of(
+            context,
+          ).pop(TimeOfDay(hour: _hour, minute: _minute)),
+          child: Text(widget.applyLabel),
         ),
       ],
     );

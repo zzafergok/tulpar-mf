@@ -37,17 +37,23 @@ class AppThemeWrapperDemo extends ConsumerWidget {
               _ThemeChip(
                 label: 'Light',
                 selected: themeMode == ThemeMode.light,
-                onTap: () => ref.read(themeModeControllerProvider.notifier).update(ThemeMode.light),
+                onTap: () => ref
+                    .read(themeModeControllerProvider.notifier)
+                    .update(ThemeMode.light),
               ),
               _ThemeChip(
                 label: 'Dark',
                 selected: themeMode == ThemeMode.dark,
-                onTap: () => ref.read(themeModeControllerProvider.notifier).update(ThemeMode.dark),
+                onTap: () => ref
+                    .read(themeModeControllerProvider.notifier)
+                    .update(ThemeMode.dark),
               ),
               _ThemeChip(
                 label: 'System',
                 selected: themeMode == ThemeMode.system,
-                onTap: () => ref.read(themeModeControllerProvider.notifier).update(ThemeMode.system),
+                onTap: () => ref
+                    .read(themeModeControllerProvider.notifier)
+                    .update(ThemeMode.system),
               ),
             ],
           ),
@@ -70,10 +76,6 @@ class _ThemeChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppChip(
-      label: label,
-      isSelected: selected,
-      onTap: onTap,
-    );
+    return AppChip(label: label, isSelected: selected, onTap: onTap);
   }
 }

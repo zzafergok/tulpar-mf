@@ -20,6 +20,8 @@ Future<void> bootstrap({required AppConfig config}) async {
   final logger = config.enableLogging
       ? ConsoleAppLogger()
       : const NoopAppLogger();
+  // To enable real crash reporting, replace this with `SentryErrorReporter()`
+  // after wiring the Sentry SDK and DSN in your environment-specific bootstrap.
   const errorReporter = NoopErrorReporter();
 
   FlutterError.onError = (details) {

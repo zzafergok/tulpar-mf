@@ -28,6 +28,7 @@ class AppCheckboxGroup extends StatelessWidget {
     this.showSelectAll = false,
     this.direction = Axis.vertical,
     this.spacing = AppSpacing.sm,
+    this.selectAllLabel = 'Select All',
   });
 
   final List<AppCheckboxOption> options;
@@ -36,9 +37,11 @@ class AppCheckboxGroup extends StatelessWidget {
   final bool showSelectAll;
   final Axis direction;
   final double spacing;
+  final String selectAllLabel;
 
-  bool get _allSelected => options.isNotEmpty
-      && options.every((option) => selectedValues.contains(option.value));
+  bool get _allSelected =>
+      options.isNotEmpty &&
+      options.every((option) => selectedValues.contains(option.value));
   bool get _noneSelected =>
       options.every((option) => !selectedValues.contains(option.value));
 
@@ -62,10 +65,10 @@ class AppCheckboxGroup extends StatelessWidget {
           value: _allSelected
               ? true
               : _noneSelected
-                  ? false
-                  : null,
+              ? false
+              : null,
           onChanged: (_) => _toggleAll(),
-          label: const Text('Tümünü Seç'),
+          label: Text(selectAllLabel),
         ),
       if (showSelectAll) SizedBox(height: spacing),
       ..._layoutChildren(optionWidgets),
@@ -79,13 +82,7 @@ class AppCheckboxGroup extends StatelessWidget {
 
   List<Widget> _layoutChildren(List<Widget> children) {
     if (direction == Axis.horizontal) {
-      return [
-        Wrap(
-          spacing: spacing,
-          runSpacing: spacing,
-          children: children,
-        ),
-      ];
+      return [Wrap(spacing: spacing, runSpacing: spacing, children: children)];
     }
 
     return [

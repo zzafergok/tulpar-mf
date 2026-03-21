@@ -24,15 +24,17 @@ class _ExplorerScreenState extends State<ExplorerScreen> {
     final query = _query.trim().toLowerCase();
     if (query.isEmpty) return explorerRegistry;
 
-    return explorerRegistry.where((category) {
-      final matchesCategory = category.name.toLowerCase().contains(query);
-      final matchesComponent = category.components.any(
-        (component) =>
-            component.name.toLowerCase().contains(query) ||
-            component.description.toLowerCase().contains(query),
-      );
-      return matchesCategory || matchesComponent;
-    }).toList(growable: false);
+    return explorerRegistry
+        .where((category) {
+          final matchesCategory = category.name.toLowerCase().contains(query);
+          final matchesComponent = category.components.any(
+            (component) =>
+                component.name.toLowerCase().contains(query) ||
+                component.description.toLowerCase().contains(query),
+          );
+          return matchesCategory || matchesComponent;
+        })
+        .toList(growable: false);
   }
 
   @override
@@ -83,7 +85,8 @@ class _ExplorerScreenState extends State<ExplorerScreen> {
                 onTap: () {
                   Navigator.of(context).push(
                     MaterialPageRoute<void>(
-                      builder: (_) => ExplorerCategoryScreen(category: category),
+                      builder: (_) =>
+                          ExplorerCategoryScreen(category: category),
                     ),
                   );
                 },

@@ -45,7 +45,8 @@ class AppDialogDemo extends StatelessWidget {
                   AppDialog.showDestructive(
                     context,
                     title: 'Projeyi sil',
-                    message: 'Bu aksiyon geri alınamaz. Devam etmek istiyor musunuz?',
+                    message:
+                        'Bu aksiyon geri alınamaz. Devam etmek istiyor musunuz?',
                   );
                 },
                 child: const Text('Open Destructive Dialog'),

@@ -47,16 +47,17 @@ class AppAppBar extends StatelessWidget implements PreferredSizeWidget {
             backgroundColor: Colors.transparent,
             elevation: 0,
             scrolledUnderElevation: 0,
-            systemOverlayStyle: starkonSystemUiOverlayStyle(theme),
+            systemOverlayStyle: appSystemUiOverlayStyle(theme),
             leading: leading,
             title: DefaultTextStyle.merge(
-              style: (isLargeTitle
-                      ? theme.textTheme.headlineSmall
-                      : theme.textTheme.titleLarge)
-                  ?.copyWith(
-                    color: colors.textPrimary,
-                    fontWeight: FontWeight.w700,
-                  ),
+              style:
+                  (isLargeTitle
+                          ? theme.textTheme.headlineSmall
+                          : theme.textTheme.titleLarge)
+                      ?.copyWith(
+                        color: colors.textPrimary,
+                        fontWeight: FontWeight.w700,
+                      ),
               child: title ?? const SizedBox.shrink(),
             ),
             actions: actions,
@@ -70,15 +71,4 @@ class AppAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Size get preferredSize =>
       Size.fromHeight(kToolbarHeight + (bottom?.preferredSize.height ?? 0));
-}
-
-class StarkonAppBar extends AppAppBar {
-  const StarkonAppBar({
-    super.key,
-    super.title,
-    super.leading,
-    super.actions,
-    super.bottom,
-    super.showBlur,
-  });
 }

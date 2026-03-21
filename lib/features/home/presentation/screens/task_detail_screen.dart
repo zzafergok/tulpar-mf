@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/design_tokens.dart';
+import '../widgets/home_placeholders.dart';
 
 class TaskDetailScreen extends StatefulWidget {
   const TaskDetailScreen({super.key});
@@ -92,9 +93,9 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
-                      Image.network(
-                        'https://picsum.photos/seed/detail-hero/1200/1400',
-                        fit: BoxFit.cover,
+                      const HomePlaceholderMedia(
+                        seed: 'task-detail-hero',
+                        icon: Icons.design_services_rounded,
                       ),
 
                       // Hero görselinin altına ekran zeminine kayan bir fade bırakıyoruz.

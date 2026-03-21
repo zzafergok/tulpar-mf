@@ -65,10 +65,7 @@ class AppEmptyState extends StatelessWidget {
                     color: colors.textSecondary,
                   ),
                 ),
-                if (action != null) ...[
-                  SizedBox(height: spacing.s6),
-                  action!,
-                ],
+                if (action != null) ...[SizedBox(height: spacing.s6), action!],
               ],
             ),
           ),

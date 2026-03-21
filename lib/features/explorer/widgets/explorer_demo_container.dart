@@ -9,11 +9,7 @@ import 'explorer_error_boundary.dart';
 /// Variants ve States bloklarında bileşenlerin ham arka plan üzerinde
 /// dağılmaması için ortak bir demo yüzeyi sağlar.
 class ExplorerDemoContainer extends StatelessWidget {
-  const ExplorerDemoContainer({
-    required this.child,
-    super.key,
-    this.padding,
-  });
+  const ExplorerDemoContainer({required this.child, super.key, this.padding});
 
   final Widget child;
   final EdgeInsetsGeometry? padding;

@@ -86,39 +86,39 @@ class _AddTaskModalState extends State<AddTaskModal> {
                 width: double.infinity,
                 height: 52,
                 child: FilledButton.icon(
-                    // CTA'yi baslik bosken disable ediyoruz; boylece sheet
-                    // kapansa bile anlamsiz/eksik task olusumu daha UI
-                    // seviyesinde engelleniyor.
-                    onPressed: isEnabled
-                        ? () => Navigator.of(context).pop()
-                        : null,
-                    iconAlignment: IconAlignment.end,
-                    style: FilledButton.styleFrom(
-                      // Primary CTA'larda tam doygun accent kullaniyoruz;
-                      // daha soluk tonlar sadece arka plan tint'leri icin.
-                      backgroundColor: tokens.borderAccent,
-                      disabledBackgroundColor: tokens.borderAccent.withValues(
-                        alpha: 0.35,
-                      ),
-                      foregroundColor: Colors.white,
-                      disabledForegroundColor: Colors.white.withValues(
-                        alpha: 0.45,
-                      ),
-                      elevation: 0,
-                      shadowColor: tokens.borderAccent.withValues(alpha: 0.35),
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
-                      ),
+                  // CTA'yi baslik bosken disable ediyoruz; boylece sheet
+                  // kapansa bile anlamsiz/eksik task olusumu daha UI
+                  // seviyesinde engelleniyor.
+                  onPressed: isEnabled
+                      ? () => Navigator.of(context).pop()
+                      : null,
+                  iconAlignment: IconAlignment.end,
+                  style: FilledButton.styleFrom(
+                    // Primary CTA'larda tam doygun accent kullaniyoruz;
+                    // daha soluk tonlar sadece arka plan tint'leri icin.
+                    backgroundColor: tokens.borderAccent,
+                    disabledBackgroundColor: tokens.borderAccent.withValues(
+                      alpha: 0.35,
                     ),
-                    icon: const Icon(Icons.arrow_forward_rounded, size: 16),
-                    label: Text(
-                      'Add Task',
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 15,
-                      ),
+                    foregroundColor: Colors.white,
+                    disabledForegroundColor: Colors.white.withValues(
+                      alpha: 0.45,
                     ),
+                    elevation: 0,
+                    shadowColor: tokens.borderAccent.withValues(alpha: 0.35),
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  icon: const Icon(Icons.arrow_forward_rounded, size: 16),
+                  label: Text(
+                    'Add Task',
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 15,
+                    ),
+                  ),
                 ),
               );
             },
@@ -175,9 +175,7 @@ class _TaskInputField extends StatelessWidget {
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: borderRadius,
-            borderSide: BorderSide(
-              color: Colors.white.withValues(alpha: 0.08),
-            ),
+            borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.08)),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: borderRadius,
@@ -185,9 +183,7 @@ class _TaskInputField extends StatelessWidget {
           ),
           border: OutlineInputBorder(
             borderRadius: borderRadius,
-            borderSide: BorderSide(
-              color: Colors.white.withValues(alpha: 0.08),
-            ),
+            borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.08)),
           ),
         ),
       ),

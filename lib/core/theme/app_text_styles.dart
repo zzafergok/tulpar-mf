@@ -105,11 +105,11 @@ enum AppTextStyle { display, headline, title, body, label, caption, overline }
 
 extension AppTextThemeX on TextTheme {
   TextStyle get overline => GoogleFonts.inter(
-        fontSize: 11,
-        fontWeight: FontWeight.w500,
-        height: 1.3,
-        letterSpacing: 1.5,
-      ).copyWith(textBaseline: TextBaseline.alphabetic);
+    fontSize: 11,
+    fontWeight: FontWeight.w500,
+    height: 1.3,
+    letterSpacing: 1.5,
+  ).copyWith(textBaseline: TextBaseline.alphabetic);
 
   TextStyle get numeric => GoogleFonts.robotoMono();
 

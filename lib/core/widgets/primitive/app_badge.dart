@@ -34,8 +34,8 @@ class AppBadge extends StatelessWidget {
     this.label = '',
     this.icon,
     this.tone = AppBadgeTone.primary,
-  })  : variant = AppBadgeVariant.dot,
-        count = null;
+  }) : variant = AppBadgeVariant.dot,
+       count = null;
 
   final String label;
   final IconData? icon;
@@ -63,10 +63,7 @@ class AppBadge extends StatelessWidget {
         decoration: BoxDecoration(
           color: toneColor,
           shape: BoxShape.circle,
-          border: Border.all(
-            color: colors.bgSecondary,
-            width: 2,
-          ),
+          border: Border.all(color: colors.bgSecondary, width: 2),
         ),
       );
     }

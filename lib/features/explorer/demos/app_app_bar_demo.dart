@@ -68,8 +68,14 @@ class _AppBarPreview extends StatelessWidget {
                 : null,
             actions: showActions
                 ? [
-                    IconButton(onPressed: () {}, icon: const Icon(Icons.search_rounded)),
-                    IconButton(onPressed: () {}, icon: const Icon(Icons.more_vert_rounded)),
+                    IconButton(
+                      onPressed: () {},
+                      icon: const Icon(Icons.search_rounded),
+                    ),
+                    IconButton(
+                      onPressed: () {},
+                      icon: const Icon(Icons.more_vert_rounded),
+                    ),
                   ]
                 : null,
           ),

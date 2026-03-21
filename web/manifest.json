@@ -1,11 +1,11 @@
 {
-    "name": "flutter_template",
-    "short_name": "flutter_template",
+    "name": "Flutter Template",
+    "short_name": "Flutter Template",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "A production-grade Flutter starter template.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

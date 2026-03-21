@@ -150,5 +150,3 @@ extension AppThemeSpacingX on ThemeData {
   AppSpacingTheme get spacing =>
       extension<AppSpacingTheme>() ?? AppSpacingTheme.standard;
 }
-
-typedef StarkonSpacing = AppSpacingTheme;

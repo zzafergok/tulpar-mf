@@ -23,7 +23,7 @@ class AppAvatarDemo extends StatelessWidget {
               runSpacing: 16,
               children: [
                 AppAvatar(
-                  imageProvider: NetworkImage('https://picsum.photos/seed/avatar/200'),
+                  imageProvider: AssetImage('assets/design/profile_avatar.jpg'),
                 ),
                 AppAvatar(initials: 'AS'),
                 AppAvatar(initials: 'JD'),

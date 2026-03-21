@@ -253,6 +253,255 @@ class AppLocalizationsEn extends AppLocalizations {
   String get localeTurkish => 'Turkish';
 
   @override
+  String get authTitle => 'Welcome to Flutter Template';
+
+  @override
+  String get authSubtitle =>
+      'Sign in to sync your progress across all your devices seamlessly.';
+
+  @override
+  String get authContinueWithGoogle => 'Continue with Google';
+
+  @override
+  String get authContinueWithApple => 'Continue with Apple';
+
+  @override
+  String get authTermsNotice =>
+      'By continuing, you agree to our Terms of Service and Privacy Policy';
+
+  @override
+  String get onboardingSlideOneTitle => 'Precision in Every Detail';
+
+  @override
+  String get onboardingSlideOneDescription =>
+      'Experience a world-class interface designed for the speed of 2026.';
+
+  @override
+  String get onboardingSlideTwoTitle => 'Warmth Meets Technology';
+
+  @override
+  String get onboardingSlideTwoDescription =>
+      'A human-centric design language that breathes freely on your screen.';
+
+  @override
+  String get onboardingSlideThreeTitle => 'Ready to Begin?';
+
+  @override
+  String get onboardingSlideThreeDescription =>
+      'Start with a production-grade foundation that teams can extend with confidence.';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingGetStarted => 'Get Started';
+
+  @override
+  String get homeGreeting => 'Good morning,';
+
+  @override
+  String get homeRoleLabel => 'Template User';
+
+  @override
+  String get homeWeeklyReviewTitle => 'Weekly Review';
+
+  @override
+  String get homeWeeklyReviewSubtitle => 'You have 12 pending tasks';
+
+  @override
+  String get homeWeeklyReviewStat => 'EFFICIENCY +14%';
+
+  @override
+  String get homeRecentActivityTitle => 'Recent Activity';
+
+  @override
+  String get homeActivityOneTitle => 'Foundation Audit';
+
+  @override
+  String get homeActivityOneSubtitle =>
+      'Refining reusable surfaces for a cleaner starter experience.';
+
+  @override
+  String get homeActivityOneTime => '2m ago';
+
+  @override
+  String get homeActivityTwoTitle => 'UI Components Audit';
+
+  @override
+  String get homeActivityTwoSubtitle =>
+      'Standardizing button radiuses across mobile components.';
+
+  @override
+  String get homeActivityTwoTime => '45m ago';
+
+  @override
+  String get homeActivityThreeTitle => 'Data Pulse Sync';
+
+  @override
+  String get homeActivityThreeSubtitle =>
+      'Establishing live telemetry endpoints for the analytics view.';
+
+  @override
+  String get homeActivityThreeTime => '3h ago';
+
+  @override
+  String get homeQuickActionsTitle => 'Quick Actions';
+
+  @override
+  String get homeQuickActionAddTask => 'Add Task';
+
+  @override
+  String get homeQuickActionCalendar => 'Calendar';
+
+  @override
+  String get homeQuickActionFocus => 'Focus';
+
+  @override
+  String get homeQuickActionAnalytics => 'Analytics';
+
+  @override
+  String get homeStatsTitle => 'Your Stats';
+
+  @override
+  String get homeStatCompleted => 'COMPLETED';
+
+  @override
+  String get homeStatActive => 'ACTIVE';
+
+  @override
+  String get homeStatScore => 'SCORE';
+
+  @override
+  String get homePriorityTasksTitle => 'Priority Tasks';
+
+  @override
+  String get homePriorityTaskOneTitle => 'Finalize Wireframes';
+
+  @override
+  String get homePriorityTaskOneProject => 'Project Omega';
+
+  @override
+  String get homePriorityTaskTwoTitle => 'Client Presentation';
+
+  @override
+  String get homePriorityTaskTwoProject => 'Marketing Team';
+
+  @override
+  String get homePriorityTaskThreeTitle => 'Debug API Layer';
+
+  @override
+  String get homePriorityTaskThreeProject => 'Core Platform';
+
+  @override
+  String get homePriorityTaskFourTitle => 'Update Documentation';
+
+  @override
+  String get homePriorityTaskFourProject => 'Ongoing';
+
+  @override
+  String get homeViewAll => 'VIEW ALL';
+
+  @override
+  String get exploreSearchHint => 'Search tutorials & inspiration...';
+
+  @override
+  String get exploreEmptyTitle => 'No matches for this filter';
+
+  @override
+  String get exploreEmptySubtitle =>
+      'Try another topic or switch the active tab.';
+
+  @override
+  String get exploreTopicAll => 'All Topics';
+
+  @override
+  String get exploreTopicModernUi => 'Modern UI';
+
+  @override
+  String get exploreTopicFlutterTips => 'Flutter Tips';
+
+  @override
+  String get exploreTopicDesignTrends => 'Design Trends';
+
+  @override
+  String get exploreTabActive => 'Active';
+
+  @override
+  String get exploreTabFinished => 'Finished';
+
+  @override
+  String get exploreTabPersonal => 'Personal';
+
+  @override
+  String get exploreTabWork => 'Work';
+
+  @override
+  String get exploreLiveBadge => 'LIVE';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsMarkAllRead => 'Mark all read';
+
+  @override
+  String get notificationsSegmentAll => 'All';
+
+  @override
+  String get notificationsSegmentUnread => 'Unread';
+
+  @override
+  String get notificationsItemOneAction => ' liked your presentation';
+
+  @override
+  String get notificationsItemOneTime => '2M AGO';
+
+  @override
+  String get notificationsItemOneSubtext =>
+      '\"The template direction is looking strong...\"';
+
+  @override
+  String get notificationsItemTwoAction => ' shared a new file with you';
+
+  @override
+  String get notificationsItemTwoTime => '1H AGO';
+
+  @override
+  String get notificationsItemTwoSubtext => 'starter_guidelines_v2.fig';
+
+  @override
+  String get notificationsItemThreeTitle => 'Security Alert: ';
+
+  @override
+  String get notificationsItemThreeAction => 'New login from Safari on Mac';
+
+  @override
+  String get notificationsItemThreeTime => '4H AGO';
+
+  @override
+  String get notificationsItemThreeSubtext => 'San Francisco, United States';
+
+  @override
+  String get notificationsItemFourAction => ' mentioned you in a comment';
+
+  @override
+  String get notificationsItemFourTime => 'YESTERDAY';
+
+  @override
+  String get notificationsItemFourSubtext =>
+      '@template can we check the contrast here?';
+
+  @override
+  String get notificationsEmptyTitle => 'All caught up';
+
+  @override
+  String get notificationsEmptySubtitle =>
+      'You\'ve cleared your inbox. No new notifications to display at this time.';
+
+  @override
   String get retry => 'Retry';
 
   @override

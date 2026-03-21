@@ -34,7 +34,10 @@ class _AppButtonDemoState extends State<AppButtonDemo> {
               spacing: 12,
               runSpacing: 12,
               children: [
-                AppButton.primary(onPressed: () {}, child: const Text('Primary')),
+                AppButton.primary(
+                  onPressed: () {},
+                  child: const Text('Primary'),
+                ),
                 AppButton.secondary(
                   onPressed: () {},
                   child: const Text('Secondary'),
@@ -54,7 +57,10 @@ class _AppButtonDemoState extends State<AppButtonDemo> {
               spacing: 12,
               runSpacing: 12,
               children: [
-                AppButton.primary(onPressed: () {}, child: const Text('Normal')),
+                AppButton.primary(
+                  onPressed: () {},
+                  child: const Text('Normal'),
+                ),
                 AppButton.primary(
                   onPressed: () {},
                   isLoading: true,
@@ -136,23 +142,23 @@ class _AppButtonDemoState extends State<AppButtonDemo> {
 
     return switch (_variant) {
       'secondary' => AppButton.secondary(
-          onPressed: onPressed,
-          isLoading: _isLoading,
-          isFullWidth: _fullWidth,
-          child: Text(label),
-        ),
+        onPressed: onPressed,
+        isLoading: _isLoading,
+        isFullWidth: _fullWidth,
+        child: Text(label),
+      ),
       'ghost' => AppButton.ghost(
-          onPressed: onPressed,
-          isLoading: _isLoading,
-          isFullWidth: _fullWidth,
-          child: Text(label),
-        ),
+        onPressed: onPressed,
+        isLoading: _isLoading,
+        isFullWidth: _fullWidth,
+        child: Text(label),
+      ),
       _ => AppButton.primary(
-          onPressed: onPressed,
-          isLoading: _isLoading,
-          isFullWidth: _fullWidth,
-          child: Text(label),
-        ),
+        onPressed: onPressed,
+        isLoading: _isLoading,
+        isFullWidth: _fullWidth,
+        child: Text(label),
+      ),
     };
   }
 }

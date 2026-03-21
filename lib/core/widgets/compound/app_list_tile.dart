@@ -208,11 +208,3 @@ class AppGroupedListSection extends StatelessWidget {
     );
   }
 }
-
-class StarkonGroupedListSection extends AppGroupedListSection {
-  const StarkonGroupedListSection({
-    required super.title,
-    required super.children,
-    super.key,
-  });
-}

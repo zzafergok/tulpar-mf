@@ -32,7 +32,8 @@ class AppAlert extends StatefulWidget {
   State<AppAlert> createState() => _AppAlertState();
 }
 
-class _AppAlertState extends State<AppAlert> with SingleTickerProviderStateMixin {
+class _AppAlertState extends State<AppAlert>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   late final Animation<double> _opacity;
   late final Animation<Offset> _offset;
@@ -116,7 +117,8 @@ class _AppAlertState extends State<AppAlert> with SingleTickerProviderStateMixin
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
-                            if (widget.title != null) SizedBox(height: spacing.s1),
+                            if (widget.title != null)
+                              SizedBox(height: spacing.s1),
                             Text(
                               widget.message,
                               style: theme.textTheme.bodyMedium?.copyWith(
@@ -160,29 +162,29 @@ class _AppAlertState extends State<AppAlert> with SingleTickerProviderStateMixin
   _AppAlertStyle _styleFor(AppColors colors) {
     return switch (widget.variant) {
       AppAlertVariant.info => _AppAlertStyle(
-          accent: colors.semanticInfo,
-          background: colors.semanticInfo.withValues(alpha: 0.12),
-          border: colors.semanticInfo.withValues(alpha: 0.35),
-          icon: Icons.info_outline_rounded,
-        ),
+        accent: colors.semanticInfo,
+        background: colors.semanticInfo.withValues(alpha: 0.12),
+        border: colors.semanticInfo.withValues(alpha: 0.35),
+        icon: Icons.info_outline_rounded,
+      ),
       AppAlertVariant.warning => _AppAlertStyle(
-          accent: colors.semanticWarning,
-          background: colors.semanticWarning.withValues(alpha: 0.12),
-          border: colors.semanticWarning.withValues(alpha: 0.35),
-          icon: Icons.warning_amber_rounded,
-        ),
+        accent: colors.semanticWarning,
+        background: colors.semanticWarning.withValues(alpha: 0.12),
+        border: colors.semanticWarning.withValues(alpha: 0.35),
+        icon: Icons.warning_amber_rounded,
+      ),
       AppAlertVariant.success => _AppAlertStyle(
-          accent: colors.semanticSuccess,
-          background: colors.semanticSuccess.withValues(alpha: 0.12),
-          border: colors.semanticSuccess.withValues(alpha: 0.35),
-          icon: Icons.check_circle_outline_rounded,
-        ),
+        accent: colors.semanticSuccess,
+        background: colors.semanticSuccess.withValues(alpha: 0.12),
+        border: colors.semanticSuccess.withValues(alpha: 0.35),
+        icon: Icons.check_circle_outline_rounded,
+      ),
       AppAlertVariant.error => _AppAlertStyle(
-          accent: colors.semanticError,
-          background: colors.semanticError.withValues(alpha: 0.12),
-          border: colors.semanticError.withValues(alpha: 0.35),
-          icon: Icons.error_outline_rounded,
-        ),
+        accent: colors.semanticError,
+        background: colors.semanticError.withValues(alpha: 0.12),
+        border: colors.semanticError.withValues(alpha: 0.35),
+        icon: Icons.error_outline_rounded,
+      ),
     };
   }
 }

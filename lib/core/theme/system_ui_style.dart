@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-SystemUiOverlayStyle starkonSystemUiOverlayStyle(ThemeData theme) {
+SystemUiOverlayStyle appSystemUiOverlayStyle(ThemeData theme) {
   final isDark = theme.brightness == Brightness.dark;
 
   return SystemUiOverlayStyle(

@@ -18,7 +18,10 @@ class AppSkeletonListItem extends StatelessWidget {
     final spacing = Theme.of(context).spacing;
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: spacing.s6, vertical: spacing.s3),
+      padding: EdgeInsets.symmetric(
+        horizontal: spacing.s6,
+        vertical: spacing.s3,
+      ),
       child: Row(
         children: [
           const AppSkeletonAvatar(size: 40),
@@ -37,11 +40,7 @@ class AppSkeletonListItem extends StatelessWidget {
             ),
           ),
           SizedBox(width: spacing.s4),
-          AppSkeletonBox(
-            width: 32,
-            height: 16,
-            borderRadius: spacing.radiusSm,
-          ),
+          AppSkeletonBox(width: 32, height: 16, borderRadius: spacing.radiusSm),
         ],
       ),
     );

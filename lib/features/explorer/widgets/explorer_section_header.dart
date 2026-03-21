@@ -9,10 +9,7 @@ import '../../../core/widgets/index.dart';
 /// Variants, States ve Interactive gibi bölüm etiketleri için kullanılır.
 /// Küçük uppercase etiket ve altında hairline divider çizer.
 class ExplorerSectionHeader extends StatelessWidget {
-  const ExplorerSectionHeader({
-    required this.title,
-    super.key,
-  });
+  const ExplorerSectionHeader({required this.title, super.key});
 
   final String title;
 

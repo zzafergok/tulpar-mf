@@ -69,7 +69,9 @@ class _AppSelectDemoState extends State<AppSelectDemo> {
             searchable: true,
             value: _countryValue,
             options: _countries
-                .map((country) => AppSelectOption(label: country, value: country))
+                .map(
+                  (country) => AppSelectOption(label: country, value: country),
+                )
                 .toList(growable: false),
             onChanged: (value) => setState(() => _countryValue = value),
           ),

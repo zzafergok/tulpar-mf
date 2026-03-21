@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_template/l10n/gen/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/router/app_routes.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/widgets/index.dart';
 import '../../../../shared/widgets/modals/add_task_modal.dart';
+import '../widgets/home_placeholders.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -15,36 +17,26 @@ class HomeScreen extends StatelessWidget {
     final tokens = theme.tokens;
     final spacing = theme.spacing;
     final sectionGap = spacing.s10;
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: StarkonAppBar(
+      appBar: AppAppBar(
         title: Row(
           children: [
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: tokens.borderStrong),
-                image: const DecorationImage(
-                  image: NetworkImage('https://i.pravatar.cc/150?u=starkon'),
-                  fit: BoxFit.cover,
-                ),
-              ),
-            ),
+            const HomePlaceholderAvatar(label: 'Template User'),
             SizedBox(width: spacing.s3),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'Good morning,',
+                  l10n.homeGreeting,
                   style: theme.textTheme.labelSmall?.copyWith(
                     color: tokens.textSecondary,
                   ),
                 ),
                 Text(
-                  'Designer',
+                  l10n.homeRoleLabel,
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w800,
                     letterSpacing: -0.5,
@@ -115,7 +107,7 @@ class HomeScreen extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
                           Text(
-                            'Weekly Review',
+                            l10n.homeWeeklyReviewTitle,
                             style: theme.textTheme.headlineSmall?.copyWith(
                               color: Colors.white,
                               fontWeight: FontWeight.w800,
@@ -124,7 +116,7 @@ class HomeScreen extends StatelessWidget {
                           ),
                           SizedBox(height: spacing.s1),
                           Text(
-                            'You have 12 pending tasks',
+                            l10n.homeWeeklyReviewSubtitle,
                             style: theme.textTheme.bodyMedium?.copyWith(
                               color: Colors.white.withValues(alpha: 0.8),
                               fontWeight: FontWeight.w500,
@@ -143,7 +135,7 @@ class HomeScreen extends StatelessWidget {
                               ),
                             ),
                             child: Text(
-                              'EFFICIENCY +14%',
+                              l10n.homeWeeklyReviewStat,
                               style: theme.textTheme.labelSmall?.copyWith(
                                 color: Colors.white,
                                 fontWeight: FontWeight.bold,
@@ -163,7 +155,7 @@ class HomeScreen extends StatelessWidget {
             SizedBox(height: sectionGap),
 
             // Recent Activity Section
-            _SectionHeader(title: 'Recent Activity'),
+            _SectionHeader(title: l10n.homeRecentActivityTitle),
             SizedBox(height: spacing.s4),
             SizedBox(
               height: 160,
@@ -174,28 +166,25 @@ class HomeScreen extends StatelessWidget {
                   _ActivityCard(
                     icon: Icons.auto_awesome,
                     iconColor: tokens.accentSecondary,
-                    title: 'Brand Identity System',
-                    subtitle:
-                        'Refining the obsidian palette for the Starkon design ecosystem.',
-                    time: '2m ago',
+                    title: l10n.homeActivityOneTitle,
+                    subtitle: l10n.homeActivityOneSubtitle,
+                    time: l10n.homeActivityOneTime,
                   ),
                   SizedBox(width: spacing.s4),
                   _ActivityCard(
                     icon: Icons.layers_rounded,
                     iconColor: tokens.accentPrimary,
-                    title: 'UI Components Audit',
-                    subtitle:
-                        'Standardizing button radiuses across mobile components.',
-                    time: '45m ago',
+                    title: l10n.homeActivityTwoTitle,
+                    subtitle: l10n.homeActivityTwoSubtitle,
+                    time: l10n.homeActivityTwoTime,
                   ),
                   SizedBox(width: spacing.s4),
                   _ActivityCard(
                     icon: Icons.storage_rounded,
                     iconColor: tokens.accentTertiary,
-                    title: 'Data Pulse Sync',
-                    subtitle:
-                        'Establishing live telemetry endpoints for the analytics view.',
-                    time: '3h ago',
+                    title: l10n.homeActivityThreeTitle,
+                    subtitle: l10n.homeActivityThreeSubtitle,
+                    time: l10n.homeActivityThreeTime,
                   ),
                 ],
               ),
@@ -204,7 +193,7 @@ class HomeScreen extends StatelessWidget {
             SizedBox(height: sectionGap),
 
             // Quick Actions Section
-            _SectionHeader(title: 'Quick Actions'),
+            _SectionHeader(title: l10n.homeQuickActionsTitle),
             SizedBox(height: sectionGap),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: spacing.s6),
@@ -220,7 +209,7 @@ class HomeScreen extends StatelessWidget {
                         width: itemWidth,
                         child: _QuickActionTile(
                           icon: Icons.add_rounded,
-                          label: 'Add Task',
+                          label: l10n.homeQuickActionAddTask,
                           color: tokens.accentPrimary,
                           onTap: () => AddTaskModal.show(context),
                         ),
@@ -229,7 +218,7 @@ class HomeScreen extends StatelessWidget {
                         width: itemWidth,
                         child: _QuickActionTile(
                           icon: Icons.calendar_today_rounded,
-                          label: 'Calendar',
+                          label: l10n.homeQuickActionCalendar,
                           color: tokens.accentSecondary,
                         ),
                       ),
@@ -237,7 +226,7 @@ class HomeScreen extends StatelessWidget {
                         width: itemWidth,
                         child: _QuickActionTile(
                           icon: Icons.center_focus_strong_rounded,
-                          label: 'Focus',
+                          label: l10n.homeQuickActionFocus,
                           color: tokens.accentTertiary,
                         ),
                       ),
@@ -245,7 +234,7 @@ class HomeScreen extends StatelessWidget {
                         width: itemWidth,
                         child: _QuickActionTile(
                           icon: Icons.analytics_rounded,
-                          label: 'Analytics',
+                          label: l10n.homeQuickActionAnalytics,
                           color: Colors.indigoAccent,
                         ),
                       ),
@@ -258,26 +247,26 @@ class HomeScreen extends StatelessWidget {
             SizedBox(height: spacing.s4),
 
             // Your Stats Section
-            _SectionHeader(title: 'Your Stats'),
+            _SectionHeader(title: l10n.homeStatsTitle),
             SizedBox(height: spacing.s4),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: spacing.s6),
               child: Row(
                 children: [
                   _StatTile(
-                    label: 'COMPLETED',
+                    label: l10n.homeStatCompleted,
                     value: '42',
                     color: tokens.accentSecondary,
                   ),
                   SizedBox(width: spacing.s4),
                   _StatTile(
-                    label: 'ACTIVE',
+                    label: l10n.homeStatActive,
                     value: '8',
                     color: tokens.accentPrimary,
                   ),
                   SizedBox(width: spacing.s4),
                   _StatTile(
-                    label: 'SCORE',
+                    label: l10n.homeStatScore,
                     value: '98',
                     color: tokens.accentTertiary,
                   ),
@@ -288,34 +277,34 @@ class HomeScreen extends StatelessWidget {
             SizedBox(height: sectionGap),
 
             // Priority Tasks Section
-            _SectionHeader(title: 'Priority Tasks'),
+            _SectionHeader(title: l10n.homePriorityTasksTitle),
             SizedBox(height: spacing.s4),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: spacing.s6),
               child: Column(
                 children: [
                   _PriorityTaskItem(
-                    title: 'Finalize Wireframes',
-                    project: 'Project Omega',
+                    title: l10n.homePriorityTaskOneTitle,
+                    project: l10n.homePriorityTaskOneProject,
                     time: '09:00 AM',
                     color: tokens.accentSecondary,
                     isFirst: true,
                   ),
                   _PriorityTaskItem(
-                    title: 'Client Presentation',
-                    project: 'Marketing Team',
+                    title: l10n.homePriorityTaskTwoTitle,
+                    project: l10n.homePriorityTaskTwoProject,
                     time: '11:30 AM',
                     color: tokens.accentPrimary,
                   ),
                   _PriorityTaskItem(
-                    title: 'Debug API Layer',
-                    project: 'Core Platform',
+                    title: l10n.homePriorityTaskThreeTitle,
+                    project: l10n.homePriorityTaskThreeProject,
                     time: '02:00 PM',
                     color: tokens.accentTertiary,
                   ),
                   _PriorityTaskItem(
-                    title: 'Update Documentation',
-                    project: 'Ongoing',
+                    title: l10n.homePriorityTaskFourTitle,
+                    project: l10n.homePriorityTaskFourProject,
                     time: '04:30 PM',
                     color: tokens.textTertiary.withValues(alpha: 0.3),
                     isLast: true,
@@ -339,6 +328,7 @@ class _SectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final tokens = theme.tokens;
+    final l10n = AppLocalizations.of(context)!;
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: theme.spacing.s6),
       child: Row(
@@ -352,7 +342,7 @@ class _SectionHeader extends StatelessWidget {
             ),
           ),
           Text(
-            'VIEW ALL',
+            l10n.homeViewAll,
             style: theme.textTheme.labelSmall?.copyWith(
               color: tokens.accentPrimary,
               fontWeight: FontWeight.w900,

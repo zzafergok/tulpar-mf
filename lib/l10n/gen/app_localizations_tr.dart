@@ -256,6 +256,257 @@ class AppLocalizationsTr extends AppLocalizations {
   String get localeTurkish => 'Türkçe';
 
   @override
+  String get authTitle => 'Flutter Template\'e Hoş Geldiniz';
+
+  @override
+  String get authSubtitle =>
+      'İlerlemenizi tüm cihazlarınızda sorunsuzca senkronize etmek için oturum açın.';
+
+  @override
+  String get authContinueWithGoogle => 'Google ile Devam Et';
+
+  @override
+  String get authContinueWithApple => 'Apple ile Devam Et';
+
+  @override
+  String get authTermsNotice =>
+      'Devam ederek Hizmet Şartları ve Gizlilik Politikası\'nı kabul etmiş olursunuz';
+
+  @override
+  String get onboardingSlideOneTitle => 'Her Ayrıntıda Hassasiyet';
+
+  @override
+  String get onboardingSlideOneDescription =>
+      '2026 hızına göre tasarlanmış dünya standartlarında bir arayüzü deneyimleyin.';
+
+  @override
+  String get onboardingSlideTwoTitle => 'Sıcaklık ve Teknoloji Bir Arada';
+
+  @override
+  String get onboardingSlideTwoDescription =>
+      'Ekranınızda ferah nefes alan insan odaklı bir tasarım dili.';
+
+  @override
+  String get onboardingSlideThreeTitle => 'Başlamaya Hazır mısınız?';
+
+  @override
+  String get onboardingSlideThreeDescription =>
+      'Ekiplerin güvenle genişletebileceği production-grade bir temel ile başlayın.';
+
+  @override
+  String get onboardingSkip => 'Geç';
+
+  @override
+  String get onboardingNext => 'İleri';
+
+  @override
+  String get onboardingGetStarted => 'Başlayın';
+
+  @override
+  String get homeGreeting => 'Günaydın,';
+
+  @override
+  String get homeRoleLabel => 'Template Kullanıcısı';
+
+  @override
+  String get homeWeeklyReviewTitle => 'Haftalık Değerlendirme';
+
+  @override
+  String get homeWeeklyReviewSubtitle => '12 bekleyen göreviniz var';
+
+  @override
+  String get homeWeeklyReviewStat => 'VERİMLİLİK +14%';
+
+  @override
+  String get homeRecentActivityTitle => 'Son Aktiviteler';
+
+  @override
+  String get homeActivityOneTitle => 'Temel Denetimi';
+
+  @override
+  String get homeActivityOneSubtitle =>
+      'Daha temiz bir başlangıç deneyimi için tekrar kullanılabilir yüzeyler rafine ediliyor.';
+
+  @override
+  String get homeActivityOneTime => '2 dk önce';
+
+  @override
+  String get homeActivityTwoTitle => 'UI Bileşen Denetimi';
+
+  @override
+  String get homeActivityTwoSubtitle =>
+      'Mobil bileşenlerdeki buton radius değerleri standartlaştırılıyor.';
+
+  @override
+  String get homeActivityTwoTime => '45 dk önce';
+
+  @override
+  String get homeActivityThreeTitle => 'Veri Akışı Senkronu';
+
+  @override
+  String get homeActivityThreeSubtitle =>
+      'Analitik görünümü için canlı telemetri uç noktaları hazırlanıyor.';
+
+  @override
+  String get homeActivityThreeTime => '3 sa önce';
+
+  @override
+  String get homeQuickActionsTitle => 'Hızlı İşlemler';
+
+  @override
+  String get homeQuickActionAddTask => 'Görev Ekle';
+
+  @override
+  String get homeQuickActionCalendar => 'Takvim';
+
+  @override
+  String get homeQuickActionFocus => 'Odak';
+
+  @override
+  String get homeQuickActionAnalytics => 'Analitik';
+
+  @override
+  String get homeStatsTitle => 'İstatistikleriniz';
+
+  @override
+  String get homeStatCompleted => 'TAMAMLANAN';
+
+  @override
+  String get homeStatActive => 'AKTİF';
+
+  @override
+  String get homeStatScore => 'SKOR';
+
+  @override
+  String get homePriorityTasksTitle => 'Öncelikli Görevler';
+
+  @override
+  String get homePriorityTaskOneTitle => 'Wireframe\'leri Tamamla';
+
+  @override
+  String get homePriorityTaskOneProject => 'Proje Omega';
+
+  @override
+  String get homePriorityTaskTwoTitle => 'Müşteri Sunumu';
+
+  @override
+  String get homePriorityTaskTwoProject => 'Pazarlama Ekibi';
+
+  @override
+  String get homePriorityTaskThreeTitle => 'API Katmanını Ayıkla';
+
+  @override
+  String get homePriorityTaskThreeProject => 'Core Platform';
+
+  @override
+  String get homePriorityTaskFourTitle => 'Dokümantasyonu Güncelle';
+
+  @override
+  String get homePriorityTaskFourProject => 'Devam Eden';
+
+  @override
+  String get homeViewAll => 'TÜMÜNÜ GÖR';
+
+  @override
+  String get exploreSearchHint => 'Eğitimler ve ilham içerikleri ara...';
+
+  @override
+  String get exploreEmptyTitle => 'Bu filtre için eşleşme bulunamadı';
+
+  @override
+  String get exploreEmptySubtitle =>
+      'Başka bir konu deneyin veya aktif sekmeyi değiştirin.';
+
+  @override
+  String get exploreTopicAll => 'Tüm Konular';
+
+  @override
+  String get exploreTopicModernUi => 'Modern UI';
+
+  @override
+  String get exploreTopicFlutterTips => 'Flutter İpuçları';
+
+  @override
+  String get exploreTopicDesignTrends => 'Tasarım Trendleri';
+
+  @override
+  String get exploreTabActive => 'Aktif';
+
+  @override
+  String get exploreTabFinished => 'Tamamlandı';
+
+  @override
+  String get exploreTabPersonal => 'Kişisel';
+
+  @override
+  String get exploreTabWork => 'İş';
+
+  @override
+  String get exploreLiveBadge => 'CANLI';
+
+  @override
+  String get notificationsTitle => 'Bildirimler';
+
+  @override
+  String get notificationsMarkAllRead => 'Tümünü okundu işaretle';
+
+  @override
+  String get notificationsSegmentAll => 'Tümü';
+
+  @override
+  String get notificationsSegmentUnread => 'Okunmamış';
+
+  @override
+  String get notificationsItemOneAction => ' sunumunuzu beğendi';
+
+  @override
+  String get notificationsItemOneTime => '2 DK ÖNCE';
+
+  @override
+  String get notificationsItemOneSubtext =>
+      '\"Template yönü oldukça güçlü görünüyor...\"';
+
+  @override
+  String get notificationsItemTwoAction => ' sizinle yeni bir dosya paylaştı';
+
+  @override
+  String get notificationsItemTwoTime => '1 SA ÖNCE';
+
+  @override
+  String get notificationsItemTwoSubtext => 'starter_guidelines_v2.fig';
+
+  @override
+  String get notificationsItemThreeTitle => 'Güvenlik Uyarısı: ';
+
+  @override
+  String get notificationsItemThreeAction =>
+      'Mac üzerinde Safari\'den yeni giriş';
+
+  @override
+  String get notificationsItemThreeTime => '4 SA ÖNCE';
+
+  @override
+  String get notificationsItemThreeSubtext =>
+      'San Francisco, Amerika Birleşik Devletleri';
+
+  @override
+  String get notificationsItemFourAction => ' bir yorumda sizden bahsetti';
+
+  @override
+  String get notificationsItemFourTime => 'DÜN';
+
+  @override
+  String get notificationsItemFourSubtext =>
+      '@template burada kontrastı kontrol edebilir miyiz?';
+
+  @override
+  String get notificationsEmptyTitle => 'Her şey güncel';
+
+  @override
+  String get notificationsEmptySubtitle =>
+      'Gelen kutunuzu temizlediniz. Şu anda gösterilecek yeni bir bildirim yok.';
+
+  @override
   String get retry => 'Tekrar dene';
 
   @override

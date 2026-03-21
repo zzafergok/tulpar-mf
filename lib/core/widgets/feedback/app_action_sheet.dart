@@ -32,12 +32,14 @@ class AppActionSheet extends StatelessWidget {
     this.title,
     this.message,
     this.showCancelButton = true,
+    this.cancelLabel = 'Cancel',
   });
 
   final String? title;
   final String? message;
   final List<AppAction> actions;
   final bool showCancelButton;
+  final String cancelLabel;
 
   static Future<void> show(
     BuildContext context, {
@@ -45,6 +47,7 @@ class AppActionSheet extends StatelessWidget {
     String? title,
     String? message,
     bool showCancelButton = true,
+    String cancelLabel = 'Cancel',
   }) {
     return AppBottomSheet.showCustom<void>(
       context,
@@ -55,6 +58,7 @@ class AppActionSheet extends StatelessWidget {
         message: message,
         actions: actions,
         showCancelButton: showCancelButton,
+        cancelLabel: cancelLabel,
       ),
     );
   }
@@ -108,7 +112,7 @@ class AppActionSheet extends StatelessWidget {
               isFullWidth: true,
               onPressed: () => Navigator.of(context).maybePop(),
               child: Text(
-                'Vazgeç',
+                cancelLabel,
                 style: theme.textTheme.titleMedium?.copyWith(
                   color: colors.textPrimary,
                   fontWeight: FontWeight.w700,
@@ -135,8 +139,8 @@ class _AppActionSheetTile extends StatelessWidget {
     final foreground = action.isDestructive
         ? colors.semanticError
         : action.isEnabled
-            ? colors.textPrimary
-            : colors.textTertiary.withValues(alpha: 0.5);
+        ? colors.textPrimary
+        : colors.textTertiary.withValues(alpha: 0.5);
 
     return Opacity(
       opacity: action.isEnabled ? 1 : 0.55,

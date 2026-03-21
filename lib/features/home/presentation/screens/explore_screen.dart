@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_template/l10n/gen/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/router/app_routes.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/widgets/index.dart';
+import '../widgets/home_placeholders.dart';
 
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});
@@ -121,14 +123,15 @@ class _ExploreScreenState extends State<ExploreScreen> {
     final theme = Theme.of(context);
     final tokens = theme.tokens;
     final spacing = theme.spacing;
+    final l10n = AppLocalizations.of(context)!;
     final filteredItems = _filteredItems;
 
     return Scaffold(
       backgroundColor: tokens.bgPrimary,
-      appBar: StarkonAppBar(
+      appBar: AppAppBar(
         showBlur: false,
         title: Text(
-          'Starkon',
+          l10n.appTitle,
           style: theme.textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.w900,
             color: tokens.accentPrimary,
@@ -184,7 +187,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             color: tokens.textPrimary,
                           ),
                           decoration: InputDecoration(
-                            hintText: 'Search tutorials & inspiration...',
+                            hintText: l10n.exploreSearchHint,
                             hintStyle: theme.textTheme.bodyMedium?.copyWith(
                               color: tokens.textSecondary,
                             ),
@@ -209,7 +212,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       SizedBox(width: spacing.s2),
                   itemBuilder: (context, index) {
                     return _FilterChip(
-                      label: _topics[index],
+                      label: _topicLabel(context, _topics[index]),
                       isSelected: index == _selectedTopicIndex,
                       onTap: () => _selectTopic(index),
                     );
@@ -222,7 +225,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
               pinned: true,
               delegate: _CategoryTabsDelegate(
                 backgroundColor: tokens.bgPrimary,
-                tabs: _tabs,
+                tabs: _tabs.map((tab) => _tabLabel(context, tab)).toList(),
                 selectedIndex: _selectedTabIndex,
                 onSelected: _selectTab,
               ),
@@ -233,8 +236,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 child: Padding(
                   padding: EdgeInsets.all(spacing.s6),
                   child: _EmptyExploreState(
-                    title: 'No matches for this filter',
-                    subtitle: 'Try another topic or switch the active tab.',
+                    title: l10n.exploreEmptyTitle,
+                    subtitle: l10n.exploreEmptySubtitle,
                   ),
                 ),
               )
@@ -258,6 +261,28 @@ class _ExploreScreenState extends State<ExploreScreen> {
         ),
       ),
     );
+  }
+
+  String _topicLabel(BuildContext context, String topic) {
+    final l10n = AppLocalizations.of(context)!;
+    return switch (topic) {
+      'All Topics' => l10n.exploreTopicAll,
+      'Modern UI' => l10n.exploreTopicModernUi,
+      'Flutter Tips' => l10n.exploreTopicFlutterTips,
+      'Design Trends' => l10n.exploreTopicDesignTrends,
+      _ => topic,
+    };
+  }
+
+  String _tabLabel(BuildContext context, String tab) {
+    final l10n = AppLocalizations.of(context)!;
+    return switch (tab) {
+      'Active' => l10n.exploreTabActive,
+      'Finished' => l10n.exploreTabFinished,
+      'Personal' => l10n.exploreTabPersonal,
+      'Work' => l10n.exploreTabWork,
+      _ => tab,
+    };
   }
 }
 
@@ -371,6 +396,7 @@ class _ExploreCard extends StatelessWidget {
     final theme = Theme.of(context);
     final tokens = theme.tokens;
     final spacing = theme.spacing;
+    final l10n = AppLocalizations.of(context)!;
 
     return GestureDetector(
       onTap: () => context.push(RoutePaths.detail),
@@ -382,19 +408,10 @@ class _ExploreCard extends StatelessWidget {
             child: Stack(
               children: [
                 Positioned.fill(
-                  child: Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(spacing.radiusXl),
-                      border: Border.all(
-                        color: tokens.borderDefault.withValues(alpha: 0.5),
-                      ),
-                      image: DecorationImage(
-                        image: NetworkImage(
-                          'https://picsum.photos/seed/${item.imageSeed}/400/500',
-                        ),
-                        fit: BoxFit.cover,
-                      ),
-                    ),
+                  child: HomePlaceholderMedia(
+                    seed: item.imageSeed,
+                    icon: Icons.auto_awesome_rounded,
+                    borderRadius: BorderRadius.circular(spacing.radiusXl),
                   ),
                 ),
                 if (item.isLive)
@@ -430,9 +447,9 @@ class _ExploreCard extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(width: 4),
-                          const Text(
-                            'LIVE',
-                            style: TextStyle(
+                          Text(
+                            l10n.exploreLiveBadge,
+                            style: const TextStyle(
                               color: Colors.white,
                               fontSize: 10,
                               fontWeight: FontWeight.w800,

@@ -12,7 +12,8 @@ class AppLoadingIndicatorDemo extends StatefulWidget {
   const AppLoadingIndicatorDemo({super.key});
 
   @override
-  State<AppLoadingIndicatorDemo> createState() => _AppLoadingIndicatorDemoState();
+  State<AppLoadingIndicatorDemo> createState() =>
+      _AppLoadingIndicatorDemoState();
 }
 
 class _AppLoadingIndicatorDemoState extends State<AppLoadingIndicatorDemo> {

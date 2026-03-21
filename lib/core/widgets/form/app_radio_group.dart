@@ -49,11 +49,7 @@ class AppRadioGroup extends StatelessWidget {
         .toList(growable: false);
 
     if (direction == Axis.horizontal) {
-      return Wrap(
-        spacing: spacing,
-        runSpacing: spacing,
-        children: children,
-      );
+      return Wrap(spacing: spacing, runSpacing: spacing, children: children);
     }
 
     return Column(

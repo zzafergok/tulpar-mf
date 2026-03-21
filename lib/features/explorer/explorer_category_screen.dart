@@ -10,10 +10,7 @@ import 'explorer_registry.dart';
 /// Explorer shell'den sonra ikinci drill-down katmanıdır. Her kart ilgili
 /// demo ekranına geçiş yapar.
 class ExplorerCategoryScreen extends StatelessWidget {
-  const ExplorerCategoryScreen({
-    required this.category,
-    super.key,
-  });
+  const ExplorerCategoryScreen({required this.category, super.key});
 
   final ExplorerCategory category;
 
@@ -58,11 +55,9 @@ class ExplorerCategoryScreen extends StatelessWidget {
 
             return AppCard(
               onTap: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: component.demoBuilder,
-                  ),
-                );
+                Navigator.of(
+                  context,
+                ).push(MaterialPageRoute<void>(builder: component.demoBuilder));
               },
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

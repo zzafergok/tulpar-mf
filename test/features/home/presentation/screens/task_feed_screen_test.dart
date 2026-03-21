@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_template/core/theme/starkon_theme.dart';
-import 'package:flutter_template/features/starkon/presentation/screens/task_feed_screen.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_template/core/theme/app_theme.dart';
+import 'package:flutter_template/features/home/presentation/screens/task_feed_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   Future<void> pumpScreen(WidgetTester tester) async {
     await tester.pumpWidget(
-      MaterialApp(
-        theme: StarkonTheme.light(),
-        darkTheme: StarkonTheme.dark(),
-        themeMode: ThemeMode.dark,
-        home: const TaskFeedScreen(),
+      ProviderScope(
+        child: MaterialApp(
+          theme: AppTheme.light(),
+          darkTheme: AppTheme.dark(),
+          themeMode: ThemeMode.dark,
+          home: const TaskFeedScreen(),
+        ),
       ),
     );
 
@@ -61,7 +64,10 @@ void main() {
     await tester.tap(find.byIcon(Icons.filter_list_rounded));
     await tester.pumpAndSettle();
 
-    expect(find.byKey(const Key('theme-aware-bottom-sheet-shell')), findsOneWidget);
+    expect(
+      find.byKey(const Key('theme-aware-bottom-sheet-shell')),
+      findsOneWidget,
+    );
     expect(find.text('All Priorities'), findsOneWidget);
     expect(find.text('Not Started'), findsOneWidget);
     expect(find.text('Evening'), findsOneWidget);
@@ -98,7 +104,10 @@ void main() {
     await tester.tap(find.byIcon(Icons.add_rounded));
     await tester.pumpAndSettle();
 
-    expect(find.byKey(const Key('theme-aware-bottom-sheet-shell')), findsOneWidget);
+    expect(
+      find.byKey(const Key('theme-aware-bottom-sheet-shell')),
+      findsOneWidget,
+    );
     expect(find.text('Add New Task'), findsOneWidget);
     expect(find.text('Add Task'), findsOneWidget);
 

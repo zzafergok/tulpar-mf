@@ -8,13 +8,13 @@ Bu rapor, repodaki güncel çalışma ağacı üzerinden hazırlanmıştır. İn
 
 Repo artık tek bir eski/yeni ürün ayrışması taşımıyor; aktif runtime somut olarak şu hat üzerinde çalışıyor:
 
-`lib/main.dart` -> `lib/main_development.dart` -> `lib/bootstrap/bootstrap.dart` -> `ProviderScope` override'ları -> `lib/app/app.dart` -> `lib/app/router/app_router.dart` -> `lib/app/shell/app_shell.dart` -> `starkon + sample_items + explorer(debug)`
+`lib/main.dart` -> `lib/main_development.dart` -> `lib/bootstrap/bootstrap.dart` -> `ProviderScope` override'ları -> `lib/app/app.dart` -> `lib/app/router/app_router.dart` -> `lib/app/shell/app_shell.dart` -> `home feature + sample_items + explorer(debug)`
 
 Genel tablo:
 
 - Uygulama bootstrap, config, theme, routing ve persistence açısından temiz bir iskelete sahip.
 - `sample_items` feature'ı repo içindeki en olgun servis zinciri; gerçek data/domain/presentation ayrımı burada kurulmuş ve testlenmiş.
-- `starkon` tarafı bugün aktif ürün yüzeyi olsa da ekranların büyük bölümü hâlâ statik içerik, lokal state ve mock UI verisi üstünde çalışıyor.
+- `home feature` tarafı bugün aktif ürün yüzeyi olsa da ekranların büyük bölümü hâlâ statik içerik, lokal state ve mock UI verisi üstünde çalışıyor.
 - `explorer` tarafı core widget kütüphanesini destekleyen güçlü bir sandbox görevi görüyor.
 - `flutter analyze`, `flutter test` ve `flutter test integration_test` 2026-03-21 tarihinde temiz geçti.
 
@@ -45,7 +45,7 @@ Bu rapor hazırlanırken şu alanlar doğrulandı:
 ### 3.2 Uygulama kabuğu
 
 - `MaterialApp.router` aktif tema, locale ve router'ı Riverpod provider'larından okuyor (`lib/app/app.dart:14-29`).
-- Runtime theme artık `AppTheme.light()` ve `AppTheme.dark()` üstünden çalışıyor; eski `StarkonTheme` dosyası yalnızca compatibility export'ü olarak kalmış.
+- Runtime theme artık `AppTheme.light()` ve `AppTheme.dark()` üstünden çalışıyor; eski `AppTheme compatibility export` dosyası yalnızca compatibility export'ü olarak kalmış.
 - Aktif route ağacı:
   - splash
   - onboarding
@@ -107,7 +107,7 @@ Kaynak: `lib/bootstrap/bootstrap.dart:23-24`, `lib/core/logging/error_reporter.d
 Bu önemli bir ayrım yaratıyor:
 
 - servis tabanlı gerçek network akışı: `sample_items`
-- doğrudan `NetworkImage`/hardcoded içerik kullanan aktif UI yüzeyi: `starkon`
+- doğrudan `NetworkImage`/hardcoded içerik kullanan aktif UI yüzeyi: `home feature`
 
 ### 4.3 Persistence kullanan modüller
 
@@ -142,8 +142,8 @@ Bottom sheet davranışı net bir merkezi servis üstünden çözülmüş:
 
 Kanıt:
 
-- `lib/features/starkon/presentation/screens/settings_screen.dart:79-158`
-- `lib/features/starkon/presentation/screens/task_feed_screen.dart:36-53`
+- `lib/features/home/presentation/screens/settings_screen.dart:79-158`
+- `lib/features/home/presentation/screens/task_feed_screen.dart:36-53`
 - `lib/shared/widgets/modals/add_task_modal.dart:11-20`
 - `lib/core/widgets/form/app_date_picker.dart`
 - `lib/core/widgets/form/app_time_picker.dart`
@@ -219,7 +219,7 @@ Sonuç:
 
 Repo'nun mimari açıdan en üretime yakın feature'ı hâlâ `sample_items`.
 
-### 5.4 `features/starkon/`
+### 5.4 `features/home/`
 
 Bu klasör aktif kullanıcı deneyiminin ana yüzeyi. Ancak servis katmanı ile ilişkisi parçalı.
 
@@ -230,7 +230,7 @@ Ekranların işlevsel durumu:
 - `HomeScreen`, `ExploreScreen`, `ProfileScreen`, `NotificationScreen`, `SearchResultsScreen`, `AuthScreen`, `OnboardingScreen`, `SplashScreen`: büyük ölçüde hardcoded UI akışı
 - `TaskDetailScreen`: yoğun görsel tasarım taşıyor ama domain verisi yok
 
-Bu yüzden `starkon`, bugün için "ürün kabuğu + tasarımsal showcase" rolünde.
+Bu yüzden `home feature`, bugün için "ürün kabuğu + tasarımsal showcase" rolünde.
 
 ### 5.5 `features/explorer/`
 
@@ -266,7 +266,7 @@ Bu, `shared/` katmanının tasarımsal olarak düşünüldüğünü ama fonksiyo
 - notifications -> `notificationsPreferenceControllerProvider`
 - seçim yüzeyleri -> `ThemeAwareBottomSheet`
 
-Kanıt: `lib/features/starkon/presentation/screens/settings_screen.dart:21-158`
+Kanıt: `lib/features/home/presentation/screens/settings_screen.dart:21-158`
 
 ### 6.2 Task üretim akışı
 
@@ -278,8 +278,8 @@ Kanıt: `lib/features/starkon/presentation/screens/settings_screen.dart:21-158`
 
 Kanıt:
 
-- `lib/features/starkon/presentation/screens/home_screen.dart:225`
-- `lib/features/starkon/presentation/screens/task_feed_screen.dart:132`
+- `lib/features/home/presentation/screens/home_screen.dart:225`
+- `lib/features/home/presentation/screens/task_feed_screen.dart:132`
 - `lib/shared/widgets/modals/add_task_modal.dart:11-20`
 
 ### 6.3 Sample items akışı
@@ -293,7 +293,7 @@ Bu ekran servislerle gerçekten çalışan tek shell tab'lerden biri:
 - lokalizasyonlu copy
 - asset tabanlı görsel kullanım
 
-Bu bakımdan `sample_items`, `starkon` yüzeyine kıyasla çok daha deterministik.
+Bu bakımdan `sample_items`, `home feature` yüzeyine kıyasla çok daha deterministik.
 
 ### 6.4 Explorer akışı
 
@@ -320,17 +320,17 @@ Bu katman ürün akışından ayrı olsa da core bileşen standardizasyonu için
 
 - uygulama markası iki farklı isimle yaşıyor:
   - uygulama başlığı ve platform metadata: `Flutter Template`
-  - aktif runtime copy: `Starkon`
+  - aktif runtime copy: `Flutter Template`
 
 Kanıt:
 
 - `l10n/app_en.arb:3`
 - `l10n/app_tr.arb:3`
-- `lib/features/starkon/presentation/screens/splash_screen.dart`
-- `lib/features/starkon/presentation/screens/auth_screen.dart:51`
-- `lib/features/starkon/presentation/screens/explore_screen.dart:131`
+- `lib/features/home/presentation/screens/splash_screen.dart`
+- `lib/features/home/presentation/screens/auth_screen.dart:51`
+- `lib/features/home/presentation/screens/explore_screen.dart:131`
 
-- lokalizasyon desteği teknik olarak açık, ama aktif starkon ekranlarının büyük çoğunluğu hardcoded İngilizce içerik taşıyor
+- lokalizasyon desteği teknik olarak açık, ama aktif home feature ekranlarının büyük çoğunluğu hardcoded İngilizce içerik taşıyor
 - bazı reusable core/form/feedback bileşenleri Türkçe default metin taşıyor; bu da generic katmanda dil sızıntısı yaratıyor
 
 Sonuç:
@@ -394,34 +394,34 @@ Bu bölüm önceki rapora göre hâlâ geçerli; release hazırlığı tarafı �
 ### Yüksek: Aktif ürün yüzeyi ile gerçek domain/service katmanı aynı olgunlukta değil
 
 - Etkilenen alan:
-  - `features/starkon`
+  - `features/home`
   - `features/sample_items`
   - router ve shell ürün yüzeyi
 - Neden problem:
-  Repo'nun gerçek veri, repository, cache ve use case zinciri `sample_items` içinde güçlü; fakat aktif kullanıcı deneyiminin ana yüzeyi olan `starkon` ekranları çoğunlukla statik veri, local state ve görsel prototip düzeyinde.
+  Repo'nun gerçek veri, repository, cache ve use case zinciri `sample_items` içinde güçlü; fakat aktif kullanıcı deneyiminin ana yüzeyi olan `home feature` ekranları çoğunlukla statik veri, local state ve görsel prototip düzeyinde.
 - Etki:
   Mimari olarak sağlam olan katman kullanıcıya sunulan ana yüzeyde tekrar edilmiyor. Bu, repo büyüdükçe iki farklı geliştirme standardı üretir.
 - Kanıt:
   - sample_items zinciri aktif ve tam: `lib/features/sample_items/presentation/providers/sample_items_providers.dart:14-43`, `lib/features/sample_items/presentation/notifiers/sample_items_controller.dart:12-45`, `lib/features/sample_items/data/repositories/sample_items_repository_impl.dart:14-75`
-  - starkon ana ekranları service/repository kullanmıyor; `SettingsScreen` istisna
-  - `TaskFeedScreen` kendi lokal `_TaskListController` mantığıyla çalışıyor (`lib/features/starkon/presentation/screens/task_feed_screen.dart:21-139`)
+  - home feature ana ekranları service/repository kullanmıyor; `SettingsScreen` istisna
+  - `TaskFeedScreen` kendi lokal `_TaskListController` mantığıyla çalışıyor (`lib/features/home/presentation/screens/task_feed_screen.dart:21-139`)
 - Yön:
-  Starkon içinden en az 2-3 ekran gerçek provider/use case katmanına bağlanmalı veya açıkça demo/prototype olarak etiketlenmeli.
+  Flutter Template içinden en az 2-3 ekran gerçek provider/use case katmanına bağlanmalı veya açıkça demo/prototype olarak etiketlenmeli.
 
 ### Yüksek: Lokalizasyon ve marka sözleşmesi ürün genelinde tutarlı değil
 
 - Etkilenen alan:
   - app title
   - platform metadata
-  - starkon ekranları
+  - home feature ekranları
   - ARB dosyaları
 - Neden problem:
-  Uygulama kendini bir yerde `Flutter Template`, başka yerde `Starkon` olarak tanıtıyor. Locale altyapısı aktif olmasına rağmen ana runtime ekranlarının çoğu hardcoded İngilizce çalışıyor.
+  Uygulama kendini bir yerde `Flutter Template`, başka yerde `Flutter Template` olarak tanıtıyor. Locale altyapısı aktif olmasına rağmen ana runtime ekranlarının çoğu hardcoded İngilizce çalışıyor.
 - Etki:
   Ürün kimliği dağılır; locale değiştirmek gerçek kullanıcı deneyimini sınırlı etkiler; tasarım ve ürün dili birbirinden kopar.
 - Kanıt:
   - app title: `l10n/app_en.arb:3`, `l10n/app_tr.arb:3`
-  - starkon brand copy: `lib/features/starkon/presentation/screens/auth_screen.dart:51`, `lib/features/starkon/presentation/screens/splash_screen.dart`, `lib/features/starkon/presentation/screens/explore_screen.dart:131`
+  - home feature brand copy: `lib/features/home/presentation/screens/auth_screen.dart:51`, `lib/features/home/presentation/screens/splash_screen.dart`, `lib/features/home/presentation/screens/explore_screen.dart:131`
   - localization kullanan aktif ekran sayısı çok sınırlı: `sample_items`, `settings`, `app_shell`, `app/app.dart`
 - Yön:
   Tek brand seçilmeli ve aktif kullanıcıya görünen tüm copy ya ARB'ye taşınmalı ya da locale desteği resmi olarak daraltılmalı.
@@ -430,16 +430,16 @@ Bu bölüm önceki rapora göre hâlâ geçerli; release hazırlığı tarafı �
 
 - Etkilenen alan:
   - sample_items
-  - starkon ekranları
+  - home feature ekranları
 - Neden problem:
-  `sample_items` deterministic demo network + local cache ile çalışırken, starkon ekranlarının çoğu dış URL tabanlı `NetworkImage` içeriyor.
+  `sample_items` deterministic demo network + local cache ile çalışırken, home feature ekranlarının çoğu dış URL tabanlı `NetworkImage` içeriyor.
 - Etki:
   Offline/deterministik davranış bozulur; test ve ürün deneyimi arasında farklılık oluşabilir; görsel kaynakların sürekliliği harici servislere bağlı olur.
 - Kanıt:
   - demo interceptor yalnızca `/sample-items` için var (`lib/core/network/app_interceptors.dart:66-84`)
-  - starkon ekranlarında çok sayıda harici görsel URL kullanılıyor
+  - home feature ekranlarında çok sayıda harici görsel URL kullanılıyor
 - Yön:
-  Starkon için de asset tabanlı veya controlled content source stratejisi belirlenmeli.
+  Flutter Template için de asset tabanlı veya controlled content source stratejisi belirlenmeli.
 
 ### Orta: Error reporting zinciri tanımlı ama fiilen boş
 
@@ -504,8 +504,8 @@ Bu bölüm önceki rapora göre hâlâ geçerli; release hazırlığı tarafı �
 - Kanıt:
   - `RoutePaths.saved` unused (`lib/app/router/app_routes.dart:9`)
   - `AppRouteInfo` ve route wrapper tipleri unused (`lib/app/router/app_routes.dart:21-56`)
-  - `DetailScreen` route'a bağlı değil (`lib/features/starkon/presentation/screens/detail_screen.dart:8`)
-  - `ListFeedScreen` route'a bağlı değil (`lib/features/starkon/presentation/screens/list_feed_screen.dart:6`)
+  - `DetailScreen` route'a bağlı değil (`lib/features/home/presentation/screens/detail_screen.dart:8`)
+  - `ListFeedScreen` route'a bağlı değil (`lib/features/home/presentation/screens/list_feed_screen.dart:6`)
   - `lib/shared/widgets/list` ve `lib/shared/widgets/navigation` boş
 - Yön:
   Kullanılmayan yüzeyler ya kaldırılmalı ya da `legacy`/`experimental` olarak ayrılmalı.
@@ -514,14 +514,14 @@ Bu bölüm önceki rapora göre hâlâ geçerli; release hazırlığı tarafı �
 
 ### P0
 
-1. Starkon ürün yüzeyi için gerçek data/state sözleşmesi seçin.
+1. Flutter Template ürün yüzeyi için gerçek data/state sözleşmesi seçin.
 2. Brand ve localization kararını tekleştirin.
 3. `ErrorReporter` için gerçek bir production implementasyonu ekleyin.
 
 ### P1
 
 1. `Home`, `Explore` veya `Profile` ekranlarından en az birini gerçek repository/use case/provider hattına bağlayın.
-2. Starkon görsel verilerini harici rastgele URL'lerden çıkarıp deterministic kaynaklara taşıyın.
+2. Flutter Template görsel verilerini harici rastgele URL'lerden çıkarıp deterministic kaynaklara taşıyın.
 3. Core widget default copy dilini normalize edin.
 
 ### P2
@@ -536,7 +536,7 @@ Bu repo bugün üç farklı işi aynı anda yapıyor ve bunu fena yapmıyor:
 
 - iyi kurgulanmış bir Flutter uygulama iskeleti
 - sağlam bir referans feature (`sample_items`)
-- görsel olarak güçlü bir branded showcase (`starkon`)
+- görsel olarak güçlü bir branded showcase (`home feature`)
 
 En büyük kazanım, temel mimari ve kalite kapısının şu an kırık olmaması. En büyük açık ise bu sağlam çekirdeğin aktif ürün yüzeyine eşit derecede uygulanmamış olması.
 

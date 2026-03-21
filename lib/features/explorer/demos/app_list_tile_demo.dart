@@ -74,7 +74,9 @@ class _AppListTileDemoState extends State<AppListTileDemo> {
                 AppListTile(
                   title: Text(_title),
                   subtitle: _subtitle.isEmpty ? null : Text(_subtitle),
-                  leading: _showLeading ? const Icon(Icons.folder_open_rounded) : null,
+                  leading: _showLeading
+                      ? const Icon(Icons.folder_open_rounded)
+                      : null,
                   trailing: _showTrailing
                       ? const Icon(Icons.chevron_right_rounded)
                       : null,

@@ -10,8 +10,7 @@ class AppDateRangePickerDemo extends StatefulWidget {
   const AppDateRangePickerDemo({super.key});
 
   @override
-  State<AppDateRangePickerDemo> createState() =>
-      _AppDateRangePickerDemoState();
+  State<AppDateRangePickerDemo> createState() => _AppDateRangePickerDemoState();
 }
 
 class _AppDateRangePickerDemoState extends State<AppDateRangePickerDemo> {

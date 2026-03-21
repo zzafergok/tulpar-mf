@@ -27,21 +27,25 @@ class AppSlideActionDemo extends StatelessWidget {
               children: List.generate(3, (index) {
                 return AppListTile(
                   title: Text('Kaydırılabilir görev ${index + 1}'),
-                  subtitle: const Text('Swipe left on any item to reveal actions'),
+                  subtitle: const Text(
+                    'Swipe left on any item to reveal actions',
+                  ),
                   leading: const Icon(Icons.task_alt_rounded),
                   endActions: [
                     AppSlidableActionSpec(
                       icon: Icons.archive_outlined,
                       label: 'Arşivle',
-                      backgroundColor:
-                          Theme.of(context).colors.taskSwipeArchiveBackground,
+                      backgroundColor: Theme.of(
+                        context,
+                      ).colors.taskSwipeArchiveBackground,
                       onPressed: () {},
                     ),
                     AppSlidableActionSpec(
                       icon: Icons.delete_outline_rounded,
                       label: 'Sil',
-                      backgroundColor:
-                          Theme.of(context).colors.taskSwipeDeleteBackground,
+                      backgroundColor: Theme.of(
+                        context,
+                      ).colors.taskSwipeDeleteBackground,
                       onPressed: () {},
                     ),
                   ],

@@ -19,6 +19,8 @@ class AppDateRangePicker extends StatelessWidget {
     this.lastDate,
     this.startLabel = 'Start Date',
     this.endLabel = 'End Date',
+    this.sheetTitle = 'Select Date Range',
+    this.applyLabel = 'Apply Range',
   });
 
   final DateTimeRange? initialRange;
@@ -27,6 +29,8 @@ class AppDateRangePicker extends StatelessWidget {
   final ValueChanged<DateTimeRange> onRangeSelected;
   final String startLabel;
   final String endLabel;
+  final String sheetTitle;
+  final String applyLabel;
 
   DateTime get _resolvedFirstDate =>
       _dateOnly(firstDate ?? DateTime(DateTime.now().year - 10));
@@ -71,12 +75,13 @@ class AppDateRangePicker extends StatelessWidget {
   Future<void> _openPicker(BuildContext context) async {
     final selected = await AppBottomSheet.showCustom<DateTimeRange>(
       context,
-      title: 'Tarih Aralığı Seç',
+      title: sheetTitle,
       maxHeightFactor: 0.84,
       builder: (_) => _AppDateRangePickerSheet(
         initialRange: initialRange,
         firstDate: _resolvedFirstDate,
         lastDate: _resolvedLastDate,
+        applyLabel: applyLabel,
       ),
     );
 
@@ -91,11 +96,13 @@ class _AppDateRangePickerSheet extends StatefulWidget {
     required this.initialRange,
     required this.firstDate,
     required this.lastDate,
+    required this.applyLabel,
   });
 
   final DateTimeRange? initialRange;
   final DateTime firstDate;
   final DateTime lastDate;
+  final String applyLabel;
 
   @override
   State<_AppDateRangePickerSheet> createState() =>
@@ -192,11 +199,11 @@ class _AppDateRangePickerSheetState extends State<_AppDateRangePickerSheet> {
         AppButton.primary(
           isFullWidth: true,
           onPressed: _startDate != null && _endDate != null
-              ? () => Navigator.of(context).pop(
-                    DateTimeRange(start: _startDate!, end: _endDate!),
-                  )
+              ? () => Navigator.of(
+                  context,
+                ).pop(DateTimeRange(start: _startDate!, end: _endDate!))
               : null,
-          child: const Text('Aralığı Uygula'),
+          child: Text(widget.applyLabel),
         ),
       ],
     );
@@ -265,12 +272,14 @@ class _AppDateRangePickerSheetState extends State<_AppDateRangePickerSheet> {
       return const SizedBox(height: 40);
     }
 
-    final isDisabled = day.isBefore(widget.firstDate) || day.isAfter(widget.lastDate);
+    final isDisabled =
+        day.isBefore(widget.firstDate) || day.isAfter(widget.lastDate);
     final isToday = _isSameDate(day, DateTime.now());
     final isStart = _startDate != null && _isSameDate(day, _startDate!);
     final isEnd = _endDate != null && _isSameDate(day, _endDate!);
     final isSelected = isStart || isEnd;
-    final isInRange = _startDate != null &&
+    final isInRange =
+        _startDate != null &&
         _endDate != null &&
         day.isAfter(_startDate!) &&
         day.isBefore(_endDate!);
@@ -308,10 +317,7 @@ class _AppDateRangePickerSheetState extends State<_AppDateRangePickerSheet> {
                   shape: BoxShape.circle,
                   color: isSelected ? colors.accentPrimary : Colors.transparent,
                   border: isToday && !isSelected
-                      ? Border.all(
-                          color: colors.accentPrimarySubtle,
-                          width: 2,
-                        )
+                      ? Border.all(color: colors.accentPrimarySubtle, width: 2)
                       : null,
                 ),
                 alignment: Alignment.center,
@@ -321,8 +327,8 @@ class _AppDateRangePickerSheetState extends State<_AppDateRangePickerSheet> {
                     color: isSelected
                         ? colors.textOnAccent
                         : isDisabled
-                            ? colors.textTertiary
-                            : colors.textPrimary,
+                        ? colors.textTertiary
+                        : colors.textPrimary,
                     fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                   ),
                 ),
@@ -353,9 +359,7 @@ class _AppDateRangePickerSheetState extends State<_AppDateRangePickerSheet> {
       cells.add(null);
     }
 
-    return [
-      for (var i = 0; i < cells.length; i += 7) cells.sublist(i, i + 7),
-    ];
+    return [for (var i = 0; i < cells.length; i += 7) cells.sublist(i, i + 7)];
   }
 
   void _onDaySelected(DateTime day) {
@@ -396,4 +400,5 @@ bool _isSameMonth(DateTime left, DateTime right) {
   return left.year == right.year && left.month == right.month;
 }
 
-DateTime _dateOnly(DateTime value) => DateTime(value.year, value.month, value.day);
+DateTime _dateOnly(DateTime value) =>
+    DateTime(value.year, value.month, value.day);

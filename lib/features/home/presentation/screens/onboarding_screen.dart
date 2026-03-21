@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_template/l10n/gen/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/router/app_routes.dart';
@@ -16,32 +17,29 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   final PageController _pageController = PageController();
   int _currentIndex = 0;
 
-  final List<OnboardingData> _slides = [
-    const OnboardingData(
-      title: 'Precision in Every Detail',
-      description:
-          'Experience a world-class interface designed for the speed of 2026.',
-      icon: Icons.auto_awesome_outlined,
-    ),
-    const OnboardingData(
-      title: 'Warmth Meets Technology',
-      description:
-          'A human-centric design language that breathes freely on your screen.',
-      icon: Icons.wb_sunny_outlined,
-    ),
-    const OnboardingData(
-      title: 'Ready to Begin?',
-      description:
-          'Join thousands of users who redefined their mobile experience.',
-      icon: Icons.rocket_launch_outlined,
-    ),
-  ];
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final tokens = theme.tokens;
     final spacing = theme.spacing;
+    final l10n = AppLocalizations.of(context)!;
+    final slides = [
+      OnboardingData(
+        title: l10n.onboardingSlideOneTitle,
+        description: l10n.onboardingSlideOneDescription,
+        icon: Icons.auto_awesome_outlined,
+      ),
+      OnboardingData(
+        title: l10n.onboardingSlideTwoTitle,
+        description: l10n.onboardingSlideTwoDescription,
+        icon: Icons.wb_sunny_outlined,
+      ),
+      OnboardingData(
+        title: l10n.onboardingSlideThreeTitle,
+        description: l10n.onboardingSlideThreeDescription,
+        icon: Icons.rocket_launch_outlined,
+      ),
+    ];
 
     return Scaffold(
       body: SafeArea(
@@ -50,12 +48,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             Expanded(
               child: PageView.builder(
                 controller: _pageController,
-                itemCount: _slides.length,
+                itemCount: slides.length,
                 onPageChanged: (index) {
                   setState(() => _currentIndex = index);
                 },
                 itemBuilder: (context, index) {
-                  final slide = _slides[index];
+                  final slide = slides[index];
                   return Padding(
                     padding: EdgeInsets.symmetric(horizontal: spacing.s6),
                     child: Column(
@@ -107,7 +105,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   // Dot Indicator
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    children: List.generate(_slides.length, (index) {
+                    children: List.generate(slides.length, (index) {
                       final isSelected = _currentIndex == index;
                       return AnimatedContainer(
                         duration: const Duration(milliseconds: 300),
@@ -130,25 +128,25 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   // Primary Action
                   Row(
                     children: [
-                      if (_currentIndex < _slides.length - 1)
+                      if (_currentIndex < slides.length - 1)
                         Expanded(
                           child: AppButton.ghost(
                             onPressed: () {
                               _pageController.animateToPage(
-                                _slides.length - 1,
+                                slides.length - 1,
                                 duration: const Duration(milliseconds: 400),
                                 curve: Curves.easeInOut,
                               );
                             },
-                            child: const Text('Skip'),
+                            child: Text(l10n.onboardingSkip),
                           ),
                         ),
 
                       Expanded(
-                        flex: _currentIndex == _slides.length - 1 ? 1 : 2,
+                        flex: _currentIndex == slides.length - 1 ? 1 : 2,
                         child: AppButton.primary(
                           onPressed: () {
-                            if (_currentIndex < _slides.length - 1) {
+                            if (_currentIndex < slides.length - 1) {
                               _pageController.nextPage(
                                 duration: const Duration(milliseconds: 400),
                                 curve: Curves.easeInOut,
@@ -158,9 +156,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             }
                           },
                           child: Text(
-                            _currentIndex == _slides.length - 1
-                                ? 'Get Started'
-                                : 'Next',
+                            _currentIndex == slides.length - 1
+                                ? l10n.onboardingGetStarted
+                                : l10n.onboardingNext,
                           ),
                         ),
                       ),

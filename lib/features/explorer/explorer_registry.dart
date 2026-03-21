@@ -122,7 +122,8 @@ final List<ExplorerCategory> explorerRegistry = List.unmodifiable([
     components: [
       ComponentEntry(
         name: 'AppCard',
-        description: 'Kart yüzeyleri, press animasyonu ve media görünümünü sunar.',
+        description:
+            'Kart yüzeyleri, press animasyonu ve media görünümünü sunar.',
         icon: Icons.crop_3_2_outlined,
         demoBuilder: (_) => const AppCardDemo(),
       ),
@@ -182,7 +183,8 @@ final List<ExplorerCategory> explorerRegistry = List.unmodifiable([
       ),
       ComponentEntry(
         name: 'AppFAB',
-        description: 'Floating action button standart ve extended kullanımını gösterir.',
+        description:
+            'Floating action button standart ve extended kullanımını gösterir.',
         icon: Icons.add_circle_outline_rounded,
         demoBuilder: (_) => const AppFabDemo(),
       ),
@@ -200,7 +202,8 @@ final List<ExplorerCategory> explorerRegistry = List.unmodifiable([
     components: [
       ComponentEntry(
         name: 'AppLoadingIndicator',
-        description: 'Loading indicator boyutlarını ve fullscreen overlayi gösterir.',
+        description:
+            'Loading indicator boyutlarını ve fullscreen overlayi gösterir.',
         icon: Icons.hourglass_top_rounded,
         demoBuilder: (_) => const AppLoadingIndicatorDemo(),
       ),
@@ -212,7 +215,8 @@ final List<ExplorerCategory> explorerRegistry = List.unmodifiable([
       ),
       ComponentEntry(
         name: 'AppDialog',
-        description: 'Confirm, alert ve destructive dialog akışlarını gösterir.',
+        description:
+            'Confirm, alert ve destructive dialog akışlarını gösterir.',
         icon: Icons.chat_bubble_outline_rounded,
         demoBuilder: (_) => const AppDialogDemo(),
       ),
@@ -230,7 +234,8 @@ final List<ExplorerCategory> explorerRegistry = List.unmodifiable([
       ),
       ComponentEntry(
         name: 'AppActionSheet',
-        description: 'Bağlamsal aksiyon listesi bottom sheet kullanımını gösterir.',
+        description:
+            'Bağlamsal aksiyon listesi bottom sheet kullanımını gösterir.',
         icon: Icons.more_horiz_rounded,
         demoBuilder: (_) => const AppActionSheetDemo(),
       ),

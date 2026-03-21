@@ -69,13 +69,13 @@ class AppCheckbox extends StatelessWidget {
                             color: colors.textOnAccent,
                           )
                         : _isIndeterminate
-                            ? Icon(
-                                Icons.remove_rounded,
-                                key: const ValueKey('indeterminate'),
-                                size: 12,
-                                color: colors.textOnAccent,
-                              )
-                            : const SizedBox.shrink(key: ValueKey('empty')),
+                        ? Icon(
+                            Icons.remove_rounded,
+                            key: const ValueKey('indeterminate'),
+                            size: 12,
+                            color: colors.textOnAccent,
+                          )
+                        : const SizedBox.shrink(key: ValueKey('empty')),
                   ),
                 ),
               ),

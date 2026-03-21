@@ -34,7 +34,9 @@ class _AppSliderDemoState extends State<AppSliderDemo> {
                   value: _singleValue,
                   max: 100,
                   divisions: 10,
-                  labelBuilder: _showValueLabel ? (value) => value.round().toString() : null,
+                  labelBuilder: _showValueLabel
+                      ? (value) => value.round().toString()
+                      : null,
                   onChanged: (value) => setState(() => _singleValue = value),
                 ),
                 Text('Değer: ${_singleValue.round()}'),
@@ -50,8 +52,11 @@ class _AppSliderDemoState extends State<AppSliderDemo> {
                   max: 1000,
                   divisions: 10,
                   rangeValue: _rangeValue,
-                  labelBuilder: _showValueLabel ? (value) => '\$${value.round()}' : null,
-                  onRangeChanged: (value) => setState(() => _rangeValue = value),
+                  labelBuilder: _showValueLabel
+                      ? (value) => '\$${value.round()}'
+                      : null,
+                  onRangeChanged: (value) =>
+                      setState(() => _rangeValue = value),
                 ),
                 Text(
                   'Aralık: ${_rangeValue.start.round()} - ${_rangeValue.end.round()}',
@@ -62,7 +67,8 @@ class _AppSliderDemoState extends State<AppSliderDemo> {
                   title: const Text('Show value label'),
                   trailing: AppSwitch(
                     value: _showValueLabel,
-                    onChanged: (value) => setState(() => _showValueLabel = value),
+                    onChanged: (value) =>
+                        setState(() => _showValueLabel = value),
                   ),
                 ),
               ],

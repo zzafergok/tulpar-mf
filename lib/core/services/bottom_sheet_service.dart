@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
 
 // MEVCUT ÇALIŞAN MODAL ANALİZİ:
-// 1. Çalışan theme selector, `lib/features/starkon/presentation/screens/settings_screen.dart`
+// 1. Çalışan theme selector, `lib/features/home/presentation/screens/settings_screen.dart`
 //    içinden açılıyor; asıl modal mekanizması `lib/core/widgets/compound/app_bottom_sheet.dart`
 //    dosyasındaki `_AppBottomSheetRoute` ve `_AppBottomSheetShell` üzerinden tanımlıydı.
 // 2. Flutter mekanizması olarak `Navigator.of(context, rootNavigator: true).push()`
@@ -191,7 +191,8 @@ class _BottomSheetGestureViewport extends StatefulWidget {
       _BottomSheetGestureViewportState();
 }
 
-class _BottomSheetGestureViewportState extends State<_BottomSheetGestureViewport>
+class _BottomSheetGestureViewportState
+    extends State<_BottomSheetGestureViewport>
     with SingleTickerProviderStateMixin {
   late final AnimationController _dragController;
   final GlobalKey _sheetKey = GlobalKey();
@@ -221,7 +222,8 @@ class _BottomSheetGestureViewportState extends State<_BottomSheetGestureViewport
     final screenHeight = mediaQuery.size.height;
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final renderBox = _sheetKey.currentContext?.findRenderObject() as RenderBox?;
+      final renderBox =
+          _sheetKey.currentContext?.findRenderObject() as RenderBox?;
       final nextHeight = renderBox?.size.height ?? 0;
       if (nextHeight != _sheetHeight && mounted) {
         setState(() => _sheetHeight = nextHeight);

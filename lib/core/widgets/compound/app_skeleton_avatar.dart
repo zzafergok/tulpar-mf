@@ -8,10 +8,7 @@ import 'app_skeleton_box.dart';
 /// Profil satırları, mesaj listeleri ve kart başlıklarında kullanılır.
 /// Boyut bilgisi AppAvatar ile aynı mantıkta dışarıdan verilir.
 class AppSkeletonAvatar extends StatelessWidget {
-  const AppSkeletonAvatar({
-    required this.size,
-    super.key,
-  });
+  const AppSkeletonAvatar({required this.size, super.key});
 
   final double size;
 

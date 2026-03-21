@@ -13,8 +13,8 @@ class AppDialog {
     BuildContext context, {
     required String title,
     required String message,
-    String confirmLabel = 'Onayla',
-    String cancelLabel = 'Vazgeç',
+    String confirmLabel = 'Confirm',
+    String cancelLabel = 'Cancel',
   }) {
     return showDialog<bool>(
       context: context,
@@ -39,7 +39,7 @@ class AppDialog {
     BuildContext context, {
     required String title,
     required String message,
-    String buttonLabel = 'Tamam',
+    String buttonLabel = 'OK',
   }) {
     return showDialog<void>(
       context: context,
@@ -60,8 +60,8 @@ class AppDialog {
     BuildContext context, {
     required String title,
     required String message,
-    String confirmLabel = 'Sil',
-    String cancelLabel = 'Vazgeç',
+    String confirmLabel = 'Delete',
+    String cancelLabel = 'Cancel',
   }) {
     final colors = Theme.of(context).colors;
 
@@ -81,9 +81,9 @@ class AppDialog {
             child: Text(
               confirmLabel,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    color: colors.semanticError,
-                    fontWeight: FontWeight.w700,
-                  ),
+                color: colors.semanticError,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
         ],
@@ -121,7 +121,9 @@ class _DialogShell extends StatelessWidget {
       ),
       content: Text(
         message,
-        style: theme.textTheme.bodyMedium?.copyWith(color: colors.textSecondary),
+        style: theme.textTheme.bodyMedium?.copyWith(
+          color: colors.textSecondary,
+        ),
       ),
       actions: actions,
     );

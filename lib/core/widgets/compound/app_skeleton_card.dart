@@ -11,10 +11,7 @@ import 'app_skeleton_text.dart';
 /// Grid kartları, dashboard ögeleri ve içerik preview bloklarında kullanılır.
 /// Tek tek placeholder yerleştirmeden kart ölçeğinde loading hissi verir.
 class AppSkeletonCard extends StatelessWidget {
-  const AppSkeletonCard({
-    super.key,
-    this.height = 192,
-  });
+  const AppSkeletonCard({super.key, this.height = 192});
 
   final double height;
 

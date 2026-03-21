@@ -83,9 +83,7 @@ abstract final class AppTheme {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(spacing.radiusFull),
         ),
-        labelStyle: textTheme.labelLarge?.copyWith(
-          color: colors.textSecondary,
-        ),
+        labelStyle: textTheme.labelLarge?.copyWith(color: colors.textSecondary),
       ),
       dividerTheme: DividerThemeData(
         color: colors.divider,
@@ -101,10 +99,4 @@ abstract final class AppTheme {
       ),
     );
   }
-}
-
-/// Geçiş sürecinde eski API'yi kullanan test ve ekranları kırmamak için tutulur.
-abstract final class StarkonTheme {
-  static ThemeData light() => AppTheme.light();
-  static ThemeData dark() => AppTheme.dark();
 }

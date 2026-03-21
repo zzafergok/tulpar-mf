@@ -25,9 +25,14 @@ class AppModalDemo extends StatelessWidget {
                   AppModal.show<void>(
                     context,
                     title: 'Standart Modal',
-                    content: const Text('Bu modal iki aksiyon ile merkezi karar verir.'),
+                    content: const Text(
+                      'Bu modal iki aksiyon ile merkezi karar verir.',
+                    ),
                     actions: [
-                      AppModalAction(label: 'Vazgeç', onTap: () => Navigator.of(context).pop()),
+                      AppModalAction(
+                        label: 'Vazgeç',
+                        onTap: () => Navigator.of(context).pop(),
+                      ),
                       AppModalAction(
                         label: 'Onayla',
                         isPrimary: true,
@@ -44,9 +49,14 @@ class AppModalDemo extends StatelessWidget {
                     context,
                     title: 'Öğeyi Sil',
                     icon: const Icon(Icons.delete_forever_rounded, size: 36),
-                    content: const Text('Kalıcı silme aksiyonu öncesi son kontrol.'),
+                    content: const Text(
+                      'Kalıcı silme aksiyonu öncesi son kontrol.',
+                    ),
                     actions: [
-                      AppModalAction(label: 'Vazgeç', onTap: () => Navigator.of(context).pop()),
+                      AppModalAction(
+                        label: 'Vazgeç',
+                        onTap: () => Navigator.of(context).pop(),
+                      ),
                       AppModalAction(
                         label: 'Sil',
                         isDestructive: true,

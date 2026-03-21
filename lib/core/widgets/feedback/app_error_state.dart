@@ -13,7 +13,7 @@ class AppErrorState extends StatelessWidget {
     required this.message,
     super.key,
     this.onRetry,
-    this.retryLabel = 'Tekrar Dene',
+    this.retryLabel = 'Retry',
   });
 
   final String title;
@@ -29,10 +29,7 @@ class AppErrorState extends StatelessWidget {
       icon: Icons.error_outline_rounded,
       action: onRetry == null
           ? null
-          : AppButton.primary(
-              onPressed: onRetry,
-              child: Text(retryLabel),
-            ),
+          : AppButton.primary(onPressed: onRetry, child: Text(retryLabel)),
     );
   }
 }

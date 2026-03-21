@@ -38,7 +38,11 @@ class AppBadgeDemo extends StatelessWidget {
                   clipBehavior: Clip.none,
                   children: const [
                     AppAvatar(initials: 'AV'),
-                    Positioned(top: -2, right: -2, child: AppBadge.count(count: 4)),
+                    Positioned(
+                      top: -2,
+                      right: -2,
+                      child: AppBadge.count(count: 4),
+                    ),
                   ],
                 ),
                 const SizedBox(width: 32),

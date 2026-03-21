@@ -33,7 +33,7 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
     final spacing = theme.spacing;
 
     return Scaffold(
-      appBar: StarkonAppBar(
+      appBar: AppAppBar(
         title: const AppTextField.search(hintText: 'Search for "Design"...'),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(60),
@@ -70,7 +70,7 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
       body: _isLoading
           ? ListView.builder(
               itemCount: 6,
-              itemBuilder: (context, index) => const StarkonSkeletonListTile(),
+              itemBuilder: (context, index) => const AppSkeletonListTile(),
             )
           : ListView.separated(
               padding: EdgeInsets.symmetric(vertical: spacing.s4),

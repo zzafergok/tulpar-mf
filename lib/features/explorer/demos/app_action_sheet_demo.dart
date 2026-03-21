@@ -24,9 +24,22 @@ class AppActionSheetDemo extends StatelessWidget {
                 title: 'Dosya Aksiyonları',
                 message: 'Bu öğe için yapılabilecek işlemleri seçin.',
                 actions: [
-                  AppAction(label: 'Aç', icon: Icons.open_in_new_rounded, onTap: () {}),
-                  AppAction(label: 'Paylaş', icon: Icons.share_outlined, onTap: () {}),
-                  AppAction(label: 'Yinelenemez', icon: Icons.block_rounded, isEnabled: false, onTap: () {}),
+                  AppAction(
+                    label: 'Aç',
+                    icon: Icons.open_in_new_rounded,
+                    onTap: () {},
+                  ),
+                  AppAction(
+                    label: 'Paylaş',
+                    icon: Icons.share_outlined,
+                    onTap: () {},
+                  ),
+                  AppAction(
+                    label: 'Yinelenemez',
+                    icon: Icons.block_rounded,
+                    isEnabled: false,
+                    onTap: () {},
+                  ),
                   AppAction(
                     label: 'Sil',
                     icon: Icons.delete_outline_rounded,

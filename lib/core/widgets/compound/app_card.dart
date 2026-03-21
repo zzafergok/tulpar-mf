@@ -273,13 +273,3 @@ class AppStatCard extends StatelessWidget {
     );
   }
 }
-
-class StarkonStatCard extends AppStatCard {
-  const StarkonStatCard({
-    required super.label,
-    required super.value,
-    super.key,
-    super.delta,
-    super.isPositive,
-  });
-}

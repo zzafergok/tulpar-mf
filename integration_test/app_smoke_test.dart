@@ -9,17 +9,17 @@ import 'package:flutter_template/core/logging/logging_providers.dart';
 import 'package:flutter_template/core/network/api_client.dart';
 import 'package:flutter_template/core/network/network_providers.dart';
 import 'package:flutter_template/core/storage/app_preferences.dart';
-import 'package:flutter_template/features/starkon/presentation/screens/auth_screen.dart';
-import 'package:flutter_template/features/starkon/presentation/screens/home_screen.dart';
-import 'package:flutter_template/features/starkon/presentation/screens/splash_screen.dart';
+import 'package:flutter_template/features/home/presentation/screens/auth_screen.dart';
+import 'package:flutter_template/features/home/presentation/screens/home_screen.dart';
+import 'package:flutter_template/features/home/presentation/screens/splash_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
 import '../test/test_helpers/fakes.dart';
 
-const _splashTitleText = 'Starkon';
-const _authTitleText = 'Welcome to Starkon';
+const _splashTitleText = 'Flutter Template';
+const _authTitleText = 'Welcome to Flutter Template';
 const _authPrimaryActionText = 'Continue with Google';
 const _homeHeroTitleText = 'Weekly Review';
 

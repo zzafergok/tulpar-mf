@@ -98,10 +98,7 @@ class AppModal extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (icon != null) ...[
-                icon!,
-                SizedBox(height: spacing.s4),
-              ],
+              if (icon != null) ...[icon!, SizedBox(height: spacing.s4)],
               Text(
                 title,
                 textAlign: TextAlign.center,
@@ -123,7 +120,9 @@ class AppModal extends StatelessWidget {
                 Row(
                   children: [
                     for (var i = 0; i < actions.length; i++) ...[
-                      Expanded(child: _AppModalActionButton(action: actions[i])),
+                      Expanded(
+                        child: _AppModalActionButton(action: actions[i]),
+                      ),
                       if (i == 0) SizedBox(width: spacing.s3),
                     ],
                   ],
@@ -206,9 +205,9 @@ class _AppModalTextAction extends StatelessWidget {
               label,
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    color: color,
-                    fontWeight: FontWeight.w700,
-                  ),
+                color: color,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
         ),
@@ -278,10 +277,7 @@ class _AppModalRoute<T> extends PopupRoute<T> {
 
     return FadeTransition(
       opacity: curvedAnimation,
-      child: ScaleTransition(
-        scale: springScale,
-        child: child,
-      ),
+      child: ScaleTransition(scale: springScale, child: child),
     );
   }
 }

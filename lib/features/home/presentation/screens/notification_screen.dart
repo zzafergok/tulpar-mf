@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_template/l10n/gen/app_localizations.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/system_ui_style.dart';
+import '../widgets/home_placeholders.dart';
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
@@ -17,19 +19,20 @@ class _NotificationScreenState extends State<NotificationScreen> {
     final theme = Theme.of(context);
     final tokens = theme.tokens;
     final spacing = theme.spacing;
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: tokens.bgPrimary,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        systemOverlayStyle: starkonSystemUiOverlayStyle(theme),
+        systemOverlayStyle: appSystemUiOverlayStyle(theme),
         leading: IconButton(
           onPressed: () => Navigator.pop(context),
           icon: Icon(Icons.menu, color: tokens.textSecondary),
         ),
         title: Text(
-          'Notifications',
+          l10n.notificationsTitle,
           style: theme.textTheme.headlineSmall?.copyWith(
             color: tokens.accentPrimary,
             fontWeight: FontWeight.w800,
@@ -40,7 +43,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
           TextButton(
             onPressed: () {},
             child: Text(
-              'Mark all read',
+              l10n.notificationsMarkAllRead,
               style: theme.textTheme.labelMedium?.copyWith(
                 color: tokens.accentPrimary,
                 fontWeight: FontWeight.w700,
@@ -64,8 +67,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
                 ),
                 child: Row(
                   children: [
-                    _buildSegment(0, 'All'),
-                    _buildSegment(1, 'Unread'),
+                    _buildSegment(0, l10n.notificationsSegmentAll),
+                    _buildSegment(1, l10n.notificationsSegmentUnread),
                   ],
                 ),
               ),
@@ -78,23 +81,21 @@ class _NotificationScreenState extends State<NotificationScreen> {
           _buildNotificationItem(
             context,
             isUnread: true,
-            imageUrl:
-                'https://lh3.googleusercontent.com/aida-public/AB6AXuDhLVKtA6qBOiVZUQAJJdxuafP7uCPYaDtAZPfFWY1W0UBvPylUe3EvgxT1vuSxbgQaEbH1j563l27DMb0jSCWhD9Bt9ZnoZtCf-zfmkaQcgiafn04WznQN6XfN_4S4QDAKdoidQkxSUWiqHGfzEVLtcQaAqlMBL729G7Bcr8I3iX6UkqDTyzvwL3wzxFtX1erdU_QP6FQYN7uDapnekhd1l3lNjgBqSsdoyB03FyLATgxRlWPqoLVYawrOmBxiEg3ni7Nn2Q_drBM',
+            avatarLabel: 'Alex Rivera',
             title: 'Alex Rivera',
-            action: ' liked your presentation',
-            time: '2M AGO',
-            subtext: '"The obsidian design language is stunning..."',
+            action: l10n.notificationsItemOneAction,
+            time: l10n.notificationsItemOneTime,
+            subtext: l10n.notificationsItemOneSubtext,
           ),
 
           _buildNotificationItem(
             context,
             isUnread: false,
-            imageUrl:
-                'https://lh3.googleusercontent.com/aida-public/AB6AXuB6ixMSNwHNkjJz3mdvA_qWBxA30pPs6A6r8fVenKJijzjNixPjshDWl9kBmTHkUmlD-PhlCCB0gLp8E0DhixDmUpWBfbc0gZGX7Vp4m8PuoVVMCiQgp8Ta7Be8FDRp2BPn_4HE0qN914AmxR8mo0duR-lBrnaQY7FZpuNDgWO3akYC9m8GjlcieWwkEd-Nxo-cQHH5I1y_o-bRUypIedK041vt0tv1WjUUVdEcCD1KCwUNCvqYfEad3rTi86Hav8_wM2YHjfMuGoQ',
+            avatarLabel: 'Sarah Chen',
             title: 'Sarah Chen',
-            action: ' shared a new file with you',
-            time: '1H AGO',
-            subtext: 'Brand_Guidelines_v2.fig',
+            action: l10n.notificationsItemTwoAction,
+            time: l10n.notificationsItemTwoTime,
+            subtext: l10n.notificationsItemTwoSubtext,
           ),
 
           _buildNotificationItem(
@@ -102,21 +103,20 @@ class _NotificationScreenState extends State<NotificationScreen> {
             isUnread: true,
             icon: Icons.security,
             iconColor: tokens.accentPrimary,
-            title: 'Security Alert: ',
-            action: 'New login from Safari on Mac',
-            time: '4H AGO',
-            subtext: 'San Francisco, United States',
+            title: l10n.notificationsItemThreeTitle,
+            action: l10n.notificationsItemThreeAction,
+            time: l10n.notificationsItemThreeTime,
+            subtext: l10n.notificationsItemThreeSubtext,
           ),
 
           _buildNotificationItem(
             context,
             isUnread: false,
-            imageUrl:
-                'https://lh3.googleusercontent.com/aida-public/AB6AXuBUjzREp6jQENzI6vKnVlafgj2H-4_9-9CdWEmZDO6rWEgTFbQWRjcoshbFQ0w6prLvCw3izUSVXdojqZ2JohlgkKGbu6A81Gmr1nM5rJ3pcUlQJ7FtnYj794wWDHZXmweT44HFi5GB2-R3SpSshEJtY0MN4x489KzS435-8px-MUpJyPbTrAemBp1qFTqKBArY0taq8ZscFJDjScAhf0-BWRDSBkn79WsUDsEMhEhGmL_NfgtYT_Ch-Km51Psacfg7NjfFgpAVp2U',
+            avatarLabel: 'Marcus T.',
             title: 'Marcus T.',
-            action: ' mentioned you in a comment',
-            time: 'YESTERDAY',
-            subtext: '@designer can we check the contrast here?',
+            action: l10n.notificationsItemFourAction,
+            time: l10n.notificationsItemFourTime,
+            subtext: l10n.notificationsItemFourSubtext,
           ),
 
           // Empty State illustration (As a spacer suggestion for scroll)
@@ -139,14 +139,14 @@ class _NotificationScreenState extends State<NotificationScreen> {
                 ),
                 SizedBox(height: spacing.s6),
                 Text(
-                  'All caught up',
+                  l10n.notificationsEmptyTitle,
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
                 ),
                 SizedBox(height: spacing.s2),
                 Text(
-                  "You've cleared your inbox. No new\nnotifications to display at this time.",
+                  l10n.notificationsEmptySubtitle,
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: tokens.textSecondary,
@@ -202,7 +202,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
     required String action,
     required String time,
     required String subtext,
-    String? imageUrl,
+    String? avatarLabel,
     IconData? icon,
     Color? iconColor,
   }) {
@@ -242,12 +242,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Avatar or Icon
-              if (imageUrl != null)
-                CircleAvatar(
-                  radius: 20,
-                  backgroundImage: NetworkImage(imageUrl),
-                  backgroundColor: tokens.bgSecondary,
-                )
+              if (avatarLabel != null)
+                HomePlaceholderAvatar(label: avatarLabel)
               else if (icon != null)
                 Container(
                   width: 40,

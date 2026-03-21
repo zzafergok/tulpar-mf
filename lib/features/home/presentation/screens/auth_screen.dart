@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_template/l10n/gen/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/router/app_routes.dart';
@@ -13,6 +14,7 @@ class AuthScreen extends StatelessWidget {
     final theme = Theme.of(context);
     final tokens = theme.tokens;
     final spacing = theme.spacing;
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: tokens.bgPrimary,
@@ -48,7 +50,7 @@ class AuthScreen extends StatelessWidget {
               SizedBox(height: spacing.s10),
 
               Text(
-                'Welcome to Starkon',
+                l10n.authTitle,
                 style: theme.textTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.w900,
                   letterSpacing: -1,
@@ -57,7 +59,7 @@ class AuthScreen extends StatelessWidget {
               ),
               SizedBox(height: spacing.s2),
               Text(
-                'Sign in to sync your progress across\nall your devices seamlessly.',
+                l10n.authSubtitle,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: tokens.textSecondary,
                   height: 1.5,
@@ -76,7 +78,7 @@ class AuthScreen extends StatelessWidget {
                   children: [
                     const Icon(Icons.g_mobiledata, size: 32),
                     SizedBox(width: spacing.s3),
-                    const Text('Continue with Google'),
+                    Text(l10n.authContinueWithGoogle),
                   ],
                 ),
               ),
@@ -89,7 +91,7 @@ class AuthScreen extends StatelessWidget {
                   children: [
                     const Icon(Icons.apple, size: 24),
                     SizedBox(width: spacing.s3),
-                    const Text('Continue with Apple'),
+                    Text(l10n.authContinueWithApple),
                   ],
                 ),
               ),
@@ -98,7 +100,7 @@ class AuthScreen extends StatelessWidget {
 
               // Privacy Info
               Text(
-                'By continuing, you agree to our\nTerms of Service and Privacy Policy',
+                l10n.authTermsNotice,
                 style: theme.textTheme.labelSmall?.copyWith(
                   color: tokens.textTertiary,
                   fontSize: 10,

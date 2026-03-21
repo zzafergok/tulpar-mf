@@ -7,10 +7,7 @@ import '../../../core/widgets/index.dart';
 /// Widget build/render sırasında fırlayan hataları yalıtıp kullanıcıya kısa
 /// bir hata yüzeyi gösterir. Böylece explorer tümüyle çökmez.
 class ExplorerErrorBoundary extends StatelessWidget {
-  const ExplorerErrorBoundary({
-    required this.child,
-    super.key,
-  });
+  const ExplorerErrorBoundary({required this.child, super.key});
 
   final Widget child;
 

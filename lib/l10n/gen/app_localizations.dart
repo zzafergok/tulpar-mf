@@ -548,6 +548,480 @@ abstract class AppLocalizations {
   /// **'Turkish'**
   String get localeTurkish;
 
+  /// No description provided for @authTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Flutter Template'**
+  String get authTitle;
+
+  /// No description provided for @authSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to sync your progress across all your devices seamlessly.'**
+  String get authSubtitle;
+
+  /// No description provided for @authContinueWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get authContinueWithGoogle;
+
+  /// No description provided for @authContinueWithApple.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Apple'**
+  String get authContinueWithApple;
+
+  /// No description provided for @authTermsNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'By continuing, you agree to our Terms of Service and Privacy Policy'**
+  String get authTermsNotice;
+
+  /// No description provided for @onboardingSlideOneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Precision in Every Detail'**
+  String get onboardingSlideOneTitle;
+
+  /// No description provided for @onboardingSlideOneDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience a world-class interface designed for the speed of 2026.'**
+  String get onboardingSlideOneDescription;
+
+  /// No description provided for @onboardingSlideTwoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Warmth Meets Technology'**
+  String get onboardingSlideTwoTitle;
+
+  /// No description provided for @onboardingSlideTwoDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A human-centric design language that breathes freely on your screen.'**
+  String get onboardingSlideTwoDescription;
+
+  /// No description provided for @onboardingSlideThreeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to Begin?'**
+  String get onboardingSlideThreeTitle;
+
+  /// No description provided for @onboardingSlideThreeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with a production-grade foundation that teams can extend with confidence.'**
+  String get onboardingSlideThreeDescription;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onboardingNext;
+
+  /// No description provided for @onboardingGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Started'**
+  String get onboardingGetStarted;
+
+  /// No description provided for @homeGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning,'**
+  String get homeGreeting;
+
+  /// No description provided for @homeRoleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Template User'**
+  String get homeRoleLabel;
+
+  /// No description provided for @homeWeeklyReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly Review'**
+  String get homeWeeklyReviewTitle;
+
+  /// No description provided for @homeWeeklyReviewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You have 12 pending tasks'**
+  String get homeWeeklyReviewSubtitle;
+
+  /// No description provided for @homeWeeklyReviewStat.
+  ///
+  /// In en, this message translates to:
+  /// **'EFFICIENCY +14%'**
+  String get homeWeeklyReviewStat;
+
+  /// No description provided for @homeRecentActivityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Activity'**
+  String get homeRecentActivityTitle;
+
+  /// No description provided for @homeActivityOneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Foundation Audit'**
+  String get homeActivityOneTitle;
+
+  /// No description provided for @homeActivityOneSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Refining reusable surfaces for a cleaner starter experience.'**
+  String get homeActivityOneSubtitle;
+
+  /// No description provided for @homeActivityOneTime.
+  ///
+  /// In en, this message translates to:
+  /// **'2m ago'**
+  String get homeActivityOneTime;
+
+  /// No description provided for @homeActivityTwoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'UI Components Audit'**
+  String get homeActivityTwoTitle;
+
+  /// No description provided for @homeActivityTwoSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Standardizing button radiuses across mobile components.'**
+  String get homeActivityTwoSubtitle;
+
+  /// No description provided for @homeActivityTwoTime.
+  ///
+  /// In en, this message translates to:
+  /// **'45m ago'**
+  String get homeActivityTwoTime;
+
+  /// No description provided for @homeActivityThreeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Data Pulse Sync'**
+  String get homeActivityThreeTitle;
+
+  /// No description provided for @homeActivityThreeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Establishing live telemetry endpoints for the analytics view.'**
+  String get homeActivityThreeSubtitle;
+
+  /// No description provided for @homeActivityThreeTime.
+  ///
+  /// In en, this message translates to:
+  /// **'3h ago'**
+  String get homeActivityThreeTime;
+
+  /// No description provided for @homeQuickActionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Actions'**
+  String get homeQuickActionsTitle;
+
+  /// No description provided for @homeQuickActionAddTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Task'**
+  String get homeQuickActionAddTask;
+
+  /// No description provided for @homeQuickActionCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get homeQuickActionCalendar;
+
+  /// No description provided for @homeQuickActionFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus'**
+  String get homeQuickActionFocus;
+
+  /// No description provided for @homeQuickActionAnalytics.
+  ///
+  /// In en, this message translates to:
+  /// **'Analytics'**
+  String get homeQuickActionAnalytics;
+
+  /// No description provided for @homeStatsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Stats'**
+  String get homeStatsTitle;
+
+  /// No description provided for @homeStatCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'COMPLETED'**
+  String get homeStatCompleted;
+
+  /// No description provided for @homeStatActive.
+  ///
+  /// In en, this message translates to:
+  /// **'ACTIVE'**
+  String get homeStatActive;
+
+  /// No description provided for @homeStatScore.
+  ///
+  /// In en, this message translates to:
+  /// **'SCORE'**
+  String get homeStatScore;
+
+  /// No description provided for @homePriorityTasksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority Tasks'**
+  String get homePriorityTasksTitle;
+
+  /// No description provided for @homePriorityTaskOneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finalize Wireframes'**
+  String get homePriorityTaskOneTitle;
+
+  /// No description provided for @homePriorityTaskOneProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project Omega'**
+  String get homePriorityTaskOneProject;
+
+  /// No description provided for @homePriorityTaskTwoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Client Presentation'**
+  String get homePriorityTaskTwoTitle;
+
+  /// No description provided for @homePriorityTaskTwoProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Marketing Team'**
+  String get homePriorityTaskTwoProject;
+
+  /// No description provided for @homePriorityTaskThreeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Debug API Layer'**
+  String get homePriorityTaskThreeTitle;
+
+  /// No description provided for @homePriorityTaskThreeProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Core Platform'**
+  String get homePriorityTaskThreeProject;
+
+  /// No description provided for @homePriorityTaskFourTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Documentation'**
+  String get homePriorityTaskFourTitle;
+
+  /// No description provided for @homePriorityTaskFourProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Ongoing'**
+  String get homePriorityTaskFourProject;
+
+  /// No description provided for @homeViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'VIEW ALL'**
+  String get homeViewAll;
+
+  /// No description provided for @exploreSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tutorials & inspiration...'**
+  String get exploreSearchHint;
+
+  /// No description provided for @exploreEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches for this filter'**
+  String get exploreEmptyTitle;
+
+  /// No description provided for @exploreEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another topic or switch the active tab.'**
+  String get exploreEmptySubtitle;
+
+  /// No description provided for @exploreTopicAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All Topics'**
+  String get exploreTopicAll;
+
+  /// No description provided for @exploreTopicModernUi.
+  ///
+  /// In en, this message translates to:
+  /// **'Modern UI'**
+  String get exploreTopicModernUi;
+
+  /// No description provided for @exploreTopicFlutterTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Flutter Tips'**
+  String get exploreTopicFlutterTips;
+
+  /// No description provided for @exploreTopicDesignTrends.
+  ///
+  /// In en, this message translates to:
+  /// **'Design Trends'**
+  String get exploreTopicDesignTrends;
+
+  /// No description provided for @exploreTabActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get exploreTabActive;
+
+  /// No description provided for @exploreTabFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get exploreTabFinished;
+
+  /// No description provided for @exploreTabPersonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal'**
+  String get exploreTabPersonal;
+
+  /// No description provided for @exploreTabWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get exploreTabWork;
+
+  /// No description provided for @exploreLiveBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'LIVE'**
+  String get exploreLiveBadge;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsMarkAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all read'**
+  String get notificationsMarkAllRead;
+
+  /// No description provided for @notificationsSegmentAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get notificationsSegmentAll;
+
+  /// No description provided for @notificationsSegmentUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get notificationsSegmentUnread;
+
+  /// No description provided for @notificationsItemOneAction.
+  ///
+  /// In en, this message translates to:
+  /// **' liked your presentation'**
+  String get notificationsItemOneAction;
+
+  /// No description provided for @notificationsItemOneTime.
+  ///
+  /// In en, this message translates to:
+  /// **'2M AGO'**
+  String get notificationsItemOneTime;
+
+  /// No description provided for @notificationsItemOneSubtext.
+  ///
+  /// In en, this message translates to:
+  /// **'\"The template direction is looking strong...\"'**
+  String get notificationsItemOneSubtext;
+
+  /// No description provided for @notificationsItemTwoAction.
+  ///
+  /// In en, this message translates to:
+  /// **' shared a new file with you'**
+  String get notificationsItemTwoAction;
+
+  /// No description provided for @notificationsItemTwoTime.
+  ///
+  /// In en, this message translates to:
+  /// **'1H AGO'**
+  String get notificationsItemTwoTime;
+
+  /// No description provided for @notificationsItemTwoSubtext.
+  ///
+  /// In en, this message translates to:
+  /// **'starter_guidelines_v2.fig'**
+  String get notificationsItemTwoSubtext;
+
+  /// No description provided for @notificationsItemThreeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Security Alert: '**
+  String get notificationsItemThreeTitle;
+
+  /// No description provided for @notificationsItemThreeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'New login from Safari on Mac'**
+  String get notificationsItemThreeAction;
+
+  /// No description provided for @notificationsItemThreeTime.
+  ///
+  /// In en, this message translates to:
+  /// **'4H AGO'**
+  String get notificationsItemThreeTime;
+
+  /// No description provided for @notificationsItemThreeSubtext.
+  ///
+  /// In en, this message translates to:
+  /// **'San Francisco, United States'**
+  String get notificationsItemThreeSubtext;
+
+  /// No description provided for @notificationsItemFourAction.
+  ///
+  /// In en, this message translates to:
+  /// **' mentioned you in a comment'**
+  String get notificationsItemFourAction;
+
+  /// No description provided for @notificationsItemFourTime.
+  ///
+  /// In en, this message translates to:
+  /// **'YESTERDAY'**
+  String get notificationsItemFourTime;
+
+  /// No description provided for @notificationsItemFourSubtext.
+  ///
+  /// In en, this message translates to:
+  /// **'@template can we check the contrast here?'**
+  String get notificationsItemFourSubtext;
+
+  /// No description provided for @notificationsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All caught up'**
+  String get notificationsEmptyTitle;
+
+  /// No description provided for @notificationsEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve cleared your inbox. No new notifications to display at this time.'**
+  String get notificationsEmptySubtitle;
+
   /// No description provided for @retry.
   ///
   /// In en, this message translates to:

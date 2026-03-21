@@ -1,410 +1,121 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/router/app_routes.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/widgets/index.dart';
+import '../notifiers/task_feed_controller.dart';
 import '../../../../shared/widgets/modals/add_task_modal.dart';
 
 const _bottomNavHeight = 64.0;
 const _fabSize = 50.0;
 const _taskChipRadius = 100.0;
 
-class TaskFeedScreen extends StatefulWidget {
+class TaskFeedScreen extends ConsumerWidget {
   const TaskFeedScreen({super.key});
 
-  @override
-  State<TaskFeedScreen> createState() => _TaskFeedScreenState();
-}
-
-class _TaskFeedScreenState extends State<TaskFeedScreen> {
-  late final _TaskListController _controller;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = _TaskListController();
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  Future<void> _openFilters() async {
+  Future<void> _openFilters(
+    BuildContext context,
+    WidgetRef ref,
+    TaskFilterState filters,
+  ) async {
     // ✓ Nav bar kapsama doğrulandı — 2026-03-20
-    final nextFilters = await ThemeAwareBottomSheet.showCustom<_TaskFilterState>(
+    final nextFilters = await ThemeAwareBottomSheet.showCustom<TaskFilterState>(
       context,
       showHeader: false,
       title: 'Filters',
       contentPadding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
       maxHeightFactor: 0.8,
-      builder: (context) =>
-          _TaskFilterBottomSheet
-          (
-            initialFilters: _controller.filters,
-          ),
+      builder: (context) => _TaskFilterBottomSheet(initialFilters: filters),
     );
 
     if (nextFilters != null) {
-      _controller.setFilter(nextFilters);
+      ref.read(taskFeedControllerProvider.notifier).setFilter(nextFilters);
     }
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final taskFeedState = ref.watch(taskFeedControllerProvider);
+    final taskFeedController = ref.read(taskFeedControllerProvider.notifier);
     final theme = Theme.of(context);
     final tokens = theme.tokens;
     final spacing = theme.spacing;
     final mediaPadding = MediaQuery.of(context).padding.bottom;
     final bottomNavInset = mediaPadding > 0 ? mediaPadding * 0.8 : spacing.s4;
     final fabBottomOffset = bottomNavInset + _bottomNavHeight + spacing.s2;
+    final visibleTasks = taskFeedState.visibleTasks;
 
-    return AnimatedBuilder(
-      animation: _controller,
-      builder: (context, _) {
-        final visibleTasks = _controller.visibleTasks;
-
-        return Scaffold(
-          backgroundColor: tokens.bgPrimary,
-          appBar: StarkonAppBar(
-            title: Text(
-              'Daily Goals',
-              style: theme.textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.w800,
-                letterSpacing: -0.5,
-              ),
+    return Scaffold(
+      backgroundColor: tokens.bgPrimary,
+      appBar: AppAppBar(
+        title: Text(
+          'Daily Goals',
+          style: theme.textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.w800,
+            letterSpacing: -0.5,
+          ),
+        ),
+        actions: [
+          _FilterActionButton(
+            hasActiveFilters: taskFeedState.hasActiveFilters,
+            onTap: () => _openFilters(context, ref, taskFeedState.filters),
+          ),
+          IconButton(
+            icon: Icon(
+              Icons.notifications_none_rounded,
+              color: tokens.accentPrimary,
             ),
-            actions: [
-              _FilterActionButton(
-                hasActiveFilters: _controller.hasActiveFilters,
-                onTap: _openFilters,
-              ),
-              IconButton(
-                icon: Icon(
-                  Icons.notifications_none_rounded,
-                  color: tokens.accentPrimary,
-                ),
-                onPressed: () => context.push(RoutePaths.notifications),
-              ),
-            ],
+            onPressed: () => context.push(RoutePaths.notifications),
           ),
-          body: Stack(
+        ],
+      ),
+      body: Stack(
+        children: [
+          Column(
             children: [
-              Column(
-                children: [
-                  _QuickFilterSection(
-                    selectedFilter: _controller.filters.quickFilter,
-                    onSelected: _controller.setQuickFilter,
-                  ),
-                  Expanded(
-                    child: AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 200),
-                      switchInCurve: Curves.easeInOut,
-                      switchOutCurve: Curves.easeInOut,
-                      child: visibleTasks.isEmpty
-                          ? _TaskEmptyState(
-                              key: ValueKey(_controller.filters.animationKey),
-                            )
-                          : _TaskList(
-                              key: ValueKey(_controller.filters.animationKey),
-                              tasks: visibleTasks,
-                              bottomPadding:
-                                  bottomNavInset +
-                                  _bottomNavHeight +
-                                  _fabSize +
-                                  spacing.s8,
-                              onToggleComplete: _controller.toggleComplete,
-                              onArchiveTask: _controller.archiveTask,
-                              onDeleteTask: _controller.deleteTask,
-                            ),
-                    ),
-                  ),
-                ],
+              _QuickFilterSection(
+                selectedFilter: taskFeedState.filters.quickFilter,
+                onSelected: taskFeedController.setQuickFilter,
               ),
-              // FAB'i Stack icinde sabitliyoruz; boylece scroll'dan etkilenmiyor
-              // ve nav bar ustundeki offset'i enum davranisina birakmiyoruz.
-              Positioned(
-                right: spacing.s6,
-                bottom: fabBottomOffset,
-                child: _AddTaskFab(onTap: () => AddTaskModal.show(context)),
+              Expanded(
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 200),
+                  switchInCurve: Curves.easeInOut,
+                  switchOutCurve: Curves.easeInOut,
+                  child: visibleTasks.isEmpty
+                      ? _TaskEmptyState(
+                          key: ValueKey(taskFeedState.filters.animationKey),
+                        )
+                      : _TaskList(
+                          key: ValueKey(taskFeedState.filters.animationKey),
+                          tasks: visibleTasks,
+                          bottomPadding:
+                              bottomNavInset +
+                              _bottomNavHeight +
+                              _fabSize +
+                              spacing.s8,
+                          onToggleComplete: taskFeedController.toggleComplete,
+                          onArchiveTask: taskFeedController.archiveTask,
+                          onDeleteTask: taskFeedController.deleteTask,
+                        ),
+                ),
               ),
             ],
           ),
-        );
-      },
+          // FAB'i Stack icinde sabitliyoruz; boylece scroll'dan etkilenmiyor
+          // ve nav bar ustundeki offset'i enum davranisina birakmiyoruz.
+          Positioned(
+            right: spacing.s6,
+            bottom: fabBottomOffset,
+            child: _AddTaskFab(onTap: () => AddTaskModal.show(context)),
+          ),
+        ],
+      ),
     );
   }
-}
-
-enum _TaskQuickFilter { allTasks, inProgress, completed, highPriority }
-
-enum _TaskPriority { all, high, medium, low }
-
-enum _TaskStatusFilter { all, notStarted, inProgress, completed }
-
-enum _TaskWorkflowStatus { notStarted, inProgress }
-
-enum _TaskTimeOfDayFilter { all, morning, afternoon, evening }
-
-@immutable
-class _TaskFilterState {
-  const _TaskFilterState({
-    this.quickFilter = _TaskQuickFilter.allTasks,
-    this.priority = _TaskPriority.all,
-    this.status = _TaskStatusFilter.all,
-    this.timeOfDay = _TaskTimeOfDayFilter.all,
-  });
-
-  final _TaskQuickFilter quickFilter;
-  final _TaskPriority priority;
-  final _TaskStatusFilter status;
-  final _TaskTimeOfDayFilter timeOfDay;
-
-  _TaskFilterState copyWith({
-    _TaskQuickFilter? quickFilter,
-    _TaskPriority? priority,
-    _TaskStatusFilter? status,
-    _TaskTimeOfDayFilter? timeOfDay,
-  }) {
-    return _TaskFilterState(
-      quickFilter: quickFilter ?? this.quickFilter,
-      priority: priority ?? this.priority,
-      status: status ?? this.status,
-      timeOfDay: timeOfDay ?? this.timeOfDay,
-    );
-  }
-
-  bool get hasActiveFilters =>
-      quickFilter != _TaskQuickFilter.allTasks ||
-      priority != _TaskPriority.all ||
-      status != _TaskStatusFilter.all ||
-      timeOfDay != _TaskTimeOfDayFilter.all;
-
-  String get animationKey =>
-      '${quickFilter.name}-${priority.name}-${status.name}-${timeOfDay.name}';
-}
-
-@immutable
-class _TaskItemModel {
-  const _TaskItemModel({
-    required this.id,
-    required this.title,
-    required this.subtitle,
-    required this.timeLabel,
-    required this.hour,
-    required this.icon,
-    required this.iconColor,
-    required this.priority,
-    required this.workflowStatus,
-    this.isCompleted = false,
-  });
-
-  final String id;
-  final String title;
-  final String subtitle;
-  final String timeLabel;
-  final int hour;
-  final IconData icon;
-  final Color iconColor;
-  final _TaskPriority priority;
-  final _TaskWorkflowStatus workflowStatus;
-  final bool isCompleted;
-
-  _TaskItemModel copyWith({
-    String? id,
-    String? title,
-    String? subtitle,
-    String? timeLabel,
-    int? hour,
-    IconData? icon,
-    Color? iconColor,
-    _TaskPriority? priority,
-    _TaskWorkflowStatus? workflowStatus,
-    bool? isCompleted,
-  }) {
-    return _TaskItemModel(
-      id: id ?? this.id,
-      title: title ?? this.title,
-      subtitle: subtitle ?? this.subtitle,
-      timeLabel: timeLabel ?? this.timeLabel,
-      hour: hour ?? this.hour,
-      icon: icon ?? this.icon,
-      iconColor: iconColor ?? this.iconColor,
-      priority: priority ?? this.priority,
-      workflowStatus: workflowStatus ?? this.workflowStatus,
-      isCompleted: isCompleted ?? this.isCompleted,
-    );
-  }
-}
-
-class _TaskListController extends ChangeNotifier {
-  _TaskListController() : _tasks = List<_TaskItemModel>.from(_seedTasks);
-
-  final List<_TaskItemModel> _tasks;
-  _TaskFilterState _filters = const _TaskFilterState();
-
-  _TaskFilterState get filters => _filters;
-
-  bool get hasActiveFilters => _filters.hasActiveFilters;
-
-  List<_TaskItemModel> get visibleTasks {
-    return _tasks.where(_matchesFilter).toList(growable: false);
-  }
-
-  // Tum filtre UI'lari ayni state'i kullansin diye tek filter nesnesi tutuluyor.
-  void setFilter(_TaskFilterState nextFilters) {
-    _filters = nextFilters;
-    notifyListeners();
-  }
-
-  // Ustteki hizli chip bar'i da ayni filter state'i icinde tutuluyor.
-  void setQuickFilter(_TaskQuickFilter quickFilter) {
-    _filters = _filters.copyWith(quickFilter: quickFilter);
-    notifyListeners();
-  }
-
-  // Bottom sheet'teki reset davranisi butun filtreleri varsayilana donduruyor.
-  void resetFilters() {
-    _filters = const _TaskFilterState();
-    notifyListeners();
-  }
-
-  // Kart tiklamasi ile swipe davranisinin ayni isCompleted alanina yazmasi saglaniyor.
-  void toggleComplete(String taskId) {
-    final index = _tasks.indexWhere((task) => task.id == taskId);
-    if (index == -1) return;
-
-    _tasks[index] = _tasks[index].copyWith(
-      isCompleted: !_tasks[index].isCompleted,
-    );
-    notifyListeners();
-  }
-
-  // Silme davranisi controller icinde merkezi olarak tutuluyor.
-  void deleteTask(String taskId) {
-    _tasks.removeWhere((task) => task.id == taskId);
-    notifyListeners();
-  }
-
-  // Arsivleme de su an listeden cikarma davranisi ile temsil ediliyor.
-  void archiveTask(String taskId) {
-    _tasks.removeWhere((task) => task.id == taskId);
-    notifyListeners();
-  }
-
-  bool _matchesFilter(_TaskItemModel task) {
-    final matchesQuickFilter = switch (_filters.quickFilter) {
-      _TaskQuickFilter.allTasks => true,
-      _TaskQuickFilter.inProgress =>
-        !task.isCompleted &&
-            task.workflowStatus == _TaskWorkflowStatus.inProgress,
-      _TaskQuickFilter.completed => task.isCompleted,
-      _TaskQuickFilter.highPriority => task.priority == _TaskPriority.high,
-    };
-
-    final matchesPriority = switch (_filters.priority) {
-      _TaskPriority.all => true,
-      _TaskPriority.high => task.priority == _TaskPriority.high,
-      _TaskPriority.medium => task.priority == _TaskPriority.medium,
-      _TaskPriority.low => task.priority == _TaskPriority.low,
-    };
-
-    final matchesStatus = switch (_filters.status) {
-      _TaskStatusFilter.all => true,
-      _TaskStatusFilter.completed => task.isCompleted,
-      _TaskStatusFilter.notStarted =>
-        !task.isCompleted &&
-            task.workflowStatus == _TaskWorkflowStatus.notStarted,
-      _TaskStatusFilter.inProgress =>
-        !task.isCompleted &&
-            task.workflowStatus == _TaskWorkflowStatus.inProgress,
-    };
-
-    final matchesTimeOfDay = switch (_filters.timeOfDay) {
-      _TaskTimeOfDayFilter.all => true,
-      _TaskTimeOfDayFilter.morning => task.hour < 12,
-      _TaskTimeOfDayFilter.afternoon => task.hour >= 12 && task.hour < 17,
-      _TaskTimeOfDayFilter.evening => task.hour >= 17,
-    };
-
-    return matchesQuickFilter &&
-        matchesPriority &&
-        matchesStatus &&
-        matchesTimeOfDay;
-  }
-
-  static const _seedTasks = [
-    _TaskItemModel(
-      id: 'task-1',
-      title: 'Finalize UI Mockups',
-      subtitle: 'Design System',
-      timeLabel: '10:00 AM',
-      hour: 10,
-      icon: Icons.auto_awesome_rounded,
-      iconColor: Color(0xFF7C6FEE),
-      priority: _TaskPriority.high,
-      workflowStatus: _TaskWorkflowStatus.inProgress,
-    ),
-    _TaskItemModel(
-      id: 'task-2',
-      title: 'Analytics Review',
-      subtitle: 'Q3 Growth Strategy',
-      timeLabel: '11:30 AM',
-      hour: 11,
-      icon: Icons.analytics_rounded,
-      iconColor: Color(0xFF22D3A5),
-      priority: _TaskPriority.medium,
-      workflowStatus: _TaskWorkflowStatus.inProgress,
-    ),
-    _TaskItemModel(
-      id: 'task-3',
-      title: 'Core Engine Logic',
-      subtitle: 'Backend Architecture',
-      timeLabel: '01:15 PM',
-      hour: 13,
-      icon: Icons.code_rounded,
-      iconColor: Color(0xFFFFB961),
-      priority: _TaskPriority.high,
-      workflowStatus: _TaskWorkflowStatus.inProgress,
-    ),
-    _TaskItemModel(
-      id: 'task-4',
-      title: 'Icon Set Refresh',
-      subtitle: 'Visual Identity',
-      timeLabel: '02:00 PM',
-      hour: 14,
-      icon: Icons.brush_rounded,
-      iconColor: Color(0xFF7C6FEE),
-      priority: _TaskPriority.medium,
-      workflowStatus: _TaskWorkflowStatus.notStarted,
-    ),
-    _TaskItemModel(
-      id: 'task-5',
-      title: 'Sync with Engineers',
-      subtitle: 'Handover Session',
-      timeLabel: '04:30 PM',
-      hour: 16,
-      icon: Icons.groups_rounded,
-      iconColor: Color(0xFF22D3A5),
-      priority: _TaskPriority.low,
-      workflowStatus: _TaskWorkflowStatus.inProgress,
-    ),
-    _TaskItemModel(
-      id: 'task-6',
-      title: 'Review Components',
-      subtitle: 'Documentation',
-      timeLabel: '06:10 PM',
-      hour: 18,
-      icon: Icons.check_circle_rounded,
-      iconColor: Color(0xFFA8A7BE),
-      priority: _TaskPriority.medium,
-      workflowStatus: _TaskWorkflowStatus.inProgress,
-      isCompleted: true,
-    ),
-  ];
 }
 
 class _FilterActionButton extends StatelessWidget {
@@ -508,8 +219,8 @@ class _QuickFilterSection extends StatelessWidget {
     required this.onSelected,
   });
 
-  final _TaskQuickFilter selectedFilter;
-  final ValueChanged<_TaskQuickFilter> onSelected;
+  final TaskQuickFilter selectedFilter;
+  final ValueChanged<TaskQuickFilter> onSelected;
 
   @override
   Widget build(BuildContext context) {
@@ -526,26 +237,26 @@ class _QuickFilterSection extends StatelessWidget {
         children: [
           _FilterChip(
             label: 'All Tasks',
-            isSelected: selectedFilter == _TaskQuickFilter.allTasks,
-            onTap: () => onSelected(_TaskQuickFilter.allTasks),
+            isSelected: selectedFilter == TaskQuickFilter.allTasks,
+            onTap: () => onSelected(TaskQuickFilter.allTasks),
           ),
           SizedBox(width: spacing.s2),
           _FilterChip(
             label: 'In Progress',
-            isSelected: selectedFilter == _TaskQuickFilter.inProgress,
-            onTap: () => onSelected(_TaskQuickFilter.inProgress),
+            isSelected: selectedFilter == TaskQuickFilter.inProgress,
+            onTap: () => onSelected(TaskQuickFilter.inProgress),
           ),
           SizedBox(width: spacing.s2),
           _FilterChip(
             label: 'Completed',
-            isSelected: selectedFilter == _TaskQuickFilter.completed,
-            onTap: () => onSelected(_TaskQuickFilter.completed),
+            isSelected: selectedFilter == TaskQuickFilter.completed,
+            onTap: () => onSelected(TaskQuickFilter.completed),
           ),
           SizedBox(width: spacing.s2),
           _FilterChip(
             label: 'High Priority',
-            isSelected: selectedFilter == _TaskQuickFilter.highPriority,
-            onTap: () => onSelected(_TaskQuickFilter.highPriority),
+            isSelected: selectedFilter == TaskQuickFilter.highPriority,
+            onTap: () => onSelected(TaskQuickFilter.highPriority),
           ),
         ],
       ),
@@ -644,7 +355,7 @@ class _TaskList extends StatelessWidget {
     super.key,
   });
 
-  final List<_TaskItemModel> tasks;
+  final List<TaskItemModel> tasks;
   final double bottomPadding;
   final ValueChanged<String> onToggleComplete;
   final ValueChanged<String> onArchiveTask;
@@ -708,7 +419,7 @@ class _TaskList extends StatelessWidget {
 class _TaskCard extends StatefulWidget {
   const _TaskCard({required this.task, required this.onTap});
 
-  final _TaskItemModel task;
+  final TaskItemModel task;
   final VoidCallback onTap;
 
   @override
@@ -762,9 +473,7 @@ class _TaskCardState extends State<_TaskCard> {
           // tum radius sahipligi distaki ClipRRect'te kalinca seam bozulmuyor.
           decoration: BoxDecoration(
             color: cardColor,
-            border: Border.all(
-              color: tokens.borderDefault,
-            ),
+            border: Border.all(color: tokens.borderDefault),
           ),
           child: Row(
             children: [
@@ -930,17 +639,16 @@ class _TaskEmptyState extends StatelessWidget {
 }
 
 class _TaskFilterBottomSheet extends StatefulWidget {
-  const _TaskFilterBottomSheet
-  ({required this.initialFilters});
+  const _TaskFilterBottomSheet({required this.initialFilters});
 
-  final _TaskFilterState initialFilters;
+  final TaskFilterState initialFilters;
 
   @override
   State<_TaskFilterBottomSheet> createState() => _TaskFilterBottomSheetState();
 }
 
 class _TaskFilterBottomSheetState extends State<_TaskFilterBottomSheet> {
-  late _TaskFilterState _draftFilters;
+  late TaskFilterState _draftFilters;
 
   @override
   void initState() {
@@ -965,48 +673,48 @@ class _TaskFilterBottomSheetState extends State<_TaskFilterBottomSheet> {
               children: [
                 _FilterChip(
                   label: 'All Priorities',
-                  isSelected: _draftFilters.priority == _TaskPriority.all,
+                  isSelected: _draftFilters.priority == TaskPriority.all,
                   showCheckIcon: true,
                   onTap: () {
                     setState(() {
                       _draftFilters = _draftFilters.copyWith(
-                        priority: _TaskPriority.all,
+                        priority: TaskPriority.all,
                       );
                     });
                   },
                 ),
                 _FilterChip(
                   label: 'High',
-                  isSelected: _draftFilters.priority == _TaskPriority.high,
+                  isSelected: _draftFilters.priority == TaskPriority.high,
                   showCheckIcon: true,
                   onTap: () {
                     setState(() {
                       _draftFilters = _draftFilters.copyWith(
-                        priority: _TaskPriority.high,
+                        priority: TaskPriority.high,
                       );
                     });
                   },
                 ),
                 _FilterChip(
                   label: 'Medium',
-                  isSelected: _draftFilters.priority == _TaskPriority.medium,
+                  isSelected: _draftFilters.priority == TaskPriority.medium,
                   showCheckIcon: true,
                   onTap: () {
                     setState(() {
                       _draftFilters = _draftFilters.copyWith(
-                        priority: _TaskPriority.medium,
+                        priority: TaskPriority.medium,
                       );
                     });
                   },
                 ),
                 _FilterChip(
                   label: 'Low',
-                  isSelected: _draftFilters.priority == _TaskPriority.low,
+                  isSelected: _draftFilters.priority == TaskPriority.low,
                   showCheckIcon: true,
                   onTap: () {
                     setState(() {
                       _draftFilters = _draftFilters.copyWith(
-                        priority: _TaskPriority.low,
+                        priority: TaskPriority.low,
                       );
                     });
                   },
@@ -1020,12 +728,12 @@ class _TaskFilterBottomSheetState extends State<_TaskFilterBottomSheet> {
               children: [
                 _FilterChip(
                   label: 'All',
-                  isSelected: _draftFilters.status == _TaskStatusFilter.all,
+                  isSelected: _draftFilters.status == TaskStatusFilter.all,
                   showCheckIcon: true,
                   onTap: () {
                     setState(() {
                       _draftFilters = _draftFilters.copyWith(
-                        status: _TaskStatusFilter.all,
+                        status: TaskStatusFilter.all,
                       );
                     });
                   },
@@ -1033,12 +741,12 @@ class _TaskFilterBottomSheetState extends State<_TaskFilterBottomSheet> {
                 _FilterChip(
                   label: 'Not Started',
                   isSelected:
-                      _draftFilters.status == _TaskStatusFilter.notStarted,
+                      _draftFilters.status == TaskStatusFilter.notStarted,
                   showCheckIcon: true,
                   onTap: () {
                     setState(() {
                       _draftFilters = _draftFilters.copyWith(
-                        status: _TaskStatusFilter.notStarted,
+                        status: TaskStatusFilter.notStarted,
                       );
                     });
                   },
@@ -1046,12 +754,12 @@ class _TaskFilterBottomSheetState extends State<_TaskFilterBottomSheet> {
                 _FilterChip(
                   label: 'In Progress',
                   isSelected:
-                      _draftFilters.status == _TaskStatusFilter.inProgress,
+                      _draftFilters.status == TaskStatusFilter.inProgress,
                   showCheckIcon: true,
                   onTap: () {
                     setState(() {
                       _draftFilters = _draftFilters.copyWith(
-                        status: _TaskStatusFilter.inProgress,
+                        status: TaskStatusFilter.inProgress,
                       );
                     });
                   },
@@ -1059,12 +767,12 @@ class _TaskFilterBottomSheetState extends State<_TaskFilterBottomSheet> {
                 _FilterChip(
                   label: 'Completed',
                   isSelected:
-                      _draftFilters.status == _TaskStatusFilter.completed,
+                      _draftFilters.status == TaskStatusFilter.completed,
                   showCheckIcon: true,
                   onTap: () {
                     setState(() {
                       _draftFilters = _draftFilters.copyWith(
-                        status: _TaskStatusFilter.completed,
+                        status: TaskStatusFilter.completed,
                       );
                     });
                   },
@@ -1079,12 +787,12 @@ class _TaskFilterBottomSheetState extends State<_TaskFilterBottomSheet> {
                 _FilterChip(
                   label: 'Morning',
                   isSelected:
-                      _draftFilters.timeOfDay == _TaskTimeOfDayFilter.morning,
+                      _draftFilters.timeOfDay == TaskTimeOfDayFilter.morning,
                   showCheckIcon: true,
                   onTap: () {
                     setState(() {
                       _draftFilters = _draftFilters.copyWith(
-                        timeOfDay: _TaskTimeOfDayFilter.morning,
+                        timeOfDay: TaskTimeOfDayFilter.morning,
                       );
                     });
                   },
@@ -1092,13 +800,12 @@ class _TaskFilterBottomSheetState extends State<_TaskFilterBottomSheet> {
                 _FilterChip(
                   label: 'Afternoon',
                   isSelected:
-                      _draftFilters.timeOfDay ==
-                      _TaskTimeOfDayFilter.afternoon,
+                      _draftFilters.timeOfDay == TaskTimeOfDayFilter.afternoon,
                   showCheckIcon: true,
                   onTap: () {
                     setState(() {
                       _draftFilters = _draftFilters.copyWith(
-                        timeOfDay: _TaskTimeOfDayFilter.afternoon,
+                        timeOfDay: TaskTimeOfDayFilter.afternoon,
                       );
                     });
                   },
@@ -1106,12 +813,12 @@ class _TaskFilterBottomSheetState extends State<_TaskFilterBottomSheet> {
                 _FilterChip(
                   label: 'Evening',
                   isSelected:
-                      _draftFilters.timeOfDay == _TaskTimeOfDayFilter.evening,
+                      _draftFilters.timeOfDay == TaskTimeOfDayFilter.evening,
                   showCheckIcon: true,
                   onTap: () {
                     setState(() {
                       _draftFilters = _draftFilters.copyWith(
-                        timeOfDay: _TaskTimeOfDayFilter.evening,
+                        timeOfDay: TaskTimeOfDayFilter.evening,
                       );
                     });
                   },
@@ -1126,7 +833,7 @@ class _TaskFilterBottomSheetState extends State<_TaskFilterBottomSheet> {
                 flex: 3,
                 child: OutlinedButton(
                   onPressed: () {
-                    Navigator.of(context).pop(const _TaskFilterState());
+                    Navigator.of(context).pop(const TaskFilterState());
                   },
                   style: OutlinedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 14),

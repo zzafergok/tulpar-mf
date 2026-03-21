@@ -8,6 +8,7 @@ import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/system_ui_style.dart';
 import '../../../../core/theme/theme_mode_controller.dart';
 import '../../../../core/widgets/index.dart';
+import '../widgets/home_placeholders.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -33,7 +34,7 @@ class SettingsScreen extends ConsumerWidget {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        systemOverlayStyle: starkonSystemUiOverlayStyle(theme),
+        systemOverlayStyle: appSystemUiOverlayStyle(theme),
         leading: IconButton(
           onPressed: () => Navigator.pop(context),
           icon: Icon(Icons.arrow_back, color: tokens.textSecondary),
@@ -227,32 +228,20 @@ class SettingsScreen extends ConsumerWidget {
       ),
       child: Row(
         children: [
-          Container(
-            width: 64,
-            height: 64,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              image: const DecorationImage(
-                image: NetworkImage(
-                  'https://lh3.googleusercontent.com/aida-public/AB6AXuBOS1QcNDGmX3C8TLPKjdfev-YZjX4L6FltsHvp9zl3frztZJ-JeYsh3eWV1IV_mzpNuOHQy7RwEtSHqK8s62sj4ZA2hT7zNuO9g6rvEHwoMDfeNaLBQkKxygAL3BEpdS2DjkKQ8_ce0LkkSj6dM6j8RQY3oGWMTWf8gzmNKpKTTRwdTYSxUG1Rwfo_KVMRS_BvAZNheVX-sJiPLcjzHxFQBoz6ywQojz5F4zlaierBLH-5eFaU_2MNgWCIc5UmgzglORqolldqE8E',
-                ),
-                fit: BoxFit.cover,
-              ),
-            ),
-          ),
+          const HomePlaceholderAvatar(label: 'Template User', size: 64),
           SizedBox(width: spacing.s4),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Alex Sterling',
+                  'Template User',
                   style: theme.textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
                 ),
                 Text(
-                  'alex@starkon.io',
+                  'team@template.app',
                   style: theme.textTheme.labelSmall?.copyWith(
                     color: tokens.textTertiary,
                     fontFamily: 'GeistMono',
@@ -379,11 +368,7 @@ class SettingsScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildBadge(
-    StarkonColors tokens,
-    String text, {
-    bool isPrimary = false,
-  }) {
+  Widget _buildBadge(AppColors tokens, String text, {bool isPrimary = false}) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(

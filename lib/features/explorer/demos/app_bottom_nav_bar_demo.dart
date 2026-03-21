@@ -19,24 +19,24 @@ class _AppBottomNavBarDemoState extends State<AppBottomNavBarDemo> {
   bool _showBadge = false;
 
   List<AppBottomNavBarItem> get _items => [
-        AppBottomNavBarItem(
-          icon: const Icon(Icons.home_filled),
-          label: 'Home',
-          badgeCount: _showBadge ? 3 : null,
-        ),
-        const AppBottomNavBarItem(
-          icon: Icon(Icons.explore_rounded),
-          label: 'Explore',
-        ),
-        const AppBottomNavBarItem(
-          icon: Icon(Icons.task_alt_rounded),
-          label: 'Tasks',
-        ),
-        const AppBottomNavBarItem(
-          icon: Icon(Icons.person_rounded),
-          label: 'Profile',
-        ),
-      ];
+    AppBottomNavBarItem(
+      icon: const Icon(Icons.home_filled),
+      label: 'Home',
+      badgeCount: _showBadge ? 3 : null,
+    ),
+    const AppBottomNavBarItem(
+      icon: Icon(Icons.explore_rounded),
+      label: 'Explore',
+    ),
+    const AppBottomNavBarItem(
+      icon: Icon(Icons.task_alt_rounded),
+      label: 'Tasks',
+    ),
+    const AppBottomNavBarItem(
+      icon: Icon(Icons.person_rounded),
+      label: 'Profile',
+    ),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -77,7 +77,8 @@ class _AppBottomNavBarDemoState extends State<AppBottomNavBarDemo> {
                         AppRadioOption(label: '3', value: 3),
                       ],
                       groupValue: _activeIndex,
-                      onChanged: (value) => setState(() => _activeIndex = value as int),
+                      onChanged: (value) =>
+                          setState(() => _activeIndex = value as int),
                     ),
                   ),
                 ),

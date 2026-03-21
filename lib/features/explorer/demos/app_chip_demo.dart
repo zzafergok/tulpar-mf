@@ -65,17 +65,19 @@ class _AppChipDemoState extends State<AppChipDemo> {
             child: Wrap(
               spacing: 8,
               runSpacing: 8,
-              children: _selected.entries.map((entry) {
-                return AppChip(
-                  label: entry.key,
-                  isSelected: entry.value,
-                  onTap: () {
-                    setState(() {
-                      _selected[entry.key] = !entry.value;
-                    });
-                  },
-                );
-              }).toList(growable: false),
+              children: _selected.entries
+                  .map((entry) {
+                    return AppChip(
+                      label: entry.key,
+                      isSelected: entry.value,
+                      onTap: () {
+                        setState(() {
+                          _selected[entry.key] = !entry.value;
+                        });
+                      },
+                    );
+                  })
+                  .toList(growable: false),
             ),
           ),
         ],

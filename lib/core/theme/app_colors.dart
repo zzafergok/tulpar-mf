@@ -429,8 +429,6 @@ class AppColors extends ThemeExtension<AppColors> {
   }
 }
 
-typedef StarkonColors = AppColors;
-
 extension AppThemeColorX on ThemeData {
   AppColors get colors =>
       extension<AppColors>() ??

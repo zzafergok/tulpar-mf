@@ -50,8 +50,7 @@ class _AppTimePickerDemoState extends State<AppTimePickerDemo> {
               showDivider: false,
               control: AppSwitch(
                 value: _use24HourFormat,
-                onChanged: (value) =>
-                    setState(() => _use24HourFormat = value),
+                onChanged: (value) => setState(() => _use24HourFormat = value),
               ),
             ),
           ),

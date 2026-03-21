@@ -32,6 +32,9 @@ class AppSelect<T> extends StatelessWidget {
     this.hintText,
     this.enabled = true,
     this.searchable = false,
+    this.sheetTitle,
+    this.searchHintText = 'Search...',
+    this.emptyText = 'No matching options found.',
   });
 
   final List<AppSelectOption<T>> options;
@@ -41,6 +44,9 @@ class AppSelect<T> extends StatelessWidget {
   final String? hintText;
   final bool enabled;
   final bool searchable;
+  final String? sheetTitle;
+  final String searchHintText;
+  final String emptyText;
 
   AppSelectOption<T>? get _selectedOption {
     for (final option in options) {
@@ -67,12 +73,14 @@ class AppSelect<T> extends StatelessWidget {
   Future<void> _openSheet(BuildContext context) async {
     final selected = await AppBottomSheet.showCustom<T>(
       context,
-      title: labelText ?? hintText ?? 'Seçim Yap',
+      title: sheetTitle ?? labelText ?? hintText ?? 'Select an Option',
       maxHeightFactor: 0.72,
       builder: (_) => _AppSelectSheet<T>(
         options: options,
         selectedValue: value,
         searchable: searchable,
+        searchHintText: searchHintText,
+        emptyText: emptyText,
       ),
     );
 
@@ -87,11 +95,15 @@ class _AppSelectSheet<T> extends StatefulWidget {
     required this.options,
     required this.selectedValue,
     required this.searchable,
+    required this.searchHintText,
+    required this.emptyText,
   });
 
   final List<AppSelectOption<T>> options;
   final T? selectedValue;
   final bool searchable;
+  final String searchHintText;
+  final String emptyText;
 
   @override
   State<_AppSelectSheet<T>> createState() => _AppSelectSheetState<T>();
@@ -121,7 +133,7 @@ class _AppSelectSheetState<T> extends State<_AppSelectSheet<T>> {
       children: [
         if (widget.searchable) ...[
           AppTextField.search(
-            hintText: 'Ara...',
+            hintText: widget.searchHintText,
             onChanged: (value) => setState(() => _query = value),
           ),
           SizedBox(height: spacing.s4),
@@ -130,7 +142,7 @@ class _AppSelectSheetState<T> extends State<_AppSelectSheet<T>> {
           Padding(
             padding: EdgeInsets.symmetric(vertical: spacing.s6),
             child: Text(
-              'Eşleşen seçenek bulunamadı.',
+              widget.emptyText,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: colors.textSecondary,
               ),
@@ -141,10 +153,8 @@ class _AppSelectSheetState<T> extends State<_AppSelectSheet<T>> {
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             itemCount: options.length,
-            separatorBuilder: (context, index) => Divider(
-              height: 1,
-              color: colors.borderDefault,
-            ),
+            separatorBuilder: (context, index) =>
+                Divider(height: 1, color: colors.borderDefault),
             itemBuilder: (context, index) {
               final option = options[index];
               final isSelected = option.value == widget.selectedValue;
@@ -158,10 +168,7 @@ class _AppSelectSheetState<T> extends State<_AppSelectSheet<T>> {
                 leading: option.leadingIcon,
                 title: Text(option.label),
                 trailing: isSelected
-                    ? Icon(
-                        Icons.check_rounded,
-                        color: colors.semanticSuccess,
-                      )
+                    ? Icon(Icons.check_rounded, color: colors.semanticSuccess)
                     : null,
               );
             },

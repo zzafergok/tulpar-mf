@@ -20,6 +20,8 @@ class AppDatePicker extends StatelessWidget {
     this.lastDate,
     this.labelText,
     this.hintText,
+    this.sheetTitle,
+    this.applyLabel = 'Apply Date',
     this.enabled = true,
   });
 
@@ -29,6 +31,8 @@ class AppDatePicker extends StatelessWidget {
   final ValueChanged<DateTime> onDateSelected;
   final String? labelText;
   final String? hintText;
+  final String? sheetTitle;
+  final String applyLabel;
   final bool enabled;
 
   DateTime get _resolvedInitialDate => _dateOnly(initialDate ?? DateTime.now());
@@ -44,7 +48,7 @@ class AppDatePicker extends StatelessWidget {
       value: initialDate == null
           ? ''
           : MaterialLocalizations.of(context).formatMediumDate(initialDate!),
-      hintText: hintText ?? 'Tarih seçin',
+      hintText: hintText ?? 'Select date',
       enabled: enabled,
       readOnly: true,
       onTap: enabled ? () => _openPicker(context) : null,
@@ -55,12 +59,13 @@ class AppDatePicker extends StatelessWidget {
   Future<void> _openPicker(BuildContext context) async {
     final selected = await AppBottomSheet.showCustom<DateTime>(
       context,
-      title: labelText ?? 'Tarih Seç',
+      title: sheetTitle ?? labelText ?? 'Select Date',
       maxHeightFactor: 0.82,
       builder: (_) => _AppDatePickerSheet(
         initialDate: _resolvedInitialDate,
         firstDate: _resolvedFirstDate,
         lastDate: _resolvedLastDate,
+        applyLabel: applyLabel,
       ),
     );
 
@@ -75,11 +80,13 @@ class _AppDatePickerSheet extends StatefulWidget {
     required this.initialDate,
     required this.firstDate,
     required this.lastDate,
+    required this.applyLabel,
   });
 
   final DateTime initialDate;
   final DateTime firstDate;
   final DateTime lastDate;
+  final String applyLabel;
 
   @override
   State<_AppDatePickerSheet> createState() => _AppDatePickerSheetState();
@@ -165,7 +172,7 @@ class _AppDatePickerSheetState extends State<_AppDatePickerSheet> {
         AppButton.primary(
           isFullWidth: true,
           onPressed: () => Navigator.of(context).pop(_selectedDate),
-          child: const Text('Tarihi Uygula'),
+          child: Text(widget.applyLabel),
         ),
       ],
     );
@@ -259,10 +266,7 @@ class _AppDatePickerSheetState extends State<_AppDatePickerSheet> {
                 shape: BoxShape.circle,
                 color: isSelected ? colors.accentPrimary : Colors.transparent,
                 border: isToday && !isSelected
-                    ? Border.all(
-                        color: colors.accentPrimarySubtle,
-                        width: 2,
-                      )
+                    ? Border.all(color: colors.accentPrimarySubtle, width: 2)
                     : null,
               ),
               alignment: Alignment.center,
@@ -272,8 +276,8 @@ class _AppDatePickerSheetState extends State<_AppDatePickerSheet> {
                   color: isSelected
                       ? colors.textOnAccent
                       : isDisabled
-                          ? colors.textTertiary
-                          : colors.textPrimary,
+                      ? colors.textTertiary
+                      : colors.textPrimary,
                   fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                 ),
               ),
@@ -320,4 +324,5 @@ bool _isSameMonth(DateTime left, DateTime right) {
   return left.year == right.year && left.month == right.month;
 }
 
-DateTime _dateOnly(DateTime value) => DateTime(value.year, value.month, value.day);
+DateTime _dateOnly(DateTime value) =>
+    DateTime(value.year, value.month, value.day);
