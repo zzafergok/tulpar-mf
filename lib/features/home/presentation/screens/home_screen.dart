@@ -4,6 +4,7 @@ import '../../../../app/router/app_route_data.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/widgets/index.dart';
 import '../../../../l10n/gen/app_localizations.dart';
+import '../../../../shared/widgets/layout/responsive_grid.dart';
 import '../widgets/home_placeholders.dart';
 
 /// Simplified Home Screen.
@@ -59,19 +60,19 @@ class HomeScreen extends StatelessWidget {
           SizedBox(width: spacing.s2),
         ],
       ),
-      body: Center(
-        child: Padding(
-          padding: EdgeInsets.all(spacing.s10),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(
-                Icons.auto_awesome_rounded,
-                size: 80,
-                color: tokens.accentPrimary,
-              ),
-              SizedBox(height: spacing.s6),
-              Text(
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            SizedBox(height: spacing.s10),
+            Icon(
+              Icons.auto_awesome_rounded,
+              size: 80,
+              color: tokens.accentPrimary,
+            ),
+            SizedBox(height: spacing.s6),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: theme.layout.margin),
+              child: Text(
                 'Welcome to Flutter Template',
                 textAlign: TextAlign.center,
                 style: theme.textTheme.headlineMedium?.copyWith(
@@ -79,21 +80,85 @@ class HomeScreen extends StatelessWidget {
                   letterSpacing: -1,
                 ),
               ),
-              SizedBox(height: spacing.s4),
-              Text(
-                'This is your simplified production-grade starting point. Use the Explorer to see available components.',
+            ),
+            SizedBox(height: spacing.s4),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: theme.layout.margin),
+              child: Text(
+                'This is your simplified production-grade starting point. Localized and platform-aware.',
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodyLarge?.copyWith(
                   color: tokens.textSecondary,
                 ),
               ),
-              SizedBox(height: spacing.s10),
-              AppButton.primary(
+            ),
+            SizedBox(height: spacing.s10),
+            
+            // --- 4-Column Grid Demo ---
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: theme.layout.margin),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  '4-Column Grid System',
+                  style: theme.textTheme.titleSmall,
+                ),
+              ),
+            ),
+            SizedBox(height: spacing.s4),
+            ResponsiveGrid(
+              useSafeArea: false,
+              children: List.generate(4, (index) => Container(
+                height: 80,
+                decoration: BoxDecoration(
+                  color: tokens.accentPrimarySubtle,
+                  borderRadius: BorderRadius.circular(spacing.radiusMd),
+                  border: Border.all(color: tokens.accentPrimary),
+                ),
+                child: Center(child: Text('${index + 1}')),
+              )),
+            ),
+            SizedBox(height: spacing.s6),
+            ResponsiveGrid(
+              useSafeArea: false,
+              children: [
+                GridSpan(
+                  columnSpan: 2,
+                  child: Container(
+                    height: 80,
+                    decoration: BoxDecoration(
+                      color: tokens.accentSecondarySubtle,
+                      borderRadius: BorderRadius.circular(spacing.radiusMd),
+                      border: Border.all(color: tokens.accentSecondary),
+                    ),
+                    child: const Center(child: Text('Span 2')),
+                  ),
+                ),
+                GridSpan(
+                  columnSpan: 2,
+                  child: Container(
+                    height: 80,
+                    decoration: BoxDecoration(
+                      color: tokens.accentTertiarySubtle,
+                      borderRadius: BorderRadius.circular(spacing.radiusMd),
+                      border: Border.all(color: tokens.accentTertiary),
+                    ),
+                    child: const Center(child: Text('Span 2')),
+                  ),
+                ),
+              ],
+            ),
+            
+            SizedBox(height: spacing.s10),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: theme.layout.margin),
+              child: AppButton.primary(
                 onPressed: () => const ComponentExplorerRouteData().go(context),
                 child: const Text('View Components'),
               ),
-            ],
-          ),
+            ),
+            SizedBox(height: spacing.s12),
+          ],
         ),
       ),
     );
