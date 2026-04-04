@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_template/l10n/gen/app_localizations.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/system_ui_style.dart';
+import '../../../../core/widgets/primitive/index.dart';
 import '../widgets/home_placeholders.dart';
 
 /// Showcase screen. Uses static/local data intentionally.
@@ -84,18 +85,14 @@ class _NotificationScreenState extends State<NotificationScreen> {
           // Segmented Control
           Row(
             children: [
-              Container(
-                padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(
-                  color: tokens.bgSecondary,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Row(
-                  children: [
-                    _buildSegment(0, l10n.notificationsSegmentAll),
-                    _buildSegment(1, l10n.notificationsSegmentUnread),
-                  ],
-                ),
+              AppSegmentedControl<int>(
+                values: const [0, 1],
+                labels: {
+                  0: l10n.notificationsSegmentAll,
+                  1: l10n.notificationsSegmentUnread,
+                },
+                selectedValue: _selectedSegment,
+                onValueChanged: (value) => setState(() => _selectedSegment = value),
               ),
             ],
           ),
@@ -186,39 +183,6 @@ class _NotificationScreenState extends State<NotificationScreen> {
     );
   }
 
-  Widget _buildSegment(int index, String label) {
-    final theme = Theme.of(context);
-    final tokens = theme.tokens;
-    final isSelected = _selectedSegment == index;
-
-    return GestureDetector(
-      onTap: () => setState(() => _selectedSegment = index),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
-        decoration: BoxDecoration(
-          color: isSelected ? tokens.bgPrimary : Colors.transparent,
-          borderRadius: BorderRadius.circular(8),
-          boxShadow: isSelected
-              ? [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.2),
-                    blurRadius: 4,
-                    offset: const Offset(0, 2),
-                  ),
-                ]
-              : null,
-        ),
-        child: Text(
-          label,
-          style: theme.textTheme.labelMedium?.copyWith(
-            color: isSelected ? tokens.textPrimary : tokens.textSecondary,
-            fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-          ),
-        ),
-      ),
-    );
-  }
 
   Widget _buildNotificationItem(
     BuildContext context, {
