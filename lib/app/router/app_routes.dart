@@ -6,4 +6,5 @@ class RoutePaths {
   static const splash = '/splash';
   static const onboarding = '/onboarding';
   static const notifications = '/notifications';
+  static const login = '/login';
 }

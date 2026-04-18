@@ -12,6 +12,7 @@ class AppConfig {
   const AppConfig({
     required this.flavor,
     required this.apiBaseUrl,
+    required this.versionConfigUrl,
     required this.enableLogging,
     required this.useDemoData,
     required this.showExplorer,
@@ -25,6 +26,13 @@ class AppConfig {
         Flavor.staging => 'https://staging.api.local',
         Flavor.production => 'https://api.local',
       },
+      versionConfigUrl: switch (flavor) {
+        // Template repo ships without a backend by default. Provide a JSON
+        // endpoint here when you want remote version gates.
+        Flavor.development => '',
+        Flavor.staging => '',
+        Flavor.production => '',
+      },
       enableLogging: flavor != Flavor.production,
       useDemoData: flavor == Flavor.development,
       showExplorer: flavor != Flavor.production && kDebugMode,
@@ -33,6 +41,7 @@ class AppConfig {
 
   final Flavor flavor;
   final String apiBaseUrl;
+  final String versionConfigUrl;
   final bool enableLogging;
   final bool useDemoData;
   final bool showExplorer;

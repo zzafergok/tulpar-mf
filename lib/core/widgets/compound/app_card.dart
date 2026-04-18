@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
+import '../../theme/app_text_styles.dart';
 
 /// Uygulamadaki yüzey kartlarını ortak geometri ve etkileşim davranışıyla sunar.
 ///
@@ -81,10 +82,12 @@ class _AppCardState extends State<AppCard> {
           width: widget.width,
           height: widget.height,
           decoration: BoxDecoration(
-            color: widget.backgroundColor ??
+            color:
+                widget.backgroundColor ??
                 (_isPressed ? colors.surfaceRaised : colors.surfaceDefault),
             borderRadius: _borderRadius(spacing),
-            border: widget.border ??
+            border:
+                widget.border ??
                 Border.all(
                   color: widget.variant == AppCardVariant.standard
                       ? colors.borderDefault
@@ -234,9 +237,10 @@ class AppStatCard extends StatelessWidget {
             children: [
               Text(
                 value,
-                style: theme.textTheme.titleLarge?.copyWith(
+                style: theme.textTheme.numeric.copyWith(
+                  fontSize: 18,
                   fontWeight: FontWeight.w600,
-                  fontFamily: 'GeistMono',
+                  color: colors.textPrimary,
                 ),
               ),
               if (delta != null) ...[

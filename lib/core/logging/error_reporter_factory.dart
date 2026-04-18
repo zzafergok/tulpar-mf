@@ -5,6 +5,7 @@ import 'error_reporter.dart';
 import 'sentry_error_reporter.dart';
 
 const String sentryDsn = String.fromEnvironment('SENTRY_DSN');
+
 /// Creates and initialises an appropriate [ErrorReporter] based on the current
 /// app flavor and environment configuration.
 Future<ErrorReporter> createAndInitialiseErrorReporter(AppConfig config) async {

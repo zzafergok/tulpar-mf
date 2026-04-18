@@ -50,8 +50,6 @@ class AppBottomSheet<T> extends StatelessWidget {
   static Future<T?> showCustom<T>(
     BuildContext context, {
     required WidgetBuilder builder,
-    bool useRootNavigator = false,
-    Color? barrierTint,
     bool showHeader = true,
     String? title,
     EdgeInsetsGeometry? contentPadding,
@@ -351,8 +349,6 @@ class _AppBottomSheetOption<T> extends StatelessWidget {
     );
   }
 }
-
-
 
 /// Başlık, içerik ve opsiyonel CTA ile genel amaçlı modal yüzeyi sunar.
 ///

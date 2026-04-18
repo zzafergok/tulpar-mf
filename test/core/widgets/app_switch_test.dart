@@ -12,7 +12,9 @@ void main() {
       );
     }
 
-    testWidgets('Renders with value: true and value: false without throwing', (tester) async {
+    testWidgets('Renders with value: true and value: false without throwing', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         buildTestableWidget(
           Column(
@@ -27,7 +29,9 @@ void main() {
       expect(find.byType(AppSwitch), findsNWidgets(2));
     });
 
-    testWidgets('Calls onChanged(true) when tapped with value: false', (tester) async {
+    testWidgets('Calls onChanged(true) when tapped with value: false', (
+      tester,
+    ) async {
       bool? newValue;
       await tester.pumpWidget(
         buildTestableWidget(
@@ -41,7 +45,9 @@ void main() {
       expect(newValue, true);
     });
 
-    testWidgets('Calls onChanged(false) when tapped with value: true', (tester) async {
+    testWidgets('Calls onChanged(false) when tapped with value: true', (
+      tester,
+    ) async {
       bool? newValue;
       await tester.pumpWidget(
         buildTestableWidget(
@@ -59,7 +65,11 @@ void main() {
       bool? newValue;
       await tester.pumpWidget(
         buildTestableWidget(
-          AppSwitch(value: false, onChanged: (v) => newValue = v, enabled: false),
+          AppSwitch(
+            value: false,
+            onChanged: (v) => newValue = v,
+            enabled: false,
+          ),
         ),
       );
 

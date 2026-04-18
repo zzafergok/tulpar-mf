@@ -22,9 +22,14 @@ class AppLogInterceptor extends Interceptor {
   }
 
   @override
-  void onResponse(Response<dynamic> response, ResponseInterceptorHandler handler) {
+  void onResponse(
+    Response<dynamic> response,
+    ResponseInterceptorHandler handler,
+  ) {
     if (_enableLogging) {
-      _logger.info('✅ [RESPONSE] ${response.statusCode} ${response.requestOptions.uri}');
+      _logger.info(
+        '✅ [RESPONSE] ${response.statusCode} ${response.requestOptions.uri}',
+      );
     }
     super.onResponse(response, handler);
   }

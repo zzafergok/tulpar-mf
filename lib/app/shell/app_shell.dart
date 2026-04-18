@@ -19,8 +19,9 @@ class AppShell extends ConsumerStatefulWidget {
 
 class _AppShellState extends ConsumerState<AppShell> {
   int _calculateSelectedIndex(BuildContext context, bool showExplorer) {
-    final location =
-        GoRouterState.of(context).uri.path.replaceAll(RegExp(r'\/$'), '');
+    final location = GoRouterState.of(
+      context,
+    ).uri.path.replaceAll(RegExp(r'\/$'), '');
 
     if (location == RoutePaths.profile.replaceAll(RegExp(r'\/$'), '')) return 1;
     if (showExplorer &&

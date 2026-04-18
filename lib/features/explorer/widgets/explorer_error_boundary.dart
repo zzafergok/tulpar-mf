@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 /// A widget that safely wraps explorer demos.
-/// 
+///
 /// Previous implementations attempted to override `ErrorWidget.builder` locally,
-/// which causes race conditions in concurrent/grid rendering. 
+/// which causes race conditions in concurrent/grid rendering.
 /// Build-phase errors are best handled globally by [ErrorReporter] instead
 /// of brittle localized tree overrides.
 class ExplorerErrorBoundary extends StatefulWidget {

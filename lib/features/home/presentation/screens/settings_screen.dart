@@ -2,7 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_template/l10n/gen/app_localizations.dart';
 
+import '../../../../core/auth/auth_providers.dart';
+import '../../../../core/app_state/app_startup_controller.dart';
 import '../../../../core/localization/locale_controller.dart';
+import '../../../../core/localization/locale_selection_sheet.dart';
+import '../../../../core/providers/update_provider.dart';
+import '../../../../core/services/local_app_reset_service.dart';
 import '../../../../core/storage/notifications_preference_controller.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/system_ui_style.dart';
@@ -21,12 +26,15 @@ class SettingsScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final currentThemeMode = ref.watch(themeModeControllerProvider);
     final currentLocale = ref.watch(localeControllerProvider);
+    final appVersionLabel = ref
+        .watch(appVersionLabelProvider)
+        .when(
+          data: (value) => value,
+          loading: () => null,
+          error: (_, __) => null,
+        );
     final notificationsEnabled = ref.watch(
       notificationsPreferenceControllerProvider,
-    );
-    final modalThemeSelection = _themeModalSelection(
-      currentThemeMode,
-      theme.brightness,
     );
 
     return Scaffold(
@@ -74,29 +82,33 @@ class SettingsScreen extends ConsumerWidget {
                   icon: Icons.dark_mode_outlined,
                   label: l10n.themeSectionTitle,
                   valueWidget: _buildBadge(
+                    context,
                     tokens,
                     _themeModeLabel(l10n, currentThemeMode).toUpperCase(),
                   ),
                   onTap: () async {
-                    // ✓ Nav bar kapsama doğrulandı — 2026-03-20
-                    final selected =
-                        await AppBottomSheet.show<ThemeMode>(
-                          context,
-                          title: l10n.settingsThemeVisionSectionTitle,
-                          options: [
-                            SelectionOption(
-                              label: l10n.themeLight,
-                              value: ThemeMode.light,
-                              icon: Icons.light_mode_outlined,
-                            ),
-                            SelectionOption(
-                              label: l10n.themeDark,
-                              value: ThemeMode.dark,
-                              icon: Icons.dark_mode_outlined,
-                            ),
-                          ],
-                          currentSelection: modalThemeSelection,
-                        );
+                    final selected = await AppBottomSheet.show<ThemeMode>(
+                      context,
+                      title: l10n.settingsThemeVisionSectionTitle,
+                      options: [
+                        SelectionOption(
+                          label: l10n.themeLight,
+                          value: ThemeMode.light,
+                          icon: Icons.light_mode_outlined,
+                        ),
+                        SelectionOption(
+                          label: l10n.themeDark,
+                          value: ThemeMode.dark,
+                          icon: Icons.dark_mode_outlined,
+                        ),
+                        SelectionOption(
+                          label: l10n.themeSystem,
+                          value: ThemeMode.system,
+                          icon: Icons.settings_suggest_outlined,
+                        ),
+                      ],
+                      currentSelection: currentThemeMode,
+                    );
                     if (selected != null) {
                       await ref
                           .read(themeModeControllerProvider.notifier)
@@ -131,31 +143,13 @@ class SettingsScreen extends ConsumerWidget {
                   context,
                   icon: Icons.language_outlined,
                   label: l10n.localeSectionTitle,
-                  value: _localeLabel(currentLocale),
+                  value: AppLocaleSupport.optionFor(currentLocale).label(l10n),
                   onTap: () async {
-                    // ✓ Nav bar kapsama doğrulandı — 2026-03-20
-                    final selected = await AppBottomSheet.show<Locale>(
-                      context,
-                      title: l10n.localeSectionTitle,
-                      options: [
-                        const SelectionOption(
-                          label: 'English',
-                          value: Locale('en'),
-                          icon: Icons.language,
-                        ),
-                        const SelectionOption(
-                          label: 'Türkçe',
-                          value: Locale('tr'),
-                          icon: Icons.language,
-                        ),
-                      ],
-                      currentSelection: currentLocale,
+                    await showLocaleSelectionSheet(
+                      context: context,
+                      ref: ref,
+                      currentLocale: currentLocale,
                     );
-                    if (selected != null) {
-                      await ref
-                          .read(localeControllerProvider.notifier)
-                          .update(selected);
-                    }
                   },
                 ),
               ],
@@ -183,29 +177,37 @@ class SettingsScreen extends ConsumerWidget {
                   context,
                   icon: Icons.info_outline,
                   label: 'About',
-                  valueWidget: _buildBadge(tokens, 'v2.4.0', isPrimary: true),
+                  valueWidget: _buildBadge(
+                    context,
+                    tokens,
+                    'v${appVersionLabel ?? '...'}',
+                    isPrimary: true,
+                  ),
+                ),
+                _buildSettingsRow(
+                  context,
+                  icon: Icons.restart_alt,
+                  label: 'Reset App State',
+                  value: 'CLEAR PREFS',
+                  labelColor: tokens.semanticWarning,
+                  valueColor: tokens.semanticWarning,
+                  showChevron: false,
+                  onTap: () async {
+                    await ref
+                        .read(localAppResetServiceProvider)
+                        .resetToDefaults();
+                    ref.invalidate(themeModeControllerProvider);
+                    ref.invalidate(localeControllerProvider);
+                    ref.invalidate(notificationsPreferenceControllerProvider);
+                    ref.invalidate(onboardingCompletionControllerProvider);
+                    ref.invalidate(authStatusProvider);
+                    ref.invalidate(authControllerProvider);
+                  },
                 ),
               ],
             ),
 
             SizedBox(height: spacing.s10),
-
-            Container(
-              decoration: BoxDecoration(
-                color: tokens.bgSecondary.withValues(alpha: 0.5),
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: Colors.red.withValues(alpha: 0.1)),
-              ),
-              child: _buildSettingsRow(
-                context,
-                icon: Icons.logout,
-                label: 'Sign Out',
-                labelColor: Colors.redAccent,
-                value: 'EXIT SESSION',
-                valueColor: Colors.red.withValues(alpha: 0.4),
-                showChevron: false,
-              ),
-            ),
 
             SizedBox(height: spacing.s12),
           ],
@@ -242,9 +244,10 @@ class SettingsScreen extends ConsumerWidget {
                 ),
                 Text(
                   'team@template.app',
-                  style: theme.textTheme.labelSmall?.copyWith(
+                  style: theme.textTheme.numeric.copyWith(
                     color: tokens.textTertiary,
-                    fontFamily: 'GeistMono',
+                    fontSize: 11,
+                    fontWeight: FontWeight.w500,
                     letterSpacing: 0,
                   ),
                 ),
@@ -347,9 +350,9 @@ class SettingsScreen extends ConsumerWidget {
               const SizedBox(width: 8),
               Text(
                 value,
-                style: theme.textTheme.bodySmall?.copyWith(
+                style: theme.textTheme.numeric.copyWith(
                   color: valueColor ?? tokens.textTertiary,
-                  fontFamily: 'GeistMono',
+                  fontSize: 11,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -368,7 +371,13 @@ class SettingsScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildBadge(AppColors tokens, String text, {bool isPrimary = false}) {
+  Widget _buildBadge(
+    BuildContext context,
+    AppColors tokens,
+    String text, {
+    bool isPrimary = false,
+  }) {
+    final theme = Theme.of(context);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(
@@ -379,12 +388,11 @@ class SettingsScreen extends ConsumerWidget {
       ),
       child: Text(
         text,
-        style: TextStyle(
+        style: theme.textTheme.numeric.copyWith(
           color: isPrimary ? tokens.accentPrimary : tokens.textSecondary,
           fontSize: 9,
           fontWeight: FontWeight.w800,
           letterSpacing: -0.5,
-          fontFamily: 'GeistMono',
         ),
       ),
     );
@@ -395,19 +403,6 @@ class SettingsScreen extends ConsumerWidget {
       ThemeMode.system => l10n.themeSystem,
       ThemeMode.light => l10n.themeLight,
       ThemeMode.dark => l10n.themeDark,
-    };
-  }
-
-  ThemeMode _themeModalSelection(ThemeMode mode, Brightness brightness) {
-    if (mode != ThemeMode.system) return mode;
-
-    return brightness == Brightness.dark ? ThemeMode.dark : ThemeMode.light;
-  }
-
-  String _localeLabel(Locale locale) {
-    return switch (locale.languageCode) {
-      'tr' => 'Türkçe',
-      _ => 'English',
     };
   }
 }

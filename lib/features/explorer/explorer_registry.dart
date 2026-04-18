@@ -35,7 +35,7 @@ import 'demos/app_tab_bar_demo.dart';
 import 'demos/app_text_field_demo.dart';
 import 'demos/app_theme_wrapper_demo.dart';
 import 'demos/app_time_picker_demo.dart';
-import 'demos/foundation_auth_demo.dart';
+import 'demos/foundation_app_flow_demo.dart';
 import 'demos/foundation_error_demo.dart';
 import 'demos/foundation_pager_demo.dart';
 
@@ -321,20 +321,23 @@ final List<ExplorerCategory> explorerRegistry = List.unmodifiable([
     icon: Icons.layers_outlined,
     components: [
       ComponentEntry(
-        name: 'Authentication',
-        description: 'Auth state, redirect logic ve guard mekanizmasını sunar.',
-        icon: Icons.vpn_key_outlined,
-        demoBuilder: (_) => const FoundationAuthDemo(),
+        name: 'App Flow',
+        description:
+            'Startup state, onboarding completion ve redirect mekanizmasını sunar.',
+        icon: Icons.layers_outlined,
+        demoBuilder: (_) => const FoundationAppFlowDemo(),
       ),
       ComponentEntry(
         name: 'Pagination',
-        description: 'PaginatedController ile sonsuz kaydırma akışını gösterir.',
+        description:
+            'PaginatedController ile sonsuz kaydırma akışını gösterir.',
         icon: Icons.list_alt_rounded,
         demoBuilder: (_) => const FoundationPagerDemo(),
       ),
       ComponentEntry(
         name: 'Global Error',
-        description: 'Sistem genelindeki hataların merkezi yakalanışını sergiler.',
+        description:
+            'Sistem genelindeki hataların merkezi yakalanışını sergiler.',
         icon: Icons.bug_report_outlined,
         demoBuilder: (_) => const FoundationErrorDemo(),
       ),

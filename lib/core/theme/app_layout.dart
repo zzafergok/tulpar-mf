@@ -99,10 +99,16 @@ class AppLayoutTheme extends ThemeExtension<AppLayoutTheme> {
       margin: _lerpDouble(margin, other.margin, t),
       gutter: _lerpDouble(gutter, other.gutter, t),
       appBarHeight: _lerpDouble(appBarHeight, other.appBarHeight, t),
-      bottomNavBarHeight:
-          _lerpDouble(bottomNavBarHeight, other.bottomNavBarHeight, t),
-      homeIndicatorHeight:
-          _lerpDouble(homeIndicatorHeight, other.homeIndicatorHeight, t),
+      bottomNavBarHeight: _lerpDouble(
+        bottomNavBarHeight,
+        other.bottomNavBarHeight,
+        t,
+      ),
+      homeIndicatorHeight: _lerpDouble(
+        homeIndicatorHeight,
+        other.homeIndicatorHeight,
+        t,
+      ),
       statusBarHeightBaseline: _lerpDouble(
         statusBarHeightBaseline,
         other.statusBarHeightBaseline,

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../config/app_preference_keys.dart';
+
 abstract interface class AppPreferences {
   String? get localeCode;
   ThemeMode get themeMode;
@@ -22,25 +24,23 @@ abstract interface class AppPreferences {
 class SharedPreferencesAppPreferences implements AppPreferences {
   SharedPreferencesAppPreferences(this._preferences);
 
-  static const _localeCodeKey = 'app.localeCode';
-  static const _themeModeKey = 'app.themeMode';
-  static const _accessTokenKey = 'app.accessToken';
-  static const _refreshTokenKey = 'app.refreshToken';
-
   final SharedPreferences _preferences;
 
   @override
-  String? get localeCode => _preferences.getString(_localeCodeKey);
+  String? get localeCode =>
+      _preferences.getString(AppPreferenceKeys.localeCode);
 
   @override
-  String? get accessToken => _preferences.getString(_accessTokenKey);
+  String? get accessToken =>
+      _preferences.getString(AppPreferenceKeys.accessToken);
 
   @override
-  String? get refreshToken => _preferences.getString(_refreshTokenKey);
+  String? get refreshToken =>
+      _preferences.getString(AppPreferenceKeys.refreshToken);
 
   @override
   ThemeMode get themeMode {
-    final rawValue = _preferences.getString(_themeModeKey);
+    final rawValue = _preferences.getString(AppPreferenceKeys.themeMode);
     return switch (rawValue) {
       'light' => ThemeMode.light,
       'dark' => ThemeMode.dark,
@@ -62,29 +62,29 @@ class SharedPreferencesAppPreferences implements AppPreferences {
   @override
   Future<void> setLocaleCode(String? value) async {
     if (value == null || value.isEmpty) {
-      await _preferences.remove(_localeCodeKey);
+      await _preferences.remove(AppPreferenceKeys.localeCode);
       return;
     }
 
-    await _preferences.setString(_localeCodeKey, value);
+    await _preferences.setString(AppPreferenceKeys.localeCode, value);
   }
 
   @override
   Future<void> setAccessToken(String? value) async {
     if (value == null || value.isEmpty) {
-      await _preferences.remove(_accessTokenKey);
+      await _preferences.remove(AppPreferenceKeys.accessToken);
       return;
     }
-    await _preferences.setString(_accessTokenKey, value);
+    await _preferences.setString(AppPreferenceKeys.accessToken, value);
   }
 
   @override
   Future<void> setRefreshToken(String? value) async {
     if (value == null || value.isEmpty) {
-      await _preferences.remove(_refreshTokenKey);
+      await _preferences.remove(AppPreferenceKeys.refreshToken);
       return;
     }
-    await _preferences.setString(_refreshTokenKey, value);
+    await _preferences.setString(AppPreferenceKeys.refreshToken, value);
   }
 
   @override
@@ -94,7 +94,7 @@ class SharedPreferencesAppPreferences implements AppPreferences {
       ThemeMode.dark => 'dark',
       ThemeMode.system => 'system',
     };
-    await _preferences.setString(_themeModeKey, value);
+    await _preferences.setString(AppPreferenceKeys.themeMode, value);
   }
 
   @override

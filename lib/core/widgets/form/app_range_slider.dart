@@ -3,9 +3,8 @@ import 'package:flutter/material.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 
-
 /// Aralıklı sayısal seçimler için kullanılan slider bileşenidir.
-/// 
+///
 /// Fiyat aralığı, tarih aralığı gibi çift thumb gerektiren girişlerde kullanılır.
 class AppRangeSlider extends StatelessWidget {
   const AppRangeSlider({

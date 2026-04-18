@@ -1,17 +1,18 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../config/app_preference_keys.dart';
 import 'app_preferences.dart';
 
 part 'notifications_preference_controller.g.dart';
-
-const _notificationsEnabledKey = 'app.notificationsEnabled';
 
 @riverpod
 class NotificationsPreferenceController
     extends _$NotificationsPreferenceController {
   @override
   bool build() {
-    return ref.watch(appPreferencesProvider).getBool(_notificationsEnabledKey) ??
+    return ref
+            .watch(appPreferencesProvider)
+            .getBool(AppPreferenceKeys.notificationsEnabled) ??
         true;
   }
 
@@ -19,7 +20,7 @@ class NotificationsPreferenceController
     state = enabled;
     await ref
         .read(appPreferencesProvider)
-        .setBool(_notificationsEnabledKey, enabled);
+        .setBool(AppPreferenceKeys.notificationsEnabled, enabled);
   }
 
   Future<void> toggle() async {

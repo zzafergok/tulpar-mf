@@ -21,7 +21,7 @@ Future<void> bootstrap({required AppConfig config}) async {
   final logger = config.enableLogging
       ? ConsoleAppLogger()
       : const NoopAppLogger();
-      
+
   final errorReporter = await createAndInitialiseErrorReporter(config);
 
   FlutterError.onError = (details) {

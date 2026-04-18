@@ -76,6 +76,16 @@ class AppLocalizationsTr extends AppLocalizations {
       'Ortam, demo veri ve logging ayarları app concern olarak kalır; feature modülleri generic kalır.';
 
   @override
+  String get updateRequiredTitle => 'Güncelleme gerekli';
+
+  @override
+  String get updateRequiredMessage =>
+      'Devam etmek için uygulamanın daha yeni bir sürümü gerekiyor. Lütfen mağazadan güncelleyin ve uygulamayı yeniden açın.';
+
+  @override
+  String get updateButton => 'Şimdi güncelle';
+
+  @override
   String get themeSectionTitle => 'Tema';
 
   @override

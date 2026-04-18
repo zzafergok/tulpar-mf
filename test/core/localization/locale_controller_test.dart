@@ -19,12 +19,15 @@ void main() {
   }
 
   group('LocaleController', () {
-    test('should initialize with fallback locale when no stored code exists', () {
-      final container = createContainer();
-      final locale = container.read(localeControllerProvider);
+    test(
+      'should initialize with fallback locale when no stored code exists',
+      () {
+        final container = createContainer();
+        final locale = container.read(localeControllerProvider);
 
-      expect(locale, AppLocaleSupport.fallback());
-    });
+        expect(locale, AppLocaleSupport.fallback());
+      },
+    );
 
     test('should initialize with stored locale when valid', () {
       final container = createContainer(initialLocale: 'tr');

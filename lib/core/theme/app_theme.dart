@@ -80,7 +80,9 @@ abstract final class AppTheme {
         toolbarHeight: layout.appBarHeight,
         titleTextStyle: textTheme.titleLarge?.copyWith(
           color: colors.textPrimary,
-          fontSize: isIos ? 17 : 20, // iOS typically uses smaller, bolder titles
+          fontSize: isIos
+              ? 17
+              : 20, // iOS typically uses smaller, bolder titles
           fontWeight: isIos ? FontWeight.w600 : FontWeight.w700,
           letterSpacing: isIos ? -0.4 : -0.5,
         ),

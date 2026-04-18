@@ -54,7 +54,7 @@ Proje, gereksiz karmaşıklıktan arındırılmış ancak Clean Architecture pre
 
 Yapılan derin analiz sonucunda aşağıdaki kritik noktalar doğrulanmış ve düzeltilmiştir:
 
-- **Onboarding Redirect**: Onboarding tamamlandığında artık silinen Auth ekranı yerine doğruca Home ekranına yönlendirme yapar.
+- **Onboarding Redirect**: Onboarding tamamlandığında artık doğrudan Home ekranına yönlendirme yapar.
 - **Residual Code Cleanup**: `sample_items` ve legacy `tasks` domainine ait tüm kodlar, testler ve fakes dosyaları temizlenmiştir.
 - **Factory Inconsistency**: `ErrorReporterFactory` içindeki mantıksal hatalar giderilerek Sentry başlangıç süreci hatasız hale getirilmiştir.
 - **Integration Tests**: `app_smoke_test.dart` güncel akışa (Splash -> Home) göre modernize edilmiştir.

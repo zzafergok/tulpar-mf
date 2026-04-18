@@ -10,6 +10,7 @@ List<RouteBase> get $appRoutes => [
   $splashRouteData,
   $settingsRouteData,
   $onboardingRouteData,
+  $loginRouteData,
   $notificationsRouteData,
   $appShellRouteData,
 ];
@@ -75,6 +76,30 @@ mixin $OnboardingRouteData on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/onboarding');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $loginRouteData =>
+    GoRouteData.$route(path: '/login', factory: $LoginRouteData._fromState);
+
+mixin $LoginRouteData on GoRouteData {
+  static LoginRouteData _fromState(GoRouterState state) =>
+      const LoginRouteData();
+
+  @override
+  String get location => GoRouteData.$location('/login');
 
   @override
   void go(BuildContext context) => context.go(location);

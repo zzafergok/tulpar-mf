@@ -7,8 +7,7 @@ import '../../theme/app_spacing.dart';
 /// Uygulamadaki tüm birincil ve ikincil çağrı alanlarını tek API altında toplar.
 ///
 /// `primary`, `secondary`, `ghost` ve `icon` varyantlarını destekler.
-/// Onboarding, auth, detail, modal ve toolbar aksiyonlarında kullanılması
-/// hedeflenir.
+/// Onboarding, detail, modal ve toolbar aksiyonlarında kullanılması hedeflenir.
 enum AppButtonVariant { primary, secondary, ghost, icon }
 
 class AppButton extends StatefulWidget {
@@ -157,7 +156,8 @@ class _AppButtonState extends State<AppButton> {
           transformAlignment: Alignment.center,
           height: widget.height,
           width: widget.isFullWidth ? double.infinity : null,
-          padding: widget.padding ?? EdgeInsets.symmetric(horizontal: spacing.s6),
+          padding:
+              widget.padding ?? EdgeInsets.symmetric(horizontal: spacing.s6),
           decoration: _decoration(colors, spacing),
           child: Center(
             child: DefaultTextStyle.merge(

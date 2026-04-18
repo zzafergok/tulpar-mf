@@ -25,16 +25,23 @@ Uygulama, modern Flutter ekosisteminin en güçlü ve güncel araçlarını kull
 
 ## 🏗 Mimari Yapı (Architecture)
 
-Proje, **Clean Architecture** prensiplerini **Feature-First** yaklaşımıyla uygulayarak kodun modüler ve bakımı kolay olmasını sağlar.
+Proje, **template-first** bir yapı izler. Amaç domain mantığını erken kilitlemek değil, yeni bir ürünün temiz bir iskeletle hızlıca başlatılmasını sağlamaktır.
 
 ### Klasör Yapısı
 
-- **`lib/app/`**: Uygulama seviyesi konfigürasyonlar (Router, Theme, App Wrapper).
-- **`lib/bootstrap/`**: Uygulamanın asenkron başlatılma süreci (Sentry, Logging, vb.).
-- **`lib/core/`**: Uygulamanın paylaşılan temel katmanı (Network, Theme, Auth, Utils).
-- **`lib/features/`**: İş birimlerine göre ayrılmış (Feature-driven) modüller.
-  - _Her feature kendi içinde `domain` ve `presentation` katmanlarına ayrılır._
-- **`lib/shared/`**: Uygulama genelinde kullanılan bağımsız UI bileşenleri.
+- **`lib/app/`**: Router, app shell ve kök `MaterialApp` konfigürasyonu.
+- **`lib/bootstrap/`**: Async başlangıç, provider override ve error reporting.
+- **`lib/core/`**: Her projede tekrar kullanılabilen yapı taşları; preferences, startup state, localization, theme, logging, network ve reusable services.
+- **`lib/features/`**: Domain bağımsız ekranlar, demo yüzeyleri ve örnek akışlar.
+- **`lib/shared/`**: Proje geneline açık bağımsız layout ve yardımcı bileşenler.
+
+### Uygulama Akışı
+
+- `main_*.dart` entrypoint -> `bootstrap()` -> `ProviderScope` override'ları -> `FlutterTemplateApp`
+- Başlangıç akışı `splash` ekranında tamamlanır, sonra onboarding durumu kontrol edilir.
+- Uzak version config sağlanırsa uygulama açılışta force-update ekranına düşebilir.
+- Reusable shell, bottom navigation ve typed routes ile yönetilir.
+- Settings tarafı theme, locale, notification ve local reset gibi genel app state'lerini yönetir.
 
 ---
 
@@ -95,12 +102,13 @@ Proje, "Sıfır Hata" politikası kapsamında kapsamlı test araçları sunar:
 
 ## 📝 İsimlendirme Standartları (Riverpod 3.x)
 
-| Katman          | Sağlayıcı İsmi                        | Örnek                          |
-| :-------------- | :------------------------------------ | :----------------------------- |
-| **Data Source** | `featureNameRemoteDataSourceProvider` | `homeRemoteDataSourceProvider` |
-| **Repository**  | `featureNameRepositoryProvider`       | `homeRepositoryProvider`       |
-| **Use Case**    | `actionNameUseCaseProvider`           | `getDataUseCaseProvider`       |
-| **Controller**  | `featureNameControllerProvider`       | `homeControllerProvider`       |
+| Alan | Sağlayıcı örneği | Not |
+| :--- | :--- | :--- |
+| Startup / gate | `appStartupControllerProvider` | Splash ve redirect akışını yönetir |
+| Onboarding | `onboardingCompletionControllerProvider` | İlk kullanım durumunu saklar |
+| Theme | `themeModeControllerProvider` | ThemeMode'u preferences ile senkron tutar |
+| Locale | `localeControllerProvider` | Locale seçimini ve kalıcılığı yönetir |
+| Notifications | `notificationsPreferenceControllerProvider` | Basit app preference örneği |
 
 ---
 
@@ -109,7 +117,8 @@ Proje, "Sıfır Hata" politikası kapsamında kapsamlı test araçları sunar:
 1. **Application ID:** `android/app/build.gradle.kts` ve Xcode üzerinden bundle identifier'ı güncelleyin.
 2. **Uygulama İsmi:** AndroidManifest, Info.plist ve web manifest dosyalarında uygulama adını ayarlayın.
 3. **Sentry DSN:** Build işlemi sırasında `--dart-define=SENTRY_DSN=...` flag'ini ekleyin.
-4. **API URL:** `lib/core/config/app_config.dart` içindeki bağlantı adreslerini kontrol edin.
+4. **API URL:** Eğer bu template'e backend ekleyecekseniz `lib/core/config/app_config.dart` içindeki adresleri güncelleyin.
+5. **Version Config URL:** Zorunlu güncelleme kullanacaksanız `lib/core/config/app_config.dart` içindeki `versionConfigUrl` alanını doldurun.
 
 ---
 

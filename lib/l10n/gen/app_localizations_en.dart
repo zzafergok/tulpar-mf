@@ -74,6 +74,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'Flavor, demo data, and logging remain app concerns so feature modules stay generic.';
 
   @override
+  String get updateRequiredTitle => 'Update required';
+
+  @override
+  String get updateRequiredMessage =>
+      'A newer version of the app is required to continue. Please update from the store and reopen the application.';
+
+  @override
+  String get updateButton => 'Update now';
+
+  @override
   String get themeSectionTitle => 'Theme';
 
   @override

@@ -36,10 +36,12 @@ class AppAppBar extends StatelessWidget implements PreferredSizeWidget {
     final theme = Theme.of(context);
     final colors = theme.colors;
     final layout = theme.layout;
-    final isIos = theme.platform == TargetPlatform.iOS ||
+    final isIos =
+        theme.platform == TargetPlatform.iOS ||
         theme.platform == TargetPlatform.macOS;
 
-    final effectiveHeight = toolbarHeight ??
+    final effectiveHeight =
+        toolbarHeight ??
         (isLargeTitle ? layout.appBarHeight * 1.2 : layout.appBarHeight);
 
     final appBar = AppBar(
@@ -50,14 +52,15 @@ class AppAppBar extends StatelessWidget implements PreferredSizeWidget {
       systemOverlayStyle: appSystemUiOverlayStyle(theme),
       leading: leading,
       title: DefaultTextStyle.merge(
-        style: (isLargeTitle
-                ? theme.textTheme.headlineSmall
-                : theme.textTheme.titleLarge)
-            ?.copyWith(
-          color: colors.textPrimary,
-          fontWeight: isIos ? FontWeight.w600 : FontWeight.w700,
-          fontSize: isLargeTitle ? 28 : (isIos ? 17 : 20),
-        ),
+        style:
+            (isLargeTitle
+                    ? theme.textTheme.headlineSmall
+                    : theme.textTheme.titleLarge)
+                ?.copyWith(
+                  color: colors.textPrimary,
+                  fontWeight: isIos ? FontWeight.w600 : FontWeight.w700,
+                  fontSize: isLargeTitle ? 28 : (isIos ? 17 : 20),
+                ),
         child: title ?? const SizedBox.shrink(),
       ),
       actions: actions,
@@ -85,7 +88,7 @@ class AppAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Size get preferredSize => Size.fromHeight(
-        (toolbarHeight ?? (isLargeTitle ? 96 : 56)) +
-            (bottom?.preferredSize.height ?? 0),
-      );
+    (toolbarHeight ?? (isLargeTitle ? 96 : 56)) +
+        (bottom?.preferredSize.height ?? 0),
+  );
 }

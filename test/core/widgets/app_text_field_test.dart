@@ -8,33 +8,35 @@ void main() {
     Widget buildTestableWidget(Widget child) {
       return MaterialApp(
         theme: AppTheme.light(),
-        home: Scaffold(body: Padding(padding: const EdgeInsets.all(16), child: child)),
+        home: Scaffold(
+          body: Padding(padding: const EdgeInsets.all(16), child: child),
+        ),
       );
     }
 
     testWidgets('Renders hint text when value is empty', (tester) async {
       await tester.pumpWidget(
-        buildTestableWidget(
-          const AppTextField(hintText: 'Enter name'),
-        ),
+        buildTestableWidget(const AppTextField(hintText: 'Enter name')),
       );
 
       expect(find.text('Enter name'), findsOneWidget);
     });
 
-    testWidgets('Calls onChanged with the correct value when text is entered', (tester) async {
+    testWidgets('Calls onChanged with the correct value when text is entered', (
+      tester,
+    ) async {
       String changedValue = '';
       await tester.pumpWidget(
-        buildTestableWidget(
-          AppTextField(onChanged: (v) => changedValue = v),
-        ),
+        buildTestableWidget(AppTextField(onChanged: (v) => changedValue = v)),
       );
 
       await tester.enterText(find.byType(TextField), 'Hello');
       expect(changedValue, 'Hello');
     });
 
-    testWidgets('Does not call onChanged when enabled is false', (tester) async {
+    testWidgets('Does not call onChanged when enabled is false', (
+      tester,
+    ) async {
       String changedValue = '';
       await tester.pumpWidget(
         buildTestableWidget(
@@ -46,52 +48,64 @@ void main() {
       expect(changedValue, '');
     });
 
-    testWidgets('Renders errorText below the field when provided', (tester) async {
+    testWidgets('Renders errorText below the field when provided', (
+      tester,
+    ) async {
       await tester.pumpWidget(
-        buildTestableWidget(
-          const AppTextField(errorText: 'Required field'),
-        ),
+        buildTestableWidget(const AppTextField(errorText: 'Required field')),
       );
 
       expect(find.text('Required field'), findsOneWidget);
     });
 
-    testWidgets('AppTextField.search shows the clear icon button when the field has text and enableClearAction is true', (tester) async {
-      await tester.pumpWidget(
-        buildTestableWidget(
-          const AppTextField.search(value: 'Searching', enableClearAction: true),
-        ),
-      );
-
-      expect(find.byIcon(Icons.close_rounded), findsOneWidget);
-    });
-
-    testWidgets('Clear button calls onChanged with an empty string when tapped', (tester) async {
-      String changedValue = 'initial';
-      await tester.pumpWidget(
-        buildTestableWidget(
-          AppTextField.search(
-            value: 'Searching',
-            enableClearAction: true,
-            onChanged: (v) => changedValue = v,
+    testWidgets(
+      'AppTextField.search shows the clear icon button when the field has text and enableClearAction is true',
+      (tester) async {
+        await tester.pumpWidget(
+          buildTestableWidget(
+            const AppTextField.search(
+              value: 'Searching',
+              enableClearAction: true,
+            ),
           ),
-        ),
-      );
+        );
 
-      await tester.tap(find.byIcon(Icons.close_rounded));
-      await tester.pump();
+        expect(find.byIcon(Icons.close_rounded), findsOneWidget);
+      },
+    );
 
-      expect(changedValue, '');
-    });
+    testWidgets(
+      'Clear button calls onChanged with an empty string when tapped',
+      (tester) async {
+        String changedValue = 'initial';
+        await tester.pumpWidget(
+          buildTestableWidget(
+            AppTextField.search(
+              value: 'Searching',
+              enableClearAction: true,
+              onChanged: (v) => changedValue = v,
+            ),
+          ),
+        );
 
-    testWidgets('label is rendered above the field when provided and isSearch is false', (tester) async {
-      await tester.pumpWidget(
-        buildTestableWidget(
-          const AppTextField(label: 'Username', isSearch: false),
-        ),
-      );
+        await tester.tap(find.byIcon(Icons.close_rounded));
+        await tester.pump();
 
-      expect(find.text('Username'), findsOneWidget);
-    });
+        expect(changedValue, '');
+      },
+    );
+
+    testWidgets(
+      'label is rendered above the field when provided and isSearch is false',
+      (tester) async {
+        await tester.pumpWidget(
+          buildTestableWidget(
+            const AppTextField(label: 'Username', isSearch: false),
+          ),
+        );
+
+        expect(find.text('Username'), findsOneWidget);
+      },
+    );
   });
 }

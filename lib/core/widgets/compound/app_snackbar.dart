@@ -63,7 +63,6 @@ class AppSnackbar {
     _currentEntry = entry;
     overlayState.insert(entry);
     Future<void>.delayed(const Duration(seconds: 3), () {
-
       _currentEntry?.remove();
       _currentEntry = null;
     });

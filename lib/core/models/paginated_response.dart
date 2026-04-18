@@ -10,12 +10,12 @@ class PaginatedResponse<T> {
 
   /// Boş bir başlangıç state'i için yardımcı constructor.
   factory PaginatedResponse.empty() => const PaginatedResponse(
-        items: [],
-        totalCount: 0,
-        currentPage: 0,
-        totalPages: 0,
-        hasNextPage: false,
-      );
+    items: [],
+    totalCount: 0,
+    currentPage: 0,
+    totalPages: 0,
+    hasNextPage: false,
+  );
 
   final List<T> items;
   final int totalCount;

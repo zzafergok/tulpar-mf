@@ -55,10 +55,7 @@ abstract interface class ApiClientInterface {
   /// Performs a DELETE request.
   ///
   /// Throws [AppException] if the request fails or [UnexpectedException] for generic errors.
-  Future<Response<void>> delete(
-    String path, {
-    CancelToken? cancelToken,
-  });
+  Future<Response<void>> delete(String path, {CancelToken? cancelToken});
 
   /// Performs a POST request with multipart/form-data for file uploads.
   ///
@@ -184,15 +181,9 @@ class ApiClient implements ApiClientInterface {
   }
 
   @override
-  Future<Response<void>> delete(
-    String path, {
-    CancelToken? cancelToken,
-  }) async {
+  Future<Response<void>> delete(String path, {CancelToken? cancelToken}) async {
     try {
-      return await _dio.delete<void>(
-        path,
-        cancelToken: cancelToken,
-      );
+      return await _dio.delete<void>(path, cancelToken: cancelToken);
     } on DioException catch (error) {
       throw mapDioException(error);
     } on AppException {

@@ -9,7 +9,9 @@ import '../../test_helpers/fakes.dart';
 void main() {
   late FakeAppPreferences fakePreferences;
 
-  ProviderContainer createContainer({ThemeMode initialTheme = ThemeMode.system}) {
+  ProviderContainer createContainer({
+    ThemeMode initialTheme = ThemeMode.system,
+  }) {
     fakePreferences = FakeAppPreferences(initialThemeMode: initialTheme);
     final container = ProviderContainer(
       overrides: [appPreferencesProvider.overrideWithValue(fakePreferences)],

@@ -93,7 +93,7 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
             SizedBox(height: spacing.s10),
-            
+
             // --- 4-Column Grid Demo ---
             Padding(
               padding: EdgeInsets.symmetric(horizontal: theme.layout.margin),
@@ -108,15 +108,18 @@ class HomeScreen extends StatelessWidget {
             SizedBox(height: spacing.s4),
             ResponsiveGrid(
               useSafeArea: false,
-              children: List.generate(4, (index) => Container(
-                height: 80,
-                decoration: BoxDecoration(
-                  color: tokens.accentPrimarySubtle,
-                  borderRadius: BorderRadius.circular(spacing.radiusMd),
-                  border: Border.all(color: tokens.accentPrimary),
+              children: List.generate(
+                4,
+                (index) => Container(
+                  height: 80,
+                  decoration: BoxDecoration(
+                    color: tokens.accentPrimarySubtle,
+                    borderRadius: BorderRadius.circular(spacing.radiusMd),
+                    border: Border.all(color: tokens.accentPrimary),
+                  ),
+                  child: Center(child: Text('${index + 1}')),
                 ),
-                child: Center(child: Text('${index + 1}')),
-              )),
+              ),
             ),
             SizedBox(height: spacing.s6),
             ResponsiveGrid(
@@ -148,7 +151,7 @@ class HomeScreen extends StatelessWidget {
                 ),
               ],
             ),
-            
+
             SizedBox(height: spacing.s10),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: theme.layout.margin),

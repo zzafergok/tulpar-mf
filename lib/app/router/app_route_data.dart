@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/config/app_config.dart';
+import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/explorer/explorer_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/home/presentation/screens/notification_screen.dart';
@@ -17,7 +18,10 @@ part 'app_route_data.g.dart';
 
 /// Fade transition builder.
 CustomTransitionPage<void> _buildFadePage(
-    BuildContext context, GoRouterState state, Widget child) {
+  BuildContext context,
+  GoRouterState state,
+  Widget child,
+) {
   return CustomTransitionPage<void>(
     key: state.pageKey,
     child: child,
@@ -63,6 +67,15 @@ class OnboardingRouteData extends GoRouteData with $OnboardingRouteData {
       const OnboardingScreen();
 }
 
+@TypedGoRoute<LoginRouteData>(path: RoutePaths.login)
+class LoginRouteData extends GoRouteData with $LoginRouteData {
+  const LoginRouteData();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const LoginScreen();
+}
+
 @TypedGoRoute<NotificationsRouteData>(path: RoutePaths.notifications)
 class NotificationsRouteData extends GoRouteData with $NotificationsRouteData {
   const NotificationsRouteData();
@@ -80,18 +93,16 @@ class NotificationsRouteData extends GoRouteData with $NotificationsRouteData {
   routes: [
     TypedGoRoute<HomeRouteData>(path: RoutePaths.home),
     TypedGoRoute<ProfileRouteData>(path: RoutePaths.profile),
-    TypedGoRoute<ComponentExplorerRouteData>(path: RoutePaths.componentExplorer),
+    TypedGoRoute<ComponentExplorerRouteData>(
+      path: RoutePaths.componentExplorer,
+    ),
   ],
 )
 class AppShellRouteData extends ShellRouteData {
   const AppShellRouteData();
 
   @override
-  Widget builder(
-    BuildContext context,
-    GoRouterState state,
-    Widget navigator,
-  ) {
+  Widget builder(BuildContext context, GoRouterState state, Widget navigator) {
     return AppShell(child: navigator);
   }
 }
@@ -110,12 +121,15 @@ class ProfileRouteData extends GoRouteData with $ProfileRouteData {
       _buildFadePage(context, state, const ProfileScreen());
 }
 
-class ComponentExplorerRouteData extends GoRouteData with $ComponentExplorerRouteData {
+class ComponentExplorerRouteData extends GoRouteData
+    with $ComponentExplorerRouteData {
   const ComponentExplorerRouteData();
 
   @override
   Page<void> buildPage(BuildContext context, GoRouterState state) {
-    final showExplorer = ProviderScope.containerOf(context).read(appConfigProvider).showExplorer;
+    final showExplorer = ProviderScope.containerOf(
+      context,
+    ).read(appConfigProvider).showExplorer;
     return _buildFadePage(
       context,
       state,
@@ -125,7 +139,9 @@ class ComponentExplorerRouteData extends GoRouteData with $ComponentExplorerRout
 
   @override
   String? redirect(BuildContext context, GoRouterState state) {
-    final showExplorer = ProviderScope.containerOf(context).read(appConfigProvider).showExplorer;
+    final showExplorer = ProviderScope.containerOf(
+      context,
+    ).read(appConfigProvider).showExplorer;
     if (!showExplorer) {
       return RoutePaths.home;
     }

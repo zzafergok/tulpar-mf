@@ -14,30 +14,27 @@ void main() {
 
     testWidgets('AppBadge.count renders the count as a string', (tester) async {
       await tester.pumpWidget(
-        buildTestableWidget(
-          const AppBadge.count(count: 42),
-        ),
+        buildTestableWidget(const AppBadge.count(count: 42)),
       );
 
       expect(find.text('42'), findsOneWidget);
     });
 
-    testWidgets('AppBadge.dot renders a small circular Container without text', (tester) async {
-      await tester.pumpWidget(
-        buildTestableWidget(
-          const AppBadge.dot(),
-        ),
-      );
+    testWidgets(
+      'AppBadge.dot renders a small circular Container without text',
+      (tester) async {
+        await tester.pumpWidget(buildTestableWidget(const AppBadge.dot()));
 
-      expect(find.byType(Container), findsOneWidget);
-      expect(find.byType(Text), findsNothing);
-    });
+        expect(find.byType(Container), findsOneWidget);
+        expect(find.byType(Text), findsNothing);
+      },
+    );
 
-    testWidgets('AppBadge with a label renders the label in uppercase', (tester) async {
+    testWidgets('AppBadge with a label renders the label in uppercase', (
+      tester,
+    ) async {
       await tester.pumpWidget(
-        buildTestableWidget(
-          const AppBadge(label: 'new'),
-        ),
+        buildTestableWidget(const AppBadge(label: 'new')),
       );
 
       expect(find.text('NEW'), findsOneWidget);

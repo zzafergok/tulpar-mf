@@ -12,27 +12,25 @@ void main() {
       );
     }
 
-    testWidgets('AppButton.primary renders its child label correctly', (tester) async {
+    testWidgets('AppButton.primary renders its child label correctly', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         buildTestableWidget(
-          AppButton.primary(
-            onPressed: () {},
-            child: const Text('Click Me'),
-          ),
+          AppButton.primary(onPressed: () {}, child: const Text('Click Me')),
         ),
       );
 
       expect(find.text('Click Me'), findsOneWidget);
     });
 
-    testWidgets('AppButton.primary calls onPressed exactly once when tapped', (tester) async {
+    testWidgets('AppButton.primary calls onPressed exactly once when tapped', (
+      tester,
+    ) async {
       int count = 0;
       await tester.pumpWidget(
         buildTestableWidget(
-          AppButton.primary(
-            onPressed: () => count++,
-            child: const Text('Tap'),
-          ),
+          AppButton.primary(onPressed: () => count++, child: const Text('Tap')),
         ),
       );
 
@@ -42,74 +40,85 @@ void main() {
       expect(count, 1);
     });
 
-    testWidgets('AppButton.primary with onPressed: null does not trigger any callback when tapped', (tester) async {
-      await tester.pumpWidget(
-        buildTestableWidget(
-          const AppButton.primary(
-            onPressed: null,
-            child: Text('Disabled'),
+    testWidgets(
+      'AppButton.primary with onPressed: null does not trigger any callback when tapped',
+      (tester) async {
+        await tester.pumpWidget(
+          buildTestableWidget(
+            const AppButton.primary(onPressed: null, child: Text('Disabled')),
           ),
-        ),
-      );
+        );
 
-      await tester.tap(find.byType(AppButton));
-      await tester.pump();
+        await tester.tap(find.byType(AppButton));
+        await tester.pump();
 
-      // No exception and no action expected
-    });
+        // No exception and no action expected
+      },
+    );
 
-    testWidgets('AppButton with isLoading: true shows a CircularProgressIndicator and does not show the child', (tester) async {
-      await tester.pumpWidget(
-        buildTestableWidget(
-          AppButton.primary(
-            onPressed: () {},
-            isLoading: true,
-            child: const Text('Loading'),
+    testWidgets(
+      'AppButton with isLoading: true shows a CircularProgressIndicator and does not show the child',
+      (tester) async {
+        await tester.pumpWidget(
+          buildTestableWidget(
+            AppButton.primary(
+              onPressed: () {},
+              isLoading: true,
+              child: const Text('Loading'),
+            ),
           ),
-        ),
-      );
+        );
 
-      expect(find.byType(CircularProgressIndicator), findsOneWidget);
-      expect(find.text('Loading'), findsNothing);
-    });
+        expect(find.byType(CircularProgressIndicator), findsOneWidget);
+        expect(find.text('Loading'), findsNothing);
+      },
+    );
 
-    testWidgets('AppButton.secondary, .ghost, and .icon render without throwing', (tester) async {
-      await tester.pumpWidget(
-        buildTestableWidget(
-          Column(
-            children: [
-              AppButton.secondary(onPressed: () {}, child: const Text('Secondary')),
-              AppButton.ghost(onPressed: () {}, child: const Text('Ghost')),
-              AppButton.icon(onPressed: () {}, child: const Icon(Icons.add)),
-            ],
+    testWidgets(
+      'AppButton.secondary, .ghost, and .icon render without throwing',
+      (tester) async {
+        await tester.pumpWidget(
+          buildTestableWidget(
+            Column(
+              children: [
+                AppButton.secondary(
+                  onPressed: () {},
+                  child: const Text('Secondary'),
+                ),
+                AppButton.ghost(onPressed: () {}, child: const Text('Ghost')),
+                AppButton.icon(onPressed: () {}, child: const Icon(Icons.add)),
+              ],
+            ),
           ),
-        ),
-      );
+        );
 
-      expect(find.text('Secondary'), findsOneWidget);
-      expect(find.text('Ghost'), findsOneWidget);
-      expect(find.byIcon(Icons.add), findsOneWidget);
-    });
+        expect(find.text('Secondary'), findsOneWidget);
+        expect(find.text('Ghost'), findsOneWidget);
+        expect(find.byIcon(Icons.add), findsOneWidget);
+      },
+    );
 
-    testWidgets('Press animation: the widget transform changes on pointer down', (tester) async {
-      await tester.pumpWidget(
-        buildTestableWidget(
-          AppButton.primary(
-            onPressed: () {},
-            child: const Text('Animate'),
+    testWidgets(
+      'Press animation: the widget transform changes on pointer down',
+      (tester) async {
+        await tester.pumpWidget(
+          buildTestableWidget(
+            AppButton.primary(onPressed: () {}, child: const Text('Animate')),
           ),
-        ),
-      );
+        );
 
-      final animatedContainerFinder = find.byType(AnimatedContainer);
-      expect(animatedContainerFinder, findsOneWidget);
+        final animatedContainerFinder = find.byType(AnimatedContainer);
+        expect(animatedContainerFinder, findsOneWidget);
 
-      final Offset center = tester.getCenter(find.byType(AppButton));
-      await tester.startGesture(center);
-      await tester.pump();
+        final Offset center = tester.getCenter(find.byType(AppButton));
+        await tester.startGesture(center);
+        await tester.pump();
 
-      final AnimatedContainer container = tester.widget<AnimatedContainer>(animatedContainerFinder);
-      expect(container.transform, isNot(Matrix4.identity()));
-    });
+        final AnimatedContainer container = tester.widget<AnimatedContainer>(
+          animatedContainerFinder,
+        );
+        expect(container.transform, isNot(Matrix4.identity()));
+      },
+    );
   });
 }

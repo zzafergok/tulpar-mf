@@ -70,7 +70,11 @@ class _NotificationScreenState extends State<NotificationScreen> {
             ),
             child: Row(
               children: [
-                Icon(Icons.info_outline_rounded, size: 14, color: tokens.borderAccent),
+                Icon(
+                  Icons.info_outline_rounded,
+                  size: 14,
+                  color: tokens.borderAccent,
+                ),
                 const SizedBox(width: 8),
                 Text(
                   'SHOWCASE ONLY: Using static demo data',
@@ -92,7 +96,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
                   1: l10n.notificationsSegmentUnread,
                 },
                 selectedValue: _selectedSegment,
-                onValueChanged: (value) => setState(() => _selectedSegment = value),
+                onValueChanged: (value) =>
+                    setState(() => _selectedSegment = value),
               ),
             ],
           ),
@@ -182,7 +187,6 @@ class _NotificationScreenState extends State<NotificationScreen> {
       ),
     );
   }
-
 
   Widget _buildNotificationItem(
     BuildContext context, {
@@ -277,9 +281,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
                         ),
                         Text(
                           time,
-                          style: theme.textTheme.labelSmall?.copyWith(
+                          style: theme.textTheme.numeric.copyWith(
                             color: tokens.textTertiary.withValues(alpha: 0.7),
-                            fontFamily: 'GeistMono',
                             fontSize: 9,
                           ),
                         ),

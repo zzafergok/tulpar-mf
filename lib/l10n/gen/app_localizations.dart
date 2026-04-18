@@ -224,6 +224,24 @@ abstract class AppLocalizations {
   /// **'Flavor, demo data, and logging remain app concerns so feature modules stay generic.'**
   String get settingsRuntimeMessage;
 
+  /// No description provided for @updateRequiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update required'**
+  String get updateRequiredTitle;
+
+  /// No description provided for @updateRequiredMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'A newer version of the app is required to continue. Please update from the store and reopen the application.'**
+  String get updateRequiredMessage;
+
+  /// No description provided for @updateButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Update now'**
+  String get updateButton;
+
   /// No description provided for @themeSectionTitle.
   ///
   /// In en, this message translates to:

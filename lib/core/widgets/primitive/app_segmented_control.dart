@@ -17,7 +17,10 @@ class AppSegmentedControl<T> extends StatelessWidget {
     this.padding = const EdgeInsets.all(4),
     this.borderRadius,
     this.itemWidth = 84, // Her bir öğe için varsayılan genişlik
-  }) : assert(values.length == labels.length, 'Values and labels must have same length');
+  }) : assert(
+         values.length == labels.length,
+         'Values and labels must have same length',
+       );
 
   final List<T> values;
   final Map<T, String> labels;

@@ -55,8 +55,7 @@ class _AppSliderDemoState extends State<AppSliderDemo> {
                   labelBuilder: _showValueLabel
                       ? (value) => '\$${value.round()}'
                       : null,
-                  onChanged: (value) =>
-                      setState(() => _rangeValue = value),
+                  onChanged: (value) => setState(() => _rangeValue = value),
                 ),
                 Text(
                   'Aralık: ${_rangeValue.start.round()} - ${_rangeValue.end.round()}',

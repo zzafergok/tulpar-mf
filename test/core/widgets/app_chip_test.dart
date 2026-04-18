@@ -14,9 +14,7 @@ void main() {
 
     testWidgets('Renders label text', (tester) async {
       await tester.pumpWidget(
-        buildTestableWidget(
-          const AppChip(label: 'Design'),
-        ),
+        buildTestableWidget(const AppChip(label: 'Design')),
       );
 
       expect(find.text('Design'), findsOneWidget);
@@ -25,9 +23,7 @@ void main() {
     testWidgets('Calls onTap when tapped', (tester) async {
       int count = 0;
       await tester.pumpWidget(
-        buildTestableWidget(
-          AppChip(label: 'Select', onTap: () => count++),
-        ),
+        buildTestableWidget(AppChip(label: 'Select', onTap: () => count++)),
       );
 
       await tester.tap(find.byType(AppChip));
@@ -38,9 +34,7 @@ void main() {
 
     testWidgets('Does not throw when onTap is null and tapped', (tester) async {
       await tester.pumpWidget(
-        buildTestableWidget(
-          const AppChip(label: 'Fixed', onTap: null),
-        ),
+        buildTestableWidget(const AppChip(label: 'Fixed', onTap: null)),
       );
 
       await tester.tap(find.byType(AppChip));
@@ -49,23 +43,28 @@ void main() {
       // No exception expected
     });
 
-    testWidgets('isSelected: true and isSelected: false produce visually different AnimatedContainer decorations', (tester) async {
-      await tester.pumpWidget(
-        buildTestableWidget(
-          Column(
-            children: [
-              const AppChip(label: 'Selected', isSelected: true),
-              const AppChip(label: 'Unselected', isSelected: false),
-            ],
+    testWidgets(
+      'isSelected: true and isSelected: false produce visually different AnimatedContainer decorations',
+      (tester) async {
+        await tester.pumpWidget(
+          buildTestableWidget(
+            Column(
+              children: [
+                const AppChip(label: 'Selected', isSelected: true),
+                const AppChip(label: 'Unselected', isSelected: false),
+              ],
+            ),
           ),
-        ),
-      );
+        );
 
-      final containers = tester.widgetList<AnimatedContainer>(find.byType(AnimatedContainer));
-      final selectedDeco = containers.first.decoration as BoxDecoration;
-      final unselectedDeco = containers.last.decoration as BoxDecoration;
+        final containers = tester.widgetList<AnimatedContainer>(
+          find.byType(AnimatedContainer),
+        );
+        final selectedDeco = containers.first.decoration as BoxDecoration;
+        final unselectedDeco = containers.last.decoration as BoxDecoration;
 
-      expect(selectedDeco.color, isNot(unselectedDeco.color));
-    });
+        expect(selectedDeco.color, isNot(unselectedDeco.color));
+      },
+    );
   });
 }

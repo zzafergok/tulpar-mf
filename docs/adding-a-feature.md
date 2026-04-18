@@ -1,6 +1,6 @@
 # Adding a New Feature
 
-This guide explains how to add a new feature to the `flutter-template` project following the established feature-first clean architecture.
+This guide explains how to add a new feature to the `flutter-template` project while keeping the repo template-first and domain-agnostic by default.
 
 > [!TIP]
 > Use the scaffold script `scripts/new_feature.sh` to generate the boiler-plate for a new feature automatically.
@@ -9,9 +9,11 @@ This guide explains how to add a new feature to the `flutter-template` project f
 > ./scripts/new_feature.sh products
 > ```
 
-We will use a hypothetical `Product` feature as an example.
+We will use a hypothetical `Product` feature as an example only if you later decide to add a real domain module. For template work, keep the same structure but collapse or skip the domain layer when it is not actually needed.
 
 ## Step 1: Create the Domain Entity
+
+Only create this layer if the feature really owns domain logic. For template-only surfaces, jump straight to presentation widgets and reusable services.
 
 Create a new file `lib/features/products/domain/entities/product.dart`. Define the entity using `freezed` for immutability and JSON compatibility if needed.
 

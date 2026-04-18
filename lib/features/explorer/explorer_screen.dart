@@ -83,8 +83,7 @@ class _ExplorerScreenState extends State<ExplorerScreen> {
               onTap: () {
                 Navigator.of(context).push(
                   MaterialPageRoute<void>(
-                    builder: (_) =>
-                        ExplorerCategoryScreen(category: category),
+                    builder: (_) => ExplorerCategoryScreen(category: category),
                   ),
                 );
               },

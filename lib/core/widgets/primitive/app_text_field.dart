@@ -6,8 +6,8 @@ import '../../theme/app_spacing.dart';
 /// Form, arama ve modal girişlerini tek bir alan bileşeni altında toplar.
 ///
 /// Etiket, hata, leading/trailing ikon, kontrollü değer ve arama temizleme
-/// davranışlarını destekler. Auth, search, settings ve task modal ekranlarında
-/// kullanılması hedeflenir.
+/// davranışlarını destekler. Search, settings ve modal yüzeylerde kullanılması
+/// hedeflenir.
 class AppTextField extends StatefulWidget {
   const AppTextField({
     super.key,
@@ -32,7 +32,10 @@ class AppTextField extends StatefulWidget {
     this.readOnly = false,
     this.onTap,
   }) : // 4. Add an assert that maxLines >= minLines with a helpful error message.
-       assert(maxLines >= minLines, 'AppTextField: maxLines ($maxLines) must be greater than or equal to minLines ($minLines).');
+       assert(
+         maxLines >= minLines,
+         'AppTextField: maxLines ($maxLines) must be greater than or equal to minLines ($minLines).',
+       );
 
   const AppTextField.search({
     super.key,
@@ -57,7 +60,10 @@ class AppTextField extends StatefulWidget {
        textInputAction = TextInputAction.search,
        errorText = null,
        // 4. Add an assert that maxLines >= minLines with a helpful error message.
-       assert(maxLines >= minLines, 'AppTextField: maxLines ($maxLines) must be greater than or equal to minLines ($minLines).');
+       assert(
+         maxLines >= minLines,
+         'AppTextField: maxLines ($maxLines) must be greater than or equal to minLines ($minLines).',
+       );
 
   final String label;
   final TextEditingController? controller;
@@ -100,7 +106,7 @@ class _AppTextFieldState extends State<AppTextField> {
       widget.controller == null || widget.value == null,
       'AppTextField: provide either controller or value, not both.',
     );
-    
+
     _fallbackController = TextEditingController(text: widget.value ?? '');
     _focusNode = FocusNode()..addListener(_handleFocusChange);
   }

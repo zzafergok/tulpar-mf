@@ -9,7 +9,8 @@ class FoundationPagerDemo extends ConsumerStatefulWidget {
   const FoundationPagerDemo({super.key});
 
   @override
-  ConsumerState<FoundationPagerDemo> createState() => _FoundationPagerDemoState();
+  ConsumerState<FoundationPagerDemo> createState() =>
+      _FoundationPagerDemoState();
 }
 
 class _FoundationPagerDemoState extends ConsumerState<FoundationPagerDemo> {
@@ -39,7 +40,10 @@ class _FoundationPagerDemoState extends ConsumerState<FoundationPagerDemo> {
       );
     }
     return PaginatedResponse(
-      items: List.generate(10, (index) => 'Item ${(page - 1) * 10 + index + 1}'),
+      items: List.generate(
+        10,
+        (index) => 'Item ${(page - 1) * 10 + index + 1}',
+      ),
       totalCount: 30,
       currentPage: page,
       totalPages: 3,

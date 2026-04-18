@@ -54,7 +54,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   top: 16 + MediaQuery.of(context).padding.top,
                   right: 16,
                   child: IconButton(
-                    onPressed: () => const SettingsRouteData().push<void>(context),
+                    onPressed: () =>
+                        const SettingsRouteData().push<void>(context),
                     icon: Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
@@ -120,7 +121,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
 
           const SliverToBoxAdapter(child: SizedBox(height: 80)),
-
 
           // Stats Row
           SliverToBoxAdapter(
@@ -231,10 +231,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
         children: [
           Text(
             value,
-            style: theme.textTheme.headlineSmall?.copyWith(
+            style: theme.textTheme.numeric.copyWith(
+              fontSize: 20,
               color: tokens.accentPrimary,
               fontWeight: FontWeight.w600,
-              fontFamily: 'GeistMono', // Matches Mono from design
             ),
           ),
           const SizedBox(height: 4),
@@ -302,10 +302,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     Text(
                       time,
-                      style: theme.textTheme.labelSmall?.copyWith(
+                      style: theme.textTheme.numeric.copyWith(
                         color: tokens.textTertiary,
-                        fontFamily: 'GeistMono',
                         fontSize: 10,
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
                   ],

@@ -3,7 +3,10 @@ import 'package:flutter_template/core/config/app_config.dart';
 import 'package:flutter_template/core/config/flavor.dart';
 import 'package:flutter_template/core/errors/app_exception.dart';
 import 'package:flutter_template/core/errors/failure.dart';
+import 'package:flutter_template/core/models/app_version_config.dart';
+import 'package:flutter_template/core/services/version_service.dart';
 import 'package:flutter_template/core/storage/app_preferences.dart';
+import 'package:dio/dio.dart';
 
 class FakeAppPreferences implements AppPreferences {
   FakeAppPreferences({
@@ -16,7 +19,7 @@ class FakeAppPreferences implements AppPreferences {
 
   final Map<String, String> _values;
   final Map<String, bool> _boolValues;
-  final String? initialLocaleCode;
+  String? initialLocaleCode;
   ThemeMode initialThemeMode;
 
   @override
@@ -28,6 +31,7 @@ class FakeAppPreferences implements AppPreferences {
     return switch (value) {
       'light' => ThemeMode.light,
       'dark' => ThemeMode.dark,
+      'system' => ThemeMode.system,
       _ => initialThemeMode,
     };
   }
@@ -59,8 +63,10 @@ class FakeAppPreferences implements AppPreferences {
   Future<void> setLocaleCode(String? value) async {
     if (value == null) {
       _values.remove('locale');
+      initialLocaleCode = null;
       return;
     }
+    initialLocaleCode = value;
     _values['locale'] = value;
   }
 
@@ -89,6 +95,7 @@ class FakeAppPreferences implements AppPreferences {
 
   @override
   Future<void> setThemeMode(ThemeMode themeMode) async {
+    initialThemeMode = themeMode;
     _values['theme'] = switch (themeMode) {
       ThemeMode.light => 'light',
       ThemeMode.dark => 'dark',
@@ -104,3 +111,25 @@ Failure networkFailure([String message = 'Network failed']) =>
 
 NetworkException networkException([String message = 'Network failed']) =>
     NetworkException(message);
+
+class FakeVersionService extends VersionService {
+  FakeVersionService({
+    this.versionConfig,
+    this.currentVersion = '1.0.0',
+    String? currentVersionLabel,
+  }) : _currentVersionLabel = currentVersionLabel ?? '${currentVersion}+1',
+       super(Dio(), fakeConfig());
+
+  final AppVersionConfig? versionConfig;
+  final String currentVersion;
+  final String _currentVersionLabel;
+
+  @override
+  Future<AppVersionConfig?> getVersionConfig() async => versionConfig;
+
+  @override
+  Future<String> getCurrentVersion() async => currentVersion;
+
+  @override
+  Future<String> getCurrentVersionLabel() async => _currentVersionLabel;
+}
