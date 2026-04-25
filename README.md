@@ -18,7 +18,6 @@ Uygulama, modern Flutter ekosisteminin en güçlü ve güncel araçlarını kull
 - **Ağ Katmanı:** `dio` (Interceptor, Hata eşleştirme ve API yönetimi)
 - **Veri Modelleme:** `freezed` & `json_serializable` (Immutable sınıflar)
 - **Yerel Depolama:** `shared_preferences`
-- **Hata Takibi:** `sentry_flutter`
 - **Analiz & Standartlar:** `very_good_analysis`
 
 ---
@@ -116,9 +115,8 @@ Proje, "Sıfır Hata" politikası kapsamında kapsamlı test araçları sunar:
 
 1. **Application ID:** `android/app/build.gradle.kts` ve Xcode üzerinden bundle identifier'ı güncelleyin.
 2. **Uygulama İsmi:** AndroidManifest, Info.plist ve web manifest dosyalarında uygulama adını ayarlayın.
-3. **Sentry DSN:** Build işlemi sırasında `--dart-define=SENTRY_DSN=...` flag'ini ekleyin.
-4. **API URL:** Eğer bu template'e backend ekleyecekseniz `lib/core/config/app_config.dart` içindeki adresleri güncelleyin.
-5. **Version Config URL:** Zorunlu güncelleme kullanacaksanız `lib/core/config/app_config.dart` içindeki `versionConfigUrl` alanını doldurun.
+3. **API URL:** Eğer bu template'e backend ekleyecekseniz `lib/core/config/app_config.dart` içindeki adresleri güncelleyin.
+4. **Version Config URL:** Zorunlu güncelleme kullanacaksanız `lib/core/config/app_config.dart` içindeki `versionConfigUrl` alanını doldurun.
 
 ---
 

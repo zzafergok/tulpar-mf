@@ -193,9 +193,9 @@ PR description includes what changed, why it changed, and how it was tested.
 | Change Failure Rate             | Under 15%                   | Over 30%               |
 
 **Mobile additions.** App Store review time: track the average and plan releases
-around it (typically 24–48 hours). Crash-free rate: target 99.5%+ via Firebase
-Crashlytics or Sentry. TestFlight → Production lag: under 1 week for validated
-builds.
+around it (typically 24–48 hours). Crash-free rate: target 99.5%+ via the
+team's crash reporting provider. TestFlight → Production lag: under 1 week for
+validated builds.
 
 ---
 

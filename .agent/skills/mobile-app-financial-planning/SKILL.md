@@ -256,8 +256,9 @@ Before presenting a financial model to investors or the board, verify the follow
 - [ ] S&M spending is tied to a CAC assumption that is achievable given channel data
 - [ ] Cash flow is modelled separately from P&L with payment terms applied
 - [ ] All three scenarios have been generated and the conservative case is survivable
-- [ ] Sentry DSN, API keys, and other secrets are not embedded in any shared model
-      files (relevant if the model is exported or shared outside the team)
+- [ ] API keys, crash reporting DSNs, and other secrets are not embedded in any
+      shared model files (relevant if the model is exported or shared outside
+      the team)
 
 ---
 

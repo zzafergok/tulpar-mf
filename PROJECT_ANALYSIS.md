@@ -11,7 +11,7 @@ Bu proje, yeni bir Flutter uygulamasını hızlıca başlatmak için düzenlenmi
 - **Navigation:** `go_router` + typed routes ile güvenli yönlendirme.
 - **Network:** `dio` ile interceptor tabanlı HTTP katmanı.
 - **Persistence:** `shared_preferences` ile theme, locale ve onboarding gibi küçük app state'leri.
-- **Observability:** `sentry_flutter` ve merkezi logging.
+- **Observability:** Merkezi logging ve no-op error reporting arayüzü.
 - **UI System:** Token tabanlı theme, spacing, layout ve ortak widget seti.
 
 ## 2. Mimari Yön

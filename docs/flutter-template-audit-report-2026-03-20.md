@@ -28,7 +28,7 @@ Proje, gereksiz karmaşıklıktan arındırılmış ancak Clean Architecture pre
 
 | Servis             | Durum      | Sorumluluk                                                                   |
 | :----------------- | :--------- | :--------------------------------------------------------------------------- |
-| **ErrorReporter**  | **FIXED**  | Sentry factory tutarsızlığı giderildi. DSN boşken `NoopErrorReporter` döner. |
+| **ErrorReporter**  | **ACTIVE** | Merkezi hata yakalama akışı `NoopErrorReporter` ile uygulama içinde tutulur. |
 | **AppConfig**      | **ROBUST** | Flavor bazlı konfigürasyon (dev/stage/prod) zorunlu override ile korunur.    |
 | **AppPreferences** | **ACTIVE** | Theme ve Locale tercihlerini `SharedPreferences` ile kalıcı kılar.           |
 | **Design System**  | **CORE**   | `DesignTokens` ve `Core Widgets` tüm ekranlarda tutarlı şekilde kullanılır.  |
@@ -56,7 +56,7 @@ Yapılan derin analiz sonucunda aşağıdaki kritik noktalar doğrulanmış ve d
 
 - **Onboarding Redirect**: Onboarding tamamlandığında artık doğrudan Home ekranına yönlendirme yapar.
 - **Residual Code Cleanup**: `sample_items` ve legacy `tasks` domainine ait tüm kodlar, testler ve fakes dosyaları temizlenmiştir.
-- **Factory Inconsistency**: `ErrorReporterFactory` içindeki mantıksal hatalar giderilerek Sentry başlangıç süreci hatasız hale getirilmiştir.
+- **Factory Simplification**: `ErrorReporterFactory` sadeleştirilerek uygulama içi no-op hata raporlama akışı korunmuştur.
 - **Integration Tests**: `app_smoke_test.dart` güncel akışa (Splash -> Home) göre modernize edilmiştir.
 
 ---
