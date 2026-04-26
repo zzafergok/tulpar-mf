@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/services.dart';
 
 import '../logging/app_logger.dart';
 
@@ -52,32 +54,6 @@ class DemoDataInterceptor extends Interceptor {
 
   final bool _useDemoData;
 
-  static const List<Map<String, Object>> _sampleItems = <Map<String, Object>>[
-    {
-      'id': 'item-001',
-      'title': 'Bootstrap application shell',
-      'summary':
-          'Tiny entrypoints, isolated bootstrap, and provider overrides.',
-      'isEnabled': true,
-      'updatedAt': '2026-03-19T10:00:00.000Z',
-    },
-    {
-      'id': 'item-002',
-      'title': 'Add feature-first clean boundaries',
-      'summary': 'Separate data, domain, and presentation inside each feature.',
-      'isEnabled': true,
-      'updatedAt': '2026-03-19T10:30:00.000Z',
-    },
-    {
-      'id': 'item-003',
-      'title': 'Ship tests and CI defaults',
-      'summary':
-          'Unit, widget, integration smoke tests and CI workflow included.',
-      'isEnabled': false,
-      'updatedAt': '2026-03-19T11:00:00.000Z',
-    },
-  ];
-
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     final isSampleItemsRequest = options.path == '/sample-items';
@@ -87,14 +63,25 @@ class DemoDataInterceptor extends Interceptor {
       return;
     }
 
-    Future<void>.delayed(const Duration(milliseconds: 250), () {
-      handler.resolve(
-        Response<List<dynamic>>(
-          requestOptions: options,
-          data: _sampleItems,
-          statusCode: 200,
-        ),
-      );
-    });
+    unawaited(_resolveSampleItems(options, handler));
+  }
+
+  Future<void> _resolveSampleItems(
+    RequestOptions options,
+    RequestInterceptorHandler handler,
+  ) async {
+    await Future<void>.delayed(const Duration(milliseconds: 250));
+    final rawJson = await rootBundle.loadString(
+      'assets/mock/sample_items.json',
+    );
+    final data = jsonDecode(rawJson);
+
+    handler.resolve(
+      Response<List<dynamic>>(
+        requestOptions: options,
+        data: data is List ? data : const <dynamic>[],
+        statusCode: 200,
+      ),
+    );
   }
 }

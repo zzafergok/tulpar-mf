@@ -7,8 +7,8 @@ import '../../../core/theme/design_tokens.dart';
 /// değerlerini alarak çocuklarını ızgara üzerinde hizalar.
 class ResponsiveGrid extends StatelessWidget {
   const ResponsiveGrid({
-    super.key,
     required this.children,
+    super.key,
     this.padding,
     this.useSafeArea = true,
   });
@@ -30,19 +30,24 @@ class ResponsiveGrid extends StatelessWidget {
       padding: padding ?? EdgeInsets.symmetric(horizontal: layout.margin),
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final double availableWidth = constraints.maxWidth;
-          final double gutter = layout.gutter;
-          final int columns = layout.columns;
+          final availableWidth = constraints.maxWidth;
+          final gutter = layout.gutter;
+          final columns = layout.columns;
 
-          // Tek bir kolonun genişliği: (Toplam Genişlik - (Gutter Sayısı * Gutter Genişliği)) / Kolon Sayısı
-          final double columnWidth =
+          final columnWidth =
               (availableWidth - (gutter * (columns - 1))) / columns;
 
           return Wrap(
             spacing: gutter,
-            runSpacing: gutter, // Vertical spacing between rows
+            runSpacing: gutter,
             children: children.map((child) {
-              return SizedBox(width: columnWidth, child: child);
+              final span = child is GridSpan
+                  ? child.columnSpan.clamp(1, columns)
+                  : 1;
+              final width = (span * columnWidth) + ((span - 1) * gutter);
+              final content = child is GridSpan ? child.child : child;
+
+              return SizedBox(width: width, child: content);
             }).toList(),
           );
         },
@@ -58,7 +63,7 @@ class ResponsiveGrid extends StatelessWidget {
 
 /// Izgara içinde birden fazla kolon kaplaması gereken elemanlar için yardımcı.
 class GridSpan extends StatelessWidget {
-  const GridSpan({super.key, required this.child, this.columnSpan = 1});
+  const GridSpan({required this.child, super.key, this.columnSpan = 1});
 
   final Widget child;
   final int columnSpan;
@@ -69,17 +74,16 @@ class GridSpan extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final double gutter = layout.gutter;
-        final int totalColumns = layout.columns;
-        final double availableWidth = constraints.maxWidth;
+        final gutter = layout.gutter;
+        final totalColumns = layout.columns;
+        final availableWidth = constraints.maxWidth;
+        final effectiveSpan = columnSpan.clamp(1, totalColumns);
 
-        // Tek bir kolonun hesaplanması (üst seviyeden gelen constraints'e göre)
-        final double singleColumnWidth =
+        final singleColumnWidth =
             (availableWidth - (gutter * (totalColumns - 1))) / totalColumns;
-
-        // Belirtilen span kadar genişlik: (Span * Kolon Genişliği) + ((Span - 1) * Gutter)
-        final double spannedWidth =
-            (columnSpan * singleColumnWidth) + ((columnSpan - 1) * gutter);
+        final spannedWidth =
+            (effectiveSpan * singleColumnWidth) +
+            ((effectiveSpan - 1) * gutter);
 
         return SizedBox(width: spannedWidth, child: child);
       },

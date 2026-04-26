@@ -30,6 +30,7 @@ class PaginatedController<T, P> {
           items: response.items,
           currentPage: response.currentPage,
           hasReachedMax: !response.hasNextPage,
+          error: null,
         ),
       );
     } catch (e) {
@@ -54,6 +55,7 @@ class PaginatedController<T, P> {
           items: [..._state.items, ...response.items],
           currentPage: response.currentPage,
           hasReachedMax: !response.hasNextPage,
+          error: null,
         ),
       );
     } catch (e) {

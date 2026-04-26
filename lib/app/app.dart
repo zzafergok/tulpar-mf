@@ -46,7 +46,16 @@ class FlutterTemplateApp extends ConsumerWidget {
           routerConfig: router,
         );
       },
-      loading: () => const SizedBox.shrink(),
+      loading: () => MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light(),
+        darkTheme: AppTheme.dark(),
+        themeMode: themeMode,
+        locale: locale,
+        supportedLocales: AppLocaleSupport.supportedLocales,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        home: const Scaffold(body: Center(child: CircularProgressIndicator())),
+      ),
       error: (_, __) => MaterialApp.router(
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light(),

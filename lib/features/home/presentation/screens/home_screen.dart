@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/router/app_route_data.dart';
+import '../../../../core/config/app_config.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/widgets/index.dart';
 import '../../../../l10n/gen/app_localizations.dart';
@@ -8,15 +10,16 @@ import '../../../../shared/widgets/layout/responsive_grid.dart';
 import '../widgets/home_placeholders.dart';
 
 /// Simplified Home Screen.
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final tokens = theme.tokens;
     final spacing = theme.spacing;
     final l10n = AppLocalizations.of(context)!;
+    final showExplorer = ref.watch(appConfigProvider).showExplorer;
 
     return Scaffold(
       appBar: AppAppBar(
@@ -152,14 +155,17 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
 
-            SizedBox(height: spacing.s10),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: theme.layout.margin),
-              child: AppButton.primary(
-                onPressed: () => const ComponentExplorerRouteData().go(context),
-                child: const Text('View Components'),
+            if (showExplorer) ...[
+              SizedBox(height: spacing.s10),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: theme.layout.margin),
+                child: AppButton.primary(
+                  onPressed: () =>
+                      const ComponentExplorerRouteData().go(context),
+                  child: const Text('View Components'),
+                ),
               ),
-            ),
+            ],
             SizedBox(height: spacing.s12),
           ],
         ),

@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+const Object _unset = Object();
+
 /// Sayfalama durumunu temsil eden model.
 /// [T] Veri tipi.
 @immutable
@@ -28,7 +30,7 @@ class PaginatedState<T> {
     bool? isFetchingNextPage,
     bool? hasReachedMax,
     int? currentPage,
-    Object? error,
+    Object? error = _unset,
   }) {
     return PaginatedState<T>(
       items: items ?? this.items,
@@ -36,7 +38,7 @@ class PaginatedState<T> {
       isFetchingNextPage: isFetchingNextPage ?? this.isFetchingNextPage,
       hasReachedMax: hasReachedMax ?? this.hasReachedMax,
       currentPage: currentPage ?? this.currentPage,
-      error: error ?? this.error,
+      error: identical(error, _unset) ? this.error : error,
     );
   }
 

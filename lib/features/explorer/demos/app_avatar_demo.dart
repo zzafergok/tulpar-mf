@@ -11,9 +11,9 @@ class AppAvatarDemo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ExplorerDemoScaffold(
+    return const ExplorerDemoScaffold(
       title: 'AppAvatar',
-      child: const Column(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ExplorerSectionHeader(title: 'Variants'),
@@ -23,7 +23,7 @@ class AppAvatarDemo extends StatelessWidget {
               runSpacing: 16,
               children: [
                 AppAvatar(
-                  imageProvider: AssetImage('assets/design/profile_avatar.jpg'),
+                  imageProvider: AssetImage('assets/design/profile_avatar.png'),
                 ),
                 AppAvatar(initials: 'AS'),
                 AppAvatar(initials: 'JD'),

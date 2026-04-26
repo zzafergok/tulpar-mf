@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../config/app_config.dart';
+import '../auth/auth_providers.dart';
 import '../logging/logging_providers.dart';
 import '../storage/app_preferences.dart';
 import 'api_client.dart';
@@ -23,7 +24,14 @@ final dioProvider = Provider<Dio>((ref) {
   );
 
   dio.interceptors.addAll([
-    AuthInterceptor(prefs),
+    AuthInterceptor(
+      prefs,
+      onUnauthenticated: () {
+        ref
+          ..invalidate(authStatusProvider)
+          ..invalidate(authControllerProvider);
+      },
+    ),
     DemoDataInterceptor(config.useDemoData),
     AppLogInterceptor(logger, config.enableLogging),
   ]);
