@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_template/app/app.dart';
 import 'package:flutter_template/app/shell/app_shell.dart';
+import 'package:flutter_template/core/auth/auth_providers.dart';
 import 'package:flutter_template/core/config/app_config.dart';
 import 'package:flutter_template/core/config/flavor.dart';
 import 'package:flutter_template/core/logging/app_logger.dart';
@@ -35,6 +36,9 @@ void main() {
   testWidgets('app launches and completes the first-run auth flow', (
     tester,
   ) async {
+    final authGateway = FakeAuthGateway();
+    addTearDown(authGateway.close);
+
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -44,6 +48,7 @@ void main() {
           appPreferencesProvider.overrideWithValue(
             FakeAppPreferences(initialLocaleCode: 'en'),
           ),
+          authGatewayProvider.overrideWithValue(authGateway),
           appLoggerProvider.overrideWithValue(const NoopAppLogger()),
           errorReporterProvider.overrideWithValue(const NoopErrorReporter()),
           apiClientProvider.overrideWithValue(ApiClient(Dio())),

@@ -16,6 +16,8 @@ Uygulama, modern Flutter ekosisteminin en güçlü ve güncel araçlarını kull
 - **Durum Yönetimi (State):** `flutter_riverpod` (v3.x) + Code Generation
 - **Navigasyon:** `go_router` + `go_router_builder` (Tip güvenli rota yönetimi)
 - **Kimlik Doğrulama:** `firebase_auth` + Google / Apple provider akışı
+- **Push Bildirimleri:** `firebase_messaging` ile güvenli no-op fallback'li FCM katmanı
+- **İzin Yönetimi:** `permission_handler` etrafında core permission abstraction
 - **Ağ Katmanı:** `dio` (Interceptor, Hata eşleştirme ve API yönetimi)
 - **Veri Modelleme:** `freezed` & `json_serializable` (Immutable sınıflar)
 - **Yerel Depolama:** `shared_preferences`
@@ -95,6 +97,27 @@ _Bu komut; Git geçmişini analiz eder, sürümü artırır, `CHANGELOG.md`'yi g
 sh scripts/release.sh --dry-run
 sh scripts/release.sh --yes
 ```
+
+### CI Kalite Kapıları
+
+GitHub Actions workflow'u `.github/workflows/flutter-ci.yml` altında yer alır.
+Pull request ve ana branch push'larında şu kontroller çalışır:
+
+```bash
+dart run build_runner build --delete-conflicting-outputs
+dart format --set-exit-if-changed lib test integration_test
+flutter analyze
+flutter test --coverage
+flutter build apk --debug -t lib/main_development.dart
+flutter build web --release -t lib/main_production.dart
+```
+
+### İzinler ve Push Bildirimleri
+
+Permission ve push notification katmanları `lib/core/permissions` ve
+`lib/core/notifications` altında platform plugin'lerini feature kodundan izole
+eder. Detaylı kullanım için `docs/permissions-and-notifications.md` dosyasına
+bakın.
 
 ---
 

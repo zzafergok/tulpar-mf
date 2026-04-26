@@ -45,7 +45,7 @@ final class NotificationsPreferenceControllerProvider
 }
 
 String _$notificationsPreferenceControllerHash() =>
-    r'1d39c06f80c9a3addeea15b6588b36df5bbab730';
+    r'c3e8ad089090ec7482d7e5c7b2544006fc318568';
 
 abstract class _$NotificationsPreferenceController extends $Notifier<bool> {
   bool build();

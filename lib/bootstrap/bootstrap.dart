@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:ui';
 
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -12,6 +13,7 @@ import '../core/logging/app_logger.dart';
 import '../core/logging/error_reporter_factory.dart';
 import '../core/logging/logging_providers.dart';
 import '../core/logging/provider_observer.dart';
+import '../core/notifications/push_notification_background_handler.dart';
 import '../core/storage/app_preferences.dart';
 
 Future<void> bootstrap({required AppConfig config}) async {
@@ -29,6 +31,7 @@ Future<void> bootstrap({required AppConfig config}) async {
     if (Firebase.apps.isEmpty) {
       await Firebase.initializeApp();
     }
+    FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
     logger.info('Firebase initialized.');
   } catch (error, stackTrace) {
     logger.warning(

@@ -123,7 +123,7 @@ final class AuthStatusProvider
   }
 }
 
-String _$authStatusHash() => r'e2aab316c5cc6a7d79db58036121cb95826acb71';
+String _$authStatusHash() => r'3732f3e0d57c30adbfc37a7efebeb9b5b61437e9';
 
 @ProviderFor(ActiveAuthMethod)
 const activeAuthMethodProvider = ActiveAuthMethodProvider._();
