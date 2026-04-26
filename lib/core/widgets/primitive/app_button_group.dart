@@ -322,14 +322,14 @@ class _ButtonGroupItemWidgetState<T> extends State<_ButtonGroupItemWidget<T>> {
     if (!_isEnabled) {
       final background = isJoined
           ? colors.surfaceDefault.withValues(alpha: 0.5)
-          : colors.taskFilterChipUnselectedBackground.withValues(alpha: 0.5);
+          : colors.selectionChipUnselectedBackground.withValues(alpha: 0.5);
       return _ButtonGroupVisualState(
         background: background,
         foreground: colors.textTertiary,
         border: isJoined
             ? Border.all(color: Colors.transparent)
             : Border.all(
-                color: colors.taskFilterChipUnselectedBorder.withValues(
+                color: colors.selectionChipUnselectedBorder.withValues(
                   alpha: 0.5,
                 ),
               ),
@@ -340,14 +340,14 @@ class _ButtonGroupItemWidgetState<T> extends State<_ButtonGroupItemWidget<T>> {
       return _ButtonGroupVisualState(
         background: isJoined
             ? colors.accentPrimarySubtle
-            : colors.taskFilterChipSelectedBackground,
+            : colors.selectionChipSelectedBackground,
         foreground: isJoined
             ? colors.accentPrimary
-            : colors.taskFilterChipSelectedText,
+            : colors.selectionChipSelectedText,
         border: Border.all(
           color: isJoined
               ? colors.borderAccent
-              : colors.taskFilterChipSelectedBorder,
+              : colors.selectionChipSelectedBorder,
           width: 1.5,
         ),
       );
@@ -356,12 +356,12 @@ class _ButtonGroupItemWidgetState<T> extends State<_ButtonGroupItemWidget<T>> {
     return _ButtonGroupVisualState(
       background: isJoined
           ? colors.surfaceDefault
-          : colors.taskFilterChipUnselectedBackground,
+          : colors.selectionChipUnselectedBackground,
       foreground: isJoined
           ? colors.textSecondary
-          : colors.taskFilterChipUnselectedText,
+          : colors.selectionChipUnselectedText,
       border: widget.layout == AppButtonGroupLayout.separated
-          ? Border.all(color: colors.taskFilterChipUnselectedBorder)
+          ? Border.all(color: colors.selectionChipUnselectedBorder)
           : Border.all(color: Colors.transparent),
     );
   }

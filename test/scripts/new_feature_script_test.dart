@@ -13,21 +13,21 @@ void main() {
 
       final result = await Process.run('bash', [
         '${Directory.current.path}/scripts/new_feature.sh',
-        'sample_items',
+        'demo_items',
       ], workingDirectory: tempDirectory.path);
 
       expect(result.exitCode, 0, reason: result.stderr.toString());
 
-      final base = Directory('${tempDirectory.path}/lib/features/sample_items');
-      final mapper = File('${base.path}/data/mappers/sample_items_mapper.dart');
+      final base = Directory('${tempDirectory.path}/lib/features/demo_items');
+      final mapper = File('${base.path}/data/mappers/demo_items_mapper.dart');
       final useCase = File(
-        '${base.path}/domain/use_cases/get_sample_items_use_case.dart',
+        '${base.path}/domain/use_cases/get_demo_items_use_case.dart',
       );
       final viewState = File(
-        '${base.path}/presentation/providers/sample_items_view_state.dart',
+        '${base.path}/presentation/providers/demo_items_view_state.dart',
       );
       final screen = File(
-        '${base.path}/presentation/screens/sample_items_screen.dart',
+        '${base.path}/presentation/screens/demo_items_screen.dart',
       );
 
       expect(mapper.existsSync(), isTrue);

@@ -56,13 +56,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   ),
                 ),
                 Positioned(
-                  top: 16 + MediaQuery.of(context).padding.top,
-                  right: 16,
+                  top: spacing.s4 + MediaQuery.of(context).padding.top,
+                  right: spacing.s4,
                   child: IconButton(
                     onPressed: () =>
                         const SettingsRouteData().push<void>(context),
                     icon: Container(
-                      padding: const EdgeInsets.all(8),
+                      padding: EdgeInsets.all(spacing.s2),
                       decoration: BoxDecoration(
                         color: Colors.black.withValues(alpha: 0.2),
                         shape: BoxShape.circle,
@@ -104,7 +104,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                           ),
                         ],
                       ),
-                      const SizedBox(height: 16),
+                      SizedBox(height: spacing.s4),
                       Text(
                         userLabel,
                         style: theme.textTheme.headlineMedium?.copyWith(
@@ -125,7 +125,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             ),
           ),
 
-          const SliverToBoxAdapter(child: SizedBox(height: 80)),
+          SliverToBoxAdapter(child: SizedBox(height: spacing.s12 + spacing.s8)),
 
           // Stats Row
           SliverToBoxAdapter(
@@ -135,7 +135,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 padding: EdgeInsets.all(spacing.s5),
                 decoration: BoxDecoration(
                   color: tokens.bgSecondary,
-                  borderRadius: BorderRadius.circular(24),
+                  borderRadius: BorderRadius.circular(spacing.radius2xl),
                   border: Border.all(
                     color: tokens.borderDefault.withValues(alpha: 0.5),
                   ),
@@ -151,7 +151,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   children: [
                     _buildStatItem(context, '42', l10n.profileStatProjects),
                     _buildStatDivider(tokens),
-                    _buildStatItem(context, '1.2k', l10n.profileStatTasks),
+                    _buildStatItem(context, '1.2k', l10n.profileStatActivities),
                     _buildStatDivider(tokens),
                     _buildStatItem(context, '98', l10n.profileStatScore),
                   ],
@@ -193,27 +193,27 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               delegate: SliverChildListDelegate([
                 _buildProfileTaskItem(
                   context,
-                  title: l10n.profileTaskOneTitle,
-                  time: l10n.profileTaskOneTime,
-                  description: l10n.profileTaskOneDescription,
+                  title: l10n.profileActivityOneTitle,
+                  time: l10n.profileActivityOneTime,
+                  description: l10n.profileActivityOneDescription,
                 ),
                 _buildProfileTaskItem(
                   context,
-                  title: l10n.profileTaskTwoTitle,
-                  time: l10n.profileTaskTwoTime,
-                  description: l10n.profileTaskTwoDescription,
+                  title: l10n.profileActivityTwoTitle,
+                  time: l10n.profileActivityTwoTime,
+                  description: l10n.profileActivityTwoDescription,
                 ),
                 _buildProfileTaskItem(
                   context,
-                  title: l10n.profileTaskThreeTitle,
-                  time: l10n.profileTaskThreeTime,
-                  description: l10n.profileTaskThreeDescription,
+                  title: l10n.profileActivityThreeTitle,
+                  time: l10n.profileActivityThreeTime,
+                  description: l10n.profileActivityThreeDescription,
                 ),
                 _buildProfileTaskItem(
                   context,
-                  title: l10n.profileTaskFourTitle,
-                  time: l10n.profileTaskFourTime,
-                  description: l10n.profileTaskFourDescription,
+                  title: l10n.profileActivityFourTitle,
+                  time: l10n.profileActivityFourTime,
+                  description: l10n.profileActivityFourDescription,
                 ),
               ]),
             ),
@@ -226,6 +226,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   Widget _buildStatItem(BuildContext context, String value, String label) {
     final theme = Theme.of(context);
     final tokens = theme.tokens;
+    final spacing = theme.spacing;
 
     return Expanded(
       child: Column(
@@ -238,7 +239,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               fontWeight: FontWeight.w600,
             ),
           ),
-          const SizedBox(height: 4),
+          SizedBox(height: spacing.s1),
           Text(
             label.toUpperCase(),
             style: theme.textTheme.labelSmall?.copyWith(
@@ -277,14 +278,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            margin: const EdgeInsets.only(top: 4),
-            child: const Icon(
+            margin: EdgeInsets.only(top: spacing.s1),
+            child: Icon(
               Icons.check_circle,
-              color: Color(0xFF41E4C0),
+              color: tokens.semanticSuccess,
               size: 24,
             ),
           ),
-          const SizedBox(width: 16),
+          SizedBox(width: spacing.s4),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -311,7 +312,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 4),
+                SizedBox(height: spacing.s1),
                 Text(
                   description,
                   style: theme.textTheme.bodySmall?.copyWith(

@@ -56,15 +56,14 @@ class SettingsScreen extends ConsumerWidget {
             letterSpacing: -0.5,
           ),
         ),
-        actions: [
-          IconButton(
-            onPressed: () {},
-            icon: Icon(Icons.search, color: tokens.textSecondary),
-          ),
-        ],
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.fromLTRB(spacing.s6, spacing.s4, spacing.s6, 40),
+        padding: EdgeInsets.fromLTRB(
+          spacing.s6,
+          spacing.s4,
+          spacing.s6,
+          spacing.s10,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -165,17 +164,6 @@ class SettingsScreen extends ConsumerWidget {
               children: [
                 _buildSettingsRow(
                   context,
-                  icon: Icons.help_outline,
-                  label: l10n.settingsHelpCenterTitle,
-                  isExternal: true,
-                ),
-                _buildSettingsRow(
-                  context,
-                  icon: Icons.star_outline,
-                  label: l10n.settingsRateAppTitle,
-                ),
-                _buildSettingsRow(
-                  context,
                   icon: Icons.info_outline,
                   label: l10n.settingsAboutTitle,
                   valueWidget: _buildBadge(
@@ -217,8 +205,6 @@ class SettingsScreen extends ConsumerWidget {
               ],
             ),
 
-            SizedBox(height: spacing.s10),
-
             SizedBox(height: spacing.s12),
           ],
         ),
@@ -238,7 +224,7 @@ class SettingsScreen extends ConsumerWidget {
       padding: EdgeInsets.all(spacing.s5),
       decoration: BoxDecoration(
         color: tokens.bgSecondary,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(spacing.radius2xl),
         border: Border.all(color: tokens.borderDefault.withValues(alpha: 0.5)),
       ),
       child: Row(
@@ -285,7 +271,7 @@ class SettingsScreen extends ConsumerWidget {
         title,
         style: theme.textTheme.labelSmall?.copyWith(
           color: isError
-              ? Colors.red.withValues(alpha: 0.6)
+              ? tokens.semanticError.withValues(alpha: 0.6)
               : tokens.textTertiary,
           fontWeight: FontWeight.w800,
           letterSpacing: 2,
@@ -300,13 +286,14 @@ class SettingsScreen extends ConsumerWidget {
     required List<Widget> children,
   }) {
     final tokens = Theme.of(context).tokens;
+    final spacing = Theme.of(context).spacing;
     final separatedChildren = <Widget>[];
     for (var i = 0; i < children.length; i++) {
       separatedChildren.add(children[i]);
       if (i < children.length - 1) {
         separatedChildren.add(
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
+            padding: EdgeInsets.symmetric(horizontal: spacing.s5),
             child: Divider(
               color: tokens.borderDefault.withValues(alpha: 0.3),
               height: 1,
@@ -319,7 +306,7 @@ class SettingsScreen extends ConsumerWidget {
     return Container(
       decoration: BoxDecoration(
         color: tokens.bgSecondary,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(spacing.radiusXl),
         border: Border.all(color: tokens.borderDefault.withValues(alpha: 0.5)),
       ),
       child: Column(children: separatedChildren),
@@ -340,16 +327,20 @@ class SettingsScreen extends ConsumerWidget {
   }) {
     final theme = Theme.of(context);
     final tokens = theme.tokens;
+    final spacing = theme.spacing;
 
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(spacing.radiusXl),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        padding: EdgeInsets.symmetric(
+          horizontal: spacing.s5,
+          vertical: spacing.s4,
+        ),
         child: Row(
           children: [
             Icon(icon, size: 22, color: labelColor ?? tokens.textSecondary),
-            const SizedBox(width: 16),
+            SizedBox(width: spacing.s4),
             Expanded(
               child: Text(
                 label,
@@ -362,11 +353,11 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ),
             if (valueWidget != null) ...[
-              const SizedBox(width: 12),
+              SizedBox(width: spacing.s3),
               valueWidget,
             ],
             if (value != null) ...[
-              const SizedBox(width: 8),
+              SizedBox(width: spacing.s2),
               ConstrainedBox(
                 constraints: BoxConstraints(
                   maxWidth: MediaQuery.sizeOf(context).width * 0.28,
@@ -384,7 +375,7 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ],
             if (showChevron) ...[
-              const SizedBox(width: 8),
+              SizedBox(width: spacing.s2),
               Icon(
                 isExternal ? Icons.open_in_new : Icons.chevron_right,
                 size: 18,
@@ -404,13 +395,14 @@ class SettingsScreen extends ConsumerWidget {
     bool isPrimary = false,
   }) {
     final theme = Theme.of(context);
+    final spacing = theme.spacing;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      padding: EdgeInsets.symmetric(horizontal: spacing.s2, vertical: 2),
       decoration: BoxDecoration(
         color: isPrimary
             ? tokens.accentPrimary.withValues(alpha: 0.1)
             : tokens.bgPrimary,
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: BorderRadius.circular(spacing.radiusXs),
       ),
       child: Text(
         text,

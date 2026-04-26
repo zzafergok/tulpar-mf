@@ -17,6 +17,7 @@ class NotificationScreen extends StatefulWidget {
 
 class _NotificationScreenState extends State<NotificationScreen> {
   int _selectedSegment = 0;
+  final Set<int> _readItemIds = {2, 4};
 
   @override
   Widget build(BuildContext context) {
@@ -24,6 +25,15 @@ class _NotificationScreenState extends State<NotificationScreen> {
     final tokens = theme.tokens;
     final spacing = theme.spacing;
     final l10n = AppLocalizations.of(context)!;
+    final notifications = _buildNotificationData(l10n, tokens);
+    final allRead = notifications.every(
+      (item) => _readItemIds.contains(item.id),
+    );
+    final visibleNotifications = _selectedSegment == 0
+        ? notifications
+        : notifications
+              .where((item) => !_readItemIds.contains(item.id))
+              .toList(growable: false);
 
     return Scaffold(
       backgroundColor: tokens.bgPrimary,
@@ -45,28 +55,44 @@ class _NotificationScreenState extends State<NotificationScreen> {
         ),
         actions: [
           TextButton(
-            onPressed: () {},
+            onPressed: allRead
+                ? null
+                : () {
+                    setState(() {
+                      _readItemIds.addAll(
+                        notifications.map((notification) => notification.id),
+                      );
+                    });
+                  },
             child: Text(
               l10n.notificationsMarkAllRead,
               style: theme.textTheme.labelMedium?.copyWith(
-                color: tokens.accentPrimary,
+                color: allRead ? tokens.textTertiary : tokens.accentPrimary,
                 fontWeight: FontWeight.w700,
               ),
             ),
           ),
-          const SizedBox(width: 8),
+          SizedBox(width: spacing.s2),
         ],
       ),
       body: ListView(
-        padding: EdgeInsets.fromLTRB(spacing.s6, spacing.s4, spacing.s6, 100),
+        padding: EdgeInsets.fromLTRB(
+          spacing.s6,
+          spacing.s4,
+          spacing.s6,
+          spacing.s12 + spacing.s8,
+        ),
         children: [
           Container(
             width: double.infinity,
-            margin: const EdgeInsets.only(bottom: 16),
-            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+            margin: EdgeInsets.only(bottom: spacing.s4),
+            padding: EdgeInsets.symmetric(
+              vertical: spacing.s2,
+              horizontal: spacing.s4,
+            ),
             decoration: BoxDecoration(
               color: tokens.borderAccent.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(spacing.radiusSm),
             ),
             child: Row(
               children: [
@@ -75,7 +101,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                   size: 14,
                   color: tokens.borderAccent,
                 ),
-                const SizedBox(width: 8),
+                SizedBox(width: spacing.s2),
                 Expanded(
                   child: Text(
                     l10n.notificationsShowcaseNotice,
@@ -106,86 +132,114 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
           SizedBox(height: spacing.s8),
 
-          // Notification Items
-          _buildNotificationItem(
-            context,
-            isUnread: true,
-            avatarLabel: l10n.notificationsPersonAlex,
-            title: l10n.notificationsPersonAlex,
-            action: l10n.notificationsItemOneAction,
-            time: l10n.notificationsItemOneTime,
-            subtext: l10n.notificationsItemOneSubtext,
-          ),
-
-          _buildNotificationItem(
-            context,
-            isUnread: false,
-            avatarLabel: l10n.notificationsPersonSarah,
-            title: l10n.notificationsPersonSarah,
-            action: l10n.notificationsItemTwoAction,
-            time: l10n.notificationsItemTwoTime,
-            subtext: l10n.notificationsItemTwoSubtext,
-          ),
-
-          _buildNotificationItem(
-            context,
-            isUnread: true,
-            icon: Icons.security,
-            iconColor: tokens.accentPrimary,
-            title: l10n.notificationsItemThreeTitle,
-            action: l10n.notificationsItemThreeAction,
-            time: l10n.notificationsItemThreeTime,
-            subtext: l10n.notificationsItemThreeSubtext,
-          ),
-
-          _buildNotificationItem(
-            context,
-            isUnread: false,
-            avatarLabel: l10n.notificationsPersonMarcus,
-            title: l10n.notificationsPersonMarcus,
-            action: l10n.notificationsItemFourAction,
-            time: l10n.notificationsItemFourTime,
-            subtext: l10n.notificationsItemFourSubtext,
-          ),
-
-          // Empty State illustration (As a spacer suggestion for scroll)
-          SizedBox(height: spacing.s12),
-          Center(
-            child: Column(
-              children: [
-                Container(
-                  width: 96,
-                  height: 96,
-                  decoration: BoxDecoration(
-                    color: tokens.bgSecondary,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    Icons.notifications_off,
-                    size: 40,
-                    color: tokens.textTertiary.withValues(alpha: 0.3),
-                  ),
-                ),
-                SizedBox(height: spacing.s6),
-                Text(
-                  l10n.notificationsEmptyTitle,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                SizedBox(height: spacing.s2),
-                Text(
-                  l10n.notificationsEmptySubtitle,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: tokens.textSecondary,
-                    height: 1.5,
-                  ),
-                ),
-              ],
-            ),
-          ),
+          if (visibleNotifications.isEmpty)
+            _buildEmptyState(context)
+          else
+            ...visibleNotifications.map((notification) {
+              final isUnread = !_readItemIds.contains(notification.id);
+              return _buildNotificationItem(
+                context,
+                isUnread: isUnread,
+                avatarLabel: notification.avatarLabel,
+                icon: notification.icon,
+                iconColor: notification.iconColor,
+                title: notification.title,
+                action: notification.action,
+                time: notification.time,
+                subtext: notification.subtext,
+                onTap: isUnread
+                    ? () => setState(() => _readItemIds.add(notification.id))
+                    : null,
+              );
+            }),
         ],
+      ),
+    );
+  }
+
+  List<_NotificationItemData> _buildNotificationData(
+    AppLocalizations l10n,
+    AppColors tokens,
+  ) {
+    return [
+      _NotificationItemData(
+        id: 1,
+        avatarLabel: l10n.notificationsPersonAlex,
+        title: l10n.notificationsPersonAlex,
+        action: l10n.notificationsItemOneAction,
+        time: l10n.notificationsItemOneTime,
+        subtext: l10n.notificationsItemOneSubtext,
+      ),
+      _NotificationItemData(
+        id: 2,
+        avatarLabel: l10n.notificationsPersonSarah,
+        title: l10n.notificationsPersonSarah,
+        action: l10n.notificationsItemTwoAction,
+        time: l10n.notificationsItemTwoTime,
+        subtext: l10n.notificationsItemTwoSubtext,
+      ),
+      _NotificationItemData(
+        id: 3,
+        icon: Icons.security,
+        iconColor: tokens.accentPrimary,
+        title: l10n.notificationsItemThreeTitle,
+        action: l10n.notificationsItemThreeAction,
+        time: l10n.notificationsItemThreeTime,
+        subtext: l10n.notificationsItemThreeSubtext,
+      ),
+      _NotificationItemData(
+        id: 4,
+        avatarLabel: l10n.notificationsPersonMarcus,
+        title: l10n.notificationsPersonMarcus,
+        action: l10n.notificationsItemFourAction,
+        time: l10n.notificationsItemFourTime,
+        subtext: l10n.notificationsItemFourSubtext,
+      ),
+    ];
+  }
+
+  Widget _buildEmptyState(BuildContext context) {
+    final theme = Theme.of(context);
+    final tokens = theme.tokens;
+    final spacing = theme.spacing;
+    final l10n = AppLocalizations.of(context)!;
+
+    return Padding(
+      padding: EdgeInsets.only(top: spacing.s12),
+      child: Center(
+        child: Column(
+          children: [
+            Container(
+              width: 96,
+              height: 96,
+              decoration: BoxDecoration(
+                color: tokens.bgSecondary,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.notifications_off,
+                size: 40,
+                color: tokens.textTertiary.withValues(alpha: 0.3),
+              ),
+            ),
+            SizedBox(height: spacing.s6),
+            Text(
+              l10n.notificationsEmptyTitle,
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            SizedBox(height: spacing.s2),
+            Text(
+              l10n.notificationsEmptySubtitle,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: tokens.textSecondary,
+                height: 1.5,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -200,113 +254,143 @@ class _NotificationScreenState extends State<NotificationScreen> {
     String? avatarLabel,
     IconData? icon,
     Color? iconColor,
+    VoidCallback? onTap,
   }) {
     final theme = Theme.of(context);
     final tokens = theme.tokens;
+    final spacing = theme.spacing;
 
-    return Container(
-      margin: const EdgeInsets.only(bottom: 2),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: BoxDecoration(
-        color: isUnread ? tokens.bgSecondary : Colors.transparent,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          if (isUnread)
-            Positioned(
-              left: -8,
-              top: 15,
-              child: Container(
-                width: 8,
-                height: 8,
-                decoration: BoxDecoration(
-                  color: tokens.accentPrimary,
-                  shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: tokens.accentPrimary.withValues(alpha: 0.6),
-                      blurRadius: 8,
-                    ),
-                  ],
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        margin: EdgeInsets.only(bottom: spacing.s1 / 2),
+        padding: EdgeInsets.symmetric(
+          horizontal: spacing.s4,
+          vertical: spacing.s3,
+        ),
+        decoration: BoxDecoration(
+          color: isUnread ? tokens.bgSecondary : Colors.transparent,
+          borderRadius: BorderRadius.circular(spacing.radiusLg),
+        ),
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            if (isUnread)
+              Positioned(
+                left: -spacing.s2,
+                top: spacing.s4 - 1,
+                child: Container(
+                  width: spacing.s2,
+                  height: spacing.s2,
+                  decoration: BoxDecoration(
+                    color: tokens.accentPrimary,
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: tokens.accentPrimary.withValues(alpha: 0.6),
+                        blurRadius: spacing.s2,
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Avatar or Icon
-              if (avatarLabel != null)
-                HomePlaceholderAvatar(label: avatarLabel)
-              else if (icon != null)
-                Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: (iconColor ?? tokens.accentPrimary).withValues(
-                      alpha: 0.1,
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Avatar or Icon
+                if (avatarLabel != null)
+                  HomePlaceholderAvatar(label: avatarLabel)
+                else if (icon != null)
+                  Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: (iconColor ?? tokens.accentPrimary).withValues(
+                        alpha: 0.1,
+                      ),
+                      shape: BoxShape.circle,
                     ),
-                    shape: BoxShape.circle,
+                    child: Icon(
+                      icon,
+                      size: 20,
+                      color: iconColor ?? tokens.accentPrimary,
+                    ),
                   ),
-                  child: Icon(
-                    icon,
-                    size: 20,
-                    color: iconColor ?? tokens.accentPrimary,
-                  ),
-                ),
-              const SizedBox(width: 14),
-              // Content
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Expanded(
-                          child: RichText(
-                            overflow: TextOverflow.ellipsis,
-                            text: TextSpan(
-                              style: theme.textTheme.bodyMedium,
-                              children: [
-                                TextSpan(
-                                  text: title,
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.w700,
+                SizedBox(width: spacing.s3 + spacing.s1 / 2),
+                // Content
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(
+                            child: RichText(
+                              overflow: TextOverflow.ellipsis,
+                              text: TextSpan(
+                                style: theme.textTheme.bodyMedium,
+                                children: [
+                                  TextSpan(
+                                    text: title,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w700,
+                                    ),
                                   ),
-                                ),
-                                TextSpan(text: action),
-                              ],
+                                  TextSpan(text: action),
+                                ],
+                              ),
                             ),
                           ),
-                        ),
-                        Text(
-                          time,
-                          style: theme.textTheme.numeric.copyWith(
-                            color: tokens.textTertiary.withValues(alpha: 0.7),
-                            fontSize: 9,
+                          Text(
+                            time,
+                            style: theme.textTheme.numeric.copyWith(
+                              color: tokens.textTertiary.withValues(alpha: 0.7),
+                              fontSize: 9,
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      subtext,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: tokens.textSecondary,
-                        fontSize: 11,
+                        ],
                       ),
-                    ),
-                  ],
+                      SizedBox(height: spacing.s1 / 2),
+                      Text(
+                        subtext,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: tokens.textSecondary,
+                          fontSize: 11,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
-          ),
-        ],
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
+}
+
+class _NotificationItemData {
+  const _NotificationItemData({
+    required this.id,
+    required this.title,
+    required this.action,
+    required this.time,
+    required this.subtext,
+    this.avatarLabel,
+    this.icon,
+    this.iconColor,
+  });
+
+  final int id;
+  final String title;
+  final String action;
+  final String time;
+  final String subtext;
+  final String? avatarLabel;
+  final IconData? icon;
+  final Color? iconColor;
 }

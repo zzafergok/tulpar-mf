@@ -3,9 +3,10 @@ import '../../theme/design_tokens.dart';
 
 enum AppMetaPillTone { info, warning, accent }
 
-/// A small, themed pill component for displaying metadata like dates, priorities, or labels.
+/// A small, themed pill component for displaying metadata like dates,
+/// priorities, or labels.
 ///
-/// Extracted from the task modal to be a reusable core component.
+/// Built as a reusable core component for compact contextual metadata.
 class AppMetaPill extends StatelessWidget {
   const AppMetaPill({
     required this.icon,
@@ -26,35 +27,35 @@ class AppMetaPill extends StatelessWidget {
     final colorSet = switch (tone) {
       AppMetaPillTone.info => (
         icon: tokens.semanticInfo,
-        bg: tokens.taskFilterChipUnselectedBackground,
+        bg: tokens.selectionChipUnselectedBackground,
       ),
       AppMetaPillTone.warning => (
         icon: tokens.semanticWarning,
-        bg: tokens.taskFilterChipUnselectedBackground,
+        bg: tokens.selectionChipUnselectedBackground,
       ),
       AppMetaPillTone.accent => (
         icon: tokens.accentPrimaryDim,
-        bg: tokens.taskFilterChipUnselectedBackground,
+        bg: tokens.selectionChipUnselectedBackground,
       ),
     };
 
     return Container(
       height: 32,
-      padding: const EdgeInsets.symmetric(horizontal: 12),
+      padding: EdgeInsets.symmetric(horizontal: theme.spacing.s3),
       decoration: BoxDecoration(
         color: colorSet.bg,
-        borderRadius: BorderRadius.circular(100),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
+        borderRadius: BorderRadius.circular(theme.spacing.radiusFull),
+        border: Border.all(color: tokens.borderDefault),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(icon, size: 14, color: colorSet.icon),
-          const SizedBox(width: 6),
+          SizedBox(width: theme.spacing.s1 + 2),
           Text(
             label,
             style: theme.textTheme.labelMedium?.copyWith(
-              color: tokens.taskFilterChipUnselectedText,
+              color: tokens.selectionChipUnselectedText,
               fontWeight: FontWeight.w500,
               fontSize: 12,
             ),

@@ -5,7 +5,7 @@ import '../../theme/app_spacing.dart';
 
 /// Filtre ve etiket seçimlerini ortak görsel dil ile sunar.
 ///
-/// Explore, task filter, list filter ve tag benzeri yüzeylerde kullanılması
+/// Explore, list filter ve tag benzeri yüzeylerde kullanılması
 /// hedeflenir. Seçili ve seçili olmayan durumlar animasyonlu biçimde değişir.
 class AppChip extends StatelessWidget {
   const AppChip({
@@ -43,13 +43,13 @@ class AppChip extends StatelessWidget {
           ),
           decoration: BoxDecoration(
             color: isSelected
-                ? colors.taskFilterChipSelectedBackground
-                : colors.taskFilterChipUnselectedBackground,
+                ? colors.selectionChipSelectedBackground
+                : colors.selectionChipUnselectedBackground,
             borderRadius: BorderRadius.circular(spacing.radiusFull),
             border: Border.all(
               color: isSelected
-                  ? colors.taskFilterChipSelectedBorder
-                  : colors.taskFilterChipUnselectedBorder,
+                  ? colors.selectionChipSelectedBorder
+                  : colors.selectionChipUnselectedBorder,
             ),
           ),
           child: Row(
@@ -59,8 +59,8 @@ class AppChip extends StatelessWidget {
                 IconTheme(
                   data: IconThemeData(
                     color: isSelected
-                        ? colors.taskFilterChipSelectedText
-                        : colors.taskFilterChipUnselectedText,
+                        ? colors.selectionChipSelectedText
+                        : colors.selectionChipUnselectedText,
                     size: 16,
                   ),
                   child: leading!,
@@ -71,8 +71,8 @@ class AppChip extends StatelessWidget {
                 label,
                 style: theme.textTheme.labelMedium?.copyWith(
                   color: isSelected
-                      ? colors.taskFilterChipSelectedText
-                      : colors.taskFilterChipUnselectedText,
+                      ? colors.selectionChipSelectedText
+                      : colors.selectionChipUnselectedText,
                   fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                 ),
               ),

@@ -28,10 +28,7 @@ class _AppBottomNavBarDemoState extends State<AppBottomNavBarDemo> {
       icon: Icon(Icons.explore_rounded),
       label: 'Explore',
     ),
-    const AppBottomNavBarItem(
-      icon: Icon(Icons.task_alt_rounded),
-      label: 'Tasks',
-    ),
+    const AppBottomNavBarItem(icon: Icon(Icons.inbox_rounded), label: 'Inbox'),
     const AppBottomNavBarItem(
       icon: Icon(Icons.person_rounded),
       label: 'Profile',

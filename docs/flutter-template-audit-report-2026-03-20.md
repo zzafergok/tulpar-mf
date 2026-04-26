@@ -55,7 +55,7 @@ Proje, gereksiz karmaşıklıktan arındırılmış ancak Clean Architecture pre
 Yapılan derin analiz sonucunda aşağıdaki kritik noktalar doğrulanmış ve düzeltilmiştir:
 
 - **Onboarding Redirect**: Onboarding tamamlandığında artık doğrudan Home ekranına yönlendirme yapar.
-- **Residual Code Cleanup**: `sample_items` ve legacy `tasks` domainine ait tüm kodlar, testler ve fakes dosyaları temizlenmiştir.
+- **Residual Code Cleanup**: `demo_items` ve legacy `tasks` domainine ait tüm kodlar, testler ve fakes dosyaları temizlenmiştir.
 - **Factory Simplification**: `ErrorReporterFactory` sadeleştirilerek uygulama içi no-op hata raporlama akışı korunmuştur.
 - **Integration Tests**: `app_smoke_test.dart` güncel akışa (Splash -> Home) göre modernize edilmiştir.
 

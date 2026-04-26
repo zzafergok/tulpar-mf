@@ -313,7 +313,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileStatProjects => 'Projects';
 
   @override
-  String get profileStatTasks => 'Tasks';
+  String get profileStatActivities => 'Activities';
 
   @override
   String get profileStatScore => 'Score';
@@ -325,43 +325,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profilePlaceholderName => 'Template Lead';
 
   @override
-  String get profileTaskOneTitle => 'Dark Mode System Architecture';
+  String get profileActivityOneTitle => 'Dark Mode System Architecture';
 
   @override
-  String get profileTaskOneTime => '2H AGO';
+  String get profileActivityOneTime => '2H AGO';
 
   @override
-  String get profileTaskOneDescription =>
+  String get profileActivityOneDescription =>
       'Refined the surface hierarchy for the template showcase.';
 
   @override
-  String get profileTaskTwoTitle => 'Bento Grid Optimization';
+  String get profileActivityTwoTitle => 'Bento Grid Optimization';
 
   @override
-  String get profileTaskTwoTime => 'YESTERDAY';
+  String get profileActivityTwoTime => 'YESTERDAY';
 
   @override
-  String get profileTaskTwoDescription =>
+  String get profileActivityTwoDescription =>
       'Improved the aspect ratio responsiveness for mobile viewports.';
 
   @override
-  String get profileTaskThreeTitle => 'Precision Typo Audit';
+  String get profileActivityThreeTitle => 'Precision Typo Audit';
 
   @override
-  String get profileTaskThreeTime => '3D AGO';
+  String get profileActivityThreeTime => '3D AGO';
 
   @override
-  String get profileTaskThreeDescription =>
+  String get profileActivityThreeDescription =>
       'Verified contrast ratios for monospaced text on all sunken surfaces.';
 
   @override
-  String get profileTaskFourTitle => 'Ambient Occlusion Refactor';
+  String get profileActivityFourTitle => 'Ambient Occlusion Refactor';
 
   @override
-  String get profileTaskFourTime => '1W AGO';
+  String get profileActivityFourTime => '1W AGO';
 
   @override
-  String get profileTaskFourDescription =>
+  String get profileActivityFourDescription =>
       'Replaced standard drop shadows with tinted accent blurs.';
 
   @override

@@ -56,17 +56,17 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.badgeNeutralBackground,
     required this.shadow,
 
-    // --- Task UI ---
-    required this.taskSwipeArchiveBackground,
-    required this.taskSwipeDeleteBackground,
-    required this.taskSwipeActionBorder,
-    required this.taskFilterSheetBackground,
-    required this.taskFilterChipSelectedText,
-    required this.taskFilterChipUnselectedText,
-    required this.taskFilterChipSelectedBackground,
-    required this.taskFilterChipUnselectedBackground,
-    required this.taskFilterChipSelectedBorder,
-    required this.taskFilterChipUnselectedBorder,
+    // --- Action and Selection UI ---
+    required this.actionSwipeArchiveBackground,
+    required this.actionSwipeDeleteBackground,
+    required this.actionSwipeActionBorder,
+    required this.selectionSheetBackground,
+    required this.selectionChipSelectedText,
+    required this.selectionChipUnselectedText,
+    required this.selectionChipSelectedBackground,
+    required this.selectionChipUnselectedBackground,
+    required this.selectionChipSelectedBorder,
+    required this.selectionChipUnselectedBorder,
   });
 
   // --- Backgrounds ---
@@ -118,17 +118,17 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color badgeNeutralBackground;
   final Color shadow;
 
-  // --- Task UI ---
-  final Color taskSwipeArchiveBackground;
-  final Color taskSwipeDeleteBackground;
-  final Color taskSwipeActionBorder;
-  final Color taskFilterSheetBackground;
-  final Color taskFilterChipSelectedText;
-  final Color taskFilterChipUnselectedText;
-  final Color taskFilterChipSelectedBackground;
-  final Color taskFilterChipUnselectedBackground;
-  final Color taskFilterChipSelectedBorder;
-  final Color taskFilterChipUnselectedBorder;
+  // --- Action and Selection UI ---
+  final Color actionSwipeArchiveBackground;
+  final Color actionSwipeDeleteBackground;
+  final Color actionSwipeActionBorder;
+  final Color selectionSheetBackground;
+  final Color selectionChipSelectedText;
+  final Color selectionChipUnselectedText;
+  final Color selectionChipSelectedBackground;
+  final Color selectionChipUnselectedBackground;
+  final Color selectionChipSelectedBorder;
+  final Color selectionChipUnselectedBorder;
 
   static final AppColors light = AppColors(
     // --- Backgrounds ---
@@ -180,17 +180,17 @@ class AppColors extends ThemeExtension<AppColors> {
     badgeNeutralBackground: const Color(0xFFEDEAE7),
     shadow: Colors.black.withValues(alpha: 0.12),
 
-    // --- Task UI ---
-    taskSwipeArchiveBackground: const Color(0xFFD6840B),
-    taskSwipeDeleteBackground: const Color(0xFFB94A61),
-    taskSwipeActionBorder: Colors.black.withValues(alpha: 0.08),
-    taskFilterSheetBackground: const Color(0xFFF3F1EC),
-    taskFilterChipSelectedText: const Color(0xFF5B52D4),
-    taskFilterChipUnselectedText: const Color(0xFF6B6A80),
-    taskFilterChipSelectedBackground: const Color(0x1F5B52D4),
-    taskFilterChipUnselectedBackground: const Color(0xFFEBEBEB),
-    taskFilterChipSelectedBorder: const Color(0xFF5B52D4),
-    taskFilterChipUnselectedBorder: Colors.black.withValues(alpha: 0.08),
+    // --- Action and Selection UI ---
+    actionSwipeArchiveBackground: const Color(0xFFD6840B),
+    actionSwipeDeleteBackground: const Color(0xFFB94A61),
+    actionSwipeActionBorder: Colors.black.withValues(alpha: 0.08),
+    selectionSheetBackground: const Color(0xFFF3F1EC),
+    selectionChipSelectedText: const Color(0xFF5B52D4),
+    selectionChipUnselectedText: const Color(0xFF6B6A80),
+    selectionChipSelectedBackground: const Color(0x1F5B52D4),
+    selectionChipUnselectedBackground: const Color(0xFFEBEBEB),
+    selectionChipSelectedBorder: const Color(0xFF5B52D4),
+    selectionChipUnselectedBorder: Colors.black.withValues(alpha: 0.08),
   );
 
   static final AppColors dark = AppColors(
@@ -243,17 +243,17 @@ class AppColors extends ThemeExtension<AppColors> {
     badgeNeutralBackground: const Color(0xFF242434),
     shadow: Colors.black.withValues(alpha: 0.30),
 
-    // --- Task UI ---
-    taskSwipeArchiveBackground: const Color(0xFFE8900A),
-    taskSwipeDeleteBackground: const Color(0xFFC0324F),
-    taskSwipeActionBorder: Colors.white.withValues(alpha: 0.08),
-    taskFilterSheetBackground: const Color(0xFF1C1B26),
-    taskFilterChipSelectedText: const Color(0xFFA89EF0),
-    taskFilterChipUnselectedText: const Color(0xFF8F8EA8),
-    taskFilterChipSelectedBackground: const Color(0x337C6FEE),
-    taskFilterChipUnselectedBackground: const Color(0xFF252434),
-    taskFilterChipSelectedBorder: const Color(0xFF7C6FEE),
-    taskFilterChipUnselectedBorder: Colors.white.withValues(alpha: 0.08),
+    // --- Action and Selection UI ---
+    actionSwipeArchiveBackground: const Color(0xFFE8900A),
+    actionSwipeDeleteBackground: const Color(0xFFC0324F),
+    actionSwipeActionBorder: Colors.white.withValues(alpha: 0.08),
+    selectionSheetBackground: const Color(0xFF1C1B26),
+    selectionChipSelectedText: const Color(0xFFA89EF0),
+    selectionChipUnselectedText: const Color(0xFF8F8EA8),
+    selectionChipSelectedBackground: const Color(0x337C6FEE),
+    selectionChipUnselectedBackground: const Color(0xFF252434),
+    selectionChipSelectedBorder: const Color(0xFF7C6FEE),
+    selectionChipUnselectedBorder: Colors.white.withValues(alpha: 0.08),
   );
 
   @override
@@ -307,17 +307,17 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? badgeNeutralBackground,
     Color? shadow,
 
-    // --- Task UI ---
-    Color? taskSwipeArchiveBackground,
-    Color? taskSwipeDeleteBackground,
-    Color? taskSwipeActionBorder,
-    Color? taskFilterSheetBackground,
-    Color? taskFilterChipSelectedText,
-    Color? taskFilterChipUnselectedText,
-    Color? taskFilterChipSelectedBackground,
-    Color? taskFilterChipUnselectedBackground,
-    Color? taskFilterChipSelectedBorder,
-    Color? taskFilterChipUnselectedBorder,
+    // --- Action and Selection UI ---
+    Color? actionSwipeArchiveBackground,
+    Color? actionSwipeDeleteBackground,
+    Color? actionSwipeActionBorder,
+    Color? selectionSheetBackground,
+    Color? selectionChipSelectedText,
+    Color? selectionChipUnselectedText,
+    Color? selectionChipSelectedBackground,
+    Color? selectionChipUnselectedBackground,
+    Color? selectionChipSelectedBorder,
+    Color? selectionChipUnselectedBorder,
   }) {
     return AppColors(
       // --- Backgrounds ---
@@ -371,29 +371,29 @@ class AppColors extends ThemeExtension<AppColors> {
           badgeNeutralBackground ?? this.badgeNeutralBackground,
       shadow: shadow ?? this.shadow,
 
-      // --- Task UI ---
-      taskSwipeArchiveBackground:
-          taskSwipeArchiveBackground ?? this.taskSwipeArchiveBackground,
-      taskSwipeDeleteBackground:
-          taskSwipeDeleteBackground ?? this.taskSwipeDeleteBackground,
-      taskSwipeActionBorder:
-          taskSwipeActionBorder ?? this.taskSwipeActionBorder,
-      taskFilterSheetBackground:
-          taskFilterSheetBackground ?? this.taskFilterSheetBackground,
-      taskFilterChipSelectedText:
-          taskFilterChipSelectedText ?? this.taskFilterChipSelectedText,
-      taskFilterChipUnselectedText:
-          taskFilterChipUnselectedText ?? this.taskFilterChipUnselectedText,
-      taskFilterChipSelectedBackground:
-          taskFilterChipSelectedBackground ??
-          this.taskFilterChipSelectedBackground,
-      taskFilterChipUnselectedBackground:
-          taskFilterChipUnselectedBackground ??
-          this.taskFilterChipUnselectedBackground,
-      taskFilterChipSelectedBorder:
-          taskFilterChipSelectedBorder ?? this.taskFilterChipSelectedBorder,
-      taskFilterChipUnselectedBorder:
-          taskFilterChipUnselectedBorder ?? this.taskFilterChipUnselectedBorder,
+      // --- Action and Selection UI ---
+      actionSwipeArchiveBackground:
+          actionSwipeArchiveBackground ?? this.actionSwipeArchiveBackground,
+      actionSwipeDeleteBackground:
+          actionSwipeDeleteBackground ?? this.actionSwipeDeleteBackground,
+      actionSwipeActionBorder:
+          actionSwipeActionBorder ?? this.actionSwipeActionBorder,
+      selectionSheetBackground:
+          selectionSheetBackground ?? this.selectionSheetBackground,
+      selectionChipSelectedText:
+          selectionChipSelectedText ?? this.selectionChipSelectedText,
+      selectionChipUnselectedText:
+          selectionChipUnselectedText ?? this.selectionChipUnselectedText,
+      selectionChipSelectedBackground:
+          selectionChipSelectedBackground ??
+          this.selectionChipSelectedBackground,
+      selectionChipUnselectedBackground:
+          selectionChipUnselectedBackground ??
+          this.selectionChipUnselectedBackground,
+      selectionChipSelectedBorder:
+          selectionChipSelectedBorder ?? this.selectionChipSelectedBorder,
+      selectionChipUnselectedBorder:
+          selectionChipUnselectedBorder ?? this.selectionChipUnselectedBorder,
     );
   }
 
@@ -479,55 +479,55 @@ class AppColors extends ThemeExtension<AppColors> {
       )!,
       shadow: Color.lerp(shadow, other.shadow, t)!,
 
-      // --- Task UI ---
-      taskSwipeArchiveBackground: Color.lerp(
-        taskSwipeArchiveBackground,
-        other.taskSwipeArchiveBackground,
+      // --- Action and Selection UI ---
+      actionSwipeArchiveBackground: Color.lerp(
+        actionSwipeArchiveBackground,
+        other.actionSwipeArchiveBackground,
         t,
       )!,
-      taskSwipeDeleteBackground: Color.lerp(
-        taskSwipeDeleteBackground,
-        other.taskSwipeDeleteBackground,
+      actionSwipeDeleteBackground: Color.lerp(
+        actionSwipeDeleteBackground,
+        other.actionSwipeDeleteBackground,
         t,
       )!,
-      taskSwipeActionBorder: Color.lerp(
-        taskSwipeActionBorder,
-        other.taskSwipeActionBorder,
+      actionSwipeActionBorder: Color.lerp(
+        actionSwipeActionBorder,
+        other.actionSwipeActionBorder,
         t,
       )!,
-      taskFilterSheetBackground: Color.lerp(
-        taskFilterSheetBackground,
-        other.taskFilterSheetBackground,
+      selectionSheetBackground: Color.lerp(
+        selectionSheetBackground,
+        other.selectionSheetBackground,
         t,
       )!,
-      taskFilterChipSelectedText: Color.lerp(
-        taskFilterChipSelectedText,
-        other.taskFilterChipSelectedText,
+      selectionChipSelectedText: Color.lerp(
+        selectionChipSelectedText,
+        other.selectionChipSelectedText,
         t,
       )!,
-      taskFilterChipUnselectedText: Color.lerp(
-        taskFilterChipUnselectedText,
-        other.taskFilterChipUnselectedText,
+      selectionChipUnselectedText: Color.lerp(
+        selectionChipUnselectedText,
+        other.selectionChipUnselectedText,
         t,
       )!,
-      taskFilterChipSelectedBackground: Color.lerp(
-        taskFilterChipSelectedBackground,
-        other.taskFilterChipSelectedBackground,
+      selectionChipSelectedBackground: Color.lerp(
+        selectionChipSelectedBackground,
+        other.selectionChipSelectedBackground,
         t,
       )!,
-      taskFilterChipUnselectedBackground: Color.lerp(
-        taskFilterChipUnselectedBackground,
-        other.taskFilterChipUnselectedBackground,
+      selectionChipUnselectedBackground: Color.lerp(
+        selectionChipUnselectedBackground,
+        other.selectionChipUnselectedBackground,
         t,
       )!,
-      taskFilterChipSelectedBorder: Color.lerp(
-        taskFilterChipSelectedBorder,
-        other.taskFilterChipSelectedBorder,
+      selectionChipSelectedBorder: Color.lerp(
+        selectionChipSelectedBorder,
+        other.selectionChipSelectedBorder,
         t,
       )!,
-      taskFilterChipUnselectedBorder: Color.lerp(
-        taskFilterChipUnselectedBorder,
-        other.taskFilterChipUnselectedBorder,
+      selectionChipUnselectedBorder: Color.lerp(
+        selectionChipUnselectedBorder,
+        other.selectionChipUnselectedBorder,
         t,
       )!,
     );

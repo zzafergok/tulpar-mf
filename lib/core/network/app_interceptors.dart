@@ -58,24 +58,22 @@ class DemoDataInterceptor extends Interceptor {
 
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
-    final isSampleItemsRequest = options.path == '/sample-items';
+    final isDemoItemsRequest = options.path == '/demo-items';
 
-    if (!_useDemoData || !isSampleItemsRequest) {
+    if (!_useDemoData || !isDemoItemsRequest) {
       super.onRequest(options, handler);
       return;
     }
 
-    unawaited(_resolveSampleItems(options, handler));
+    unawaited(_resolveDemoItems(options, handler));
   }
 
-  Future<void> _resolveSampleItems(
+  Future<void> _resolveDemoItems(
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
     await Future<void>.delayed(const Duration(milliseconds: 250));
-    final rawJson = await rootBundle.loadString(
-      'assets/mock/sample_items.json',
-    );
+    final rawJson = await rootBundle.loadString('assets/mock/demo_items.json');
     final data = jsonDecode(rawJson);
 
     handler.resolve(

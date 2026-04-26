@@ -680,11 +680,11 @@ abstract class AppLocalizations {
   /// **'Projects'**
   String get profileStatProjects;
 
-  /// No description provided for @profileStatTasks.
+  /// No description provided for @profileStatActivities.
   ///
   /// In en, this message translates to:
-  /// **'Tasks'**
-  String get profileStatTasks;
+  /// **'Activities'**
+  String get profileStatActivities;
 
   /// No description provided for @profileStatScore.
   ///
@@ -704,77 +704,77 @@ abstract class AppLocalizations {
   /// **'Template Lead'**
   String get profilePlaceholderName;
 
-  /// No description provided for @profileTaskOneTitle.
+  /// No description provided for @profileActivityOneTitle.
   ///
   /// In en, this message translates to:
   /// **'Dark Mode System Architecture'**
-  String get profileTaskOneTitle;
+  String get profileActivityOneTitle;
 
-  /// No description provided for @profileTaskOneTime.
+  /// No description provided for @profileActivityOneTime.
   ///
   /// In en, this message translates to:
   /// **'2H AGO'**
-  String get profileTaskOneTime;
+  String get profileActivityOneTime;
 
-  /// No description provided for @profileTaskOneDescription.
+  /// No description provided for @profileActivityOneDescription.
   ///
   /// In en, this message translates to:
   /// **'Refined the surface hierarchy for the template showcase.'**
-  String get profileTaskOneDescription;
+  String get profileActivityOneDescription;
 
-  /// No description provided for @profileTaskTwoTitle.
+  /// No description provided for @profileActivityTwoTitle.
   ///
   /// In en, this message translates to:
   /// **'Bento Grid Optimization'**
-  String get profileTaskTwoTitle;
+  String get profileActivityTwoTitle;
 
-  /// No description provided for @profileTaskTwoTime.
+  /// No description provided for @profileActivityTwoTime.
   ///
   /// In en, this message translates to:
   /// **'YESTERDAY'**
-  String get profileTaskTwoTime;
+  String get profileActivityTwoTime;
 
-  /// No description provided for @profileTaskTwoDescription.
+  /// No description provided for @profileActivityTwoDescription.
   ///
   /// In en, this message translates to:
   /// **'Improved the aspect ratio responsiveness for mobile viewports.'**
-  String get profileTaskTwoDescription;
+  String get profileActivityTwoDescription;
 
-  /// No description provided for @profileTaskThreeTitle.
+  /// No description provided for @profileActivityThreeTitle.
   ///
   /// In en, this message translates to:
   /// **'Precision Typo Audit'**
-  String get profileTaskThreeTitle;
+  String get profileActivityThreeTitle;
 
-  /// No description provided for @profileTaskThreeTime.
+  /// No description provided for @profileActivityThreeTime.
   ///
   /// In en, this message translates to:
   /// **'3D AGO'**
-  String get profileTaskThreeTime;
+  String get profileActivityThreeTime;
 
-  /// No description provided for @profileTaskThreeDescription.
+  /// No description provided for @profileActivityThreeDescription.
   ///
   /// In en, this message translates to:
   /// **'Verified contrast ratios for monospaced text on all sunken surfaces.'**
-  String get profileTaskThreeDescription;
+  String get profileActivityThreeDescription;
 
-  /// No description provided for @profileTaskFourTitle.
+  /// No description provided for @profileActivityFourTitle.
   ///
   /// In en, this message translates to:
   /// **'Ambient Occlusion Refactor'**
-  String get profileTaskFourTitle;
+  String get profileActivityFourTitle;
 
-  /// No description provided for @profileTaskFourTime.
+  /// No description provided for @profileActivityFourTime.
   ///
   /// In en, this message translates to:
   /// **'1W AGO'**
-  String get profileTaskFourTime;
+  String get profileActivityFourTime;
 
-  /// No description provided for @profileTaskFourDescription.
+  /// No description provided for @profileActivityFourDescription.
   ///
   /// In en, this message translates to:
   /// **'Replaced standard drop shadows with tinted accent blurs.'**
-  String get profileTaskFourDescription;
+  String get profileActivityFourDescription;
 
   /// No description provided for @localeControllerUnsupportedWarning.
   ///

@@ -317,7 +317,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get profileStatProjects => 'Projeler';
 
   @override
-  String get profileStatTasks => 'Görevler';
+  String get profileStatActivities => 'Aktiviteler';
 
   @override
   String get profileStatScore => 'Skor';
@@ -329,43 +329,43 @@ class AppLocalizationsTr extends AppLocalizations {
   String get profilePlaceholderName => 'Template Lideri';
 
   @override
-  String get profileTaskOneTitle => 'Koyu Mod Sistem Mimarisi';
+  String get profileActivityOneTitle => 'Koyu Mod Sistem Mimarisi';
 
   @override
-  String get profileTaskOneTime => '2 SA ÖNCE';
+  String get profileActivityOneTime => '2 SA ÖNCE';
 
   @override
-  String get profileTaskOneDescription =>
+  String get profileActivityOneDescription =>
       'Template showcase için yüzey hiyerarşisi iyileştirildi.';
 
   @override
-  String get profileTaskTwoTitle => 'Bento Grid Optimizasyonu';
+  String get profileActivityTwoTitle => 'Bento Grid Optimizasyonu';
 
   @override
-  String get profileTaskTwoTime => 'DÜN';
+  String get profileActivityTwoTime => 'DÜN';
 
   @override
-  String get profileTaskTwoDescription =>
+  String get profileActivityTwoDescription =>
       'Mobil viewport\'lar için oran duyarlılığı geliştirildi.';
 
   @override
-  String get profileTaskThreeTitle => 'Tipografi Hassasiyet Denetimi';
+  String get profileActivityThreeTitle => 'Tipografi Hassasiyet Denetimi';
 
   @override
-  String get profileTaskThreeTime => '3 GÜN ÖNCE';
+  String get profileActivityThreeTime => '3 GÜN ÖNCE';
 
   @override
-  String get profileTaskThreeDescription =>
+  String get profileActivityThreeDescription =>
       'Tüm sunken yüzeylerde monospaced metin kontrastı doğrulandı.';
 
   @override
-  String get profileTaskFourTitle => 'Ambient Occlusion Refaktörü';
+  String get profileActivityFourTitle => 'Ambient Occlusion Refaktörü';
 
   @override
-  String get profileTaskFourTime => '1 HAFTA ÖNCE';
+  String get profileActivityFourTime => '1 HAFTA ÖNCE';
 
   @override
-  String get profileTaskFourDescription =>
+  String get profileActivityFourDescription =>
       'Standart gölgeler, accent tonlu blur efektleriyle değiştirildi.';
 
   @override

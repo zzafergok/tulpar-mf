@@ -6,7 +6,7 @@ import 'package:flutter_slidable/flutter_slidable.dart';
 
 /// Swipe aksiyonlarını tek yerde toplar ve liste satırlarında tekrarları azaltır.
 ///
-/// Task feed, activity feed ve action-heavy listelerde kullanılması hedeflenir.
+/// Activity feed ve action-heavy listelerde kullanılması hedeflenir.
 typedef AppSlideActionCallback = FutureOr<void> Function();
 
 @immutable

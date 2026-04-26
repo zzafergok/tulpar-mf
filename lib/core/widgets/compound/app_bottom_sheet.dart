@@ -16,7 +16,7 @@ class SelectionOption<T> {
 
 /// Overlay tabanlı bottom sheet davranışını tek noktada sunar.
 ///
-/// Ayar seçimleri, filtre panelleri ve task oluşturma modalları bu bileşen
+/// Ayar seçimleri, filtre panelleri ve seçim modalları bu bileşen
 /// üzerinden açılır. Navigasyon çubuğunu da scrim içinde bırakacak şekilde
 /// tasarlanmıştır.
 class AppBottomSheet<T> extends StatelessWidget {
@@ -144,8 +144,10 @@ class _AppBottomSheetShell extends StatelessWidget {
 
     return Material(
       key: const Key('theme-aware-bottom-sheet-shell'),
-      color: colors.bgSecondary,
-      borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+      color: colors.selectionSheetBackground,
+      borderRadius: BorderRadius.vertical(
+        top: Radius.circular(spacing.radiusXl),
+      ),
       clipBehavior: Clip.antiAlias,
       child: SizedBox(
         width: mediaQuery.size.width,
@@ -159,7 +161,12 @@ class _AppBottomSheetShell extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
+                  padding: EdgeInsets.fromLTRB(
+                    spacing.s5,
+                    spacing.s3 - 2,
+                    spacing.s5,
+                    0,
+                  ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -167,10 +174,12 @@ class _AppBottomSheetShell extends StatelessWidget {
                       Center(
                         child: Container(
                           width: 36,
-                          height: 4,
+                          height: spacing.s1,
                           decoration: BoxDecoration(
                             color: handleColor,
-                            borderRadius: BorderRadius.circular(100),
+                            borderRadius: BorderRadius.circular(
+                              spacing.radiusFull,
+                            ),
                           ),
                         ),
                       ),
@@ -259,7 +268,7 @@ class _AppBottomSheetOption<T> extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.colors;
     final spacing = theme.spacing;
-    final borderRadius = BorderRadius.circular(14);
+    final borderRadius = BorderRadius.circular(spacing.radiusLg - 2);
 
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 150),
@@ -278,16 +287,16 @@ class _AppBottomSheetOption<T> extends StatelessWidget {
             duration: const Duration(milliseconds: 150),
             curve: Curves.easeOut,
             height: 52,
-            padding: const EdgeInsets.only(left: 12, right: 16),
+            padding: EdgeInsets.only(left: spacing.s3, right: spacing.s4),
             decoration: BoxDecoration(
               color: isSelected
-                  ? colors.taskFilterChipSelectedBackground
-                  : colors.taskFilterChipUnselectedBackground,
+                  ? colors.selectionChipSelectedBackground
+                  : colors.selectionChipUnselectedBackground,
               borderRadius: borderRadius,
               border: Border.all(
                 color: isSelected
-                    ? colors.taskFilterChipSelectedBorder
-                    : colors.taskFilterChipUnselectedBorder,
+                    ? colors.selectionChipSelectedBorder
+                    : colors.selectionChipUnselectedBorder,
                 width: isSelected ? 1.5 : 1,
               ),
             ),
@@ -312,7 +321,7 @@ class _AppBottomSheetOption<T> extends StatelessWidget {
                       size: 18,
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  SizedBox(width: spacing.s3),
                 ],
                 Expanded(
                   child: Text(
@@ -321,8 +330,8 @@ class _AppBottomSheetOption<T> extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: isSelected
-                          ? colors.taskFilterChipSelectedText
-                          : colors.taskFilterChipUnselectedText,
+                          ? colors.selectionChipSelectedText
+                          : colors.selectionChipUnselectedText,
                       fontWeight: FontWeight.w500,
                       height: 1.2,
                     ),
