@@ -350,23 +350,36 @@ class SettingsScreen extends ConsumerWidget {
           children: [
             Icon(icon, size: 22, color: labelColor ?? tokens.textSecondary),
             const SizedBox(width: 16),
-            Text(
-              label,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                fontWeight: FontWeight.w600,
-                color: labelColor ?? tokens.textPrimary,
+            Expanded(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                  color: labelColor ?? tokens.textPrimary,
+                ),
               ),
             ),
-            const Spacer(),
-            if (valueWidget != null) valueWidget,
+            if (valueWidget != null) ...[
+              const SizedBox(width: 12),
+              valueWidget,
+            ],
             if (value != null) ...[
               const SizedBox(width: 8),
-              Text(
-                value,
-                style: theme.textTheme.numeric.copyWith(
-                  color: valueColor ?? tokens.textTertiary,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w500,
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: MediaQuery.sizeOf(context).width * 0.28,
+                ),
+                child: Text(
+                  value,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.numeric.copyWith(
+                    color: valueColor ?? tokens.textTertiary,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ),
             ],

@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_template/core/auth/auth_providers.dart';
+import 'package:flutter_template/core/config/app_config.dart';
+import 'package:flutter_template/core/config/flavor.dart';
 
 import '../../test_helpers/fakes.dart';
 
@@ -15,6 +17,20 @@ void main() {
 
     expect(container.read(authStatusProvider), AuthStatus.unknown);
     expect(container.read(currentAuthUserProvider), isNull);
+  });
+
+  test('development config uses a demo user when Firebase is unavailable', () {
+    final container = ProviderContainer(
+      overrides: [
+        appConfigProvider.overrideWithValue(
+          AppConfig.forFlavor(Flavor.development),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    expect(container.read(authStatusProvider), AuthStatus.authenticated);
+    expect(container.read(currentAuthUserProvider)?.id, 'template-demo-user');
   });
 
   test('signInWithGoogle authenticates with the Firebase user', () async {

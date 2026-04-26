@@ -11,6 +11,8 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
+import '../config/app_config.dart';
+
 part 'auth_providers.g.dart';
 
 enum AuthStatus { unknown, authenticated, unauthenticated }
@@ -67,13 +69,20 @@ abstract interface class AuthGateway {
 }
 
 final authGatewayProvider = Provider<AuthGateway>((ref) {
+  final config = ref.watch(appConfigProvider);
   if (Firebase.apps.isEmpty) {
+    if (config.useDemoData) {
+      return const DemoAuthGateway();
+    }
     return const UnavailableAuthGateway();
   }
 
   try {
     return FirebaseAuthGateway(FirebaseAuth.instance);
   } catch (_) {
+    if (config.useDemoData) {
+      return const DemoAuthGateway();
+    }
     return const UnavailableAuthGateway();
   }
 });
@@ -287,6 +296,32 @@ class UnavailableAuthGateway implements AuthGateway {
       'Firebase Authentication.',
     );
   }
+
+  @override
+  Future<void> signOut() async {}
+}
+
+class DemoAuthGateway implements AuthGateway {
+  const DemoAuthGateway();
+
+  static const _demoUser = AuthUser(
+    id: 'template-demo-user',
+    email: 'demo@flutter-template.local',
+    displayName: 'Template Demo',
+    providerIds: ['demo'],
+  );
+
+  @override
+  AuthUser? get currentUser => _demoUser;
+
+  @override
+  Stream<AuthUser?> authStateChanges() => Stream<AuthUser?>.value(_demoUser);
+
+  @override
+  Future<AuthUser?> signInWithGoogle() async => _demoUser;
+
+  @override
+  Future<AuthUser?> signInWithApple() async => _demoUser;
 
   @override
   Future<void> signOut() async {}
