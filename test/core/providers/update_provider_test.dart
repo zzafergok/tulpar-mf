@@ -14,12 +14,10 @@ void main() {
         overrides: [
           versionServiceProvider.overrideWithValue(
             FakeVersionService(
-              currentVersion: '1.0.0',
               versionConfig: const AppVersionConfig(
                 minVersion: '2.0.0',
                 latestVersion: '2.1.0',
                 storeUrl: 'https://example.com/store',
-                forceUpdate: false,
               ),
             ),
           ),

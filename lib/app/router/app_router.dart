@@ -62,8 +62,8 @@ class _RouterListenable extends ChangeNotifier {
       ..listen(
         onboardingCompletionControllerProvider,
         (_, __) => notifyListeners(),
-      );
-    _ref.listen(authStatusProvider, (_, __) => notifyListeners());
+      )
+      ..listen(authStatusProvider, (_, __) => notifyListeners());
   }
 
   final Ref _ref;

@@ -63,8 +63,8 @@ class _FoundationPagerDemoState extends ConsumerState<FoundationPagerDemo> {
               itemBuilder: (context, index) {
                 if (index == _state.items.length) {
                   _controller.fetchNextPage('demo_param');
-                  return Padding(
-                    padding: EdgeInsets.all(16.0),
+                  return const Padding(
+                    padding: EdgeInsets.all(16),
                     child: Center(child: AppLoadingIndicator(size: 20)),
                   );
                 }

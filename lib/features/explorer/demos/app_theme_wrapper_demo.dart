@@ -19,7 +19,7 @@ class AppThemeWrapperDemo extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ExplorerSectionHeader(title: 'Current Mode'),
+          const ExplorerSectionHeader(title: 'Current Mode'),
           AppAlert(
             variant: AppAlertVariant.info,
             title: 'Aktif Tema',

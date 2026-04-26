@@ -47,7 +47,7 @@ class _AppEmptyStateDemoState extends State<AppEmptyStateDemo> {
             ),
           ),
           const ExplorerSectionHeader(title: 'Compact'),
-          ExplorerDemoContainer(
+          const ExplorerDemoContainer(
             child: Align(
               alignment: Alignment.centerLeft,
               child: SizedBox(

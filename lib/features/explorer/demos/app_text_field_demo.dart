@@ -28,9 +28,9 @@ class _AppTextFieldDemoState extends State<AppTextFieldDemo> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const ExplorerSectionHeader(title: 'Variants'),
-          ExplorerDemoContainer(
+          const ExplorerDemoContainer(
             child: Column(
-              children: const [
+              children: [
                 AppTextField(hintText: 'Default alan'),
                 SizedBox(height: 12),
                 AppTextField(label: 'Etiketli Alan', hintText: 'E-posta'),
@@ -57,10 +57,10 @@ class _AppTextFieldDemoState extends State<AppTextFieldDemo> {
             ),
           ),
           const ExplorerSectionHeader(title: 'States'),
-          ExplorerDemoContainer(
+          const ExplorerDemoContainer(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
+              children: [
                 AppTextField(hintText: 'Boş alan'),
                 SizedBox(height: 12),
                 AppTextField(value: 'Dolu içerik', hintText: 'Filled'),

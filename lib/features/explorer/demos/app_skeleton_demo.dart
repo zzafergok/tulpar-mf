@@ -33,8 +33,8 @@ class _AppSkeletonDemoState extends State<AppSkeletonDemo> {
             ),
           ),
           const ExplorerSectionHeader(title: 'Text'),
-          _SharedSkeletonScope(
-            child: const Column(
+          const _SharedSkeletonScope(
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 AppSkeletonText(widthFraction: 1, style: AppTextStyle.body),
@@ -46,8 +46,8 @@ class _AppSkeletonDemoState extends State<AppSkeletonDemo> {
             ),
           ),
           const ExplorerSectionHeader(title: 'Avatar'),
-          _SharedSkeletonScope(
-            child: const Row(
+          const _SharedSkeletonScope(
+            child: Row(
               children: [
                 AppSkeletonAvatar(size: 32),
                 SizedBox(width: 12),
@@ -65,10 +65,10 @@ class _AppSkeletonDemoState extends State<AppSkeletonDemo> {
                   ? CrossFadeState.showSecond
                   : CrossFadeState.showFirst,
               firstChild: const AppSkeletonCard(),
-              secondChild: AppCard(
+              secondChild: const AppCard(
                 title: 'Gerçek İçerik',
                 subtitle: 'Yükleme bitti',
-                child: const Text('Kart artık canlı içerik gösteriyor.'),
+                child: Text('Kart artık canlı içerik gösteriyor.'),
               ),
             ),
           ),

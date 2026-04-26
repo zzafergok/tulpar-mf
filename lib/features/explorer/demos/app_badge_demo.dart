@@ -17,11 +17,11 @@ class AppBadgeDemo extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const ExplorerSectionHeader(title: 'Variants'),
-          ExplorerDemoContainer(
+          const ExplorerDemoContainer(
             child: Wrap(
               spacing: 12,
               runSpacing: 12,
-              children: const [
+              children: [
                 AppBadge.count(count: 1),
                 AppBadge.count(count: 9),
                 AppBadge.count(count: 99),
@@ -34,9 +34,9 @@ class AppBadgeDemo extends StatelessWidget {
           ExplorerDemoContainer(
             child: Row(
               children: [
-                Stack(
+                const Stack(
                   clipBehavior: Clip.none,
-                  children: const [
+                  children: [
                     AppAvatar(initials: 'AV'),
                     Positioned(
                       top: -2,

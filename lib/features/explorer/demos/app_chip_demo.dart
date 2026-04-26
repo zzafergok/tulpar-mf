@@ -30,11 +30,11 @@ class _AppChipDemoState extends State<AppChipDemo> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const ExplorerSectionHeader(title: 'Variants'),
-          ExplorerDemoContainer(
+          const ExplorerDemoContainer(
             child: Wrap(
               spacing: 12,
               runSpacing: 12,
-              children: const [
+              children: [
                 AppChip(label: 'Filter'),
                 AppChip(label: 'Selected', isSelected: true),
                 AppChip(
@@ -45,11 +45,11 @@ class _AppChipDemoState extends State<AppChipDemo> {
             ),
           ),
           const ExplorerSectionHeader(title: 'States'),
-          ExplorerDemoContainer(
+          const ExplorerDemoContainer(
             child: Wrap(
               spacing: 12,
               runSpacing: 12,
-              children: const [
+              children: [
                 AppChip(label: 'Normal'),
                 IgnorePointer(
                   child: Opacity(

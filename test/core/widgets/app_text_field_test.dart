@@ -25,7 +25,7 @@ void main() {
     testWidgets('Calls onChanged with the correct value when text is entered', (
       tester,
     ) async {
-      String changedValue = '';
+      var changedValue = '';
       await tester.pumpWidget(
         buildTestableWidget(AppTextField(onChanged: (v) => changedValue = v)),
       );
@@ -37,7 +37,7 @@ void main() {
     testWidgets('Does not call onChanged when enabled is false', (
       tester,
     ) async {
-      String changedValue = '';
+      var changedValue = '';
       await tester.pumpWidget(
         buildTestableWidget(
           AppTextField(onChanged: (v) => changedValue = v, enabled: false),
@@ -65,7 +65,6 @@ void main() {
           buildTestableWidget(
             const AppTextField.search(
               value: 'Searching',
-              enableClearAction: true,
             ),
           ),
         );
@@ -77,12 +76,11 @@ void main() {
     testWidgets(
       'Clear button calls onChanged with an empty string when tapped',
       (tester) async {
-        String changedValue = 'initial';
+        var changedValue = 'initial';
         await tester.pumpWidget(
           buildTestableWidget(
             AppTextField.search(
               value: 'Searching',
-              enableClearAction: true,
               onChanged: (v) => changedValue = v,
             ),
           ),
@@ -100,7 +98,7 @@ void main() {
       (tester) async {
         await tester.pumpWidget(
           buildTestableWidget(
-            const AppTextField(label: 'Username', isSearch: false),
+            const AppTextField(label: 'Username'),
           ),
         );
 

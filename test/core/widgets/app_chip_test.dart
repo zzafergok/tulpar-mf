@@ -21,7 +21,7 @@ void main() {
     });
 
     testWidgets('Calls onTap when tapped', (tester) async {
-      int count = 0;
+      var count = 0;
       await tester.pumpWidget(
         buildTestableWidget(AppChip(label: 'Select', onTap: () => count++)),
       );
@@ -34,7 +34,7 @@ void main() {
 
     testWidgets('Does not throw when onTap is null and tapped', (tester) async {
       await tester.pumpWidget(
-        buildTestableWidget(const AppChip(label: 'Fixed', onTap: null)),
+        buildTestableWidget(const AppChip(label: 'Fixed')),
       );
 
       await tester.tap(find.byType(AppChip));
@@ -48,10 +48,10 @@ void main() {
       (tester) async {
         await tester.pumpWidget(
           buildTestableWidget(
-            Column(
+            const Column(
               children: [
-                const AppChip(label: 'Selected', isSelected: true),
-                const AppChip(label: 'Unselected', isSelected: false),
+                AppChip(label: 'Selected', isSelected: true),
+                AppChip(label: 'Unselected'),
               ],
             ),
           ),
@@ -60,8 +60,8 @@ void main() {
         final containers = tester.widgetList<AnimatedContainer>(
           find.byType(AnimatedContainer),
         );
-        final selectedDeco = containers.first.decoration as BoxDecoration;
-        final unselectedDeco = containers.last.decoration as BoxDecoration;
+        final selectedDeco = containers.first.decoration! as BoxDecoration;
+        final unselectedDeco = containers.last.decoration! as BoxDecoration;
 
         expect(selectedDeco.color, isNot(unselectedDeco.color));
       },

@@ -3,7 +3,8 @@
 This guide explains how to add a new feature to the `flutter-template` project while keeping the repo template-first and domain-agnostic by default.
 
 > [!TIP]
-> Use the scaffold script `scripts/new_feature.sh` to generate the boiler-plate for a new feature automatically.
+> Use the scaffold script `scripts/new_feature.sh` to generate the boilerplate for a new feature automatically.
+> The script follows the same standard described below: extension-based DTO mappers, use cases with `call()`, and a derived `AsyncViewState` provider for screens.
 >
 > ```bash
 > ./scripts/new_feature.sh products

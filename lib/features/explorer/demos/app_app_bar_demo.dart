@@ -11,9 +11,9 @@ class AppAppBarDemo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ExplorerDemoScaffold(
+    return const ExplorerDemoScaffold(
       title: 'AppAppBar',
-      child: const Column(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ExplorerSectionHeader(title: 'Variants'),

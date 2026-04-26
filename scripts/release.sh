@@ -1,4 +1,4 @@
 #!/bin/bash
 
 # Dart betiğini çalıştır
-dart run bin/release.dart
+dart run bin/release.dart "$@"

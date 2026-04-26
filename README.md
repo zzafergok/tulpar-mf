@@ -87,7 +87,14 @@ Uygulamanızı paketlemeye hazır hale getirmek için:
 sh scripts/release.sh
 ```
 
-_Bu komut; Git geçmişini analiz eder, sürümü artırır, `CHANGELOG.md`'yi günceller ve GitHub'a tag basarak push eder._
+_Bu komut; Git geçmişini analiz eder, sürümü artırır, `CHANGELOG.md`'yi günceller ve GitHub'a tag basarak push eder. Varsayılan olarak işlemden önce onay ister._
+
+Önizleme almak veya CI içinde onaysız çalıştırmak için:
+
+```bash
+sh scripts/release.sh --dry-run
+sh scripts/release.sh --yes
+```
 
 ---
 

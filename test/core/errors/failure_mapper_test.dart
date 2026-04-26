@@ -8,7 +8,7 @@ void main() {
   group('mapErrorToFailure', () {
     test('should map FailureException to its failure', () {
       const failure = Failure.server(message: 'Server error');
-      final error = FailureException(failure);
+      const error = FailureException(failure);
 
       final result = mapErrorToFailure(error);
 
@@ -20,13 +20,12 @@ void main() {
 
       final result = mapErrorToFailure(error);
 
-      result.when(
-        server: (_, __) => fail('Should be network'),
-        network: (message) => expect(message, 'No internet'),
-        cache: (_) => fail('Should be network'),
-        validation: (_) => fail('Should be network'),
-        unexpected: (_) => fail('Should be network'),
-      );
+      switch (result) {
+        case NetworkFailure(:final message):
+          expect(message, 'No internet');
+        default:
+          fail('Should be network');
+      }
     });
 
     test('should map ServerException to Failure.server', () {
@@ -34,16 +33,13 @@ void main() {
 
       final result = mapErrorToFailure(error);
 
-      result.when(
-        server: (message, statusCode) {
+      switch (result) {
+        case ServerFailure(:final message, :final statusCode):
           expect(message, 'Internal Error');
           expect(statusCode, 500);
-        },
-        network: (_) => fail('Should be server'),
-        cache: (_) => fail('Should be server'),
-        validation: (_) => fail('Should be server'),
-        unexpected: (_) => fail('Should be server'),
-      );
+        default:
+          fail('Should be server');
+      }
     });
 
     test('should map unknown error to Failure.unexpected with toString()', () {
@@ -51,13 +47,12 @@ void main() {
 
       final result = mapErrorToFailure(error);
 
-      result.when(
-        server: (_, __) => fail('Should be unexpected'),
-        network: (_) => fail('Should be unexpected'),
-        cache: (_) => fail('Should be unexpected'),
-        validation: (_) => fail('Should be unexpected'),
-        unexpected: (message) => expect(message, contains('Random error')),
-      );
+      switch (result) {
+        case UnexpectedFailure(:final message):
+          expect(message, contains('Random error'));
+        default:
+          fail('Should be unexpected');
+      }
     });
   });
 }

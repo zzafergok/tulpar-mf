@@ -4,10 +4,18 @@ import 'package:intl/intl.dart';
 
 Future<void> main(List<String> arguments) async {
   try {
+    final options = _ReleaseOptions.parse(arguments);
+    if (options.showHelp) {
+      _printUsage();
+      return;
+    }
+
     stdout.writeln(
       '🚀 Versiyonlama ve Changelog güncelleme işlemi başlatılıyor...',
     );
-    await _ensureCleanWorkingTree();
+    if (!options.dryRun) {
+      await _ensureCleanWorkingTree();
+    }
 
     final pubspecFile = File('pubspec.yaml');
     if (!pubspecFile.existsSync()) {
@@ -46,6 +54,19 @@ Future<void> main(List<String> arguments) async {
     );
 
     stdout.writeln('✨ Yeni sürüm: ${nextVersion.fullVersion}');
+    _printReleasePreview(nextVersion.organizedCommits);
+
+    if (options.dryRun) {
+      stdout.writeln(
+        '🧪 Dry-run modu aktif. Dosya, commit, tag veya push işlemi yapılmadı.',
+      );
+      return;
+    }
+
+    if (!options.assumeYes && !_confirmRelease(nextVersion.fullVersion)) {
+      stdout.writeln('⏹️  Release işlemi kullanıcı tarafından iptal edildi.');
+      return;
+    }
 
     final newPubspecContent = pubspecContent.replaceFirst(
       'version: $currentFullVersion',
@@ -78,6 +99,38 @@ Future<void> main(List<String> arguments) async {
     stderr.writeln('❌ Hata: ${error.message}');
     exitCode = 1;
   }
+}
+
+void _printUsage() {
+  stdout.writeln('''
+Usage: dart run bin/release.dart [options]
+
+Options:
+  --dry-run   Calculate the next version and changelog preview without writing files.
+  --yes, -y   Skip the interactive confirmation prompt.
+  --help, -h  Show this help message.
+''');
+}
+
+void _printReleasePreview(Map<String, List<String>> organizedCommits) {
+  stdout.writeln('📝 Changelog önizlemesi:');
+  for (final entry in organizedCommits.entries) {
+    if (entry.value.isEmpty) continue;
+    stdout.writeln('  ${entry.key}:');
+    for (final commit in entry.value) {
+      stdout.writeln('    - $commit');
+    }
+  }
+}
+
+bool _confirmRelease(String fullVersion) {
+  stdout.write(
+    'Bu işlem pubspec.yaml ve CHANGELOG.md dosyalarını güncelleyip '
+    'commit, tag ve push yapacak. Devam edilsin mi? '
+    '[$fullVersion] (yes/no): ',
+  );
+  final answer = stdin.readLineSync()?.trim().toLowerCase();
+  return answer == 'yes' || answer == 'y';
 }
 
 Future<void> _runGit(List<String> args) async {
@@ -234,6 +287,38 @@ class _NextVersion {
 
   final String fullVersion;
   final Map<String, List<String>> organizedCommits;
+}
+
+class _ReleaseOptions {
+  const _ReleaseOptions({
+    required this.dryRun,
+    required this.assumeYes,
+    required this.showHelp,
+  });
+
+  factory _ReleaseOptions.parse(List<String> arguments) {
+    final args = arguments.toSet();
+    final unknown = args.difference({
+      '--dry-run',
+      '--yes',
+      '-y',
+      '--help',
+      '-h',
+    });
+    if (unknown.isNotEmpty) {
+      throw ReleaseException('Bilinmeyen argüman: ${unknown.join(', ')}');
+    }
+
+    return _ReleaseOptions(
+      dryRun: args.contains('--dry-run'),
+      assumeYes: args.contains('--yes') || args.contains('-y'),
+      showHelp: args.contains('--help') || args.contains('-h'),
+    );
+  }
+
+  final bool dryRun;
+  final bool assumeYes;
+  final bool showHelp;
 }
 
 class ReleaseException implements Exception {

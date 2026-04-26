@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_template/core/logging/error_reporter.dart' show ErrorReporter;
 
 /// A widget that safely wraps explorer demos.
 ///

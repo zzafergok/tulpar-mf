@@ -14,6 +14,20 @@ class AppLayoutTheme extends ThemeExtension<AppLayoutTheme> {
     required this.statusBarHeightBaseline,
   });
 
+  /// Platforma göre otomatik seçim yapan fabrika.
+  factory AppLayoutTheme.of(TargetPlatform platform) {
+    switch (platform) {
+      case TargetPlatform.iOS:
+      case TargetPlatform.macOS:
+        return ios;
+      case TargetPlatform.android:
+      case TargetPlatform.fuchsia:
+      case TargetPlatform.linux:
+      case TargetPlatform.windows:
+        return android;
+    }
+  }
+
   /// Izgara (Grid) kolon sayısı (Mobil için standart 4'tür).
   final int columns;
 
@@ -36,7 +50,7 @@ class AppLayoutTheme extends ThemeExtension<AppLayoutTheme> {
   final double statusBarHeightBaseline;
 
   /// iOS için 2026 Liquid Glass standartlarına uygun layout.
-  static final AppLayoutTheme ios = const AppLayoutTheme(
+  static const AppLayoutTheme ios = AppLayoutTheme(
     columns: 4,
     margin: 16,
     gutter: 16,
@@ -47,7 +61,7 @@ class AppLayoutTheme extends ThemeExtension<AppLayoutTheme> {
   );
 
   /// Android 15+ Material 3 Edge-to-Edge standartlarına uygun layout.
-  static final AppLayoutTheme android = const AppLayoutTheme(
+  static const AppLayoutTheme android = AppLayoutTheme(
     columns: 4,
     margin: 16,
     gutter: 16,
@@ -56,17 +70,6 @@ class AppLayoutTheme extends ThemeExtension<AppLayoutTheme> {
     homeIndicatorHeight: 0,
     statusBarHeightBaseline: 24,
   );
-
-  /// Platforma göre otomatik seçim yapan fabrika.
-  factory AppLayoutTheme.of(TargetPlatform platform) {
-    switch (platform) {
-      case TargetPlatform.iOS:
-      case TargetPlatform.macOS:
-        return ios;
-      default:
-        return android;
-    }
-  }
 
   @override
   AppLayoutTheme copyWith({

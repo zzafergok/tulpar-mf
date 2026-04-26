@@ -27,7 +27,7 @@ void main() {
     testWidgets('AppButton.primary calls onPressed exactly once when tapped', (
       tester,
     ) async {
-      int count = 0;
+      var count = 0;
       await tester.pumpWidget(
         buildTestableWidget(
           AppButton.primary(onPressed: () => count++, child: const Text('Tap')),
@@ -110,11 +110,11 @@ void main() {
         final animatedContainerFinder = find.byType(AnimatedContainer);
         expect(animatedContainerFinder, findsOneWidget);
 
-        final Offset center = tester.getCenter(find.byType(AppButton));
+        final center = tester.getCenter(find.byType(AppButton));
         await tester.startGesture(center);
         await tester.pump();
 
-        final AnimatedContainer container = tester.widget<AnimatedContainer>(
+        final container = tester.widget<AnimatedContainer>(
           animatedContainerFinder,
         );
         expect(container.transform, isNot(Matrix4.identity()));

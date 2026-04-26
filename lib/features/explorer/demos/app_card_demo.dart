@@ -33,9 +33,9 @@ class _AppCardDemoState extends State<AppCardDemo> {
           ExplorerDemoContainer(
             child: Column(
               children: [
-                AppCard(
+                const AppCard(
                   title: 'Default Card',
-                  child: const Text('Varsayılan kart içeriği'),
+                  child: Text('Varsayılan kart içeriği'),
                 ),
                 const SizedBox(height: 12),
                 AppCard(
