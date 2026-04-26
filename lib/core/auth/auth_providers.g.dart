@@ -9,58 +9,80 @@ part of 'auth_providers.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 
-@ProviderFor(ActiveAuthMethod)
-const activeAuthMethodProvider = ActiveAuthMethodProvider._();
+@ProviderFor(authUser)
+const authUserProvider = AuthUserProvider._();
 
-final class ActiveAuthMethodProvider
-    extends $NotifierProvider<ActiveAuthMethod, AuthMethod> {
-  const ActiveAuthMethodProvider._()
+final class AuthUserProvider
+    extends
+        $FunctionalProvider<AsyncValue<AuthUser?>, AuthUser?, Stream<AuthUser?>>
+    with $FutureModifier<AuthUser?>, $StreamProvider<AuthUser?> {
+  const AuthUserProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'activeAuthMethodProvider',
-        isAutoDispose: true,
+        name: r'authUserProvider',
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$activeAuthMethodHash();
+  String debugGetCreateSourceHash() => _$authUserHash();
 
   @$internal
   @override
-  ActiveAuthMethod create() => ActiveAuthMethod();
+  $StreamProviderElement<AuthUser?> $createElement($ProviderPointer pointer) =>
+      $StreamProviderElement(pointer);
+
+  @override
+  Stream<AuthUser?> create(Ref ref) {
+    return authUser(ref);
+  }
+}
+
+String _$authUserHash() => r'cfea327b867aefe55ac9a51b549cf0152d03d6a9';
+
+@ProviderFor(currentAuthUser)
+const currentAuthUserProvider = CurrentAuthUserProvider._();
+
+final class CurrentAuthUserProvider
+    extends $FunctionalProvider<AuthUser?, AuthUser?, AuthUser?>
+    with $Provider<AuthUser?> {
+  const CurrentAuthUserProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'currentAuthUserProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$currentAuthUserHash();
+
+  @$internal
+  @override
+  $ProviderElement<AuthUser?> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  AuthUser? create(Ref ref) {
+    return currentAuthUser(ref);
+  }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(AuthMethod value) {
+  Override overrideWithValue(AuthUser? value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<AuthMethod>(value),
+      providerOverride: $SyncValueProvider<AuthUser?>(value),
     );
   }
 }
 
-String _$activeAuthMethodHash() => r'1d13a808fb0b02bde106d66f5f90b7d7f69118f1';
-
-abstract class _$ActiveAuthMethod extends $Notifier<AuthMethod> {
-  AuthMethod build();
-  @$mustCallSuper
-  @override
-  void runBuild() {
-    final created = build();
-    final ref = this.ref as $Ref<AuthMethod, AuthMethod>;
-    final element =
-        ref.element
-            as $ClassProviderElement<
-              AnyNotifier<AuthMethod, AuthMethod>,
-              AuthMethod,
-              Object?,
-              Object?
-            >;
-    element.handleValue(ref, created);
-  }
-}
+String _$currentAuthUserHash() => r'be33a219d34a25af37167c7d2f7d7dc5cc2dbc93';
 
 @ProviderFor(authStatus)
 const authStatusProvider = AuthStatusProvider._();
@@ -74,7 +96,7 @@ final class AuthStatusProvider
         argument: null,
         retry: null,
         name: r'authStatusProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -101,7 +123,60 @@ final class AuthStatusProvider
   }
 }
 
-String _$authStatusHash() => r'98ed842995ef217ed38962de94d3a56d892de408';
+String _$authStatusHash() => r'e2aab316c5cc6a7d79db58036121cb95826acb71';
+
+@ProviderFor(ActiveAuthMethod)
+const activeAuthMethodProvider = ActiveAuthMethodProvider._();
+
+final class ActiveAuthMethodProvider
+    extends $NotifierProvider<ActiveAuthMethod, AuthMethod> {
+  const ActiveAuthMethodProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'activeAuthMethodProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$activeAuthMethodHash();
+
+  @$internal
+  @override
+  ActiveAuthMethod create() => ActiveAuthMethod();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AuthMethod value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AuthMethod>(value),
+    );
+  }
+}
+
+String _$activeAuthMethodHash() => r'9119ccc401f8ac8d7a18a6f9998acf01d2e7ebb2';
+
+abstract class _$ActiveAuthMethod extends $Notifier<AuthMethod> {
+  AuthMethod build();
+  @$mustCallSuper
+  @override
+  void runBuild() {
+    final created = build();
+    final ref = this.ref as $Ref<AuthMethod, AuthMethod>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AuthMethod, AuthMethod>,
+              AuthMethod,
+              Object?,
+              Object?
+            >;
+    element.handleValue(ref, created);
+  }
+}
 
 @ProviderFor(AuthController)
 const authControllerProvider = AuthControllerProvider._();
@@ -114,7 +189,7 @@ final class AuthControllerProvider
         argument: null,
         retry: null,
         name: r'authControllerProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -127,7 +202,7 @@ final class AuthControllerProvider
   AuthController create() => AuthController();
 }
 
-String _$authControllerHash() => r'937ebe4886e5145d40fa765e0a5290cabcd43732';
+String _$authControllerHash() => r'cc490751de41f79555603e088f1409efd2c35143';
 
 abstract class _$AuthController extends $AsyncNotifier<void> {
   FutureOr<void> build();

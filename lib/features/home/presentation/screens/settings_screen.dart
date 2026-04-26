@@ -24,6 +24,7 @@ class SettingsScreen extends ConsumerWidget {
     final tokens = theme.tokens;
     final spacing = theme.spacing;
     final l10n = AppLocalizations.of(context)!;
+    final user = ref.watch(currentAuthUserProvider);
     final currentThemeMode = ref.watch(themeModeControllerProvider);
     final currentLocale = ref.watch(localeControllerProvider);
     final appVersionLabel = ref
@@ -68,12 +69,12 @@ class SettingsScreen extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Profile Quick Card
-            _buildProfileCard(context),
+            _buildProfileCard(context, user),
 
             SizedBox(height: spacing.s10),
 
             // Preferences Section
-            _buildSectionHeader(context, 'PREFERENCES'),
+            _buildSectionHeader(context, l10n.settingsPreferencesSectionTitle),
             _buildSettingsGroup(
               context,
               children: [
@@ -158,25 +159,25 @@ class SettingsScreen extends ConsumerWidget {
             SizedBox(height: spacing.s8),
 
             // Support Section
-            _buildSectionHeader(context, 'SUPPORT'),
+            _buildSectionHeader(context, l10n.settingsSupportSectionTitle),
             _buildSettingsGroup(
               context,
               children: [
                 _buildSettingsRow(
                   context,
                   icon: Icons.help_outline,
-                  label: 'Help Center',
+                  label: l10n.settingsHelpCenterTitle,
                   isExternal: true,
                 ),
                 _buildSettingsRow(
                   context,
                   icon: Icons.star_outline,
-                  label: 'Rate App',
+                  label: l10n.settingsRateAppTitle,
                 ),
                 _buildSettingsRow(
                   context,
                   icon: Icons.info_outline,
-                  label: 'About',
+                  label: l10n.settingsAboutTitle,
                   valueWidget: _buildBadge(
                     context,
                     tokens,
@@ -186,9 +187,19 @@ class SettingsScreen extends ConsumerWidget {
                 ),
                 _buildSettingsRow(
                   context,
+                  icon: Icons.logout_rounded,
+                  label: l10n.authSignOut,
+                  labelColor: tokens.semanticError,
+                  showChevron: false,
+                  onTap: () async {
+                    await ref.read(authControllerProvider.notifier).signOut();
+                  },
+                ),
+                _buildSettingsRow(
+                  context,
                   icon: Icons.restart_alt,
-                  label: 'Reset App State',
-                  value: 'CLEAR PREFS',
+                  label: l10n.settingsResetAppStateTitle,
+                  value: l10n.settingsClearPreferencesValue.toUpperCase(),
                   labelColor: tokens.semanticWarning,
                   valueColor: tokens.semanticWarning,
                   showChevron: false,
@@ -196,12 +207,11 @@ class SettingsScreen extends ConsumerWidget {
                     await ref
                         .read(localAppResetServiceProvider)
                         .resetToDefaults();
-                    ref.invalidate(themeModeControllerProvider);
-                    ref.invalidate(localeControllerProvider);
-                    ref.invalidate(notificationsPreferenceControllerProvider);
-                    ref.invalidate(onboardingCompletionControllerProvider);
-                    ref.invalidate(authStatusProvider);
-                    ref.invalidate(authControllerProvider);
+                    ref
+                      ..invalidate(themeModeControllerProvider)
+                      ..invalidate(localeControllerProvider)
+                      ..invalidate(notificationsPreferenceControllerProvider)
+                      ..invalidate(onboardingCompletionControllerProvider);
                   },
                 ),
               ],
@@ -216,10 +226,13 @@ class SettingsScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildProfileCard(BuildContext context) {
+  Widget _buildProfileCard(BuildContext context, AuthUser? user) {
     final theme = Theme.of(context);
     final tokens = theme.tokens;
     final spacing = theme.spacing;
+    final l10n = AppLocalizations.of(context)!;
+    final label = user?.displayLabel ?? l10n.homeRoleLabel;
+    final subtitle = user?.email ?? user?.id ?? l10n.authGuestUser;
 
     return Container(
       padding: EdgeInsets.all(spacing.s5),
@@ -230,20 +243,20 @@ class SettingsScreen extends ConsumerWidget {
       ),
       child: Row(
         children: [
-          const HomePlaceholderAvatar(label: 'Template User', size: 64),
+          HomePlaceholderAvatar(label: label, size: 64),
           SizedBox(width: spacing.s4),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Template User',
+                  label,
                   style: theme.textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
                 ),
                 Text(
-                  'team@template.app',
+                  subtitle,
                   style: theme.textTheme.numeric.copyWith(
                     color: tokens.textTertiary,
                     fontSize: 11,

@@ -1,18 +1,15 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../config/app_config.dart';
 import '../auth/auth_providers.dart';
+import '../config/app_config.dart';
 import '../logging/logging_providers.dart';
-import '../storage/app_preferences.dart';
 import 'api_client.dart';
 import 'app_interceptors.dart';
-import 'interceptors/auth_interceptor.dart';
 
 final dioProvider = Provider<Dio>((ref) {
   final config = ref.watch(appConfigProvider);
   final logger = ref.watch(appLoggerProvider);
-  final prefs = ref.watch(appPreferencesProvider);
 
   final dio = Dio(
     BaseOptions(
@@ -24,15 +21,16 @@ final dioProvider = Provider<Dio>((ref) {
   );
 
   dio.interceptors.addAll([
-    AuthInterceptor(
-      prefs,
+    DemoDataInterceptor(config.useDemoData),
+    FirebaseAuthInterceptor(
+      tokenSource: const FirebaseAuthIdTokenSource(),
       onUnauthenticated: () {
         ref
+          ..invalidate(authUserProvider)
           ..invalidate(authStatusProvider)
-          ..invalidate(authControllerProvider);
+          ..invalidate(currentAuthUserProvider);
       },
     ),
-    DemoDataInterceptor(config.useDemoData),
     AppLogInterceptor(logger, config.enableLogging),
   ]);
 

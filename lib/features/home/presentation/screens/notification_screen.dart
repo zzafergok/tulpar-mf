@@ -33,7 +33,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
         systemOverlayStyle: appSystemUiOverlayStyle(theme),
         leading: IconButton(
           onPressed: () => Navigator.pop(context),
-          icon: Icon(Icons.menu, color: tokens.textSecondary),
+          icon: Icon(Icons.arrow_back_rounded, color: tokens.textSecondary),
         ),
         title: Text(
           l10n.notificationsTitle,
@@ -76,11 +76,13 @@ class _NotificationScreenState extends State<NotificationScreen> {
                   color: tokens.borderAccent,
                 ),
                 const SizedBox(width: 8),
-                Text(
-                  'SHOWCASE ONLY: Using static demo data',
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    color: tokens.borderAccent,
-                    fontWeight: FontWeight.w600,
+                Expanded(
+                  child: Text(
+                    l10n.notificationsShowcaseNotice,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: tokens.borderAccent,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ],
@@ -108,8 +110,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
           _buildNotificationItem(
             context,
             isUnread: true,
-            avatarLabel: 'Alex Rivera',
-            title: 'Alex Rivera',
+            avatarLabel: l10n.notificationsPersonAlex,
+            title: l10n.notificationsPersonAlex,
             action: l10n.notificationsItemOneAction,
             time: l10n.notificationsItemOneTime,
             subtext: l10n.notificationsItemOneSubtext,
@@ -118,8 +120,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
           _buildNotificationItem(
             context,
             isUnread: false,
-            avatarLabel: 'Sarah Chen',
-            title: 'Sarah Chen',
+            avatarLabel: l10n.notificationsPersonSarah,
+            title: l10n.notificationsPersonSarah,
             action: l10n.notificationsItemTwoAction,
             time: l10n.notificationsItemTwoTime,
             subtext: l10n.notificationsItemTwoSubtext,
@@ -139,8 +141,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
           _buildNotificationItem(
             context,
             isUnread: false,
-            avatarLabel: 'Marcus T.',
-            title: 'Marcus T.',
+            avatarLabel: l10n.notificationsPersonMarcus,
+            title: l10n.notificationsPersonMarcus,
             action: l10n.notificationsItemFourAction,
             time: l10n.notificationsItemFourTime,
             subtext: l10n.notificationsItemFourSubtext,

@@ -1,80 +1,173 @@
 import 'dart:io';
+
 import 'package:intl/intl.dart';
 
-void main(List<String> arguments) async {
-  print('🚀 Versiyonlama ve Changelog güncelleme işlemi başlatılıyor...');
+Future<void> main(List<String> arguments) async {
+  try {
+    stdout.writeln(
+      '🚀 Versiyonlama ve Changelog güncelleme işlemi başlatılıyor...',
+    );
+    await _ensureCleanWorkingTree();
 
-  // 1. Mevcut sürümü pubspec.yaml'dan oku
-  final pubspecFile = File('pubspec.yaml');
-  if (!pubspecFile.existsSync()) {
-    print('❌ Hata: pubspec.yaml bulunamadı.');
-    exit(1);
+    final pubspecFile = File('pubspec.yaml');
+    if (!pubspecFile.existsSync()) {
+      throw const ReleaseException('pubspec.yaml bulunamadı.');
+    }
+
+    final pubspecContent = pubspecFile.readAsStringSync();
+    final versionMatch = RegExp(
+      r'^version: (.+)$',
+      multiLine: true,
+    ).firstMatch(pubspecContent);
+    if (versionMatch == null) {
+      throw const ReleaseException('pubspec.yaml içinde version bulunamadı.');
+    }
+
+    final currentFullVersion = versionMatch.group(1)!;
+    final versionParts = currentFullVersion.split('+');
+    final currentSemVer = versionParts[0];
+    final currentBuildNumber = int.parse(
+      versionParts.length > 1 ? versionParts[1] : '0',
+    );
+
+    stdout.writeln('📦 Mevcut sürüm: $currentFullVersion');
+
+    final lastTag = await _findLastTag();
+    final commits = await _collectCommits(lastTag);
+    if (commits.isEmpty) {
+      stdout.writeln('⚠️  Yeni commit bulunamadı. İşlem durduruluyor.');
+      return;
+    }
+
+    final nextVersion = _calculateNextVersion(
+      currentSemVer: currentSemVer,
+      currentBuildNumber: currentBuildNumber,
+      commits: commits,
+    );
+
+    stdout.writeln('✨ Yeni sürüm: ${nextVersion.fullVersion}');
+
+    final newPubspecContent = pubspecContent.replaceFirst(
+      'version: $currentFullVersion',
+      'version: ${nextVersion.fullVersion}',
+    );
+    pubspecFile.writeAsStringSync(newPubspecContent);
+
+    _updateChangelog(nextVersion.fullVersion, nextVersion.organizedCommits);
+
+    stdout.writeln('💾 Git işlemleri gerçekleştiriliyor...');
+    await _runGit(['add', 'pubspec.yaml', 'CHANGELOG.md']);
+    await _runGit([
+      'commit',
+      '-m',
+      'chore: release ${nextVersion.fullVersion}',
+    ]);
+    await _runGit([
+      'tag',
+      '-a',
+      'v${nextVersion.fullVersion}',
+      '-m',
+      'Release ${nextVersion.fullVersion}',
+    ]);
+
+    stdout.writeln("📤 GitHub'a push ediliyor...");
+    await _runGit(['push', 'origin', '--follow-tags']);
+
+    stdout.writeln('✅ İşlem başarıyla tamamlandı: ${nextVersion.fullVersion}');
+  } on ReleaseException catch (error) {
+    stderr.writeln('❌ Hata: ${error.message}');
+    exitCode = 1;
+  }
+}
+
+Future<void> _runGit(List<String> args) async {
+  final result = await Process.run('git', args);
+  if (result.exitCode != 0) {
+    throw ReleaseException(
+      'git ${args.join(' ')} başarısız oldu: ${result.stderr}',
+    );
+  }
+  stdout.writeln('👍 Git: ${args.join(' ')}');
+}
+
+Future<void> _ensureCleanWorkingTree() async {
+  final result = await Process.run('git', ['status', '--porcelain']);
+  if (result.exitCode != 0) {
+    throw ReleaseException('git status başarısız oldu: ${result.stderr}');
   }
 
-  final pubspecContent = pubspecFile.readAsStringSync();
-  final versionMatch = RegExp(r'^version: (.+)$', multiLine: true).firstMatch(pubspecContent);
-  if (versionMatch == null) {
-    print('❌ Hata: pubspec.yaml içinde version bulunamadı.');
-    exit(1);
+  if (result.stdout.toString().trim().isNotEmpty) {
+    throw const ReleaseException(
+      'Release almadan önce working tree temiz olmalı.',
+    );
+  }
+}
+
+Future<String> _findLastTag() async {
+  final result = await Process.run('git', ['describe', '--tags', '--abbrev=0']);
+  final tag = result.stdout.toString().trim();
+  if (result.exitCode != 0 || tag.isEmpty) {
+    stdout.writeln('ℹ️  Tag bulunamadı, tüm geçmiş analiz ediliyor...');
+    return '';
   }
 
-  final currentFullVersion = versionMatch.group(1)!;
-  final versionParts = currentFullVersion.split('+');
-  final currentSemVer = versionParts[0];
-  final currentBuildNumber = int.parse(versionParts.length > 1 ? versionParts[1] : '0');
+  stdout.writeln(
+    'ℹ️  Son tag: $tag. Bu tagden sonraki commitler analiz ediliyor...',
+  );
+  return tag;
+}
 
-  print('📦 Mevcut sürüm: $currentFullVersion');
-
-  // 2. Git commitlerini analiz et
-  // Son tag'i bul
-  final lastTagResult = await Process.run('git', ['describe', '--tags', '--abbrev=0']);
-  String lastTag = lastTagResult.stdout.toString().trim();
-  
-  List<String> commits;
-  if (lastTag.isEmpty) {
-    print('ℹ️  Tag bulunamadı, tüm geçmiş analiz ediliyor...');
-    final gitLog = await Process.run('git', ['log', '--pretty=format:%s']);
-    commits = gitLog.stdout.toString().split('\n').where((s) => s.isNotEmpty).toList();
-  } else {
-    print('ℹ️  Son tag: $lastTag. Bu tagden sonraki commitler analiz ediliyor...');
-    final gitLog = await Process.run('git', ['log', '$lastTag..HEAD', '--pretty=format:%s']);
-    commits = gitLog.stdout.toString().split('\n').where((s) => s.isNotEmpty).toList();
+Future<List<String>> _collectCommits(String lastTag) async {
+  final args = lastTag.isEmpty
+      ? ['log', '--pretty=format:%s']
+      : ['log', '$lastTag..HEAD', '--pretty=format:%s'];
+  final result = await Process.run('git', args);
+  if (result.exitCode != 0) {
+    throw ReleaseException(
+      'git ${args.join(' ')} başarısız oldu: ${result.stderr}',
+    );
   }
 
-  if (commits.isEmpty) {
-    print('⚠️  Yeni commit bulunamadı. İşlem durduruluyor.');
-    return;
-  }
+  return result.stdout
+      .toString()
+      .split('\n')
+      .where((subject) => subject.isNotEmpty)
+      .toList(growable: false);
+}
 
-  // 3. Yeni versiyonu belirle
-  int major = int.parse(currentSemVer.split('.')[0]);
-  int minor = int.parse(currentSemVer.split('.')[1]);
-  int patch = int.parse(currentSemVer.split('.')[2]);
+_NextVersion _calculateNextVersion({
+  required String currentSemVer,
+  required int currentBuildNumber,
+  required List<String> commits,
+}) {
+  var major = int.parse(currentSemVer.split('.')[0]);
+  var minor = int.parse(currentSemVer.split('.')[1]);
+  var patch = int.parse(currentSemVer.split('.')[2]);
+  var isMajor = false;
+  var isMinor = false;
 
-  bool isMajor = false;
-  bool isMinor = false;
-  bool isPatch = false;
-
-  final Map<String, List<String>> organizedCommits = {
+  final organizedCommits = <String, List<String>>{
     'Features': [],
     'Fixes': [],
     'Refactors': [],
     'Other': [],
   };
 
-  for (var commit in commits) {
+  for (final commit in commits) {
     if (commit.contains('BREAKING CHANGE') || commit.contains('feat!:')) {
       isMajor = true;
       organizedCommits['Features']!.add(commit);
     } else if (commit.startsWith('feat:')) {
       isMinor = true;
-      organizedCommits['Features']!.add(commit.replaceFirst('feat:', '').trim());
+      organizedCommits['Features']!.add(
+        commit.replaceFirst('feat:', '').trim(),
+      );
     } else if (commit.startsWith('fix:')) {
-      isPatch = true;
       organizedCommits['Fixes']!.add(commit.replaceFirst('fix:', '').trim());
     } else if (commit.startsWith('refactor:')) {
-      isPatch = true;
-      organizedCommits['Refactors']!.add(commit.replaceFirst('refactor:', '').trim());
+      organizedCommits['Refactors']!.add(
+        commit.replaceFirst('refactor:', '').trim(),
+      );
     } else {
       organizedCommits['Other']!.add(commit);
     }
@@ -87,78 +180,64 @@ void main(List<String> arguments) async {
   } else if (isMinor) {
     minor++;
     patch = 0;
-  } else if (isPatch) {
-    patch++;
   } else {
-    // Hiçbiri yoksa patch artır (veya kullanıcıya sor, biz varsayılan patch artırıyoruz)
     patch++;
   }
 
   final nextSemVer = '$major.$minor.$patch';
   final nextBuildNumber = currentBuildNumber + 1;
-  final nextFullVersion = '$nextSemVer+$nextBuildNumber';
-
-  print('✨ Yeni sürüm: $nextFullVersion');
-
-  // 4. pubspec.yaml güncelle
-  final newPubspecContent = pubspecContent.replaceFirst(
-    'version: $currentFullVersion',
-    'version: $nextFullVersion',
+  return _NextVersion(
+    fullVersion: '$nextSemVer+$nextBuildNumber',
+    organizedCommits: organizedCommits,
   );
-  pubspecFile.writeAsStringSync(newPubspecContent);
+}
 
-  // 5. CHANGELOG.md güncelle
+void _updateChangelog(
+  String nextFullVersion,
+  Map<String, List<String>> organizedCommits,
+) {
   final changelogFile = File('CHANGELOG.md');
   if (!changelogFile.existsSync()) {
-    changelogFile.writeAsStringSync('# Changelog\n\nAll notable changes to this project will be documented in this file.\n');
+    changelogFile.writeAsStringSync(
+      '# Changelog\n\nAll notable changes to this project will be documented in this file.\n',
+    );
   }
 
   final date = DateFormat('yyyy-MM-dd').format(DateTime.now());
-  final changelogEntry = StringBuffer();
-  changelogEntry.writeln('## [$nextFullVersion] - $date');
+  final changelogEntry = StringBuffer()
+    ..writeln('## [$nextFullVersion] - $date');
 
-  for (var category in organizedCommits.keys) {
-    if (organizedCommits[category]!.isNotEmpty) {
-      changelogEntry.writeln('### $category');
-      for (var commit in organizedCommits[category]!) {
-        changelogEntry.writeln('- $commit');
-      }
+  for (final category in organizedCommits.keys) {
+    if (organizedCommits[category]!.isEmpty) continue;
+    changelogEntry.writeln('### $category');
+    for (final commit in organizedCommits[category]!) {
+      changelogEntry.writeln('- $commit');
     }
   }
   changelogEntry.writeln();
 
   final currentChangelog = changelogFile.readAsStringSync();
   final insertIndex = currentChangelog.indexOf('## [');
-  String updatedChangelog;
-  if (insertIndex == -1) {
-    updatedChangelog = '$currentChangelog\n$changelogEntry';
-  } else {
-    updatedChangelog = currentChangelog.substring(0, insertIndex) + 
-                       changelogEntry.toString() + 
-                       currentChangelog.substring(insertIndex);
-  }
+  final updatedChangelog = insertIndex == -1
+      ? '$currentChangelog\n$changelogEntry'
+      : currentChangelog.substring(0, insertIndex) +
+            changelogEntry.toString() +
+            currentChangelog.substring(insertIndex);
   changelogFile.writeAsStringSync(updatedChangelog);
-
-  // 6. Git komutlarını çalıştır
-  print('💾 Git işlemleri gerçekleştiriliyor...');
-  
-  await _runGit(['add', 'pubspec.yaml', 'CHANGELOG.md']);
-  await _runGit(['commit', '-m', 'chore: release $nextFullVersion']);
-  await _runGit(['tag', '-a', 'v$nextFullVersion', '-m', 'Release $nextFullVersion']);
-  
-  print('📤 GitHub\'a push ediliyor...');
-  await _runGit(['push', 'origin', '--follow-tags']);
-
-  print('✅ İşlem başarıyla tamamlandı: $nextFullVersion');
 }
 
-Future<void> _runGit(List<String> args) async {
-  final result = await Process.run('git', args);
-  if (result.exitCode != 0) {
-    print('❌ Git Hata (${args.join(' ')}): ${result.stderr}');
-    // Kritik olmayan hataları (örn: push yetkisi yoksa) görmezden gelmiyoruz ama 
-    // kullanıcıya bildiriyoruz.
-  } else {
-    print('👍 Git: ${args.join(' ')}');
-  }
+class _NextVersion {
+  const _NextVersion({
+    required this.fullVersion,
+    required this.organizedCommits,
+  });
+
+  final String fullVersion;
+  final Map<String, List<String>> organizedCommits;
+}
+
+class ReleaseException implements Exception {
+  const ReleaseException(this.message);
+
+  final String message;
 }

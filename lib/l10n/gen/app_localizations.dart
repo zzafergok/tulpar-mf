@@ -308,6 +308,18 @@ abstract class AppLocalizations {
   /// **'Continue with Apple'**
   String get authContinueWithApple;
 
+  /// No description provided for @authSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get authSignOut;
+
+  /// No description provided for @authGuestUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Not signed in'**
+  String get authGuestUser;
+
   /// No description provided for @authTermsNotice.
   ///
   /// In en, this message translates to:
@@ -380,6 +392,78 @@ abstract class AppLocalizations {
   /// **'Template User'**
   String get homeRoleLabel;
 
+  /// No description provided for @homeWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Flutter Template'**
+  String get homeWelcomeTitle;
+
+  /// No description provided for @homeWelcomeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your simplified production-grade starting point. Localized and platform-aware.'**
+  String get homeWelcomeMessage;
+
+  /// No description provided for @homeGridSystemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'4-Column Grid System'**
+  String get homeGridSystemTitle;
+
+  /// No description provided for @homeGridSpanLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Span 2'**
+  String get homeGridSpanLabel;
+
+  /// No description provided for @homeViewComponents.
+  ///
+  /// In en, this message translates to:
+  /// **'View Components'**
+  String get homeViewComponents;
+
+  /// No description provided for @settingsPreferencesSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get settingsPreferencesSectionTitle;
+
+  /// No description provided for @settingsSupportSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get settingsSupportSectionTitle;
+
+  /// No description provided for @settingsHelpCenterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help Center'**
+  String get settingsHelpCenterTitle;
+
+  /// No description provided for @settingsRateAppTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate App'**
+  String get settingsRateAppTitle;
+
+  /// No description provided for @settingsAboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settingsAboutTitle;
+
+  /// No description provided for @settingsResetAppStateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset App State'**
+  String get settingsResetAppStateTitle;
+
+  /// No description provided for @settingsClearPreferencesValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear prefs'**
+  String get settingsClearPreferencesValue;
+
   /// No description provided for @notificationsTitle.
   ///
   /// In en, this message translates to:
@@ -403,6 +487,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unread'**
   String get notificationsSegmentUnread;
+
+  /// No description provided for @notificationsShowcaseNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Showcase only: using static demo data'**
+  String get notificationsShowcaseNotice;
+
+  /// No description provided for @notificationsPersonAlex.
+  ///
+  /// In en, this message translates to:
+  /// **'Alex Rivera'**
+  String get notificationsPersonAlex;
+
+  /// No description provided for @notificationsPersonSarah.
+  ///
+  /// In en, this message translates to:
+  /// **'Sarah Chen'**
+  String get notificationsPersonSarah;
+
+  /// No description provided for @notificationsPersonMarcus.
+  ///
+  /// In en, this message translates to:
+  /// **'Marcus T.'**
+  String get notificationsPersonMarcus;
 
   /// No description provided for @notificationsItemOneAction.
   ///
@@ -595,6 +703,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Template Lead'**
   String get profilePlaceholderName;
+
+  /// No description provided for @profileTaskOneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark Mode System Architecture'**
+  String get profileTaskOneTitle;
+
+  /// No description provided for @profileTaskOneTime.
+  ///
+  /// In en, this message translates to:
+  /// **'2H AGO'**
+  String get profileTaskOneTime;
+
+  /// No description provided for @profileTaskOneDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Refined the surface hierarchy for the template showcase.'**
+  String get profileTaskOneDescription;
+
+  /// No description provided for @profileTaskTwoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bento Grid Optimization'**
+  String get profileTaskTwoTitle;
+
+  /// No description provided for @profileTaskTwoTime.
+  ///
+  /// In en, this message translates to:
+  /// **'YESTERDAY'**
+  String get profileTaskTwoTime;
+
+  /// No description provided for @profileTaskTwoDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Improved the aspect ratio responsiveness for mobile viewports.'**
+  String get profileTaskTwoDescription;
+
+  /// No description provided for @profileTaskThreeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Precision Typo Audit'**
+  String get profileTaskThreeTitle;
+
+  /// No description provided for @profileTaskThreeTime.
+  ///
+  /// In en, this message translates to:
+  /// **'3D AGO'**
+  String get profileTaskThreeTime;
+
+  /// No description provided for @profileTaskThreeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified contrast ratios for monospaced text on all sunken surfaces.'**
+  String get profileTaskThreeDescription;
+
+  /// No description provided for @profileTaskFourTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ambient Occlusion Refactor'**
+  String get profileTaskFourTitle;
+
+  /// No description provided for @profileTaskFourTime.
+  ///
+  /// In en, this message translates to:
+  /// **'1W AGO'**
+  String get profileTaskFourTime;
+
+  /// No description provided for @profileTaskFourDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaced standard drop shadows with tinted accent blurs.'**
+  String get profileTaskFourDescription;
 
   /// No description provided for @localeControllerUnsupportedWarning.
   ///

@@ -36,6 +36,10 @@ final goRouterProvider = Provider<GoRouter>((ref) {
         return RoutePaths.onboarding;
       }
 
+      if (authStatus == AuthStatus.unknown) {
+        return isSplash ? null : RoutePaths.splash;
+      }
+
       if (authStatus == AuthStatus.unauthenticated) {
         return isLogin ? null : RoutePaths.login;
       }

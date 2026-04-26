@@ -14,13 +14,11 @@ class LocalAppResetService {
   final AppPreferences _preferences;
 
   Future<void> resetToDefaults() async {
+    await Future.wait<void>(AppPreferenceKeys.all.map(_preferences.remove));
     await Future.wait<void>([
-      _preferences.setLocaleCode(null),
       _preferences.setThemeMode(ThemeMode.system),
       _preferences.setBool(AppPreferenceKeys.onboardingCompleted, false),
       _preferences.setBool(AppPreferenceKeys.notificationsEnabled, true),
-      _preferences.setAccessToken(null),
-      _preferences.setRefreshToken(null),
     ]);
   }
 }

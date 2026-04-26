@@ -1,6 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_template/core/auth/auth_providers.dart';
 import 'package:flutter_template/core/config/app_config.dart';
 import 'package:flutter_template/core/config/flavor.dart';
+import 'package:flutter_template/core/config/app_preference_keys.dart';
 import 'package:flutter_template/core/errors/app_exception.dart';
 import 'package:flutter_template/core/errors/failure.dart';
 import 'package:flutter_template/core/models/app_version_config.dart';
@@ -37,12 +41,6 @@ class FakeAppPreferences implements AppPreferences {
   }
 
   @override
-  String? get accessToken => _values['accessToken'];
-
-  @override
-  String? get refreshToken => _values['refreshToken'];
-
-  @override
   bool? getBool(String key) => _boolValues[key];
 
   @override
@@ -52,6 +50,12 @@ class FakeAppPreferences implements AppPreferences {
   Future<void> remove(String key) async {
     _values.remove(key);
     _boolValues.remove(key);
+    if (key == AppPreferenceKeys.localeCode || key == 'locale') {
+      initialLocaleCode = null;
+    }
+    if (key == AppPreferenceKeys.themeMode || key == 'theme') {
+      initialThemeMode = ThemeMode.system;
+    }
   }
 
   @override
@@ -68,24 +72,6 @@ class FakeAppPreferences implements AppPreferences {
     }
     initialLocaleCode = value;
     _values['locale'] = value;
-  }
-
-  @override
-  Future<void> setAccessToken(String? value) async {
-    if (value == null) {
-      _values.remove('accessToken');
-      return;
-    }
-    _values['accessToken'] = value;
-  }
-
-  @override
-  Future<void> setRefreshToken(String? value) async {
-    if (value == null) {
-      _values.remove('refreshToken');
-      return;
-    }
-    _values['refreshToken'] = value;
   }
 
   @override
@@ -117,7 +103,7 @@ class FakeVersionService extends VersionService {
     this.versionConfig,
     this.currentVersion = '1.0.0',
     String? currentVersionLabel,
-  }) : _currentVersionLabel = currentVersionLabel ?? '${currentVersion}+1',
+  }) : _currentVersionLabel = currentVersionLabel ?? '$currentVersion+1',
        super(Dio(), fakeConfig());
 
   final AppVersionConfig? versionConfig;
@@ -132,4 +118,68 @@ class FakeVersionService extends VersionService {
 
   @override
   Future<String> getCurrentVersionLabel() async => _currentVersionLabel;
+}
+
+class FakeAuthGateway implements AuthGateway {
+  FakeAuthGateway({AuthUser? initialUser}) : _currentUser = initialUser {
+    _controller.add(_currentUser);
+  }
+
+  final StreamController<AuthUser?> _controller =
+      StreamController<AuthUser?>.broadcast(sync: true);
+  AuthUser? _currentUser;
+
+  @override
+  AuthUser? get currentUser => _currentUser;
+
+  @override
+  Stream<AuthUser?> authStateChanges() {
+    return Stream<AuthUser?>.multi((controller) {
+      controller.add(_currentUser);
+      final subscription = _controller.stream.listen(
+        controller.add,
+        onError: controller.addError,
+        onDone: controller.close,
+      );
+      controller.onCancel = subscription.cancel;
+    });
+  }
+
+  @override
+  Future<AuthUser?> signInWithApple() async {
+    return _setUser(
+      const AuthUser(
+        id: 'firebase-apple-user',
+        email: 'apple@example.com',
+        displayName: 'Apple User',
+        providerIds: ['apple.com'],
+      ),
+    );
+  }
+
+  @override
+  Future<AuthUser?> signInWithGoogle() async {
+    return _setUser(
+      const AuthUser(
+        id: 'firebase-google-user',
+        email: 'google@example.com',
+        displayName: 'Google User',
+        photoUrl: 'https://example.com/avatar.png',
+        providerIds: ['google.com'],
+      ),
+    );
+  }
+
+  @override
+  Future<void> signOut() async {
+    _setUser(null);
+  }
+
+  AuthUser? _setUser(AuthUser? user) {
+    _currentUser = user;
+    _controller.add(_currentUser);
+    return _currentUser;
+  }
+
+  Future<void> close() => _controller.close();
 }

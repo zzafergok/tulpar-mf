@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/router/app_route_data.dart';
+import '../../../../core/auth/auth_providers.dart';
 import '../../../../core/config/app_config.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/widgets/index.dart';
@@ -20,12 +21,14 @@ class HomeScreen extends ConsumerWidget {
     final spacing = theme.spacing;
     final l10n = AppLocalizations.of(context)!;
     final showExplorer = ref.watch(appConfigProvider).showExplorer;
+    final user = ref.watch(currentAuthUserProvider);
+    final userLabel = user?.displayLabel ?? l10n.homeRoleLabel;
 
     return Scaffold(
       appBar: AppAppBar(
         title: Row(
           children: [
-            const HomePlaceholderAvatar(label: 'Template User'),
+            HomePlaceholderAvatar(label: userLabel),
             SizedBox(width: spacing.s3),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -38,7 +41,7 @@ class HomeScreen extends ConsumerWidget {
                   ),
                 ),
                 Text(
-                  l10n.homeRoleLabel,
+                  userLabel,
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w800,
                     letterSpacing: -0.5,
@@ -76,7 +79,7 @@ class HomeScreen extends ConsumerWidget {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: theme.layout.margin),
               child: Text(
-                'Welcome to Flutter Template',
+                l10n.homeWelcomeTitle,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.w900,
@@ -88,7 +91,7 @@ class HomeScreen extends ConsumerWidget {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: theme.layout.margin),
               child: Text(
-                'This is your simplified production-grade starting point. Localized and platform-aware.',
+                l10n.homeWelcomeMessage,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodyLarge?.copyWith(
                   color: tokens.textSecondary,
@@ -103,7 +106,7 @@ class HomeScreen extends ConsumerWidget {
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  '4-Column Grid System',
+                  l10n.homeGridSystemTitle,
                   style: theme.textTheme.titleSmall,
                 ),
               ),
@@ -137,7 +140,7 @@ class HomeScreen extends ConsumerWidget {
                       borderRadius: BorderRadius.circular(spacing.radiusMd),
                       border: Border.all(color: tokens.accentSecondary),
                     ),
-                    child: const Center(child: Text('Span 2')),
+                    child: Center(child: Text(l10n.homeGridSpanLabel)),
                   ),
                 ),
                 GridSpan(
@@ -149,7 +152,7 @@ class HomeScreen extends ConsumerWidget {
                       borderRadius: BorderRadius.circular(spacing.radiusMd),
                       border: Border.all(color: tokens.accentTertiary),
                     ),
-                    child: const Center(child: Text('Span 2')),
+                    child: Center(child: Text(l10n.homeGridSpanLabel)),
                   ),
                 ),
               ],
@@ -162,7 +165,7 @@ class HomeScreen extends ConsumerWidget {
                 child: AppButton.primary(
                   onPressed: () =>
                       const ComponentExplorerRouteData().go(context),
-                  child: const Text('View Components'),
+                  child: Text(l10n.homeViewComponents),
                 ),
               ),
             ],

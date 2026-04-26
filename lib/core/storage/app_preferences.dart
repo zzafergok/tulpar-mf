@@ -7,13 +7,9 @@ import '../config/app_preference_keys.dart';
 abstract interface class AppPreferences {
   String? get localeCode;
   ThemeMode get themeMode;
-  String? get accessToken;
-  String? get refreshToken;
   bool? getBool(String key);
   String? getString(String key);
 
-  Future<void> setAccessToken(String? value);
-  Future<void> setRefreshToken(String? value);
   Future<void> setBool(String key, bool value);
   Future<void> setLocaleCode(String? value);
   Future<void> setThemeMode(ThemeMode themeMode);
@@ -29,14 +25,6 @@ class SharedPreferencesAppPreferences implements AppPreferences {
   @override
   String? get localeCode =>
       _preferences.getString(AppPreferenceKeys.localeCode);
-
-  @override
-  String? get accessToken =>
-      _preferences.getString(AppPreferenceKeys.accessToken);
-
-  @override
-  String? get refreshToken =>
-      _preferences.getString(AppPreferenceKeys.refreshToken);
 
   @override
   ThemeMode get themeMode {
@@ -67,24 +55,6 @@ class SharedPreferencesAppPreferences implements AppPreferences {
     }
 
     await _preferences.setString(AppPreferenceKeys.localeCode, value);
-  }
-
-  @override
-  Future<void> setAccessToken(String? value) async {
-    if (value == null || value.isEmpty) {
-      await _preferences.remove(AppPreferenceKeys.accessToken);
-      return;
-    }
-    await _preferences.setString(AppPreferenceKeys.accessToken, value);
-  }
-
-  @override
-  Future<void> setRefreshToken(String? value) async {
-    if (value == null || value.isEmpty) {
-      await _preferences.remove(AppPreferenceKeys.refreshToken);
-      return;
-    }
-    await _preferences.setString(AppPreferenceKeys.refreshToken, value);
   }
 
   @override

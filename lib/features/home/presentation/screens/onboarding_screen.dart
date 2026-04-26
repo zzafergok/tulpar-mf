@@ -9,6 +9,8 @@ import 'package:flutter_template/l10n/gen/app_localizations.dart';
 import '../../../../core/app_state/app_startup_controller.dart';
 import '../../../../core/theme/design_tokens.dart';
 
+typedef _OnboardingSlide = ({String title, String subtitle, IconData icon});
+
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
 
@@ -35,22 +37,22 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     final layout = theme.layout;
     final l10n = AppLocalizations.of(context)!;
 
-    final onboardingData = [
-      {
-        'title': l10n.onboardingSlideOneTitle,
-        'subtitle': l10n.onboardingSlideOneDescription,
-        'icon': Icons.account_balance_wallet_outlined,
-      },
-      {
-        'title': l10n.onboardingSlideTwoTitle,
-        'subtitle': l10n.onboardingSlideTwoDescription,
-        'icon': Icons.pie_chart_outline_rounded,
-      },
-      {
-        'title': l10n.onboardingSlideThreeTitle,
-        'subtitle': l10n.onboardingSlideThreeDescription,
-        'icon': Icons.security_outlined,
-      },
+    final onboardingData = <_OnboardingSlide>[
+      (
+        title: l10n.onboardingSlideOneTitle,
+        subtitle: l10n.onboardingSlideOneDescription,
+        icon: Icons.account_balance_wallet_outlined,
+      ),
+      (
+        title: l10n.onboardingSlideTwoTitle,
+        subtitle: l10n.onboardingSlideTwoDescription,
+        icon: Icons.pie_chart_outline_rounded,
+      ),
+      (
+        title: l10n.onboardingSlideThreeTitle,
+        subtitle: l10n.onboardingSlideThreeDescription,
+        icon: Icons.security_outlined,
+      ),
     ];
 
     return Scaffold(
@@ -128,7 +130,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                   child: Center(
                                     child:
                                         Icon(
-                                              data['icon'] as IconData,
+                                              data.icon,
                                               size: 80,
                                               color: colors.accentPrimary,
                                             )
@@ -146,7 +148,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                             ).animate().scale(delay: 200.ms).fadeIn(),
                             Gap(spacing.s10),
                             Text(
-                              (data['title'] as String).toUpperCase(),
+                              data.title.toUpperCase(),
                               textAlign: TextAlign.center,
                               style: textTheme.headlineLarge?.copyWith(
                                 letterSpacing: 2,
@@ -155,7 +157,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                             ).animate().slideY(begin: 0.2, end: 0).fadeIn(),
                             Gap(spacing.s4),
                             Text(
-                              data['subtitle'] as String,
+                              data.subtitle,
                               textAlign: TextAlign.center,
                               style: textTheme.bodyLarge?.copyWith(
                                 color: colors.textSecondary,

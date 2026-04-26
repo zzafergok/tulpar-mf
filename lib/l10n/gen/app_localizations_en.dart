@@ -118,6 +118,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authContinueWithApple => 'Continue with Apple';
 
   @override
+  String get authSignOut => 'Sign out';
+
+  @override
+  String get authGuestUser => 'Not signed in';
+
+  @override
   String get authTermsNotice =>
       'By continuing, you agree to our Terms of Service and Privacy Policy';
 
@@ -158,6 +164,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeRoleLabel => 'Template User';
 
   @override
+  String get homeWelcomeTitle => 'Welcome to Flutter Template';
+
+  @override
+  String get homeWelcomeMessage =>
+      'This is your simplified production-grade starting point. Localized and platform-aware.';
+
+  @override
+  String get homeGridSystemTitle => '4-Column Grid System';
+
+  @override
+  String get homeGridSpanLabel => 'Span 2';
+
+  @override
+  String get homeViewComponents => 'View Components';
+
+  @override
+  String get settingsPreferencesSectionTitle => 'Preferences';
+
+  @override
+  String get settingsSupportSectionTitle => 'Support';
+
+  @override
+  String get settingsHelpCenterTitle => 'Help Center';
+
+  @override
+  String get settingsRateAppTitle => 'Rate App';
+
+  @override
+  String get settingsAboutTitle => 'About';
+
+  @override
+  String get settingsResetAppStateTitle => 'Reset App State';
+
+  @override
+  String get settingsClearPreferencesValue => 'Clear prefs';
+
+  @override
   String get notificationsTitle => 'Notifications';
 
   @override
@@ -168,6 +211,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationsSegmentUnread => 'Unread';
+
+  @override
+  String get notificationsShowcaseNotice =>
+      'Showcase only: using static demo data';
+
+  @override
+  String get notificationsPersonAlex => 'Alex Rivera';
+
+  @override
+  String get notificationsPersonSarah => 'Sarah Chen';
+
+  @override
+  String get notificationsPersonMarcus => 'Marcus T.';
 
   @override
   String get notificationsItemOneAction => ' liked your presentation';
@@ -267,6 +323,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profilePlaceholderName => 'Template Lead';
+
+  @override
+  String get profileTaskOneTitle => 'Dark Mode System Architecture';
+
+  @override
+  String get profileTaskOneTime => '2H AGO';
+
+  @override
+  String get profileTaskOneDescription =>
+      'Refined the surface hierarchy for the template showcase.';
+
+  @override
+  String get profileTaskTwoTitle => 'Bento Grid Optimization';
+
+  @override
+  String get profileTaskTwoTime => 'YESTERDAY';
+
+  @override
+  String get profileTaskTwoDescription =>
+      'Improved the aspect ratio responsiveness for mobile viewports.';
+
+  @override
+  String get profileTaskThreeTitle => 'Precision Typo Audit';
+
+  @override
+  String get profileTaskThreeTime => '3D AGO';
+
+  @override
+  String get profileTaskThreeDescription =>
+      'Verified contrast ratios for monospaced text on all sunken surfaces.';
+
+  @override
+  String get profileTaskFourTitle => 'Ambient Occlusion Refactor';
+
+  @override
+  String get profileTaskFourTime => '1W AGO';
+
+  @override
+  String get profileTaskFourDescription =>
+      'Replaced standard drop shadows with tinted accent blurs.';
 
   @override
   String localeControllerUnsupportedWarning(String code, String fallback) {

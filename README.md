@@ -15,6 +15,7 @@ Uygulama, modern Flutter ekosisteminin en güçlü ve güncel araçlarını kull
 - **Framework:** Flutter `3.32.4` / Dart `3.8.1`
 - **Durum Yönetimi (State):** `flutter_riverpod` (v3.x) + Code Generation
 - **Navigasyon:** `go_router` + `go_router_builder` (Tip güvenli rota yönetimi)
+- **Kimlik Doğrulama:** `firebase_auth` + Google / Apple provider akışı
 - **Ağ Katmanı:** `dio` (Interceptor, Hata eşleştirme ve API yönetimi)
 - **Veri Modelleme:** `freezed` & `json_serializable` (Immutable sınıflar)
 - **Yerel Depolama:** `shared_preferences`
@@ -38,6 +39,7 @@ Proje, **template-first** bir yapı izler. Amaç domain mantığını erken kili
 
 - `main_*.dart` entrypoint -> `bootstrap()` -> `ProviderScope` override'ları -> `FlutterTemplateApp`
 - Başlangıç akışı `splash` ekranında tamamlanır, sonra onboarding durumu kontrol edilir.
+- Auth akışı Firebase Authentication user stream'i üzerinden yürür; router token değil Firebase kullanıcı varlığını izler.
 - Uzak version config sağlanırsa uygulama açılışta force-update ekranına düşebilir.
 - Reusable shell, bottom navigation ve typed routes ile yönetilir.
 - Settings tarafı theme, locale, notification ve local reset gibi genel app state'lerini yönetir.
@@ -117,6 +119,7 @@ Proje, "Sıfır Hata" politikası kapsamında kapsamlı test araçları sunar:
 2. **Uygulama İsmi:** AndroidManifest, Info.plist ve web manifest dosyalarında uygulama adını ayarlayın.
 3. **API URL:** Eğer bu template'e backend ekleyecekseniz `lib/core/config/app_config.dart` içindeki adresleri güncelleyin.
 4. **Version Config URL:** Zorunlu güncelleme kullanacaksanız `lib/core/config/app_config.dart` içindeki `versionConfigUrl` alanını doldurun.
+5. **Firebase Auth:** Google/Apple girişlerini kullanmadan önce `flutterfire configure` çalıştırın, platform config dosyalarını ekleyin ve Firebase Console üzerinde Google ile Apple provider'larını aktif edin.
 
 ---
 

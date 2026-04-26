@@ -120,6 +120,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get authContinueWithApple => 'Apple ile Devam Et';
 
   @override
+  String get authSignOut => 'Çıkış yap';
+
+  @override
+  String get authGuestUser => 'Oturum açılmadı';
+
+  @override
   String get authTermsNotice =>
       'Devam ederek Hizmet Şartları ve Gizlilik Politikası\'nı kabul etmiş olursunuz';
 
@@ -160,6 +166,43 @@ class AppLocalizationsTr extends AppLocalizations {
   String get homeRoleLabel => 'Template Kullanıcısı';
 
   @override
+  String get homeWelcomeTitle => 'Flutter Template\'e Hoş Geldiniz';
+
+  @override
+  String get homeWelcomeMessage =>
+      'Bu ekran, yerelleştirilmiş ve platforma duyarlı production-grade başlangıç yüzeyidir.';
+
+  @override
+  String get homeGridSystemTitle => '4 Kolonlu Grid Sistemi';
+
+  @override
+  String get homeGridSpanLabel => '2 Kolon';
+
+  @override
+  String get homeViewComponents => 'Bileşenleri Gör';
+
+  @override
+  String get settingsPreferencesSectionTitle => 'Tercihler';
+
+  @override
+  String get settingsSupportSectionTitle => 'Destek';
+
+  @override
+  String get settingsHelpCenterTitle => 'Yardım Merkezi';
+
+  @override
+  String get settingsRateAppTitle => 'Uygulamayı Değerlendir';
+
+  @override
+  String get settingsAboutTitle => 'Hakkında';
+
+  @override
+  String get settingsResetAppStateTitle => 'Uygulama Durumunu Sıfırla';
+
+  @override
+  String get settingsClearPreferencesValue => 'Tercihleri sil';
+
+  @override
   String get notificationsTitle => 'Bildirimler';
 
   @override
@@ -170,6 +213,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get notificationsSegmentUnread => 'Okunmamış';
+
+  @override
+  String get notificationsShowcaseNotice =>
+      'Sadece showcase: statik demo verisi kullanılıyor';
+
+  @override
+  String get notificationsPersonAlex => 'Alex Rivera';
+
+  @override
+  String get notificationsPersonSarah => 'Sarah Chen';
+
+  @override
+  String get notificationsPersonMarcus => 'Marcus T.';
 
   @override
   String get notificationsItemOneAction => ' sunumunuzu beğendi';
@@ -271,6 +327,46 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get profilePlaceholderName => 'Template Lideri';
+
+  @override
+  String get profileTaskOneTitle => 'Koyu Mod Sistem Mimarisi';
+
+  @override
+  String get profileTaskOneTime => '2 SA ÖNCE';
+
+  @override
+  String get profileTaskOneDescription =>
+      'Template showcase için yüzey hiyerarşisi iyileştirildi.';
+
+  @override
+  String get profileTaskTwoTitle => 'Bento Grid Optimizasyonu';
+
+  @override
+  String get profileTaskTwoTime => 'DÜN';
+
+  @override
+  String get profileTaskTwoDescription =>
+      'Mobil viewport\'lar için oran duyarlılığı geliştirildi.';
+
+  @override
+  String get profileTaskThreeTitle => 'Tipografi Hassasiyet Denetimi';
+
+  @override
+  String get profileTaskThreeTime => '3 GÜN ÖNCE';
+
+  @override
+  String get profileTaskThreeDescription =>
+      'Tüm sunken yüzeylerde monospaced metin kontrastı doğrulandı.';
+
+  @override
+  String get profileTaskFourTitle => 'Ambient Occlusion Refaktörü';
+
+  @override
+  String get profileTaskFourTime => '1 HAFTA ÖNCE';
+
+  @override
+  String get profileTaskFourDescription =>
+      'Standart gölgeler, accent tonlu blur efektleriyle değiştirildi.';
 
   @override
   String localeControllerUnsupportedWarning(String code, String fallback) {

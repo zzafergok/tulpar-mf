@@ -34,7 +34,5 @@ void main() {
       fakePreferences.getBool(AppPreferenceKeys.notificationsEnabled),
       true,
     );
-    expect(fakePreferences.accessToken, isNull);
-    expect(fakePreferences.refreshToken, isNull);
   });
 }

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_template/l10n/gen/app_localizations.dart';
 import '../../../../app/router/app_route_data.dart';
+import '../../../../core/auth/auth_providers.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/widgets/index.dart';
 import '../widgets/home_placeholders.dart';
@@ -9,14 +11,14 @@ import '../widgets/home_placeholders.dart';
 /// Showcase screen. Uses static/local data intentionally.
 /// To connect to a real data source, follow the standard Clean Architecture pattern:
 /// provider → use case → repository → data source.
-class ProfileScreen extends StatefulWidget {
+class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});
 
   @override
-  State<ProfileScreen> createState() => _ProfileScreenState();
+  ConsumerState<ProfileScreen> createState() => _ProfileScreenState();
 }
 
-class _ProfileScreenState extends State<ProfileScreen> {
+class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   int _selectedTabIndex = 0;
 
   @override
@@ -25,6 +27,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final tokens = theme.tokens;
     final spacing = theme.spacing;
     final l10n = AppLocalizations.of(context)!;
+    final user = ref.watch(currentAuthUserProvider);
+    final userLabel = user?.displayLabel ?? l10n.profilePlaceholderName;
+    final userHandle = user?.email ?? user?.id ?? l10n.profilePlaceholderHandle;
 
     return Scaffold(
       backgroundColor: tokens.bgPrimary,
@@ -92,7 +97,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               color: tokens.bgPrimary,
                             ),
                             child: HomePlaceholderAvatar(
-                              label: l10n.profilePlaceholderName,
+                              label: userLabel,
                               size: 80,
                               showOnlineIndicator: true,
                             ),
@@ -101,14 +106,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                       const SizedBox(height: 16),
                       Text(
-                        l10n.profilePlaceholderName,
+                        userLabel,
                         style: theme.textTheme.headlineMedium?.copyWith(
                           fontWeight: FontWeight.w800,
                           letterSpacing: -1,
                         ),
                       ),
                       Text(
-                        l10n.profilePlaceholderHandle,
+                        userHandle,
                         style: theme.textTheme.bodyMedium?.copyWith(
                           color: tokens.textSecondary,
                         ),
@@ -188,31 +193,27 @@ class _ProfileScreenState extends State<ProfileScreen> {
               delegate: SliverChildListDelegate([
                 _buildProfileTaskItem(
                   context,
-                  title: 'Dark Mode System Architecture',
-                  time: '2H AGO',
-                  description:
-                      'Refined the surface hierarchy for the template showcase.',
+                  title: l10n.profileTaskOneTitle,
+                  time: l10n.profileTaskOneTime,
+                  description: l10n.profileTaskOneDescription,
                 ),
                 _buildProfileTaskItem(
                   context,
-                  title: 'Bento Grid Optimization',
-                  time: 'YESTERDAY',
-                  description:
-                      'Improved the aspect ratio responsiveness for mobile viewports.',
+                  title: l10n.profileTaskTwoTitle,
+                  time: l10n.profileTaskTwoTime,
+                  description: l10n.profileTaskTwoDescription,
                 ),
                 _buildProfileTaskItem(
                   context,
-                  title: 'Precision Typo Audit',
-                  time: '3D AGO',
-                  description:
-                      'Verified contrast ratios for Geist Mono on all sunken surfaces.',
+                  title: l10n.profileTaskThreeTitle,
+                  time: l10n.profileTaskThreeTime,
+                  description: l10n.profileTaskThreeDescription,
                 ),
                 _buildProfileTaskItem(
                   context,
-                  title: 'Ambient Occlusion Refactor',
-                  time: '1W AGO',
-                  description:
-                      'Replaced standard drop shadows with tinted indigo blurs.',
+                  title: l10n.profileTaskFourTitle,
+                  time: l10n.profileTaskFourTime,
+                  description: l10n.profileTaskFourDescription,
                 ),
               ]),
             ),
@@ -277,9 +278,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
         children: [
           Container(
             margin: const EdgeInsets.only(top: 4),
-            child: Icon(
+            child: const Icon(
               Icons.check_circle,
-              color: const Color(0xFF41E4C0),
+              color: Color(0xFF41E4C0),
               size: 24,
             ),
           ),

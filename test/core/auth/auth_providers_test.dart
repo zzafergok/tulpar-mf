@@ -1,52 +1,74 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_template/core/auth/auth_providers.dart';
-import 'package:flutter_template/core/storage/app_preferences.dart';
 
 import '../../test_helpers/fakes.dart';
 
 void main() {
-  test('authStatus is unauthenticated without stored tokens', () {
+  test('authStatus is unknown while the Firebase user stream is loading', () {
+    final fakeAuth = FakeAuthGateway();
     final container = ProviderContainer(
-      overrides: [
-        appPreferencesProvider.overrideWithValue(FakeAppPreferences()),
-      ],
+      overrides: [authGatewayProvider.overrideWithValue(fakeAuth)],
     );
     addTearDown(container.dispose);
+    addTearDown(fakeAuth.close);
 
-    expect(container.read(authStatusProvider), AuthStatus.unauthenticated);
+    expect(container.read(authStatusProvider), AuthStatus.unknown);
+    expect(container.read(currentAuthUserProvider), isNull);
   });
 
-  test(
-    'signInWithGoogle stores tokens and authenticates the session',
-    () async {
-      final fakePreferences = FakeAppPreferences();
-      final container = ProviderContainer(
-        overrides: [appPreferencesProvider.overrideWithValue(fakePreferences)],
-      );
-      addTearDown(container.dispose);
-
-      await container.read(authControllerProvider.notifier).signInWithGoogle();
-
-      expect(fakePreferences.accessToken, isNotNull);
-      expect(fakePreferences.refreshToken, isNotNull);
-      expect(container.read(authStatusProvider), AuthStatus.authenticated);
-    },
-  );
-
-  test('signOut clears stored tokens', () async {
-    final fakePreferences = FakeAppPreferences(
-      initialValues: {'accessToken': 'token', 'refreshToken': 'refresh'},
-    );
+  test('signInWithGoogle authenticates with the Firebase user', () async {
+    final fakeAuth = FakeAuthGateway();
     final container = ProviderContainer(
-      overrides: [appPreferencesProvider.overrideWithValue(fakePreferences)],
+      overrides: [authGatewayProvider.overrideWithValue(fakeAuth)],
     );
     addTearDown(container.dispose);
+    addTearDown(fakeAuth.close);
+
+    await container.read(authControllerProvider.notifier).signInWithGoogle();
+
+    final user = container.read(currentAuthUserProvider);
+    expect(container.read(authStatusProvider), AuthStatus.authenticated);
+    expect(user?.id, 'firebase-google-user');
+    expect(user?.email, 'google@example.com');
+    expect(user?.providerIds, contains('google.com'));
+  });
+
+  test('signInWithApple authenticates with the Firebase user', () async {
+    final fakeAuth = FakeAuthGateway();
+    final container = ProviderContainer(
+      overrides: [authGatewayProvider.overrideWithValue(fakeAuth)],
+    );
+    addTearDown(container.dispose);
+    addTearDown(fakeAuth.close);
+
+    await container.read(authControllerProvider.notifier).signInWithApple();
+
+    final user = container.read(currentAuthUserProvider);
+    expect(container.read(authStatusProvider), AuthStatus.authenticated);
+    expect(user?.id, 'firebase-apple-user');
+    expect(user?.providerIds, contains('apple.com'));
+  });
+
+  test('signOut clears the Firebase session', () async {
+    final fakeAuth = FakeAuthGateway(
+      initialUser: const AuthUser(
+        id: 'firebase-user',
+        email: 'user@example.com',
+        providerIds: ['google.com'],
+      ),
+    );
+    final container = ProviderContainer(
+      overrides: [authGatewayProvider.overrideWithValue(fakeAuth)],
+    );
+    addTearDown(container.dispose);
+    addTearDown(fakeAuth.close);
+
+    expect(container.read(authStatusProvider), AuthStatus.authenticated);
 
     await container.read(authControllerProvider.notifier).signOut();
 
-    expect(fakePreferences.accessToken, isNull);
-    expect(fakePreferences.refreshToken, isNull);
-    expect(container.read(authStatusProvider), AuthStatus.unauthenticated);
+    expect(container.read(authStatusProvider), AuthStatus.unknown);
+    expect(container.read(currentAuthUserProvider), isNull);
   });
 }
