@@ -30,6 +30,7 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.32.4'
           channel: stable
           cache: true
 
@@ -80,6 +81,7 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.32.4'
           channel: stable
           cache: true
 
@@ -93,7 +95,7 @@ jobs:
         run: flutter pub get
 
       - name: Build Android debug APK
-        run: flutter build apk --debug -t lib/main_development.dart
+        run: flutter build apk --debug --flavor development -t lib/main_development.dart
 
       - name: Build production web
         run: flutter build web --release -t lib/main_production.dart
