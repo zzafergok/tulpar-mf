@@ -19,6 +19,8 @@ Uygulama, modern Flutter ekosisteminin en güçlü ve güncel araçlarını kull
 - **Push Bildirimleri:** `firebase_messaging` ile güvenli no-op fallback'li FCM katmanı
 - **İzin Yönetimi:** `permission_handler` etrafında core permission abstraction
 - **Ağ Katmanı:** `dio` (Interceptor, Hata eşleştirme ve API yönetimi)
+- **Observability:** Firebase Crashlytics ve Firebase Analytics adapter'ları
+- **Güvenli Depolama:** `flutter_secure_storage` ve `sqflite` local database abstraction
 - **Veri Modelleme:** `freezed` & `json_serializable` (Immutable sınıflar)
 - **Yerel Depolama:** `shared_preferences`
 - **Analiz & Standartlar:** `very_good_analysis`
@@ -66,13 +68,20 @@ Uygulamayı doğrudan `main.dart` üzerinden çalıştırmayın. Her zaman ilgil
 
 ```bash
 # Geliştirme Ortamı
-flutter run -t lib/main_development.dart
+flutter run --flavor development -t lib/main_development.dart
 
 # Test Ortamı
-flutter run -t lib/main_staging.dart
+flutter run --flavor staging -t lib/main_staging.dart
 
 # Canlı Ortam
-flutter run -t lib/main_production.dart
+flutter run --flavor production -t lib/main_production.dart
+```
+
+Ortam değişkenleri `--dart-define` ile override edilebilir:
+
+```bash
+flutter run --flavor development -t lib/main_development.dart \
+  --dart-define=API_BASE_URL=https://dev.example.com
 ```
 
 ### Kod Üretimi (Code Generation)
@@ -108,7 +117,7 @@ dart run build_runner build --delete-conflicting-outputs
 dart format --set-exit-if-changed lib test integration_test
 flutter analyze
 flutter test --coverage
-flutter build apk --debug -t lib/main_development.dart
+flutter build apk --debug --flavor development -t lib/main_development.dart
 flutter build web --release -t lib/main_production.dart
 ```
 

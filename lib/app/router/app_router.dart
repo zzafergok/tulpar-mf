@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/app_state/app_startup_controller.dart';
 import '../../core/auth/auth_providers.dart';
+import '../screens/not_found_screen.dart';
 import 'app_route_data.dart';
 import 'app_routes.dart';
 
@@ -18,6 +19,8 @@ final goRouterProvider = Provider<GoRouter>((ref) {
     navigatorKey: _rootNavigatorKey,
     initialLocation: RoutePaths.splash,
     routes: $appRoutes,
+    errorBuilder: (context, state) =>
+        NotFoundScreen(location: state.uri.toString()),
 
     // Startup veya onboarding durumu değiştiğinde redirect mekanizmasını tetikler.
     refreshListenable: _RouterListenable(ref),

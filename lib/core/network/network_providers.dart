@@ -31,6 +31,7 @@ final dioProvider = Provider<Dio>((ref) {
           ..invalidate(currentAuthUserProvider);
       },
     ),
+    NetworkRetryInterceptor(dio: dio, logger: logger),
     AppLogInterceptor(logger, config.enableLogging),
   ]);
 

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/config/app_config.dart';
+import '../screens/not_found_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/explorer/explorer_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
@@ -83,6 +84,15 @@ class NotificationsRouteData extends GoRouteData with $NotificationsRouteData {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       const NotificationScreen();
+}
+
+@TypedGoRoute<NotFoundRouteData>(path: RoutePaths.notFound)
+class NotFoundRouteData extends GoRouteData with $NotFoundRouteData {
+  const NotFoundRouteData();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      NotFoundScreen(location: state.uri.queryParameters['from']);
 }
 
 // -----------------------------------------------------------------------------

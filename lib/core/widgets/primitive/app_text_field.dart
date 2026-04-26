@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../theme/app_colors.dart';
@@ -19,6 +20,8 @@ class AppTextField extends StatefulWidget {
     this.obscureText = false,
     this.keyboardType,
     this.textInputAction,
+    this.inputFormatters,
+    this.autofillHints,
     this.onChanged,
     this.onSubmitted,
     this.errorText,
@@ -46,6 +49,8 @@ class AppTextField extends StatefulWidget {
     this.hintText = 'Search...',
     this.onChanged,
     this.onSubmitted,
+    this.inputFormatters,
+    this.autofillHints,
     this.leading = const Icon(LucideIcons.search, size: 18),
     this.trailing,
     this.height = 48,
@@ -73,6 +78,8 @@ class AppTextField extends StatefulWidget {
   final bool obscureText;
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
+  final List<TextInputFormatter>? inputFormatters;
+  final Iterable<String>? autofillHints;
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onSubmitted;
   final String? errorText;
@@ -215,6 +222,8 @@ class _AppTextFieldState extends State<AppTextField> {
                   obscureText: widget.obscureText,
                   keyboardType: widget.keyboardType,
                   textInputAction: widget.textInputAction,
+                  inputFormatters: widget.inputFormatters,
+                  autofillHints: widget.autofillHints,
                   enabled: widget.enabled,
                   readOnly: widget.readOnly,
                   onTap: widget.onTap,

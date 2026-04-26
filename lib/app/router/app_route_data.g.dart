@@ -12,6 +12,7 @@ List<RouteBase> get $appRoutes => [
   $onboardingRouteData,
   $loginRouteData,
   $notificationsRouteData,
+  $notFoundRouteData,
   $appShellRouteData,
 ];
 
@@ -126,6 +127,32 @@ mixin $NotificationsRouteData on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/notifications');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $notFoundRouteData => GoRouteData.$route(
+  path: '/not-found',
+  factory: $NotFoundRouteData._fromState,
+);
+
+mixin $NotFoundRouteData on GoRouteData {
+  static NotFoundRouteData _fromState(GoRouterState state) =>
+      const NotFoundRouteData();
+
+  @override
+  String get location => GoRouteData.$location('/not-found');
 
   @override
   void go(BuildContext context) => context.go(location);

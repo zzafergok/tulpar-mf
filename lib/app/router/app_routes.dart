@@ -7,4 +7,5 @@ class RoutePaths {
   static const onboarding = '/onboarding';
   static const notifications = '/notifications';
   static const login = '/login';
+  static const notFound = '/not-found';
 }

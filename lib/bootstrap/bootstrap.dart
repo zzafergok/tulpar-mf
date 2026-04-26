@@ -25,8 +25,6 @@ Future<void> bootstrap({required AppConfig config}) async {
       ? ConsoleAppLogger()
       : const NoopAppLogger();
 
-  final errorReporter = await createAndInitialiseErrorReporter(config);
-
   try {
     if (Firebase.apps.isEmpty) {
       await Firebase.initializeApp();
@@ -41,6 +39,8 @@ Future<void> bootstrap({required AppConfig config}) async {
       stackTrace: stackTrace,
     );
   }
+
+  final errorReporter = await createAndInitialiseErrorReporter(config);
 
   FlutterError.onError = (details) {
     logger.error(

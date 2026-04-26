@@ -14,26 +14,44 @@ class AppConfig {
     required this.apiBaseUrl,
     required this.versionConfigUrl,
     required this.enableLogging,
+    required this.enableAnalytics,
+    required this.enableCrashReporting,
     required this.useDemoData,
     required this.showExplorer,
   });
 
   factory AppConfig.forFlavor(Flavor flavor) {
+    const apiBaseUrlOverride = String.fromEnvironment('API_BASE_URL');
+    const versionConfigUrlOverride = String.fromEnvironment(
+      'VERSION_CONFIG_URL',
+    );
+    const enableAnalyticsOverride = bool.fromEnvironment('ENABLE_ANALYTICS');
+    const enableCrashReportingOverride = bool.fromEnvironment(
+      'ENABLE_CRASH_REPORTING',
+    );
+
     return AppConfig(
       flavor: flavor,
-      apiBaseUrl: switch (flavor) {
-        Flavor.development => 'https://dev.api.local',
-        Flavor.staging => 'https://staging.api.local',
-        Flavor.production => 'https://api.local',
-      },
-      versionConfigUrl: switch (flavor) {
-        // Template repo ships without a backend by default. Provide a JSON
-        // endpoint here when you want remote version gates.
-        Flavor.development => '',
-        Flavor.staging => '',
-        Flavor.production => '',
-      },
+      apiBaseUrl: apiBaseUrlOverride.isNotEmpty
+          ? apiBaseUrlOverride
+          : switch (flavor) {
+              Flavor.development => 'https://dev.api.local',
+              Flavor.staging => 'https://staging.api.local',
+              Flavor.production => 'https://api.local',
+            },
+      versionConfigUrl: versionConfigUrlOverride.isNotEmpty
+          ? versionConfigUrlOverride
+          : switch (flavor) {
+              // Template repo ships without a backend by default. Provide a JSON
+              // endpoint here when you want remote version gates.
+              Flavor.development => '',
+              Flavor.staging => '',
+              Flavor.production => '',
+            },
       enableLogging: flavor != Flavor.production,
+      enableAnalytics: flavor == Flavor.production || enableAnalyticsOverride,
+      enableCrashReporting:
+          flavor == Flavor.production || enableCrashReportingOverride,
       useDemoData: flavor == Flavor.development,
       showExplorer: flavor != Flavor.production && kDebugMode,
     );
@@ -43,6 +61,8 @@ class AppConfig {
   final String apiBaseUrl;
   final String versionConfigUrl;
   final bool enableLogging;
+  final bool enableAnalytics;
+  final bool enableCrashReporting;
   final bool useDemoData;
   final bool showExplorer;
 }

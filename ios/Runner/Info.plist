@@ -14,6 +14,17 @@
 	<string>6.0</string>
 	<key>CFBundleName</key>
 	<string>flutter_template</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>flutter_template</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>fluttertemplate</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -28,6 +39,8 @@
 	<string>This template uses camera permission only when an adopting app enables a camera feature.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>This template uses location permission only when an adopting app enables a location feature.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>This template uses biometrics only when an adopting app enables biometric unlock.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>This template uses microphone permission only when an adopting app enables a microphone feature.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
