@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../app/router/app_route_data.dart';
 import '../../../../core/auth/auth_providers.dart';
@@ -53,14 +54,11 @@ class HomeScreen extends ConsumerWidget {
         ),
         actions: [
           IconButton(
-            icon: Icon(
-              Icons.notifications_none_rounded,
-              color: tokens.textPrimary,
-            ),
+            icon: Icon(LucideIcons.bell, color: tokens.textPrimary),
             onPressed: () => const NotificationsRouteData().push<void>(context),
           ),
           IconButton(
-            icon: Icon(Icons.settings_outlined, color: tokens.textPrimary),
+            icon: Icon(LucideIcons.settings, color: tokens.textPrimary),
             onPressed: () => const SettingsRouteData().push<void>(context),
           ),
           SizedBox(width: spacing.s2),
@@ -71,7 +69,7 @@ class HomeScreen extends ConsumerWidget {
           children: [
             SizedBox(height: spacing.s10),
             Icon(
-              Icons.auto_awesome_rounded,
+              LucideIcons.layoutDashboard,
               size: 80,
               color: tokens.accentPrimary,
             ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../core/config/app_config.dart';
 import '../../core/theme/system_ui_style.dart';
@@ -55,11 +56,17 @@ class _AppShellState extends ConsumerState<AppShell> {
     final selectedIndex = _calculateSelectedIndex(context, config.showExplorer);
     final theme = Theme.of(context);
     final items = <AppBottomNavBarItem>[
-      const AppBottomNavBarItem(icon: Icon(Icons.home_filled), label: 'Home'),
-      const AppBottomNavBarItem(icon: Icon(Icons.person), label: 'Profile'),
+      const AppBottomNavBarItem(
+        icon: Icon(LucideIcons.layoutDashboard),
+        label: 'Home',
+      ),
+      const AppBottomNavBarItem(
+        icon: Icon(LucideIcons.circleUserRound),
+        label: 'Profile',
+      ),
       if (config.showExplorer)
         const AppBottomNavBarItem(
-          icon: Icon(Icons.widgets_outlined),
+          icon: Icon(LucideIcons.blocks),
           label: 'Explorer',
         ),
     ];
