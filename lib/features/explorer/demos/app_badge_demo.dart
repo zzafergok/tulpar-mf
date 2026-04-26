@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/widgets/index.dart';
 import '../widgets/explorer_demo_container.dart';
@@ -51,7 +52,7 @@ class AppBadgeDemo extends StatelessWidget {
                   children: [
                     AppButton.icon(
                       onPressed: () {},
-                      leading: const Icon(Icons.notifications_none_rounded),
+                      leading: const Icon(LucideIcons.bell),
                       child: const Text('Bildirim'),
                     ),
                     const Positioned(top: 4, right: 4, child: AppBadge.dot()),

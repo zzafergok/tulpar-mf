@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/widgets/index.dart';
 import '../widgets/explorer_control_row.dart';
@@ -71,21 +72,12 @@ class _AppButtonGroupDemoState extends State<AppButtonGroupDemo> {
               children: [
                 AppButtonGroup<int>(
                   items: const [
-                    AppButtonGroupItem(
-                      value: 0,
-                      icon: Icons.format_bold_rounded,
-                    ),
-                    AppButtonGroupItem(
-                      value: 1,
-                      icon: Icons.format_italic_rounded,
-                    ),
-                    AppButtonGroupItem(
-                      value: 2,
-                      icon: Icons.format_underlined_rounded,
-                    ),
+                    AppButtonGroupItem(value: 0, icon: LucideIcons.bold),
+                    AppButtonGroupItem(value: 1, icon: LucideIcons.italic),
+                    AppButtonGroupItem(value: 2, icon: LucideIcons.underline),
                     AppButtonGroupItem(
                       value: 3,
-                      icon: Icons.strikethrough_s_rounded,
+                      icon: LucideIcons.strikethrough,
                     ),
                   ],
                   selectionMode: AppButtonGroupSelectionMode.multiple,
@@ -209,7 +201,7 @@ class _AppButtonGroupDemoState extends State<AppButtonGroupDemo> {
                     AppButtonGroupItem(
                       value: 1,
                       label: 'Beta',
-                      icon: Icons.bolt_rounded,
+                      icon: LucideIcons.zap,
                     ),
                     AppButtonGroupItem(value: 2, label: 'Gamma'),
                   ],

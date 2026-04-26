@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
@@ -137,7 +138,7 @@ class _AppAlertState extends State<AppAlert>
                           onPressed: _dismiss,
                           splashRadius: 18,
                           icon: Icon(
-                            Icons.close_rounded,
+                            LucideIcons.x,
                             size: 18,
                             color: colors.textSecondary,
                           ),
@@ -165,25 +166,25 @@ class _AppAlertState extends State<AppAlert>
         accent: colors.semanticInfo,
         background: colors.semanticInfo.withValues(alpha: 0.12),
         border: colors.semanticInfo.withValues(alpha: 0.35),
-        icon: Icons.info_outline_rounded,
+        icon: LucideIcons.info,
       ),
       AppAlertVariant.warning => _AppAlertStyle(
         accent: colors.semanticWarning,
         background: colors.semanticWarning.withValues(alpha: 0.12),
         border: colors.semanticWarning.withValues(alpha: 0.35),
-        icon: Icons.warning_amber_rounded,
+        icon: LucideIcons.triangleAlert,
       ),
       AppAlertVariant.success => _AppAlertStyle(
         accent: colors.semanticSuccess,
         background: colors.semanticSuccess.withValues(alpha: 0.12),
         border: colors.semanticSuccess.withValues(alpha: 0.35),
-        icon: Icons.check_circle_outline_rounded,
+        icon: LucideIcons.circleCheck,
       ),
       AppAlertVariant.error => _AppAlertStyle(
         accent: colors.semanticError,
         background: colors.semanticError.withValues(alpha: 0.12),
         border: colors.semanticError.withValues(alpha: 0.35),
-        icon: Icons.error_outline_rounded,
+        icon: LucideIcons.circleAlert,
       ),
     };
   }

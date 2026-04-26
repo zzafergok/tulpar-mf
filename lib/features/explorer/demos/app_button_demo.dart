@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/widgets/index.dart';
 import '../widgets/explorer_control_row.dart';
@@ -45,7 +46,7 @@ class _AppButtonDemoState extends State<AppButtonDemo> {
                 AppButton.ghost(onPressed: () {}, child: const Text('Ghost')),
                 AppButton.icon(
                   onPressed: () {},
-                  leading: const Icon(Icons.add_rounded),
+                  leading: const Icon(LucideIcons.plus),
                   child: const Text('Icon'),
                 ),
               ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
@@ -400,7 +401,7 @@ class _ButtonGroupItemWidgetState<T> extends State<_ButtonGroupItemWidget<T>> {
                       curve: Curves.easeInOut,
                       opacity: showCheck ? 1 : 0,
                       child: Icon(
-                        Icons.check_rounded,
+                        LucideIcons.check,
                         size: 12,
                         color: foreground,
                       ),

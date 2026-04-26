@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
@@ -41,17 +42,17 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       (
         title: l10n.onboardingSlideOneTitle,
         subtitle: l10n.onboardingSlideOneDescription,
-        icon: Icons.account_balance_wallet_outlined,
+        icon: LucideIcons.wallet,
       ),
       (
         title: l10n.onboardingSlideTwoTitle,
         subtitle: l10n.onboardingSlideTwoDescription,
-        icon: Icons.pie_chart_outline_rounded,
+        icon: LucideIcons.chartPie,
       ),
       (
         title: l10n.onboardingSlideThreeTitle,
         subtitle: l10n.onboardingSlideThreeDescription,
-        icon: Icons.security_outlined,
+        icon: LucideIcons.shieldCheck,
       ),
     ];
 
@@ -232,8 +233,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                               child: Center(
                                 child: Icon(
                                   _currentPage == onboardingData.length - 1
-                                      ? Icons.check
-                                      : Icons.arrow_forward_rounded,
+                                      ? LucideIcons.check
+                                      : LucideIcons.arrowRight,
                                   color: colors.bgPrimary,
                                 ),
                               ),

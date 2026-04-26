@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
@@ -52,7 +53,7 @@ class AppDateRangePicker extends StatelessWidget {
             hintText: startLabel,
             readOnly: true,
             onTap: () => _openPicker(context),
-            trailing: const Icon(Icons.calendar_today_rounded, size: 18),
+            trailing: const Icon(LucideIcons.calendar, size: 18),
           ),
         ),
         const SizedBox(width: 12),
@@ -65,7 +66,7 @@ class AppDateRangePicker extends StatelessWidget {
             hintText: endLabel,
             readOnly: true,
             onTap: () => _openPicker(context),
-            trailing: const Icon(Icons.calendar_today_rounded, size: 18),
+            trailing: const Icon(LucideIcons.calendar, size: 18),
           ),
         ),
       ],
@@ -234,7 +235,7 @@ class _AppDateRangePickerSheetState extends State<_AppDateRangePickerSheet> {
                   });
                 }
               : null,
-          icon: const Icon(Icons.chevron_left_rounded),
+          icon: const Icon(LucideIcons.chevronLeft),
         ),
         Expanded(
           child: Text(
@@ -257,7 +258,7 @@ class _AppDateRangePickerSheetState extends State<_AppDateRangePickerSheet> {
                   });
                 }
               : null,
-          icon: const Icon(Icons.chevron_right_rounded),
+          icon: const Icon(LucideIcons.chevronRight),
         ),
       ],
     );

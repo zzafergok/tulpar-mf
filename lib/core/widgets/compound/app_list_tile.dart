@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
@@ -129,7 +130,11 @@ class _TileBody extends StatelessWidget {
               ),
             ] else if (onTap != null) ...[
               SizedBox(width: spacing.s4),
-              Icon(Icons.chevron_right, size: 20, color: colors.textTertiary),
+              Icon(
+                LucideIcons.chevronRight,
+                size: 20,
+                color: colors.textTertiary,
+              ),
             ],
           ],
         ),

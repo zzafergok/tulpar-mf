@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_template/core/theme/app_theme.dart';
 import 'package:flutter_template/core/widgets/primitive/app_button.dart';
@@ -86,7 +87,10 @@ void main() {
                   child: const Text('Secondary'),
                 ),
                 AppButton.ghost(onPressed: () {}, child: const Text('Ghost')),
-                AppButton.icon(onPressed: () {}, child: const Icon(Icons.add)),
+                AppButton.icon(
+                  onPressed: () {},
+                  child: const Icon(LucideIcons.plus),
+                ),
               ],
             ),
           ),
@@ -94,7 +98,7 @@ void main() {
 
         expect(find.text('Secondary'), findsOneWidget);
         expect(find.text('Ghost'), findsOneWidget);
-        expect(find.byIcon(Icons.add), findsOneWidget);
+        expect(find.byIcon(LucideIcons.plus), findsOneWidget);
       },
     );
 

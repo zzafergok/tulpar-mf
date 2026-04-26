@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
@@ -45,7 +46,7 @@ class AppTextField extends StatefulWidget {
     this.hintText = 'Search...',
     this.onChanged,
     this.onSubmitted,
-    this.leading = const Icon(Icons.search, size: 18),
+    this.leading = const Icon(LucideIcons.search, size: 18),
     this.trailing,
     this.height = 48,
     this.enableClearAction = true,
@@ -276,7 +277,7 @@ class _AppTextFieldState extends State<AppTextField> {
           setState(() {});
         }
       },
-      icon: const Icon(Icons.close_rounded),
+      icon: const Icon(LucideIcons.x),
       splashRadius: spacing.s4,
       color: colors.textSecondary,
     );

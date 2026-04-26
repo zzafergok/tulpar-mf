@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../services/bottom_sheet_service.dart';
 import '../../theme/app_colors.dart';
@@ -212,7 +213,7 @@ class _AppBottomSheetShell extends StatelessWidget {
                                   onPressed: () =>
                                       Navigator.of(context).maybePop(),
                                   icon: Icon(
-                                    Icons.close,
+                                    LucideIcons.x,
                                     size: 18,
                                     color: colors.textSecondary,
                                   ),
@@ -344,7 +345,7 @@ class _AppBottomSheetOption<T> extends StatelessWidget {
                     duration: const Duration(milliseconds: 120),
                     opacity: isSelected ? 1 : 0,
                     child: Icon(
-                      Icons.check,
+                      LucideIcons.check,
                       size: 16,
                       color: colors.accentPrimary,
                     ),

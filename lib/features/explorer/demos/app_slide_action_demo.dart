@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/index.dart';
@@ -30,10 +31,10 @@ class AppSlideActionDemo extends StatelessWidget {
                   subtitle: const Text(
                     'Swipe left on any item to reveal actions',
                   ),
-                  leading: const Icon(Icons.inbox_outlined),
+                  leading: const Icon(LucideIcons.inbox),
                   endActions: [
                     AppSlidableActionSpec(
-                      icon: Icons.archive_outlined,
+                      icon: LucideIcons.archive,
                       label: 'Arşivle',
                       backgroundColor: Theme.of(
                         context,
@@ -41,7 +42,7 @@ class AppSlideActionDemo extends StatelessWidget {
                       onPressed: () {},
                     ),
                     AppSlidableActionSpec(
-                      icon: Icons.delete_outline_rounded,
+                      icon: LucideIcons.trash,
                       label: 'Sil',
                       backgroundColor: Theme.of(
                         context,

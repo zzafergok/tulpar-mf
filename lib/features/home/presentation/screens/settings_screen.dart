@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_template/l10n/gen/app_localizations.dart';
 
@@ -46,7 +47,7 @@ class SettingsScreen extends ConsumerWidget {
         systemOverlayStyle: appSystemUiOverlayStyle(theme),
         leading: IconButton(
           onPressed: () => Navigator.pop(context),
-          icon: Icon(Icons.arrow_back, color: tokens.textSecondary),
+          icon: Icon(LucideIcons.arrowLeft, color: tokens.textSecondary),
         ),
         title: Text(
           l10n.settingsTitle,
@@ -79,7 +80,7 @@ class SettingsScreen extends ConsumerWidget {
               children: [
                 _buildSettingsRow(
                   context,
-                  icon: Icons.dark_mode_outlined,
+                  icon: LucideIcons.moon,
                   label: l10n.themeSectionTitle,
                   valueWidget: _buildBadge(
                     context,
@@ -94,17 +95,17 @@ class SettingsScreen extends ConsumerWidget {
                         SelectionOption(
                           label: l10n.themeLight,
                           value: ThemeMode.light,
-                          icon: Icons.light_mode_outlined,
+                          icon: LucideIcons.sun,
                         ),
                         SelectionOption(
                           label: l10n.themeDark,
                           value: ThemeMode.dark,
-                          icon: Icons.dark_mode_outlined,
+                          icon: LucideIcons.moon,
                         ),
                         SelectionOption(
                           label: l10n.themeSystem,
                           value: ThemeMode.system,
-                          icon: Icons.settings_suggest_outlined,
+                          icon: LucideIcons.settings2,
                         ),
                       ],
                       currentSelection: currentThemeMode,
@@ -118,7 +119,7 @@ class SettingsScreen extends ConsumerWidget {
                 ),
                 _buildSettingsRow(
                   context,
-                  icon: Icons.notifications_outlined,
+                  icon: LucideIcons.bell,
                   label: l10n.settingsNotificationsSectionTitle,
                   valueWidget: AppSwitch(
                     value: notificationsEnabled,
@@ -141,7 +142,7 @@ class SettingsScreen extends ConsumerWidget {
                 ),
                 _buildSettingsRow(
                   context,
-                  icon: Icons.language_outlined,
+                  icon: LucideIcons.languages,
                   label: l10n.localeSectionTitle,
                   value: AppLocaleSupport.optionFor(currentLocale).label(l10n),
                   onTap: () async {
@@ -164,7 +165,7 @@ class SettingsScreen extends ConsumerWidget {
               children: [
                 _buildSettingsRow(
                   context,
-                  icon: Icons.info_outline,
+                  icon: LucideIcons.info,
                   label: l10n.settingsAboutTitle,
                   valueWidget: _buildBadge(
                     context,
@@ -175,7 +176,7 @@ class SettingsScreen extends ConsumerWidget {
                 ),
                 _buildSettingsRow(
                   context,
-                  icon: Icons.logout_rounded,
+                  icon: LucideIcons.logOut,
                   label: l10n.authSignOut,
                   labelColor: tokens.semanticError,
                   showChevron: false,
@@ -185,7 +186,7 @@ class SettingsScreen extends ConsumerWidget {
                 ),
                 _buildSettingsRow(
                   context,
-                  icon: Icons.restart_alt,
+                  icon: LucideIcons.rotateCcw,
                   label: l10n.settingsResetAppStateTitle,
                   value: l10n.settingsClearPreferencesValue.toUpperCase(),
                   labelColor: tokens.semanticWarning,
@@ -377,7 +378,9 @@ class SettingsScreen extends ConsumerWidget {
             if (showChevron) ...[
               SizedBox(width: spacing.s2),
               Icon(
-                isExternal ? Icons.open_in_new : Icons.chevron_right,
+                isExternal
+                    ? LucideIcons.externalLink
+                    : LucideIcons.chevronRight,
                 size: 18,
                 color: tokens.textTertiary,
               ),

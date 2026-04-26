@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_template/l10n/gen/app_localizations.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/system_ui_style.dart';
@@ -43,7 +44,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
         systemOverlayStyle: appSystemUiOverlayStyle(theme),
         leading: IconButton(
           onPressed: () => Navigator.pop(context),
-          icon: Icon(Icons.arrow_back_rounded, color: tokens.textSecondary),
+          icon: Icon(LucideIcons.arrowLeft, color: tokens.textSecondary),
         ),
         title: Text(
           l10n.notificationsTitle,
@@ -96,11 +97,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
             ),
             child: Row(
               children: [
-                Icon(
-                  Icons.info_outline_rounded,
-                  size: 14,
-                  color: tokens.borderAccent,
-                ),
+                Icon(LucideIcons.info, size: 14, color: tokens.borderAccent),
                 SizedBox(width: spacing.s2),
                 Expanded(
                   child: Text(
@@ -180,7 +177,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
       ),
       _NotificationItemData(
         id: 3,
-        icon: Icons.security,
+        icon: LucideIcons.shieldCheck,
         iconColor: tokens.accentPrimary,
         title: l10n.notificationsItemThreeTitle,
         action: l10n.notificationsItemThreeAction,
@@ -217,7 +214,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                 shape: BoxShape.circle,
               ),
               child: Icon(
-                Icons.notifications_off,
+                LucideIcons.bellOff,
                 size: 40,
                 color: tokens.textTertiary.withValues(alpha: 0.3),
               ),

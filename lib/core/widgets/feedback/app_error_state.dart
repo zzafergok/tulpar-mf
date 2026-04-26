@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../compound/app_empty_state.dart';
 import '../primitive/app_button.dart';
@@ -26,7 +27,7 @@ class AppErrorState extends StatelessWidget {
     return AppEmptyState(
       title: title,
       message: message,
-      icon: Icons.error_outline_rounded,
+      icon: LucideIcons.circleAlert,
       action: onRetry == null
           ? null
           : AppButton.primary(onPressed: onRetry, child: Text(retryLabel)),

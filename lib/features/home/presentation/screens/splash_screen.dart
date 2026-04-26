@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
@@ -102,7 +103,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                           ),
                           child: Center(
                             child: Icon(
-                              Icons.layers_outlined,
+                              LucideIcons.layers,
                               size: 52,
                               color: colors.accentPrimary,
                             ),

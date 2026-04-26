@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/widgets/index.dart';
 import '../widgets/explorer_demo_container.dart';
@@ -37,10 +38,7 @@ class _AppChipDemoState extends State<AppChipDemo> {
               children: [
                 AppChip(label: 'Filter'),
                 AppChip(label: 'Selected', isSelected: true),
-                AppChip(
-                  label: 'Tag',
-                  leading: Icon(Icons.local_offer_outlined),
-                ),
+                AppChip(label: 'Tag', leading: Icon(LucideIcons.tag)),
               ],
             ),
           ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/app_state/app_startup_controller.dart';
@@ -25,7 +26,7 @@ class FoundationAppFlowDemo extends ConsumerWidget {
             AppCard(
               child: Column(
                 children: [
-                  const Icon(Icons.layers_outlined, size: 48),
+                  const Icon(LucideIcons.layers, size: 48),
                   const SizedBox(height: 16),
                   Text(
                     'Startup: ${startupStatus.name.toUpperCase()}',

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_template/l10n/gen/app_localizations.dart';
 
@@ -131,7 +132,7 @@ class _LocaleSelectionTile extends StatelessWidget {
                 duration: const Duration(milliseconds: 120),
                 opacity: isSelected ? 1 : 0,
                 child: Icon(
-                  Icons.check_rounded,
+                  LucideIcons.check,
                   color: tokens.textOnAccent,
                   size: 20,
                 ),

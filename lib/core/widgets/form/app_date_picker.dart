@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
@@ -52,7 +53,7 @@ class AppDatePicker extends StatelessWidget {
       enabled: enabled,
       readOnly: true,
       onTap: enabled ? () => _openPicker(context) : null,
-      trailing: const Icon(Icons.calendar_today_rounded, size: 18),
+      trailing: const Icon(LucideIcons.calendar, size: 18),
     );
   }
 
@@ -216,7 +217,7 @@ class _AppDatePickerSheetState extends State<_AppDatePickerSheet> {
                   });
                 }
               : null,
-          icon: const Icon(Icons.chevron_left_rounded),
+          icon: const Icon(LucideIcons.chevronLeft),
         ),
         IconButton(
           onPressed: canGoNext
@@ -229,7 +230,7 @@ class _AppDatePickerSheetState extends State<_AppDatePickerSheet> {
                   });
                 }
               : null,
-          icon: const Icon(Icons.chevron_right_rounded),
+          icon: const Icon(LucideIcons.chevronRight),
         ),
       ],
     );

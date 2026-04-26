@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_template/l10n/gen/app_localizations.dart';
@@ -68,7 +69,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
-                        Icons.settings_outlined,
+                        LucideIcons.settings,
                         color: Colors.white,
                         size: 20,
                       ),
@@ -280,7 +281,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           Container(
             margin: EdgeInsets.only(top: spacing.s1),
             child: Icon(
-              Icons.check_circle,
+              LucideIcons.circleCheck,
               color: tokens.semanticSuccess,
               size: 24,
             ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/widgets/index.dart';
 import '../widgets/explorer_demo_container.dart';
@@ -63,18 +64,18 @@ class _AppBarPreview extends StatelessWidget {
             leading: showLeading
                 ? IconButton(
                     onPressed: () {},
-                    icon: const Icon(Icons.arrow_back_rounded),
+                    icon: const Icon(LucideIcons.arrowLeft),
                   )
                 : null,
             actions: showActions
                 ? [
                     IconButton(
                       onPressed: () {},
-                      icon: const Icon(Icons.search_rounded),
+                      icon: const Icon(LucideIcons.search),
                     ),
                     IconButton(
                       onPressed: () {},
-                      icon: const Icon(Icons.more_vert_rounded),
+                      icon: const Icon(LucideIcons.ellipsisVertical),
                     ),
                   ]
                 : null,

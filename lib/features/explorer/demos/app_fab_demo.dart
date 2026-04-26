@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/widgets/index.dart';
 import '../widgets/explorer_control_row.dart';
@@ -46,7 +47,7 @@ class _AppFabDemoState extends State<AppFabDemo> {
                     child: AppFab(
                       heroTag: 'explorer-fab',
                       onPressed: _enabled ? () {} : null,
-                      icon: const Icon(Icons.add_rounded),
+                      icon: const Icon(LucideIcons.plus),
                       variant: isExtended
                           ? AppFabVariant.extended
                           : AppFabVariant.standard,

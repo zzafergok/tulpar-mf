@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/widgets/index.dart';
 import '../widgets/explorer_control_row.dart';
@@ -39,12 +40,12 @@ class _AppTextFieldDemoState extends State<AppTextFieldDemo> {
                 SizedBox(height: 12),
                 AppTextField(
                   hintText: 'Leading icon',
-                  leading: Icon(Icons.search_rounded),
+                  leading: Icon(LucideIcons.search),
                 ),
                 SizedBox(height: 12),
                 AppTextField(
                   hintText: 'Trailing icon',
-                  trailing: Icon(Icons.visibility_off_rounded),
+                  trailing: Icon(LucideIcons.eyeOff),
                 ),
                 SizedBox(height: 12),
                 AppTextField(

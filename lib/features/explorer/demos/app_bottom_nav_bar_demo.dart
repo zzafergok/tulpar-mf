@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/widgets/index.dart';
 import '../widgets/explorer_control_row.dart';
@@ -20,17 +21,17 @@ class _AppBottomNavBarDemoState extends State<AppBottomNavBarDemo> {
 
   List<AppBottomNavBarItem> get _items => [
     AppBottomNavBarItem(
-      icon: const Icon(Icons.home_filled),
+      icon: const Icon(LucideIcons.layoutDashboard),
       label: 'Home',
       badgeCount: _showBadge ? 3 : null,
     ),
     const AppBottomNavBarItem(
-      icon: Icon(Icons.explore_rounded),
+      icon: Icon(LucideIcons.compass),
       label: 'Explore',
     ),
-    const AppBottomNavBarItem(icon: Icon(Icons.inbox_rounded), label: 'Inbox'),
+    const AppBottomNavBarItem(icon: Icon(LucideIcons.inbox), label: 'Inbox'),
     const AppBottomNavBarItem(
-      icon: Icon(Icons.person_rounded),
+      icon: Icon(LucideIcons.circleUserRound),
       label: 'Profile',
     ),
   ];

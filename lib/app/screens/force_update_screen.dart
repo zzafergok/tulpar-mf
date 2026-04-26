@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:gap/gap.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter_template/l10n/gen/app_localizations.dart';
@@ -54,7 +55,7 @@ class ForceUpdateScreen extends StatelessWidget {
                       ],
                     ),
                     child: const Icon(
-                      Icons.system_update_rounded,
+                      LucideIcons.refreshCcw,
                       color: Colors.white,
                       size: 42,
                     ),

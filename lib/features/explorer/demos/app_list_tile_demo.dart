@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/widgets/index.dart';
 import '../widgets/explorer_control_row.dart';
@@ -47,7 +48,7 @@ class _AppListTileDemoState extends State<AppListTileDemo> {
                 const AppDivider(),
                 const AppListTile(
                   title: Text('Leading icon'),
-                  leading: Icon(Icons.star_rounded),
+                  leading: Icon(LucideIcons.star),
                 ),
                 const AppDivider(),
                 const AppListTile(title: Text('Trailing chevron')),
@@ -75,10 +76,10 @@ class _AppListTileDemoState extends State<AppListTileDemo> {
                   title: Text(_title),
                   subtitle: _subtitle.isEmpty ? null : Text(_subtitle),
                   leading: _showLeading
-                      ? const Icon(Icons.folder_open_rounded)
+                      ? const Icon(LucideIcons.folderOpen)
                       : null,
                   trailing: _showTrailing
-                      ? const Icon(Icons.chevron_right_rounded)
+                      ? const Icon(LucideIcons.chevronRight)
                       : null,
                   onTap: _enabled ? () {} : null,
                 ),

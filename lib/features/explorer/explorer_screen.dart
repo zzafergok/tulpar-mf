@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
@@ -63,7 +64,7 @@ class _ExplorerScreenState extends State<ExplorerScreen> {
             backgroundColor: colors.accentPrimarySubtle,
             child: Row(
               children: [
-                Icon(Icons.widgets_outlined, color: colors.accentPrimary),
+                Icon(LucideIcons.blocks, color: colors.accentPrimary),
                 SizedBox(width: spacing.s3),
                 Expanded(
                   child: Text(
@@ -92,7 +93,7 @@ class _ExplorerScreenState extends State<ExplorerScreen> {
                 leading: Icon(category.icon),
                 title: Text(category.name),
                 subtitle: Text('${category.components.length} components'),
-                trailing: const Icon(Icons.chevron_right_rounded),
+                trailing: const Icon(LucideIcons.chevronRight),
               ),
             ),
             SizedBox(height: spacing.s3),

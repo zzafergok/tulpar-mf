@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
@@ -49,7 +50,7 @@ class AppTimePicker extends StatelessWidget {
       enabled: enabled,
       readOnly: true,
       onTap: enabled ? () => _openPicker(context, effective24HourFormat) : null,
-      trailing: const Icon(Icons.schedule_rounded),
+      trailing: const Icon(LucideIcons.clock3),
     );
   }
 

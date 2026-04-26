@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
@@ -94,7 +95,7 @@ class LoginScreen extends ConsumerWidget {
                                     .read(authControllerProvider.notifier)
                                     .signInWithApple(),
                                 label: l10n.authContinueWithApple,
-                                icon: Icons.apple,
+                                icon: LucideIcons.apple,
                               ),
                               Gap(spacing.s4),
                               _SocialSignInButton(
@@ -105,7 +106,7 @@ class LoginScreen extends ConsumerWidget {
                                     .read(authControllerProvider.notifier)
                                     .signInWithGoogle(),
                                 label: l10n.authContinueWithGoogle,
-                                icon: Icons.login_rounded,
+                                icon: LucideIcons.logIn,
                                 isSecondary: true,
                               ),
                             ],
@@ -199,7 +200,7 @@ class _LoginQuickPreferences extends StatelessWidget {
               ),
               Gap(spacing.s1),
               Icon(
-                Icons.keyboard_arrow_down_rounded,
+                LucideIcons.chevronDown,
                 color: colors.textSecondary,
                 size: 18,
               ),
@@ -253,7 +254,7 @@ class _LoginThemeToggle extends StatelessWidget {
                     child: Padding(
                       padding: const EdgeInsets.only(left: 12),
                       child: Icon(
-                        Icons.light_mode_rounded,
+                        LucideIcons.sun,
                         size: 16,
                         color: value
                             ? colors.textTertiary
@@ -266,7 +267,7 @@ class _LoginThemeToggle extends StatelessWidget {
                     child: Padding(
                       padding: const EdgeInsets.only(right: 12),
                       child: Icon(
-                        Icons.dark_mode_rounded,
+                        LucideIcons.moon,
                         size: 16,
                         color: value
                             ? colors.textSecondary
@@ -297,9 +298,7 @@ class _LoginThemeToggle extends StatelessWidget {
                         ],
                       ),
                       child: Icon(
-                        value
-                            ? Icons.dark_mode_rounded
-                            : Icons.light_mode_rounded,
+                        value ? LucideIcons.moon : LucideIcons.sun,
                         size: 16,
                         color: value ? colors.textOnAccent : colors.bgPrimary,
                       ),
@@ -379,7 +378,7 @@ class _GlassLogo extends StatelessWidget {
           ),
           child: Center(
             child: Icon(
-              Icons.account_balance_wallet_rounded,
+              LucideIcons.wallet,
               color: colors.accentPrimary,
               size: 32,
             ),

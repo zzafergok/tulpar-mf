@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/widgets/index.dart';
 import '../widgets/explorer_demo_scaffold.dart';
@@ -48,7 +49,7 @@ class AppModalDemo extends StatelessWidget {
                   AppModal.show<void>(
                     context,
                     title: 'Öğeyi Sil',
-                    icon: const Icon(Icons.delete_forever_rounded, size: 36),
+                    icon: const Icon(LucideIcons.trash, size: 36),
                     content: const Text(
                       'Kalıcı silme aksiyonu öncesi son kontrol.',
                     ),

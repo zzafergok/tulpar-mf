@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 /// A function signature for building image widgets.
 ///
@@ -24,7 +25,8 @@ Widget defaultImageWidgetBuilder(
     fit: fit,
     width: width,
     height: height,
-    errorBuilder: (context, error, stackTrace) => const Icon(Icons.error),
+    errorBuilder: (context, error, stackTrace) =>
+        const Icon(LucideIcons.circleAlert),
   );
 }
 
@@ -38,6 +40,6 @@ Widget testImageWidgetBuilder(
   return SizedBox(
     width: width,
     height: height,
-    child: const Icon(Icons.image_outlined),
+    child: const Icon(LucideIcons.image),
   );
 }

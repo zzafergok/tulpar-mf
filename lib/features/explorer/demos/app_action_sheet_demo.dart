@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/widgets/index.dart';
 import '../widgets/explorer_demo_scaffold.dart';
@@ -26,23 +27,23 @@ class AppActionSheetDemo extends StatelessWidget {
                 actions: [
                   AppAction(
                     label: 'Aç',
-                    icon: Icons.open_in_new_rounded,
+                    icon: LucideIcons.externalLink,
                     onTap: () {},
                   ),
                   AppAction(
                     label: 'Paylaş',
-                    icon: Icons.share_outlined,
+                    icon: LucideIcons.share,
                     onTap: () {},
                   ),
                   AppAction(
                     label: 'Yinelenemez',
-                    icon: Icons.block_rounded,
+                    icon: LucideIcons.ban,
                     isEnabled: false,
                     onTap: () {},
                   ),
                   AppAction(
                     label: 'Sil',
-                    icon: Icons.delete_outline_rounded,
+                    icon: LucideIcons.trash,
                     isDestructive: true,
                     onTap: () {},
                   ),

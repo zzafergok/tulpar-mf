@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/app_colors.dart';
@@ -43,7 +44,7 @@ class ExplorerDemoScaffold extends ConsumerWidget {
       appBar: AppAppBar(
         leading: IconButton(
           onPressed: () => _handleBack(context),
-          icon: const Icon(Icons.arrow_back_rounded),
+          icon: const Icon(LucideIcons.arrowLeft),
         ),
         title: Text(title),
         actions: [
@@ -53,9 +54,7 @@ class ExplorerDemoScaffold extends ConsumerWidget {
                   .read(themeModeControllerProvider.notifier)
                   .update(AppThemeWrapper.toggleMode(currentMode));
             },
-            icon: Icon(
-              isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
-            ),
+            icon: Icon(isDark ? LucideIcons.sun : LucideIcons.moon),
           ),
         ],
       ),

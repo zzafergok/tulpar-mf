@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_template/core/theme/app_theme.dart';
 import 'package:flutter_template/core/widgets/primitive/app_text_field.dart';
@@ -62,14 +63,10 @@ void main() {
       'AppTextField.search shows the clear icon button when the field has text and enableClearAction is true',
       (tester) async {
         await tester.pumpWidget(
-          buildTestableWidget(
-            const AppTextField.search(
-              value: 'Searching',
-            ),
-          ),
+          buildTestableWidget(const AppTextField.search(value: 'Searching')),
         );
 
-        expect(find.byIcon(Icons.close_rounded), findsOneWidget);
+        expect(find.byIcon(LucideIcons.x), findsOneWidget);
       },
     );
 
@@ -86,7 +83,7 @@ void main() {
           ),
         );
 
-        await tester.tap(find.byIcon(Icons.close_rounded));
+        await tester.tap(find.byIcon(LucideIcons.x));
         await tester.pump();
 
         expect(changedValue, '');
@@ -97,9 +94,7 @@ void main() {
       'label is rendered above the field when provided and isSearch is false',
       (tester) async {
         await tester.pumpWidget(
-          buildTestableWidget(
-            const AppTextField(label: 'Username'),
-          ),
+          buildTestableWidget(const AppTextField(label: 'Username')),
         );
 
         expect(find.text('Username'), findsOneWidget);

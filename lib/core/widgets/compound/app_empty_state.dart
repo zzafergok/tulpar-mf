@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
@@ -14,7 +15,7 @@ class AppEmptyState extends StatelessWidget {
     required this.title,
     required this.message,
     super.key,
-    this.icon = Icons.info_outline_rounded,
+    this.icon = LucideIcons.info,
     this.action,
     this.illustration,
     this.badgeLabel,

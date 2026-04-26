@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
@@ -66,7 +67,7 @@ class AppSelect<T> extends StatelessWidget {
       enabled: enabled,
       readOnly: true,
       onTap: enabled ? () => _openSheet(context) : null,
-      trailing: const Icon(Icons.expand_more_rounded),
+      trailing: const Icon(LucideIcons.chevronDown),
     );
   }
 
@@ -168,7 +169,7 @@ class _AppSelectSheetState<T> extends State<_AppSelectSheet<T>> {
                 leading: option.leadingIcon,
                 title: Text(option.label),
                 trailing: isSelected
-                    ? Icon(Icons.check_rounded, color: colors.semanticSuccess)
+                    ? Icon(LucideIcons.check, color: colors.semanticSuccess)
                     : null,
               );
             },

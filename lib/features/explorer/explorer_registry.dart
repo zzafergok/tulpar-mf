@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import 'demos/app_action_sheet_demo.dart';
 import 'demos/app_alert_demo.dart';
@@ -73,272 +74,272 @@ class ExplorerCategory {
 final List<ExplorerCategory> explorerRegistry = List.unmodifiable([
   ExplorerCategory(
     name: 'Primitive',
-    icon: Icons.category_outlined,
+    icon: LucideIcons.blocks,
     components: [
       ComponentEntry(
         name: 'AppButton',
         description: 'Buton varyantlarını ve loading durumlarını gösterir.',
-        icon: Icons.smart_button_outlined,
+        icon: LucideIcons.mousePointerClick,
         demoBuilder: (_) => const AppButtonDemo(),
       ),
       ComponentEntry(
         name: 'AppButtonGroup',
         description: 'Tekli-çoklu seçim ve yapışık-ayrık düzeni gösterir.',
-        icon: Icons.view_week_outlined,
+        icon: LucideIcons.layoutGrid,
         demoBuilder: (_) => const AppButtonGroupDemo(),
       ),
       ComponentEntry(
         name: 'AppTextField',
         description: 'Form girişleri ve hata durumlarını sergiler.',
-        icon: Icons.text_fields_rounded,
+        icon: LucideIcons.textCursorInput,
         demoBuilder: (_) => const AppTextFieldDemo(),
       ),
       ComponentEntry(
         name: 'AppChip',
         description: 'Filtre ve tag seçim yüzeylerini gösterir.',
-        icon: Icons.sell_outlined,
+        icon: LucideIcons.tag,
         demoBuilder: (_) => const AppChipDemo(),
       ),
       ComponentEntry(
         name: 'AppAvatar',
         description: 'Görsel, initials ve online dot kullanımını sunar.',
-        icon: Icons.account_circle_outlined,
+        icon: LucideIcons.circleUserRound,
         demoBuilder: (_) => const AppAvatarDemo(),
       ),
       ComponentEntry(
         name: 'AppBadge',
         description: 'Sayısal, label ve dot badge varyantlarını gösterir.',
-        icon: Icons.notifications_active_outlined,
+        icon: LucideIcons.bellRing,
         demoBuilder: (_) => const AppBadgeDemo(),
       ),
       ComponentEntry(
         name: 'AppDivider',
         description: 'Inset ve tam genişlik divider kullanımlarını gösterir.',
-        icon: Icons.horizontal_rule_rounded,
+        icon: LucideIcons.minus,
         demoBuilder: (_) => const AppDividerDemo(),
       ),
     ],
   ),
   ExplorerCategory(
     name: 'Compound',
-    icon: Icons.dashboard_outlined,
+    icon: LucideIcons.layoutDashboard,
     components: [
       ComponentEntry(
         name: 'AppCard',
         description:
             'Kart yüzeyleri, press animasyonu ve media görünümünü sunar.',
-        icon: Icons.crop_3_2_outlined,
+        icon: LucideIcons.rectangleHorizontal,
         demoBuilder: (_) => const AppCardDemo(),
       ),
       ComponentEntry(
         name: 'AppListTile',
         description: 'Liste satırı kompozisyonlarını gösterir.',
-        icon: Icons.view_list_outlined,
+        icon: LucideIcons.list,
         demoBuilder: (_) => const AppListTileDemo(),
       ),
       ComponentEntry(
         name: 'AppBottomSheet',
         description: 'Özel bottom sheet overlay davranışını test eder.',
-        icon: Icons.vertical_align_top_rounded,
+        icon: LucideIcons.panelBottom,
         demoBuilder: (_) => const AppBottomSheetDemo(),
       ),
       ComponentEntry(
         name: 'AppEmptyState',
         description: 'Boş veri yüzeyi ve CTA kullanımını gösterir.',
-        icon: Icons.inbox_outlined,
+        icon: LucideIcons.inbox,
         demoBuilder: (_) => const AppEmptyStateDemo(),
       ),
       ComponentEntry(
         name: 'AppSkeletonLoader',
         description: 'Skeleton alt bileşenlerini ve geçişi gösterir.',
-        icon: Icons.auto_awesome_motion_outlined,
+        icon: LucideIcons.sparkles,
         demoBuilder: (_) => const AppSkeletonDemo(),
       ),
       ComponentEntry(
         name: 'AppSlideAction',
         description: 'Swipe ile aksiyon açan satırları test eder.',
-        icon: Icons.swipe_left_alt_rounded,
+        icon: LucideIcons.arrowLeftRight,
         demoBuilder: (_) => const AppSlideActionDemo(),
       ),
       ComponentEntry(
         name: 'AppSnackbar',
         description: 'Overlay snackbar varyantlarını gösterir.',
-        icon: Icons.sms_outlined,
+        icon: LucideIcons.messageSquare,
         demoBuilder: (_) => const AppSnackbarDemo(),
       ),
     ],
   ),
   ExplorerCategory(
     name: 'Navigation',
-    icon: Icons.alt_route_rounded,
+    icon: LucideIcons.route,
     components: [
       ComponentEntry(
         name: 'AppBottomNavBar',
         description: 'Alt navigasyonun preview varyantlarını gösterir.',
-        icon: Icons.space_dashboard_outlined,
+        icon: LucideIcons.layoutDashboard,
         demoBuilder: (_) => const AppBottomNavBarDemo(),
       ),
       ComponentEntry(
         name: 'AppAppBar',
         description: 'Standart, large title ve aksiyonlu üst çubukları sunar.',
-        icon: Icons.web_asset_outlined,
+        icon: LucideIcons.monitor,
         demoBuilder: (_) => const AppAppBarDemo(),
       ),
       ComponentEntry(
         name: 'AppFAB',
         description:
             'Floating action button standart ve extended kullanımını gösterir.',
-        icon: Icons.add_circle_outline_rounded,
+        icon: LucideIcons.badgePlus,
         demoBuilder: (_) => const AppFabDemo(),
       ),
       ComponentEntry(
         name: 'AppTabBar',
         description: 'Underline ve pill tab varyantlarını test eder.',
-        icon: Icons.table_rows_rounded,
+        icon: LucideIcons.tableRowsSplit,
         demoBuilder: (_) => const AppTabBarDemo(),
       ),
     ],
   ),
   ExplorerCategory(
     name: 'Feedback',
-    icon: Icons.campaign_outlined,
+    icon: LucideIcons.megaphone,
     components: [
       ComponentEntry(
         name: 'AppLoadingIndicator',
         description:
             'Loading indicator boyutlarını ve fullscreen overlayi gösterir.',
-        icon: Icons.hourglass_top_rounded,
+        icon: LucideIcons.hourglass,
         demoBuilder: (_) => const AppLoadingIndicatorDemo(),
       ),
       ComponentEntry(
         name: 'AppErrorState',
         description: 'Retry aksiyonlu hata yüzeyini test eder.',
-        icon: Icons.error_outline_rounded,
+        icon: LucideIcons.circleAlert,
         demoBuilder: (_) => const AppErrorStateDemo(),
       ),
       ComponentEntry(
         name: 'AppDialog',
         description:
             'Confirm, alert ve destructive dialog akışlarını gösterir.',
-        icon: Icons.chat_bubble_outline_rounded,
+        icon: LucideIcons.messageCircle,
         demoBuilder: (_) => const AppDialogDemo(),
       ),
       ComponentEntry(
         name: 'AppAlert',
         description: 'Inline alert banner varyantlarını karşılaştırır.',
-        icon: Icons.notification_important_outlined,
+        icon: LucideIcons.badgeAlert,
         demoBuilder: (_) => const AppAlertDemo(),
       ),
       ComponentEntry(
         name: 'AppModal',
         description: 'Merkezde açılan karar modallarını test eder.',
-        icon: Icons.crop_square_rounded,
+        icon: LucideIcons.square,
         demoBuilder: (_) => const AppModalDemo(),
       ),
       ComponentEntry(
         name: 'AppActionSheet',
         description:
             'Bağlamsal aksiyon listesi bottom sheet kullanımını gösterir.',
-        icon: Icons.more_horiz_rounded,
+        icon: LucideIcons.ellipsis,
         demoBuilder: (_) => const AppActionSheetDemo(),
       ),
       ComponentEntry(
         name: 'AppThemeWrapper',
         description: 'Canlı tema geçişini ve token tutarlılığını doğrular.',
-        icon: Icons.palette_outlined,
+        icon: LucideIcons.palette,
         demoBuilder: (_) => const AppThemeWrapperDemo(),
       ),
     ],
   ),
   ExplorerCategory(
     name: 'Form',
-    icon: Icons.fact_check_outlined,
+    icon: LucideIcons.squareCheck,
     components: [
       ComponentEntry(
         name: 'AppDatePicker',
         description: 'Bottom sheet takvim ile tek tarih seçimini gösterir.',
-        icon: Icons.calendar_month_outlined,
+        icon: LucideIcons.calendarDays,
         demoBuilder: (_) => const AppDatePickerDemo(),
       ),
       ComponentEntry(
         name: 'AppTimePicker',
         description: 'Wheel picker ile saat seçim akışını sunar.',
-        icon: Icons.schedule_rounded,
+        icon: LucideIcons.clock3,
         demoBuilder: (_) => const AppTimePickerDemo(),
       ),
       ComponentEntry(
         name: 'AppDateRangePicker',
         description: 'Tarih aralığı ve köprü highlight kullanımını gösterir.',
-        icon: Icons.date_range_outlined,
+        icon: LucideIcons.calendarRange,
         demoBuilder: (_) => const AppDateRangePickerDemo(),
       ),
       ComponentEntry(
         name: 'AppSelect',
         description: 'Bottom sheet tabanlı tekli seçim alanını gösterir.',
-        icon: Icons.arrow_drop_down_circle_outlined,
+        icon: LucideIcons.chevronDown,
         demoBuilder: (_) => const AppSelectDemo(),
       ),
       ComponentEntry(
         name: 'AppSwitch',
         description: 'Temalı toggle switch kullanımını listelerde gösterir.',
-        icon: Icons.toggle_on_outlined,
+        icon: LucideIcons.toggleRight,
         demoBuilder: (_) => const AppSwitchDemo(),
       ),
       ComponentEntry(
         name: 'AppRadio',
         description: 'Tekil radio atomunu izole biçimde gösterir.',
-        icon: Icons.radio_button_checked_outlined,
+        icon: LucideIcons.circleDot,
         demoBuilder: (_) => const AppRadioDemo(),
       ),
       ComponentEntry(
         name: 'AppRadioGroup',
         description: 'Radio grup yön ve seçim davranışını gösterir.',
-        icon: Icons.rule_folder_outlined,
+        icon: LucideIcons.listTodo,
         demoBuilder: (_) => const AppRadioGroupDemo(),
       ),
       ComponentEntry(
         name: 'AppCheckbox',
         description: 'Tekil checkbox ve tristate durumunu gösterir.',
-        icon: Icons.check_box_outline_blank_rounded,
+        icon: LucideIcons.square,
         demoBuilder: (_) => const AppCheckboxDemo(),
       ),
       ComponentEntry(
         name: 'AppCheckboxGroup',
         description: 'Select all destekli çoklu seçim grubunu gösterir.',
-        icon: Icons.checklist_rounded,
+        icon: LucideIcons.listChecks,
         demoBuilder: (_) => const AppCheckboxGroupDemo(),
       ),
       ComponentEntry(
         name: 'AppSlider',
         description: 'Tekli ve range slider kullanımını gösterir.',
-        icon: Icons.tune_rounded,
+        icon: LucideIcons.slidersHorizontal,
         demoBuilder: (_) => const AppSliderDemo(),
       ),
     ],
   ),
   ExplorerCategory(
     name: 'Foundation',
-    icon: Icons.layers_outlined,
+    icon: LucideIcons.layers,
     components: [
       ComponentEntry(
         name: 'App Flow',
         description:
             'Startup state, onboarding completion ve redirect mekanizmasını sunar.',
-        icon: Icons.layers_outlined,
+        icon: LucideIcons.layers,
         demoBuilder: (_) => const FoundationAppFlowDemo(),
       ),
       ComponentEntry(
         name: 'Pagination',
         description:
             'PaginatedController ile sonsuz kaydırma akışını gösterir.',
-        icon: Icons.list_alt_rounded,
+        icon: LucideIcons.list,
         demoBuilder: (_) => const FoundationPagerDemo(),
       ),
       ComponentEntry(
         name: 'Global Error',
         description:
             'Sistem genelindeki hataların merkezi yakalanışını sergiler.',
-        icon: Icons.bug_report_outlined,
+        icon: LucideIcons.bug,
         demoBuilder: (_) => const FoundationErrorDemo(),
       ),
     ],

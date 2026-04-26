@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
@@ -35,7 +36,7 @@ class ExplorerCategoryScreen extends StatelessWidget {
       appBar: AppAppBar(
         leading: IconButton(
           onPressed: () => _handleBack(context),
-          icon: const Icon(Icons.arrow_back_rounded),
+          icon: const Icon(LucideIcons.arrowLeft),
         ),
         title: Text(category.name),
       ),

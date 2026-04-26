@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../theme/app_spacing.dart';
 import 'primitive/app_badge.dart';
@@ -35,7 +36,7 @@ class AppPageHeader extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    AppBadge(label: eyebrow, icon: Icons.blur_on_outlined),
+                    AppBadge(label: eyebrow, icon: LucideIcons.sparkles),
                     const SizedBox(height: AppSpacing.md),
                     Text(title, style: theme.textTheme.displaySmall),
                     const SizedBox(height: AppSpacing.sm),

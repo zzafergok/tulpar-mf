@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
@@ -63,14 +64,14 @@ class AppCheckbox extends StatelessWidget {
                     duration: const Duration(milliseconds: 150),
                     child: _isChecked
                         ? Icon(
-                            Icons.check_rounded,
+                            LucideIcons.check,
                             key: const ValueKey('checked'),
                             size: 12,
                             color: colors.textOnAccent,
                           )
                         : _isIndeterminate
                         ? Icon(
-                            Icons.remove_rounded,
+                            LucideIcons.minus,
                             key: const ValueKey('indeterminate'),
                             size: 12,
                             color: colors.textOnAccent,
