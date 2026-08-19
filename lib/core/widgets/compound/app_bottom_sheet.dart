@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../services/bottom_sheet_service.dart';
-import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
-import '../primitive/app_button.dart';
+import 'app_bottom_sheet_option.dart';
+import 'app_bottom_sheet_shell.dart';
+
+export 'app_bottom_sheet_option.dart';
+export 'app_bottom_sheet_shell.dart';
+export 'app_modal_sheet.dart';
 
 /// Seçilebilir liste satırlarında kullanılacak ortak option modelidir.
 class SelectionOption<T> {
@@ -17,9 +20,8 @@ class SelectionOption<T> {
 
 /// Overlay tabanlı bottom sheet davranışını tek noktada sunar.
 ///
-/// Ayar seçimleri, filtre panelleri ve seçim modalları bu bileşen
-/// üzerinden açılır. Navigasyon çubuğunu da scrim içinde bırakacak şekilde
-/// tasarlanmıştır.
+/// Ayar seçimleri, filtre panelleri ve modallar bu bileşen üzerinden açılır.
+/// Navigasyon çubuğunu da scrim içinde bırakacak şekilde tasarlanmıştır.
 class AppBottomSheet<T> extends StatelessWidget {
   const AppBottomSheet({
     required this.title,
@@ -51,24 +53,32 @@ class AppBottomSheet<T> extends StatelessWidget {
   static Future<T?> showCustom<T>(
     BuildContext context, {
     required WidgetBuilder builder,
+    bool useRootNavigator = false,
+    Color? barrierTint,
     bool showHeader = true,
     String? title,
+    TextStyle? titleStyle,
     EdgeInsetsGeometry? contentPadding,
     double maxHeightFactor = 0.6,
+    double initialHeightFraction = 0,
+    bool expandWhenKeyboardShown = false,
   }) {
     final theme = Theme.of(context);
     return BottomSheetService.instance.show<T>(
       context: context,
-      initialHeightFraction: 0,
+      initialHeightFraction: initialHeightFraction,
       maxHeightFraction: maxHeightFactor,
+      expandWhenKeyboardShown: expandWhenKeyboardShown,
       builder: (routeContext) {
         return Theme(
           data: theme,
-          child: _AppBottomSheetShell(
+          child: AppBottomSheetShell(
             title: title,
+            titleStyle: titleStyle,
             showHeader: showHeader,
             contentPadding: contentPadding,
             maxHeightFactor: maxHeightFactor,
+            expandWhenKeyboardShown: expandWhenKeyboardShown,
             child: builder(routeContext),
           ),
         );
@@ -104,315 +114,12 @@ class AppBottomSheet<T> extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         for (var index = 0; index < options.length; index++) ...[
-          _AppBottomSheetOption<T>(
+          AppBottomSheetOption<T>(
             option: options[index],
             isSelected: options[index].value == currentSelection,
             onTap: () => onSelected(options[index].value),
           ),
           if (index != options.length - 1) SizedBox(height: spacing.s3),
-        ],
-      ],
-    );
-  }
-}
-
-class _AppBottomSheetShell extends StatelessWidget {
-  const _AppBottomSheetShell({
-    required this.child,
-    required this.showHeader,
-    required this.maxHeightFactor,
-    this.title,
-    this.contentPadding,
-  });
-
-  final Widget child;
-  final bool showHeader;
-  final double maxHeightFactor;
-  final String? title;
-  final EdgeInsetsGeometry? contentPadding;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colors;
-    final spacing = theme.spacing;
-    final mediaQuery = MediaQuery.of(context);
-    final bottomInset = mediaQuery.padding.bottom;
-    final contentBottomPadding = bottomInset > 0 ? bottomInset : spacing.s4;
-    final handleColor = theme.brightness == Brightness.dark
-        ? colors.textInverse.withValues(alpha: 0.20)
-        : colors.textPrimary.withValues(alpha: 0.15);
-
-    return Material(
-      key: const Key('theme-aware-bottom-sheet-shell'),
-      color: colors.selectionSheetBackground,
-      borderRadius: BorderRadius.vertical(
-        top: Radius.circular(spacing.radiusXl),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: SizedBox(
-        width: mediaQuery.size.width,
-        child: SafeArea(
-          top: false,
-          bottom: false,
-          child: Padding(
-            padding: EdgeInsets.only(bottom: bottomInset),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: EdgeInsets.fromLTRB(
-                    spacing.s5,
-                    spacing.s3 - 2,
-                    spacing.s5,
-                    0,
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Center(
-                        child: Container(
-                          width: 36,
-                          height: spacing.s1,
-                          decoration: BoxDecoration(
-                            color: handleColor,
-                            borderRadius: BorderRadius.circular(
-                              spacing.radiusFull,
-                            ),
-                          ),
-                        ),
-                      ),
-                      if (showHeader) ...[
-                        SizedBox(height: spacing.s3),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                title ?? '',
-                                style: theme.textTheme.titleLarge?.copyWith(
-                                  color: colors.textPrimary,
-                                  fontWeight: FontWeight.w700,
-                                  height: 1.2,
-                                ),
-                              ),
-                            ),
-                            SizedBox(width: spacing.s3),
-                            SizedBox(
-                              width: 32,
-                              height: 32,
-                              child: DecoratedBox(
-                                decoration: BoxDecoration(
-                                  color: colors.surfaceRaised,
-                                  shape: BoxShape.circle,
-                                ),
-                                child: IconButton(
-                                  padding: EdgeInsets.zero,
-                                  splashRadius: 16,
-                                  onPressed: () =>
-                                      Navigator.of(context).maybePop(),
-                                  icon: Icon(
-                                    LucideIcons.x,
-                                    size: 18,
-                                    color: colors.textSecondary,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-                Flexible(
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(
-                      maxHeight: mediaQuery.size.height * maxHeightFactor,
-                    ),
-                    child: SingleChildScrollView(
-                      padding:
-                          contentPadding ??
-                          EdgeInsets.fromLTRB(
-                            spacing.s5,
-                            showHeader ? spacing.s2 + 2 : spacing.s4,
-                            spacing.s5,
-                            contentBottomPadding,
-                          ),
-                      child: child,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _AppBottomSheetOption<T> extends StatelessWidget {
-  const _AppBottomSheetOption({
-    required this.option,
-    required this.isSelected,
-    required this.onTap,
-  });
-
-  final SelectionOption<T> option;
-  final bool isSelected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colors;
-    final spacing = theme.spacing;
-    final borderRadius = BorderRadius.circular(spacing.radiusLg - 2);
-
-    return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 150),
-      switchInCurve: Curves.easeOut,
-      switchOutCurve: Curves.easeOut,
-      transitionBuilder: (child, animation) {
-        return FadeTransition(opacity: animation, child: child);
-      },
-      child: Material(
-        key: ValueKey<String>('${option.label}-$isSelected'),
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: borderRadius,
-          onTap: onTap,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 150),
-            curve: Curves.easeOut,
-            height: 52,
-            padding: EdgeInsets.only(left: spacing.s3, right: spacing.s4),
-            decoration: BoxDecoration(
-              color: isSelected
-                  ? colors.selectionChipSelectedBackground
-                  : colors.selectionChipUnselectedBackground,
-              borderRadius: borderRadius,
-              border: Border.all(
-                color: isSelected
-                    ? colors.selectionChipSelectedBorder
-                    : colors.selectionChipUnselectedBorder,
-                width: isSelected ? 1.5 : 1,
-              ),
-            ),
-            child: Row(
-              children: [
-                if (option.icon != null) ...[
-                  Container(
-                    width: 32,
-                    height: 32,
-                    decoration: BoxDecoration(
-                      color: isSelected
-                          ? colors.accentPrimarySubtle
-                          : colors.surfaceRaised,
-                      borderRadius: BorderRadius.circular(spacing.radiusMd - 2),
-                    ),
-                    alignment: Alignment.center,
-                    child: Icon(
-                      option.icon,
-                      color: isSelected
-                          ? colors.accentPrimary
-                          : colors.textSecondary,
-                      size: 18,
-                    ),
-                  ),
-                  SizedBox(width: spacing.s3),
-                ],
-                Expanded(
-                  child: Text(
-                    option.label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: isSelected
-                          ? colors.selectionChipSelectedText
-                          : colors.selectionChipUnselectedText,
-                      fontWeight: FontWeight.w500,
-                      height: 1.2,
-                    ),
-                  ),
-                ),
-                SizedBox(
-                  width: 16,
-                  height: 16,
-                  child: AnimatedOpacity(
-                    duration: const Duration(milliseconds: 120),
-                    opacity: isSelected ? 1 : 0,
-                    child: Icon(
-                      LucideIcons.check,
-                      size: 16,
-                      color: colors.accentPrimary,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Başlık, içerik ve opsiyonel CTA ile genel amaçlı modal yüzeyi sunar.
-///
-/// Form tabanlı modal akışlarda seçim sheet'inin üzerine ek bir kolay API sağlar.
-class AppModalSheet extends StatelessWidget {
-  const AppModalSheet({
-    required this.title,
-    required this.child,
-    super.key,
-    this.primaryActionLabel,
-    this.onPrimaryAction,
-  });
-
-  final String title;
-  final Widget child;
-  final String? primaryActionLabel;
-  final VoidCallback? onPrimaryAction;
-
-  static Future<T?> show<T>({
-    required BuildContext context,
-    required String title,
-    required Widget child,
-    String? primaryActionLabel,
-    VoidCallback? onPrimaryAction,
-  }) {
-    return AppBottomSheet.showCustom<T>(
-      context,
-      title: title,
-      builder: (_) => AppModalSheet(
-        title: title,
-        primaryActionLabel: primaryActionLabel,
-        onPrimaryAction: onPrimaryAction,
-        child: child,
-      ),
-      maxHeightFactor: 0.72,
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final spacing = Theme.of(context).spacing;
-
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        child,
-        if (primaryActionLabel != null) ...[
-          SizedBox(height: spacing.s6),
-          AppButton.primary(
-            onPressed: onPrimaryAction,
-            isFullWidth: true,
-            child: Text(primaryActionLabel!),
-          ),
         ],
       ],
     );

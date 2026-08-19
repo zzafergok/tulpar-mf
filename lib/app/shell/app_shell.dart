@@ -4,57 +4,40 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../core/config/app_config.dart';
+import '../../core/theme/app_colors.dart';
 import '../../core/theme/system_ui_style.dart';
 import '../../core/widgets/index.dart';
-import '../router/app_route_data.dart';
-import '../router/app_routes.dart';
+import 'tab_scroll_reset_scope.dart';
 
 class AppShell extends ConsumerStatefulWidget {
-  const AppShell({required this.child, super.key});
+  const AppShell({required this.navigationShell, super.key});
 
-  final Widget child;
+  final StatefulNavigationShell navigationShell;
 
   @override
   ConsumerState<AppShell> createState() => _AppShellState();
 }
 
 class _AppShellState extends ConsumerState<AppShell> {
-  int _calculateSelectedIndex(BuildContext context, bool showExplorer) {
-    final location = GoRouterState.of(
-      context,
-    ).uri.path.replaceAll(RegExp(r'\/$'), '');
+  final _tabScrollResetRevision = ValueNotifier<int>(0);
 
-    if (location == RoutePaths.profile.replaceAll(RegExp(r'\/$'), '')) return 1;
-    if (showExplorer &&
-        location ==
-            RoutePaths.componentExplorer.replaceAll(RegExp(r'\/$'), '')) {
-      return 2;
-    }
-    if (location == RoutePaths.home.replaceAll(RegExp(r'\/$'), '')) return 0;
-    return 0;
+  void _onItemTapped(int index) {
+    _tabScrollResetRevision.value++;
+    widget.navigationShell.goBranch(index, initialLocation: true);
   }
 
-  void _onItemTapped(int index, BuildContext context, bool showExplorer) {
-    switch (index) {
-      case 0:
-        const HomeRouteData().go(context);
-        return;
-      case 1:
-        const ProfileRouteData().go(context);
-        return;
-      case 2:
-        if (showExplorer) {
-          const ComponentExplorerRouteData().go(context);
-        }
-        return;
-    }
+  @override
+  void dispose() {
+    _tabScrollResetRevision.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final config = ref.watch(appConfigProvider);
-    final selectedIndex = _calculateSelectedIndex(context, config.showExplorer);
     final theme = Theme.of(context);
+    final colors = theme.colors;
+
     final items = <AppBottomNavBarItem>[
       const AppBottomNavBarItem(
         icon: Icon(LucideIcons.layoutDashboard),
@@ -74,11 +57,19 @@ class _AppShellState extends ConsumerState<AppShell> {
     return AnnotatedRegion(
       value: appSystemUiOverlayStyle(theme),
       child: Scaffold(
+        backgroundColor: colors.bgPrimary,
         extendBody: true,
-        body: widget.child,
+        resizeToAvoidBottomInset: true,
+        body: ColoredBox(
+          color: colors.bgPrimary,
+          child: TabScrollResetScope(
+            resetRevision: _tabScrollResetRevision,
+            child: widget.navigationShell,
+          ),
+        ),
         bottomNavigationBar: AppBottomNavBar(
-          currentIndex: selectedIndex,
-          onTap: (index) => _onItemTapped(index, context, config.showExplorer),
+          currentIndex: widget.navigationShell.currentIndex,
+          onTap: _onItemTapped,
           items: items,
         ),
       ),

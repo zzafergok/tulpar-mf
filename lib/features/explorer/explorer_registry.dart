@@ -21,6 +21,7 @@ import 'demos/app_divider_demo.dart';
 import 'demos/app_empty_state_demo.dart';
 import 'demos/app_error_state_demo.dart';
 import 'demos/app_fab_demo.dart';
+import 'demos/app_glass_and_effects_demo.dart';
 import 'demos/app_list_tile_demo.dart';
 import 'demos/app_loading_indicator_demo.dart';
 import 'demos/app_modal_demo.dart';
@@ -117,6 +118,12 @@ final List<ExplorerCategory> explorerRegistry = List.unmodifiable([
         description: 'Inset ve tam genişlik divider kullanımlarını gösterir.',
         icon: LucideIcons.minus,
         demoBuilder: (_) => const AppDividerDemo(),
+      ),
+      ComponentEntry(
+        name: 'Effects & Primitives',
+        description: 'AppGlassCard, AppPressable, Sparkline ve StatCard demoları.',
+        icon: LucideIcons.sparkles,
+        demoBuilder: (_) => const AppGlassAndEffectsDemo(),
       ),
     ],
   ),

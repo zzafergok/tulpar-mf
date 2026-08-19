@@ -168,14 +168,29 @@ mixin $NotFoundRouteData on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-RouteBase get $appShellRouteData => ShellRouteData.$route(
+RouteBase get $appShellRouteData => StatefulShellRouteData.$route(
   factory: $AppShellRouteDataExtension._fromState,
-  routes: [
-    GoRouteData.$route(path: '/', factory: $HomeRouteData._fromState),
-    GoRouteData.$route(path: '/profile', factory: $ProfileRouteData._fromState),
-    GoRouteData.$route(
-      path: '/component-explorer',
-      factory: $ComponentExplorerRouteData._fromState,
+  branches: [
+    StatefulShellBranchData.$branch(
+      routes: [
+        GoRouteData.$route(path: '/', factory: $HomeRouteData._fromState),
+      ],
+    ),
+    StatefulShellBranchData.$branch(
+      routes: [
+        GoRouteData.$route(
+          path: '/profile',
+          factory: $ProfileRouteData._fromState,
+        ),
+      ],
+    ),
+    StatefulShellBranchData.$branch(
+      routes: [
+        GoRouteData.$route(
+          path: '/component-explorer',
+          factory: $ComponentExplorerRouteData._fromState,
+        ),
+      ],
     ),
   ],
 );

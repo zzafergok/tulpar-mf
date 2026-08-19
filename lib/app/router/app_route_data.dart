@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/config/app_config.dart';
-import '../screens/not_found_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/explorer/explorer_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
@@ -12,29 +11,14 @@ import '../../features/home/presentation/screens/onboarding_screen.dart';
 import '../../features/home/presentation/screens/profile_screen.dart';
 import '../../features/home/presentation/screens/settings_screen.dart';
 import '../../features/home/presentation/screens/splash_screen.dart';
+import '../screens/not_found_screen.dart';
 import '../shell/app_shell.dart';
 import 'app_routes.dart';
 
 part 'app_route_data.g.dart';
 
-/// Fade transition builder.
-CustomTransitionPage<void> _buildFadePage(
-  BuildContext context,
-  GoRouterState state,
-  Widget child,
-) {
-  return CustomTransitionPage<void>(
-    key: state.pageKey,
-    child: child,
-    transitionDuration: const Duration(milliseconds: 220),
-    reverseTransitionDuration: const Duration(milliseconds: 150),
-    transitionsBuilder: (context, animation, secondaryAnimation, child) {
-      return FadeTransition(
-        opacity: CurvedAnimation(parent: animation, curve: Curves.easeIn),
-        child: child,
-      );
-    },
-  );
+NoTransitionPage<void> _buildTabPage(GoRouterState state, Widget child) {
+  return NoTransitionPage<void>(key: state.pageKey, child: child);
 }
 
 // -----------------------------------------------------------------------------
@@ -99,36 +83,62 @@ class NotFoundRouteData extends GoRouteData with $NotFoundRouteData {
 // Shell Routes
 // -----------------------------------------------------------------------------
 
-@TypedShellRoute<AppShellRouteData>(
-  routes: [
-    TypedGoRoute<HomeRouteData>(path: RoutePaths.home),
-    TypedGoRoute<ProfileRouteData>(path: RoutePaths.profile),
-    TypedGoRoute<ComponentExplorerRouteData>(
-      path: RoutePaths.componentExplorer,
+@TypedStatefulShellRoute<AppShellRouteData>(
+  branches: <TypedStatefulShellBranch<StatefulShellBranchData>>[
+    TypedStatefulShellBranch<HomeShellBranchData>(
+      routes: <TypedRoute<RouteData>>[
+        TypedGoRoute<HomeRouteData>(path: RoutePaths.home),
+      ],
+    ),
+    TypedStatefulShellBranch<ProfileShellBranchData>(
+      routes: <TypedRoute<RouteData>>[
+        TypedGoRoute<ProfileRouteData>(path: RoutePaths.profile),
+      ],
+    ),
+    TypedStatefulShellBranch<ExplorerShellBranchData>(
+      routes: <TypedRoute<RouteData>>[
+        TypedGoRoute<ComponentExplorerRouteData>(
+          path: RoutePaths.componentExplorer,
+        ),
+      ],
     ),
   ],
 )
-class AppShellRouteData extends ShellRouteData {
+class AppShellRouteData extends StatefulShellRouteData {
   const AppShellRouteData();
 
   @override
-  Widget builder(BuildContext context, GoRouterState state, Widget navigator) {
-    return AppShell(child: navigator);
-  }
+  Widget builder(
+    BuildContext context,
+    GoRouterState state,
+    StatefulNavigationShell navigationShell,
+  ) => AppShell(navigationShell: navigationShell);
+}
+
+class HomeShellBranchData extends StatefulShellBranchData {
+  const HomeShellBranchData();
+}
+
+class ProfileShellBranchData extends StatefulShellBranchData {
+  const ProfileShellBranchData();
+}
+
+class ExplorerShellBranchData extends StatefulShellBranchData {
+  const ExplorerShellBranchData();
 }
 
 class HomeRouteData extends GoRouteData with $HomeRouteData {
   const HomeRouteData();
   @override
   Page<void> buildPage(BuildContext context, GoRouterState state) =>
-      _buildFadePage(context, state, const HomeScreen());
+      _buildTabPage(state, const HomeScreen());
 }
 
 class ProfileRouteData extends GoRouteData with $ProfileRouteData {
   const ProfileRouteData();
   @override
   Page<void> buildPage(BuildContext context, GoRouterState state) =>
-      _buildFadePage(context, state, const ProfileScreen());
+      _buildTabPage(state, const ProfileScreen());
 }
 
 class ComponentExplorerRouteData extends GoRouteData
@@ -140,8 +150,7 @@ class ComponentExplorerRouteData extends GoRouteData
     final showExplorer = ProviderScope.containerOf(
       context,
     ).read(appConfigProvider).showExplorer;
-    return _buildFadePage(
-      context,
+    return _buildTabPage(
       state,
       showExplorer ? const ExplorerScreen() : const HomeScreen(),
     );
