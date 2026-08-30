@@ -8,6 +8,7 @@ import '../demos/app_date_picker_demo.dart';
 import '../demos/app_date_range_picker_demo.dart';
 import '../demos/app_dialog_demo.dart';
 import '../demos/app_error_state_demo.dart';
+import '../demos/app_form_demo.dart';
 import '../demos/app_loading_indicator_demo.dart';
 import '../demos/app_modal_demo.dart';
 import '../demos/app_radio_demo.dart';
@@ -77,6 +78,13 @@ final ExplorerCategory formCategory = ExplorerCategory(
   name: 'Form',
   icon: LucideIcons.squareCheck,
   components: [
+    ComponentEntry(
+      name: 'Form Validation',
+      description:
+          'Tüm form bileşenlerini, kurallarını ve submit akışını gösterir.',
+      icon: LucideIcons.fileCheck2,
+      demoBuilder: (_) => const AppFormDemo(),
+    ),
     ComponentEntry(
       name: 'AppDatePicker',
       description: 'Bottom sheet takvim ile tek tarih seçimini gösterir.',

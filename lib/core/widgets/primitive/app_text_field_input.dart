@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../theme/app_colors.dart';
 
@@ -21,6 +22,14 @@ class AppTextFieldInput extends StatelessWidget {
     required this.hintStyle,
     required this.hintText,
     required this.colors,
+    this.inputFormatters,
+    this.autofillHints,
+    this.autocorrect = true,
+    this.enableSuggestions = true,
+    this.maxLength,
+    this.prefixText,
+    this.suffixText,
+    this.autofocus = false,
     super.key,
   });
 
@@ -41,6 +50,14 @@ class AppTextFieldInput extends StatelessWidget {
   final TextStyle? hintStyle;
   final String? hintText;
   final AppColors colors;
+  final List<TextInputFormatter>? inputFormatters;
+  final Iterable<String>? autofillHints;
+  final bool autocorrect;
+  final bool enableSuggestions;
+  final int? maxLength;
+  final String? prefixText;
+  final String? suffixText;
+  final bool autofocus;
 
   @override
   Widget build(BuildContext context) {
@@ -60,6 +77,12 @@ class AppTextFieldInput extends StatelessWidget {
       textAlign: textAlign,
       maxLines: maxLines,
       minLines: minLines,
+      inputFormatters: inputFormatters,
+      autofillHints: autofillHints,
+      autocorrect: autocorrect,
+      enableSuggestions: enableSuggestions,
+      maxLength: maxLength,
+      autofocus: autofocus,
       style: (textStyle ?? theme.textTheme.bodyMedium)?.copyWith(
         color: enabled ? colors.textPrimary : colors.textTertiary,
       ),
@@ -76,6 +99,16 @@ class AppTextFieldInput extends StatelessWidget {
         errorBorder: InputBorder.none,
         disabledBorder: InputBorder.none,
         isDense: true,
+        counterText: '',
+        prefixText: prefixText,
+        prefixStyle: (textStyle ?? theme.textTheme.bodyMedium)?.copyWith(
+          color: colors.textSecondary,
+          fontWeight: FontWeight.w600,
+        ),
+        suffixText: suffixText,
+        suffixStyle: (textStyle ?? theme.textTheme.bodyMedium)?.copyWith(
+          color: colors.textSecondary,
+        ),
         contentPadding: EdgeInsets.symmetric(vertical: maxLines > 1 ? 14 : 16),
       ),
     );

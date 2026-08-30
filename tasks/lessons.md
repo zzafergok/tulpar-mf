@@ -8,7 +8,7 @@ Bu dosya, kullanıcı geri bildirimleri, mimari denetimler ve geliştirme sürec
 
 - **250 Satır Kuralı:** Üretilen dosyalar (`.g.dart`, `.freezed.dart`) hariç hiçbir `.dart` dosyası **250 satırı geçemez**. 200 satıra yaklaşan dosyalar derhal alt widget'lara veya ilgili alt katmanlara parçalanmalıdır.
 - **Helper Metot Yasağı:** `Widget _buildRow()` veya `Widget _buildItem()` gibi build metotları yerine `const` constructor destekleyen bağımsız `StatelessWidget` / `ConsumerWidget` sınıfları yazılmalıdır.
-- **Merkezi Export (Barrel Files):** Her mantıksal klasörün (`core/auth`, `core/network`, `core/theme`, `features/*` vb.) kökünde `index.dart` dosyası bulunmalı, dışa aktarımlar kontrollü yapılmalıdır.
+- **Merkezi Export (Barrel Files):** Her mantıksal klasörün (`core/auth`, `core/network`, `core/theme`, `core/widgets/primitive`, `core/widgets/form`, `features/*` vb.) kökünde `index.dart` dosyası bulunmalı, dışa aktarımlar kontrollü yapılmalıdır.
 - **Tek Sorumluluk İlkesi (SRP):** Provider, state, model, gateway ve controller sınıfları tek bir dosyaya yığılmamalı; her biri kendi dosyasında barındırılmalıdır.
 
 ---
@@ -16,8 +16,12 @@ Bu dosya, kullanıcı geri bildirimleri, mimari denetimler ve geliştirme sürec
 ## 2. Tasarım ve Core Bileşen Kullanımı
 
 - **Design Token & Hardcoded Değer Yasağı:** Doğrudan `Color(0xFF...)` veya keyfi sayısal boşluk tanımlanamaz; `Theme.of(context).colors` (`AppColors`), `Theme.of(context).spacing` ve `textTheme` kullanılmalıdır.
+- **Özelleştirilmiş Girdi & Form Mimarisi:**
+  - `AppTextField` temel çatısı altında `AppEmailField`, `AppNumberField`, `AppPasswordField` (dahili göz ikonu gizle/göster desteği), `AppTextareaField` ve `AppSearchField` bileşenleri yer alır.
+  - Form validasyonları `FormValidators` saf fonksiyonları (`required`, `email`, `number`, `min`, `max`, `minLength`, `match`, `compose`) üzerinden işletilmelidir.
+  - Flutter'ın yerel Form/FormState sistemiyle tam uyumlu `AppTextFormField` ve tüm atomları etiketleyen `AppFormFieldWrapper` (zorunlu `*` işareti, helper text ve hata metni) kullanılmalıdır.
 - **Modern UI Bileşenleri:** Modal ve alt sayfalarda `AppBottomSheetShell`, `AppModal`, `AppActionSheet` kullanılmalıdır.
-- **Demo ve Alt Ekran İskeleti (ExplorerDemoScaffold):** Component Explorer ve alt demo ekranları çıplak `SingleChildScrollView` veya `Scaffold` yerine `ExplorerDemoScaffold` kullanmalıdır. Bu bileşen; standart geri butonu (`arrowLeft`), başlık, tema değiştirici ve alt tarafta yüzen navigasyon çubuğu boşluğunu (`bottomNavClearance = bottomSafeArea + 120`) otomatik sağlayarak notch/bottom bar taşmalarını engeller.
+- **Demo ve Alt Ekran İskeleti (ExplorerDemoScaffold):** Component Explorer ve alt demo ekranları çıplak `SingleChildScrollView` veya `Scaffold` yerine `ExplorerDemoScaffold` kullanmalıdır. Bu bileşen; standart geri butonu (`arrowLeft`), başlık, tema değiştirici ve alt navigasyon çubuğu boşluğunu otomatik sağlayarak taşmaları engeller.
 - **Sliver ve Scrollable Kuralları:** `CustomScrollView.slivers` içerisine `SizedBox`, `Padding`, `Container` gibi `RenderBox` widget'ları doğrudan konulamaz; daima `SliverToBoxAdapter` veya `SliverPadding` ile sarmalanmalıdır.
 - **UI Durumları (State Handling):** Her ekranda loading (`AppSkeletonLoader`, `AppLoadingIndicator`), empty (`AppEmptyState`) ve error (`AppErrorState`) durumları eksiksiz uygulanmalıdır.
 - **Klavye & Form Duyarlılığı:** Form ekranlarında `AppKeyboardAwareScrollView` ve `AppKeyboardDismissOnTap` kullanılmalıdır.

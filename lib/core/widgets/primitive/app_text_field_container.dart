@@ -19,6 +19,8 @@ class AppTextFieldContainer extends StatelessWidget {
     required this.maxLines,
     required this.leading,
     required this.trailing,
+    this.isRequired = false,
+    this.helperText,
     this.backgroundColor,
     this.borderColor,
     super.key,
@@ -26,6 +28,8 @@ class AppTextFieldContainer extends StatelessWidget {
 
   final Widget child;
   final String label;
+  final bool isRequired;
+  final String? helperText;
   final AppColors colors;
   final AppSpacingTheme spacing;
   final bool enabled;
@@ -46,14 +50,28 @@ class AppTextFieldContainer extends StatelessWidget {
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
       children: [
         if (label.isNotEmpty && !isSearch) ...[
-          Text(
-            label,
-            style: theme.textTheme.labelLarge?.copyWith(
-              color: colors.textSecondary,
-              fontWeight: FontWeight.w500,
-            ),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                label,
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: colors.textSecondary,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              if (isRequired)
+                Text(
+                  ' *',
+                  style: TextStyle(
+                    color: colors.semanticError,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+            ],
           ),
           SizedBox(height: spacing.s2),
         ],
@@ -89,9 +107,12 @@ class AppTextFieldContainer extends StatelessWidget {
               Expanded(child: child),
               if (trailing != null) ...[
                 SizedBox(width: spacing.s2),
-                IconTheme(
-                  data: IconThemeData(color: colors.textSecondary, size: 20),
-                  child: trailing!,
+                Padding(
+                  padding: EdgeInsets.only(top: maxLines > 1 ? 10 : 0),
+                  child: IconTheme(
+                    data: IconThemeData(color: colors.textSecondary, size: 20),
+                    child: trailing!,
+                  ),
                 ),
               ],
             ],
@@ -103,6 +124,15 @@ class AppTextFieldContainer extends StatelessWidget {
             errorText!,
             style: theme.textTheme.labelSmall?.copyWith(
               color: colors.semanticError,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+        ] else if (helperText != null && helperText!.isNotEmpty) ...[
+          SizedBox(height: spacing.s1),
+          Text(
+            helperText!,
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: colors.textTertiary,
             ),
           ),
         ],
