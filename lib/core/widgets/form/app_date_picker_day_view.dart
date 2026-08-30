@@ -57,7 +57,13 @@ class AppDatePickerDayView extends StatelessWidget {
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 2),
-                    child: _buildDayCell(context, day),
+                    child: AppDatePickerDayCell(
+                      day: day,
+                      firstDate: firstDate,
+                      lastDate: lastDate,
+                      selectedDate: selectedDate,
+                      onSelectDate: onSelectDate,
+                    ),
                   ),
                 ),
             ],
@@ -65,8 +71,26 @@ class AppDatePickerDayView extends StatelessWidget {
       ],
     );
   }
+}
 
-  Widget _buildDayCell(BuildContext context, DateTime? day) {
+class AppDatePickerDayCell extends StatelessWidget {
+  const AppDatePickerDayCell({
+    required this.day,
+    required this.firstDate,
+    required this.lastDate,
+    required this.selectedDate,
+    required this.onSelectDate,
+    super.key,
+  });
+
+  final DateTime? day;
+  final DateTime firstDate;
+  final DateTime lastDate;
+  final DateTime selectedDate;
+  final ValueChanged<DateTime> onSelectDate;
+
+  @override
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colors;
     final spacing = theme.spacing;
@@ -75,15 +99,17 @@ class AppDatePickerDayView extends StatelessWidget {
       return const SizedBox(height: 40);
     }
 
-    final isDisabled = day.isBefore(firstDate) || day.isAfter(lastDate);
-    final isToday = isSameDate(day, DateTime.now());
-    final isSelected = isSameDate(day, selectedDate);
+    final currentDay = day!;
+    final isDisabled =
+        currentDay.isBefore(firstDate) || currentDay.isAfter(lastDate);
+    final isToday = isSameDate(currentDay, DateTime.now());
+    final isSelected = isSameDate(currentDay, selectedDate);
 
     return Opacity(
       opacity: isDisabled ? 0.45 : 1,
       child: InkWell(
-        key: ValueKey('datePickerDay-${day.day}'),
-        onTap: isDisabled ? null : () => onSelectDate(dateOnly(day)),
+        key: ValueKey('datePickerDay-${currentDay.day}'),
+        onTap: isDisabled ? null : () => onSelectDate(dateOnly(currentDay)),
         borderRadius: BorderRadius.circular(spacing.radiusFull),
         child: SizedBox(
           height: 40,
@@ -100,7 +126,7 @@ class AppDatePickerDayView extends StatelessWidget {
               ),
               alignment: Alignment.center,
               child: Text(
-                '${day.day}',
+                '${currentDay.day}',
                 style: theme.textTheme.labelMedium?.copyWith(
                   color: isSelected
                       ? colors.textOnAccent

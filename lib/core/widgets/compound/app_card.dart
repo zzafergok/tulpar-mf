@@ -3,7 +3,8 @@ import 'package:flutter/services.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
-import '../../theme/app_text_styles.dart';
+
+export 'app_stat_card.dart';
 
 /// Uygulamadaki yüzey kartlarını ortak geometri ve etkileşim davranışıyla sunar.
 ///
@@ -57,7 +58,13 @@ class _AppCardState extends State<AppCard> {
     final theme = Theme.of(context);
     final colors = theme.colors;
     final spacing = theme.spacing;
-    final body = _buildBody(theme, colors, spacing);
+    final borderRadius =
+        widget.borderRadius ??
+        BorderRadius.circular(
+          widget.variant == AppCardVariant.standard
+              ? spacing.radiusXl
+              : spacing.radiusMd,
+        );
 
     return GestureDetector(
       onTapDown: (_) {
@@ -85,7 +92,7 @@ class _AppCardState extends State<AppCard> {
             color:
                 widget.backgroundColor ??
                 (_isPressed ? colors.surfaceRaised : colors.surfaceDefault),
-            borderRadius: _borderRadius(spacing),
+            borderRadius: borderRadius,
             border:
                 widget.border ??
                 Border.all(
@@ -103,45 +110,82 @@ class _AppCardState extends State<AppCard> {
               ),
             ],
           ),
-          child: ClipRRect(borderRadius: _borderRadius(spacing), child: body),
+          child: ClipRRect(
+            borderRadius: borderRadius,
+            child: _AppCardBody(
+              variant: widget.variant,
+              padding: widget.padding,
+              title: widget.title,
+              subtitle: widget.subtitle,
+              crossAxisAlignment: widget.crossAxisAlignment,
+              showTopHighlight: widget.showTopHighlight,
+              expandChild: widget.expandChild,
+              onTap: widget.onTap,
+              child: widget.child,
+            ),
+          ),
         ),
       ),
     );
   }
+}
 
-  Widget _buildBody(
-    ThemeData theme,
-    AppColors colors,
-    AppSpacingTheme spacing,
-  ) {
+class _AppCardBody extends StatelessWidget {
+  const _AppCardBody({
+    required this.variant,
+    required this.padding,
+    required this.title,
+    required this.subtitle,
+    required this.crossAxisAlignment,
+    required this.showTopHighlight,
+    required this.expandChild,
+    required this.onTap,
+    required this.child,
+  });
+
+  final AppCardVariant variant;
+  final EdgeInsetsGeometry? padding;
+  final String? title;
+  final String? subtitle;
+  final CrossAxisAlignment crossAxisAlignment;
+  final bool showTopHighlight;
+  final bool expandChild;
+  final VoidCallback? onTap;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colors;
+    final spacing = theme.spacing;
+
     final content = Padding(
       padding:
-          widget.padding ??
-          (widget.variant == AppCardVariant.stat
+          padding ??
+          (variant == AppCardVariant.stat
               ? EdgeInsets.zero
               : EdgeInsets.all(spacing.s4)),
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final canExpand =
-              widget.expandChild || constraints.maxHeight.isFinite;
+          final canExpand = expandChild || constraints.maxHeight.isFinite;
           return Column(
-            crossAxisAlignment: widget.crossAxisAlignment,
+            crossAxisAlignment: crossAxisAlignment,
             mainAxisSize: canExpand ? MainAxisSize.max : MainAxisSize.min,
             children: [
-              if (widget.title != null || widget.subtitle != null) ...[
-                if (widget.title != null)
+              if (title != null || subtitle != null) ...[
+                if (title != null)
                   Text(
-                    widget.title!,
+                    title!,
                     style: theme.textTheme.titleMedium?.copyWith(
                       color: colors.textPrimary,
                       fontWeight: FontWeight.w700,
                       letterSpacing: -0.5,
                     ),
                   ),
-                if (widget.subtitle != null) ...[
+                if (subtitle != null) ...[
                   SizedBox(height: spacing.s1),
                   Text(
-                    widget.subtitle!,
+                    subtitle!,
                     style: theme.textTheme.labelSmall?.copyWith(
                       color: colors.textSecondary,
                     ),
@@ -149,14 +193,14 @@ class _AppCardState extends State<AppCard> {
                 ],
                 SizedBox(height: spacing.s4),
               ],
-              if (canExpand) Expanded(child: widget.child) else widget.child,
+              if (canExpand) Expanded(child: child) else child,
             ],
           );
         },
       ),
     );
 
-    if (!widget.showTopHighlight) return content;
+    if (!showTopHighlight) return content;
 
     return Stack(
       children: [
@@ -179,98 +223,9 @@ class _AppCardState extends State<AppCard> {
         ),
         Material(
           color: Colors.transparent,
-          child: InkWell(onTap: widget.onTap, child: content),
+          child: InkWell(onTap: onTap, child: content),
         ),
       ],
-    );
-  }
-
-  BorderRadius _borderRadius(AppSpacingTheme spacing) {
-    return widget.borderRadius ??
-        BorderRadius.circular(
-          widget.variant == AppCardVariant.standard
-              ? spacing.radiusXl
-              : spacing.radiusMd,
-        );
-  }
-}
-
-class AppStatCard extends StatelessWidget {
-  const AppStatCard({
-    required this.label,
-    required this.value,
-    super.key,
-    this.delta,
-    this.isPositive = true,
-  });
-
-  final String label;
-  final String value;
-  final String? delta;
-  final bool isPositive;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colors;
-    final spacing = theme.spacing;
-
-    return AppCard(
-      variant: AppCardVariant.stat,
-      height: 80,
-      padding: EdgeInsets.symmetric(
-        horizontal: spacing.s4,
-        vertical: spacing.s3,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            label,
-            style: theme.textTheme.labelSmall?.copyWith(
-              color: colors.textSecondary,
-            ),
-          ),
-          SizedBox(height: spacing.s1),
-          Row(
-            children: [
-              Text(
-                value,
-                style: theme.textTheme.numeric.copyWith(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
-                  color: colors.textPrimary,
-                ),
-              ),
-              if (delta != null) ...[
-                const Spacer(),
-                Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: spacing.s2,
-                    vertical: spacing.s1,
-                  ),
-                  decoration: BoxDecoration(
-                    color: isPositive
-                        ? colors.semanticSuccessBg
-                        : colors.semanticErrorBg,
-                    borderRadius: BorderRadius.circular(spacing.radiusFull),
-                  ),
-                  child: Text(
-                    delta!,
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      color: isPositive
-                          ? colors.semanticSuccess
-                          : colors.semanticError,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-              ],
-            ],
-          ),
-        ],
-      ),
     );
   }
 }

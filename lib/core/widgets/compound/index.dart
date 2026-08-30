@@ -1,5 +1,3 @@
-// Tüm compound widget'ların merkezi export dosyası.
-// Feature ekranları bu dosyayı import ederek tüm compound bileşenlere erişir.
 export 'app_bottom_sheet.dart';
 export 'app_bottom_sheet_option.dart';
 export 'app_bottom_sheet_shell.dart';
@@ -17,3 +15,4 @@ export 'app_skeleton_loader.dart';
 export 'app_skeleton_text.dart';
 export 'app_slide_action.dart';
 export 'app_snackbar.dart';
+export 'app_stat_card.dart';

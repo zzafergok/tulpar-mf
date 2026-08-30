@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_template/l10n/gen/app_localizations.dart';
+
 import '../../../../app/router/app_route_data.dart';
 import '../../../../core/auth/auth_providers.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/widgets/index.dart';
 import '../widgets/home_placeholders.dart';
+import '../widgets/profile_widgets.dart';
 
 /// Showcase screen. Uses static/local data intentionally.
 /// To connect to a real data source, follow the standard Clean Architecture pattern:
@@ -84,7 +85,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   right: 0,
                   child: Column(
                     children: [
-                      // Avatar with status
                       Stack(
                         children: [
                           Container(
@@ -126,35 +126,37 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             ),
           ),
 
-          SliverToBoxAdapter(child: SizedBox(height: spacing.s12 + spacing.s8)),
+          SizedBox(height: spacing.s12 * 2),
 
-          // Stats Row
+          // Stats Horizontal Bar
           SliverToBoxAdapter(
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: spacing.s6),
               child: Container(
-                padding: EdgeInsets.all(spacing.s5),
+                padding: EdgeInsets.symmetric(
+                  vertical: spacing.s4,
+                  horizontal: spacing.s2,
+                ),
                 decoration: BoxDecoration(
                   color: tokens.bgSecondary,
                   borderRadius: BorderRadius.circular(spacing.radius2xl),
                   border: Border.all(
                     color: tokens.borderDefault.withValues(alpha: 0.5),
                   ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: tokens.accentPrimary.withValues(alpha: 0.03),
-                      blurRadius: 40,
-                      offset: const Offset(0, 20),
-                    ),
-                  ],
                 ),
                 child: Row(
                   children: [
-                    _buildStatItem(context, '42', l10n.profileStatProjects),
-                    _buildStatDivider(tokens),
-                    _buildStatItem(context, '1.2k', l10n.profileStatActivities),
-                    _buildStatDivider(tokens),
-                    _buildStatItem(context, '98', l10n.profileStatScore),
+                    ProfileStatItem(
+                      value: '42',
+                      label: l10n.profileStatProjects,
+                    ),
+                    const ProfileStatDivider(),
+                    ProfileStatItem(
+                      value: '1.2k',
+                      label: l10n.profileStatActivities,
+                    ),
+                    const ProfileStatDivider(),
+                    ProfileStatItem(value: '98', label: l10n.profileStatScore),
                   ],
                 ),
               ),
@@ -192,26 +194,22 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             ),
             sliver: SliverList(
               delegate: SliverChildListDelegate([
-                _buildProfileTaskItem(
-                  context,
+                ProfileTaskItemWidget(
                   title: l10n.profileActivityOneTitle,
                   time: l10n.profileActivityOneTime,
                   description: l10n.profileActivityOneDescription,
                 ),
-                _buildProfileTaskItem(
-                  context,
+                ProfileTaskItemWidget(
                   title: l10n.profileActivityTwoTitle,
                   time: l10n.profileActivityTwoTime,
                   description: l10n.profileActivityTwoDescription,
                 ),
-                _buildProfileTaskItem(
-                  context,
+                ProfileTaskItemWidget(
                   title: l10n.profileActivityThreeTitle,
                   time: l10n.profileActivityThreeTime,
                   description: l10n.profileActivityThreeDescription,
                 ),
-                _buildProfileTaskItem(
-                  context,
+                ProfileTaskItemWidget(
                   title: l10n.profileActivityFourTitle,
                   time: l10n.profileActivityFourTime,
                   description: l10n.profileActivityFourDescription,
@@ -222,110 +220,5 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         ],
       ),
     );
-  }
-
-  Widget _buildStatItem(BuildContext context, String value, String label) {
-    final theme = Theme.of(context);
-    final tokens = theme.tokens;
-    final spacing = theme.spacing;
-
-    return Expanded(
-      child: Column(
-        children: [
-          Text(
-            value,
-            style: theme.textTheme.numeric.copyWith(
-              fontSize: 20,
-              color: tokens.accentPrimary,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          SizedBox(height: spacing.s1),
-          Text(
-            label.toUpperCase(),
-            style: theme.textTheme.labelSmall?.copyWith(
-              color: tokens.textTertiary,
-              letterSpacing: 2,
-              fontSize: 9,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildStatDivider(AppColors tokens) {
-    return Container(
-      width: 1,
-      height: 30,
-      color: tokens.borderDefault.withValues(alpha: 0.3),
-    );
-  }
-
-  Widget _buildProfileTaskItem(
-    BuildContext context, {
-    required String title,
-    required String time,
-    required String description,
-  }) {
-    final theme = Theme.of(context);
-    final tokens = theme.tokens;
-    final spacing = theme.spacing;
-
-    return Padding(
-      padding: EdgeInsets.only(bottom: spacing.s8),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            margin: EdgeInsets.only(top: spacing.s1),
-            child: Icon(
-              LucideIcons.circleCheck,
-              color: tokens.semanticSuccess,
-              size: 24,
-            ),
-          ),
-          SizedBox(width: spacing.s4),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        title,
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          fontSize: 15,
-                        ),
-                      ),
-                    ),
-                    Text(
-                      time,
-                      style: theme.textTheme.numeric.copyWith(
-                        color: tokens.textTertiary,
-                        fontSize: 10,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: spacing.s1),
-                Text(
-                  description,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: tokens.textSecondary,
-                    height: 1.5,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    ).animate().fadeIn(duration: 400.ms).slideX(begin: 0.05, end: 0);
   }
 }

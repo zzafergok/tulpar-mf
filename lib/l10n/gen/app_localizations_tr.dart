@@ -16,7 +16,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsHeroBody =>
-      'Dijital deneyiminizi mimari bir hassasiyetle geliştirin. Hesabınızı, görsel temalarınızı ve yerelleştirmenizi yönetin.';
+      'Dijital deneyiminizi mimari hassasiyetle yapılandırın. Hesabınızı, temaları ve dil tercihlerinizi yönetin.';
 
   @override
   String get settingsAccountSectionTitle => 'Hesap';
@@ -31,14 +31,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsSecurityTitle => 'Güvenlik ve Gizlilik';
 
   @override
-  String get settingsSecuritySubtitle =>
-      'Core güvenlik varsayılanları aktif kalır';
+  String get settingsSecuritySubtitle => 'Temel güvenlik standartları devrede';
 
   @override
   String get settingsThemeVisionSectionTitle => 'Tema ve Görünüm';
 
   @override
-  String get settingsThemeHint => 'Açık ve koyu mod arasında geçiş yapın';
+  String get settingsThemeHint =>
+      'Aydınlık ve karanlık modlar arasında geçiş yapın';
 
   @override
   String get settingsLocaleHint => 'Tercih ettiğiniz dili seçin';
@@ -51,13 +51,39 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsNotificationsSubtitle =>
-      'Yeni curated kayıtları için uyarılar';
+      'Seçkin içerikler için anlık uyarılar';
 
   @override
-  String get settingsInformationSectionTitle => 'Bilgiler';
+  String get settingsInformationSectionTitle => 'Bilgi';
 
   @override
-  String get settingsTermsTitle => 'Kullanım Şartları';
+  String get settingsTermsTitle => 'Kullanım Koşulları';
+
+  @override
+  String get settingsPrivacyPolicyTitle => 'Gizlilik Politikası';
+
+  @override
+  String get settingsDeleteAccountTitle => 'Hesabı sil';
+
+  @override
+  String get settingsDeleteAccountConfirmTitle =>
+      'Hesabı silmek istiyor musunuz?';
+
+  @override
+  String get settingsDeleteAccountConfirmMessage =>
+      'Bu işlem kalıcıdır; hesabınızı ve ilişkili tüm verileri tamamen silecektir.';
+
+  @override
+  String get settingsDeleteAccountConfirmAction => 'Hesabımı sil';
+
+  @override
+  String get settingsCancel => 'İptal';
+
+  @override
+  String get permissionRationaleConfirm => 'Devam Et';
+
+  @override
+  String get permissionRationaleCancel => 'Şimdi Değil';
 
   @override
   String get settingsVersionTitle => 'Uygulama Sürümü';
@@ -69,21 +95,21 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsResetLabel => 'Yerel tercihleri sıfırla';
 
   @override
-  String get settingsRuntimeSectionTitle => 'Çalışma zamanı kontrolleri';
+  String get settingsRuntimeSectionTitle => 'Çalışma Zamanı Kontrolleri';
 
   @override
   String get settingsRuntimeMessage =>
-      'Ortam, demo veri ve logging ayarları app concern olarak kalır; feature modülleri generic kalır.';
+      'Ortam, demo veri ve loglama uygulama seviyesinde yönetilir.';
 
   @override
-  String get updateRequiredTitle => 'Güncelleme gerekli';
+  String get updateRequiredTitle => 'Güncelleme Gerekli';
 
   @override
   String get updateRequiredMessage =>
-      'Devam etmek için uygulamanın daha yeni bir sürümü gerekiyor. Lütfen mağazadan güncelleyin ve uygulamayı yeniden açın.';
+      'Devam etmek için uygulamanın yeni sürümü gereklidir. Lütfen mağazadan güncelleyin.';
 
   @override
-  String get updateButton => 'Şimdi güncelle';
+  String get updateButton => 'Şimdi Güncelle';
 
   @override
   String get themeSectionTitle => 'Tema';
@@ -95,10 +121,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get themeSystem => 'Sistem';
 
   @override
-  String get themeLight => 'Açık';
+  String get themeLight => 'Aydınlık';
 
   @override
-  String get themeDark => 'Koyu';
+  String get themeDark => 'Karanlık';
 
   @override
   String get localeEnglish => 'İngilizce';
@@ -111,7 +137,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get authSubtitle =>
-      'İlerlemenizi tüm cihazlarınızda sorunsuzca senkronize etmek için oturum açın.';
+      'İlerlemenizi tüm cihazlarınızda eşzamanlamak için giriş yapın.';
 
   @override
   String get authContinueWithGoogle => 'Google ile Devam Et';
@@ -123,32 +149,32 @@ class AppLocalizationsTr extends AppLocalizations {
   String get authSignOut => 'Çıkış yap';
 
   @override
-  String get authGuestUser => 'Oturum açılmadı';
+  String get authGuestUser => 'Giriş yapılmadı';
 
   @override
   String get authTermsNotice =>
-      'Devam ederek Hizmet Şartları ve Gizlilik Politikası\'nı kabul etmiş olursunuz';
+      'Devam ederek Kullanım Koşulları ve Gizlilik Politikası\'nı kabul etmiş olursunuz';
 
   @override
-  String get onboardingSlideOneTitle => 'Her Ayrıntıda Hassasiyet';
+  String get onboardingSlideOneTitle => 'Her Detayda Hassasiyet';
 
   @override
   String get onboardingSlideOneDescription =>
-      '2026 hızına göre tasarlanmış dünya standartlarında bir arayüzü deneyimleyin.';
+      '2026\'nın hızına uygun olarak tasarlanmış arayüzü deneyimleyin.';
 
   @override
-  String get onboardingSlideTwoTitle => 'Sıcaklık ve Teknoloji Bir Arada';
+  String get onboardingSlideTwoTitle => 'Samimiyet Teknolojiyle Buluşuyor';
 
   @override
   String get onboardingSlideTwoDescription =>
-      'Ekranınızda ferah nefes alan insan odaklı bir tasarım dili.';
+      'Ekranınızda nefes alan insan odaklı tasarım dili.';
 
   @override
   String get onboardingSlideThreeTitle => 'Başlamaya Hazır mısınız?';
 
   @override
   String get onboardingSlideThreeDescription =>
-      'Ekiplerin güvenle genişletebileceği production-grade bir temel ile başlayın.';
+      'Ekiplerin güvenle genişletebileceği production-ready temel.';
 
   @override
   String get onboardingSkip => 'Geç';
@@ -157,7 +183,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get onboardingNext => 'İleri';
 
   @override
-  String get onboardingGetStarted => 'Başlayın';
+  String get onboardingGetStarted => 'Başla';
 
   @override
   String get homeGreeting => 'Günaydın,';
@@ -170,16 +196,16 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get homeWelcomeMessage =>
-      'Bu ekran, yerelleştirilmiş ve platforma duyarlı production-grade başlangıç yüzeyidir.';
+      'Sadeleştirilmiş production kalitesinde başlangıç noktası.';
 
   @override
   String get homeGridSystemTitle => '4 Kolonlu Grid Sistemi';
 
   @override
-  String get homeGridSpanLabel => '2 Kolon';
+  String get homeGridSpanLabel => 'Span 2';
 
   @override
-  String get homeViewComponents => 'Bileşenleri Gör';
+  String get homeViewComponents => 'Bileşenleri İncele';
 
   @override
   String get settingsPreferencesSectionTitle => 'Tercihler';

@@ -175,6 +175,11 @@ class FakeAuthGateway implements AuthGateway {
     _setUser(null);
   }
 
+  @override
+  Future<void> deleteAccount() async {
+    _setUser(null);
+  }
+
   AuthUser? _setUser(AuthUser? user) {
     _currentUser = user;
     _controller.add(_currentUser);

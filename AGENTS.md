@@ -1,13 +1,66 @@
 # AGENTS.md — Flutter Template Development Guidelines & Rules
 
-Bu doküman, projede görev alan AI ajanları ve geliştiriciler için temel mimari standartları, kodlama kurallarını, güvenlik politikalarını, kalite standartlarını ve store/production yayınlama gereksinimlerini 26 ana başlık ve zorunlu doğrulama iş akışı altında belirler.
+Bu doküman, projede görev alan AI ajanları ve geliştiriciler için temel mimari standartları, görev planlama ve yürütme döngüsünü (`tasks/`), sürekli öğrenme mekanizmasını (`tasks/lessons.md`), kodlama kurallarını, güvenlik politikalarını, kalite standartlarını ve store/production yayınlama gereksinimlerini belirler.
 
 ---
 
-## 1. Architecture & Project Structure
+## 1. Görev Planlama ve Yürütme (Task Lifecycle & `tasks/todo.md`)
+
+- Üç veya daha fazla adım içeren ya da mimari karar gerektiren her görevde uygulamaya başlamadan önce plan yapın. Plan; kapsamı, varsayımları, riskleri, doğrulama adımlarını ve teknik ayrıntıları içermelidir.
+- Planı `tasks/todo.md` dosyasına işaretlenebilir `[ ]` maddeler halinde yazın. Uygulamaya geçmeden önce planın görevi doğru karşıladığını doğrulayın.
+- İlerledikçe plan maddelerini `[x]` tamamlandı olarak işaretleyin; her önemli adımda kısa bir üst düzey ilerleme özeti paylaşın.
+- Görev tamamlandığında `tasks/todo.md` içindeki tamamlanmış todo maddelerini kaldırın; kalıcı kayıt için yalnızca inceleme/sonuç özetini bırakın.
+- Bir adım başarısız olursa, hata ve logları inceleyin; körü körüne devam etmek yerine durup planı güncelleyin.
+- Karmaşık olmayan, bariz düzeltmeler için gereksiz planlama yükü oluşturmayın.
+- Görev sonunda `tasks/todo.md` dosyasına yapılan değişiklikleri, doğrulama sonuçlarını ve açık kalan noktaları içeren bir inceleme bölümü ekleyin.
+
+---
+
+## 2. Sürekli İyileştirme ve Hata Düzeltme (`tasks/lessons.md`)
+
+- Her oturum başında ve geliştirme öncesinde `tasks/lessons.md` dosyasındaki, bu görevle ilgili dersleri ve mimari kısıtları gözden geçirin.
+- Kullanıcıdan gelen her düzeltme veya geri bildirimden sonra `tasks/lessons.md` dosyasını güncelleyin. Aynı hatayı önleyecek açık, uygulanabilir kurallar kaydedin ve etkisiz kuralları iyileştirin.
+- Hata raporlarında veya başarısız CI kontrollerinde ek yönlendirme beklemeden logları, hataları ve ilgili testleri inceleyin; kök nedeni giderin.
+- Geçici çözümler yerine basit, kalıcı ve minimal etkili düzeltmeleri tercih edin.
+
+---
+
+## 3. Alt-Ajan Kullanımı (Subagent Delegation)
+
+- Araştırma, keşif ve birbirinden bağımsız paralel analizler için alt-ajanları kullanarak ana bağlamı sade tutun.
+- Karmaşık işlerde paralel çalışmadan yararlanın; her alt-ajana tek, açık ve odaklı bir sorumluluk verin.
+- Küçük veya sıkı bağımlı işlerde koordinasyon maliyeti yaratacak gereksiz delegasyondan kaçının.
+
+---
+
+## 4. Dosya Boyutu, Bölme ve Modülerleştirme Kuralları (Zorunlu / Değişmez)
 
 - **Maksimum 250 Satır Kuralı:** Üretilen dosyalar (`.g.dart`, `.freezed.dart`) hariç hiçbir `.dart` dosyası **250 satırı geçemez**. 200 satıra yaklaşan dosyalar derhal alt parçalara bölünmelidir.
-- **Tek Sorumluluk İlkesi (SRP):** Her dosya tek bir widget veya mantıksal birimi barındırmalıdır.
+- **Klasör ve İndeksleme Yapısı (Barrel Files):** Parçalanan veya modülerleştirilen her modül için klasör kökünde `index.dart` yer almalı ve kontrollü dışa aktarım sağlanmalıdır.
+- **Mantıksal Ayrıştırma:** Parçalama işlemi yapılırken kodlar rastgele değil; `models/`, `widgets/`, `controllers/`, `services/`, `constants/` gibi mantıksal sorumluluklarına göre ayrıştırılmalıdır.
+- **Tek Sorumluluk İlkesi (SRP):** Her dosya tek bir widget, model veya mantıksal birimi barındırmalıdır.
+- **Helper Metot Yasağı:** `Widget _buildRow()` gibi build metotları yerine `const` constructor destekleyen bağımsız `StatelessWidget` / `ConsumerWidget` sınıfları yazılmalıdır.
+
+---
+
+## 5. Tasarım Kararları ve Tamamlama Ölçütü
+
+- Basit olmayan değişikliklerde uygulamadan önce daha zarif ve daha küçük etkili bir çözüm olup olmadığını değerlendirin. Mevcut çözüm yamalı görünüyorsa, eldeki bilgilerle daha zarif çözümü uygulayın.
+- Bir görevi, çalıştığı kanıtlanmadan tamamlandı olarak işaretlemeyin. Uygun testleri çalıştırın, hata loglarını kontrol edin ve doğrulamayı tamamlayın.
+- Son teslimden önce çözümün kıdemli bir mobil mühendis incelemesinden geçebilecek sadelik, doğruluk ve sürdürülebilirlikte olup olmadığını değerlendirin.
+
+---
+
+---
+
+# Mobile / Flutter Production Checklist
+
+> Flutter tabanlı mobil uygulamayı production'a almadan önce teknik, mimari, güvenlik, kalite, performans ve mağaza operasyon kontrollerini içeren standart denetim listesi.
+
+---
+
+### 1. Architecture & Project Structure
+
 - **Clean Architecture & Feature-Sliced Yapı:**
   - `lib/core/`: Tema (`theme`), tasarım tokenları, widget'lar (`widgets`), servisler (`services`), ağ (`network`), hata yönetimi (`errors`), depolama (`storage`), analitik (`analytics`), bildirimler (`notifications`) ve izinler (`permissions`).
   - `lib/features/<feature_name>/`: Her modül kendi içinde `data/`, `domain/`, `presentation/` (veya `controllers/`, `views/`, `widgets/`) katmanlarıyla izole edilmelidir.
@@ -18,18 +71,17 @@ Bu doküman, projede görev alan AI ajanları ve geliştiriciler için temel mim
 
 ---
 
-## 2. Code Quality & Modularity
+### 2. Code Quality & Modularity
 
 - **Yüksek Type Safety:** Strict type checking, null safety kurallarına tam uyum ve jenerik türlerin açıkça belirtilmesi zorunludur.
 - **Statik Kod Analizi & Lint:** `very_good_analysis` kurallarına tam uyulmalı, kod tabanında 0 warning / 0 error bulunmalıdır.
 - **Dead Code & Bağımlılık Temizliği:** Kullanılmayan import'lar, değişkenler, ölü kodlar ve gereksiz bağımlılıklar derhal temizlenmelidir.
 - **Debug Log Hijyeni:** Production derlemelerinde doğrudan `print` / `debugPrint` kullanımı yasaktır; `AppLogger` (`appLoggerProvider`) kullanılmalıdır.
 - **TODO / FIXME Yönetimi:** TODO ve FIXME ifadeleri kontrolsüz bırakılamaz; ilgili issue veya görevle ilişkilendirilip release öncesi çözülmelidir.
-- **Helper Metot Yasağı:** `Widget _buildRow()` gibi build metotları yerine `const` constructor destekleyen bağımsız `StatelessWidget` / `ConsumerWidget` sınıfları yazılmalıdır.
 
 ---
 
-## 3. Authentication & Session Management
+### 3. Authentication & Session Management
 
 - **Güvenli Kimlik Doğrulama:** Login/register akışları güvenli token değişimi ve TLS üzerinden yürütülmelidir.
 - **Oturum Kapatma (Logout):** Logout işleminde tüm session, auth token'ları, refresh token'lar ve hassas yerel önbellekler temizlenmelidir (invalidation).
@@ -40,7 +92,7 @@ Bu doküman, projede görev alan AI ajanları ve geliştiriciler için temel mim
 
 ---
 
-## 4. Authorization & Access Control
+### 4. Authorization & Access Control
 
 - **Server-Side Yetkilendirme:** Tüm rol ve yetki kontrolleri sunucu tarafında doğrulanmalıdır.
 - **Resource Ownership:** Kullanıcı yalnızca kendi sahip olduğu kaynaklara erişebilmeli; IDOR / BOLA senaryoları test edilmelidir.
@@ -48,7 +100,7 @@ Bu doküman, projede görev alan AI ajanları ve geliştiriciler için temel mim
 
 ---
 
-## 5. Security & Sensitive Data Protection
+### 5. Security & Sensitive Data Protection
 
 - **Zero Hardcoded Secrets:** API anahtarları, client secret'lar ve hassas URL'ler koda gömülemez (`String.fromEnvironment` ile compile-time tanımlanmalıdır).
 - **Güvenli Saklama (Secure Storage):** Auth token'ları ve kullanıcı kimlik bilgileri `FlutterSecureStorage` (iOS Keychain / Android EncryptedSharedPreferences) içinde tutulmalıdır. `SharedPreferences` üzerinde plain text saklanamaz.
@@ -57,7 +109,7 @@ Bu doküman, projede görev alan AI ajanları ve geliştiriciler için temel mim
 
 ---
 
-## 6. Dependency & Supply Chain Security
+### 6. Dependency & Supply Chain Security
 
 - **Sürüm Kontrolü & Lockfile:** Bağımlılıklar `pubspec.yaml` içinde kontrollü tanımlanmalı ve `pubspec.lock` daima repo ile sürüm kontrolünde tutulmalıdır.
 - **Güvenlik Taraması & Denetim:** Bilinen güvenlik açığı barındıran paketler kullanılmamalı; CI süreçlerinde bağımlılık denetimi yapılmalıdır.
@@ -65,7 +117,7 @@ Bu doküman, projede görev alan AI ajanları ve geliştiriciler için temel mim
 
 ---
 
-## 7. API & Network Management
+### 7. API & Network Management
 
 - **Merkezi HTTP İstemcisi:** Ağ istekleri `ApiClient` (Dio) üzerinden yapılmalı; timeout (`connectTimeout`, `receiveTimeout`), retry ve yetkilendirme interceptor'ları ile yönetilmelidir.
 - **Fail-Safe & Safe Parsing:** Ağ veya JSON parsing hataları uygulamayı çökertmemeli; sonuçlar `Result<T>` veya `Failure` modelleri ile güvenle dönmelidir.
@@ -74,7 +126,7 @@ Bu doküman, projede görev alan AI ajanları ve geliştiriciler için temel mim
 
 ---
 
-## 8. Permissions (İzin Yönetimi)
+### 8. Permissions (İzin Yönetimi)
 
 - **Just-in-Time İzinler:** İzinler (kamera, galeri, konum, bildirim vb.) uygulama açılışında topluca istenemez; yalnızca ihtiyaç anında istenmelidir.
 - **Açıklayıcı Ön Bilgilendirme (Rationale UI):** Sistem izin diyaloğu öncesinde kullanıcıya iznin neden gerektiği modal/sheet ile açıklanmalıdır.
@@ -83,15 +135,15 @@ Bu doküman, projede görev alan AI ajanları ve geliştiriciler için temel mim
 
 ---
 
-## 9. Privacy & Legal Compliance
+### 9. Privacy & Legal Compliance
 
 - **Yasal Bağlantılar:** Gizlilik Politikası (Privacy Policy), Kullanım Koşulları (Terms of Service) ve EULA bağlantıları erişilebilir olmalıdır.
-- **Store Data Safety & Privacy Manifest:** Apple App Store Privacy Nutrition Labels ve Google Play Data Safety beyanları uygulamanın gerçek veri toplama davranışıyla birebir eşleşmelidir.
+- **Store Data Safety & Privacy Manifest:** Apple App Store Privacy Nutrition Labels ve Google Play Data Safety beyanları uygulamanın gerçek veri toplama davranışıyla birebir eşleşmelidir. `ios/Runner/PrivacyInfo.xcprivacy` mevcut olmalıdır.
 - **Kullanıcı Takibi (ATT):** iOS'ta kullanıcı verisi takibi yapılıyorsa App Tracking Transparency (ATT) izni doğru yönetilmelidir.
 
 ---
 
-## 10. UI / UX & Design System
+### 10. UI / UX & Design System
 
 - **Design Tokens & Hardcoded Değer Yasağı:**
   - Doğrudan `Color(0xFF...)` veya keyfi sayısal boşluk/font tanımlamak yasaktır.
@@ -105,17 +157,17 @@ Bu doküman, projede görev alan AI ajanları ve geliştiriciler için temel mim
 
 ---
 
-## 11. Accessibility (Erişilebilirlik - a11y)
+### 11. Accessibility (Erişilebilirlik - a11y)
 
 - **Ekran Okuyucu Desteği:** Kritik butonlar, ikonlar ve form alanları `Semantics` veya anlamlı `tooltip`/`semanticLabel` ile donatılmalıdır.
 - **Dynamic Type & Font Scaling:** Kullanıcı sistem font boyutunu büyüttüğünde ekranlarda taşma (overflow) yaşanmamalı; `Flexible`, `Expanded` ve scroll yapıları doğru kullanılmalıdır.
 - **Renk Kontrastı:** Metin ve arka plan kontrastı WCAG AA standartlarına uygun olmalı; bilgi yalnızca renkle değil ikon/metin desteğiyle aktarılmalıdır.
 - **Dokunma Alanı (Touch Target):** Tıklanabilir alanlar minimum **44x44 pt** olmalıdır. Mikro etkileşimler için `AppPressable` veya temalı `InkWell` kullanılmalıdır.
-- **Reduced Motion:** Sistem animasyon azaltma tercihine saygı duyulmalıdır.
+- **Reduced Motion:** Sistem animasyon azaltma tercihine (`MediaQuery.of(context).disableAnimations`) saygı duyulmalıdır.
 
 ---
 
-## 12. Device & OS Compatibility
+### 12. Device & OS Compatibility
 
 - **Ekran Boyutları & Yönü:** Küçük ekranlar, büyük ekranlar, tabletler ve yatay/dikey (portrait/landscape) yönelimler doğru ölçeklenmelidir.
 - **Safe Area & Dynamic Island:** Notch, cutout, Dynamic Island ve alt home indicator alanları `SafeArea` ile tam uyumlu olmalıdır.
@@ -124,7 +176,7 @@ Bu doküman, projede görev alan AI ajanları ve geliştiriciler için temel mim
 
 ---
 
-## 13. App Lifecycle & State Management
+### 13. App Lifecycle & State Management
 
 - **Lifecycle Senaryoları:** Cold start, warm start, background ↔ foreground geçişleri ve app kill sonrası durumlar test edilmelidir.
 - **State Yönetimi (Riverpod & Freezed):**
@@ -135,7 +187,7 @@ Bu doküman, projede görev alan AI ajanları ve geliştiriciler için temel mim
 
 ---
 
-## 14. Performance & Resource Management
+### 14. Performance & Resource Management
 
 - **Başlatma Süresi:** Startup ve cold start süreleri minimumda tutulmalıdır.
 - **Jank & Frame Drop:** Ağır hesaplamalar UI thread'i bloklamamalı (gerektiğinde `compute` / `Isolate` kullanılmalıdır).
@@ -145,7 +197,7 @@ Bu doküman, projede görev alan AI ajanları ve geliştiriciler için temel mim
 
 ---
 
-## 15. Offline Behaviour & Local Storage
+### 15. Offline Behaviour & Local Storage
 
 - **Offline Durum Yönetimi:** Bağlantı yokken kullanıcı bilgilendirilmeli (`AppEmptyState` / offline banner).
 - **Yerel Depolama (Caching):** Kritik yerel veriler `LocalDatabase` (sqflite) veya `AppPreferences` üzerinde güvenle önbelleğe alınmalıdır.
@@ -153,7 +205,7 @@ Bu doküman, projede görev alan AI ajanları ve geliştiriciler için temel mim
 
 ---
 
-## 16. Error Handling & Crash Monitoring
+### 16. Error Handling & Crash Monitoring
 
 - **Merkezi Hata Yakalama:** `bootstrap.dart` içinde `FlutterError.onError`, `PlatformDispatcher.instance.onError` ve `runZonedGuarded` ile tüm uncaught hatalar yakalanıp `ErrorReporter` (Firebase Crashlytics) ve `AppLogger`'a iletilmelidir.
 - **Kullanıcı Dostu Hata Mesajları:** Teknik hata kodları yerine kullanıcıya anlaşılır ve aksiyon alınabilir mesajlar sunulmalıdır.
@@ -161,7 +213,7 @@ Bu doküman, projede görev alan AI ajanları ve geliştiriciler için temel mim
 
 ---
 
-## 17. Push Notifications
+### 17. Push Notifications
 
 - **Lifecycle & Token Yönetimi:** Firebase Cloud Messaging (FCM) token yaşam döngüsü yönetilmeli, logout durumunda token sunucudan silinmelidir.
 - **Arka Plan İşleyicisi:** `firebaseMessagingBackgroundHandler` izole olarak tanımlanmalı ve başlatılmalıdır.
@@ -169,7 +221,7 @@ Bu doküman, projede görev alan AI ajanları ve geliştiriciler için temel mim
 
 ---
 
-## 18. Deep Links & Universal Links
+### 18. Deep Links & Universal Links
 
 - **Tip Güvenli Rotalar (Type-Safe Routes):** Sayfa geçişlerinde string URL veya raw path'ler yerine `@TypedGoRoute` ve `@TypedStatefulShellRoute` sınıfları (`HomeRouteData().go(context)`) kullanılmalıdır.
 - **Tab State Koruması:** Alt sekme (bottom navigation bar) akışları `StatefulShellRoute` ile yönetilmeli, tab değişimlerinde sayfa durumları korunmalıdır.
@@ -179,7 +231,7 @@ Bu doküman, projede görev alan AI ajanları ve geliştiriciler için temel mim
 
 ---
 
-## 19. Payments & Subscriptions (IAP)
+### 19. Payments & Subscriptions (IAP)
 
 - **Fiyat ve Abonelik Şeffaflığı:** Paywall ekranlarında fiyat, faturalandırma dönemi ve abonelik koşulları açıkça belirtilmelidir.
 - **Restore Purchases:** Store gereksinimi olarak "Satın Almaları Geri Yükle" butonu paywall'da bulunmalıdır.
@@ -188,7 +240,7 @@ Bu doküman, projede görev alan AI ajanları ve geliştiriciler için temel mim
 
 ---
 
-## 20. Content & Localization (l10n)
+### 20. Content & Localization (l10n)
 
 - **Hardcoded Metin Yasağı:** Kullanıcıya gösterilen hiçbir metin koda gömülü yazılamaz; `context.l10n.*` (veya `AppLocalizations`) üzerinden okunmalıdır.
 - **Dil Dosyası Senkronizasyonu:** `app_en.arb` ve `app_tr.arb` (ve desteklenen tüm diller) senkron tutulmalı; eksik anahtar bırakılmamalıdır.
@@ -196,14 +248,14 @@ Bu doküman, projede görev alan AI ajanları ve geliştiriciler için temel mim
 
 ---
 
-## 21. Analytics & Product Tracking
+### 21. Analytics & Product Tracking
 
 - **İzole Analitik Servisi:** Kullanıcı etkileşimleri ve dönüşüm funnel event'leri `AnalyticsService` üzerinden takip edilmelidir.
 - **Gizlilik & Consent Uyumu:** Analitik verilerinde PII (parola, e-posta, kart no vb.) taşınamaz; kullanıcı rıza kurallarına uyulmalıdır.
 
 ---
 
-## 22. Testing & Quality Assurance (QA)
+### 22. Testing & Quality Assurance (QA)
 
 - **Birim (Unit) Testleri:** Data mapping, utility fonksiyonları, repository ve controller/notifier iş mantıkları izole test edilmelidir.
 - **Widget & Component Testleri:** `lib/core/widgets` bileşenleri ve feature ekranlarının farklı durumları (loading, success, error, empty) widget testleri ile doğrulanmalıdır.
@@ -211,7 +263,7 @@ Bu doküman, projede görev alan AI ajanları ve geliştiriciler için temel mim
 
 ---
 
-## 23. CI/CD & Deployment Pipeline
+### 23. CI/CD & Deployment Pipeline
 
 - **Otomatik Denetim Akışı:**
   ```text
@@ -221,7 +273,7 @@ Bu doküman, projede görev alan AI ajanları ve geliştiriciler için temel mim
 
 ---
 
-## 24. App Store Yayınlama Standartları
+### 24. App Store Yayınlama Standartları
 
 - **Demo / Reviewer Hesabı:** İnceleme ekibinin tüm özellikleri test edebilmesi için çalışan bir demo hesap hazır bulundurulmalıdır.
 - **Apple Kuralları Uyumu:** Account deletion, Privacy Policy, ATT izinleri ve Apple Login zorunlulukları eksiksiz sağlanmalıdır.
@@ -229,7 +281,7 @@ Bu doküman, projede görev alan AI ajanları ve geliştiriciler için temel mim
 
 ---
 
-## 25. Google Play Yayınlama Standartları
+### 25. Google Play Yayınlama Standartları
 
 - **Data Safety Formu:** Toplanan ve paylaşılan veriler beyanlarla birebir uyuşmalıdır.
 - **Target SDK & 64-Bit:** Google Play güncel Target SDK ve platform gereksinimlerine tam uyulmalıdır.
@@ -237,7 +289,7 @@ Bu doküman, projede görev alan AI ajanları ve geliştiriciler için temel mim
 
 ---
 
-## 26. Production Release & Rollout
+### 26. Production Release & Rollout
 
 - **Release Build & Environment Doğrulaması:** Release build'in `Flavor.production` ile derlendiği ve production API endpoint'lerini kullandığı doğrulanmalıdır.
 - **Aşamalı Yayın (Staged / Phased Rollout):** Canlıya alımlar aşamalı rollout ile başlatılmalı; ilk aşamalarda crash ve hata raporları anlık izlenmelidir.

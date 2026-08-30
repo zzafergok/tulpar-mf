@@ -1,16 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../../core/widgets/index.dart';
-import '../widgets/explorer_control_row.dart';
+import '../../../core/widgets/primitive/app_button_group.dart';
 import '../widgets/explorer_demo_container.dart';
-import '../widgets/explorer_demo_scaffold.dart';
 import '../widgets/explorer_section_header.dart';
+import 'app_button_group_interactive_section.dart';
 
-/// AppButtonGroup eksen kombinasyonlarını ve durumlarını canlı biçimde gösterir.
-///
-/// Tekli/çoklu seçim ile yapışık/ayrık düzen kombinasyonları aynı demo içinde
-/// etkileşimli olarak test edilir.
 class AppButtonGroupDemo extends StatefulWidget {
   const AppButtonGroupDemo({super.key});
 
@@ -19,112 +14,87 @@ class AppButtonGroupDemo extends StatefulWidget {
 }
 
 class _AppButtonGroupDemoState extends State<AppButtonGroupDemo> {
-  Set<String> _segmented = {'Haftalık'};
-  Set<int> _formats = {0, 2};
-  Set<String> _singleChips = {'Geliştirme'};
-  Set<String> _days = {'Pzt', 'Çar', 'Cum'};
-  bool _interactiveSingle = true;
-  bool _interactiveJoined = true;
-  bool _interactiveEnabled = true;
-  Set<int> _interactiveSelection = {0};
+  String _joinedSingleSelection = 'Day';
+  String _separatedSingleSelection = 'List';
+  Set<String> _joinedMultiSelection = {'Sal', 'Per'};
+  Set<String> _separatedMultiSelection = {'Bold', 'Italic'};
 
   @override
   Widget build(BuildContext context) {
-    final selectedFormatCount = _formats.length;
-    final selectedDays = _days.toList(growable: false)
-      ..sort(
-        (left, right) => _weekdayOrder(left).compareTo(_weekdayOrder(right)),
-      );
-
-    return ExplorerDemoScaffold(
-      title: 'AppButtonGroup',
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const ExplorerSectionHeader(
-            title: 'Segmented Control (Single + Joined)',
-          ),
+          const ExplorerSectionHeader(title: 'Joined (Yapışık) — Tekli Seçim'),
           ExplorerDemoContainer(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 AppButtonGroup<String>(
                   items: const [
-                    AppButtonGroupItem(value: 'Günlük', label: 'Günlük'),
-                    AppButtonGroupItem(value: 'Haftalık', label: 'Haftalık'),
-                    AppButtonGroupItem(value: 'Aylık', label: 'Aylık'),
+                    AppButtonGroupItem(value: 'Day', label: 'Gün'),
+                    AppButtonGroupItem(value: 'Week', label: 'Hafta'),
+                    AppButtonGroupItem(value: 'Month', label: 'Ay'),
+                    AppButtonGroupItem(value: 'Year', label: 'Yıl'),
                   ],
-                  selectedValues: _segmented,
-                  onSelectionChanged: (values) =>
-                      setState(() => _segmented = values),
+                  selectedValues: {_joinedSingleSelection},
+                  onSelectionChanged: (values) {
+                    if (values.isNotEmpty) {
+                      setState(() => _joinedSingleSelection = values.first);
+                    }
+                  },
                 ),
                 const SizedBox(height: 12),
-                Text('Seçili: ${_segmented.first}'),
+                Text('Seçili: $_joinedSingleSelection'),
               ],
             ),
           ),
-          const ExplorerSectionHeader(
-            title: 'Toggle Group (Multiple + Joined)',
-          ),
+          const ExplorerSectionHeader(title: 'Separated (Ayrık) — Tekli Seçim'),
           ExplorerDemoContainer(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                AppButtonGroup<int>(
+                AppButtonGroup<String>(
+                  layout: AppButtonGroupLayout.separated,
                   items: const [
-                    AppButtonGroupItem(value: 0, icon: LucideIcons.bold),
-                    AppButtonGroupItem(value: 1, icon: LucideIcons.italic),
-                    AppButtonGroupItem(value: 2, icon: LucideIcons.underline),
                     AppButtonGroupItem(
-                      value: 3,
-                      icon: LucideIcons.strikethrough,
+                      value: 'List',
+                      label: 'Liste',
+                      icon: LucideIcons.list,
+                    ),
+                    AppButtonGroupItem(
+                      value: 'Grid',
+                      label: 'Grid',
+                      icon: LucideIcons.layoutGrid,
+                    ),
+                    AppButtonGroupItem(
+                      value: 'Gallery',
+                      label: 'Galeri',
+                      icon: LucideIcons.image,
                     ),
                   ],
-                  selectionMode: AppButtonGroupSelectionMode.multiple,
-                  selectedValues: _formats,
-                  onSelectionChanged: (values) =>
-                      setState(() => _formats = values),
+                  selectedValues: {_separatedSingleSelection},
+                  onSelectionChanged: (values) {
+                    if (values.isNotEmpty) {
+                      setState(() => _separatedSingleSelection = values.first);
+                    }
+                  },
                 ),
                 const SizedBox(height: 12),
-                Text('$selectedFormatCount format aktif'),
+                Text('Seçili: $_separatedSingleSelection'),
               ],
             ),
           ),
-          const ExplorerSectionHeader(title: 'Chip Group (Single + Separated)'),
-          ExplorerDemoContainer(
-            child: SizedBox(
-              width: 280,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  AppButtonGroup<String>(
-                    items: const [
-                      AppButtonGroupItem(value: 'Tasarım', label: 'Tasarım'),
-                      AppButtonGroupItem(
-                        value: 'Geliştirme',
-                        label: 'Geliştirme',
-                      ),
-                      AppButtonGroupItem(value: 'Test', label: 'Test'),
-                      AppButtonGroupItem(value: 'Analiz', label: 'Analiz'),
-                      AppButtonGroupItem(value: 'Yönetim', label: 'Yönetim'),
-                    ],
-                    layout: AppButtonGroupLayout.separated,
-                    selectedValues: _singleChips,
-                    onSelectionChanged: (values) =>
-                        setState(() => _singleChips = values),
-                  ),
-                ],
-              ),
-            ),
-          ),
           const ExplorerSectionHeader(
-            title: 'Multi-Select Chips (Multiple + Separated)',
+            title: 'Joined — Çoklu Seçim (Multi-Select)',
           ),
           ExplorerDemoContainer(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 AppButtonGroup<String>(
+                  selectionMode: AppButtonGroupSelectionMode.multiple,
                   items: const [
                     AppButtonGroupItem(value: 'Pzt', label: 'Pzt'),
                     AppButtonGroupItem(value: 'Sal', label: 'Sal'),
@@ -132,24 +102,62 @@ class _AppButtonGroupDemoState extends State<AppButtonGroupDemo> {
                     AppButtonGroupItem(value: 'Per', label: 'Per'),
                     AppButtonGroupItem(value: 'Cum', label: 'Cum'),
                     AppButtonGroupItem(value: 'Cmt', label: 'Cmt'),
+                    AppButtonGroupItem(value: 'Paz', label: 'Paz'),
                   ],
-                  layout: AppButtonGroupLayout.separated,
-                  selectionMode: AppButtonGroupSelectionMode.multiple,
-                  selectedValues: _days,
+                  selectedValues: _joinedMultiSelection,
                   onSelectionChanged: (values) =>
-                      setState(() => _days = values),
+                      setState(() => _joinedMultiSelection = values),
                 ),
                 const SizedBox(height: 12),
-                Text('${_days.length} gün seçili: ${selectedDays.join(', ')}'),
+                Text(
+                  'Seçili Günler: '
+                  '${_joinedMultiSelection.toList()..sort((a, b) => _weekdayOrder(a).compareTo(_weekdayOrder(b)))}',
+                ),
               ],
             ),
           ),
-          const ExplorerSectionHeader(title: 'States'),
+          const ExplorerSectionHeader(
+            title: 'Separated — Çoklu Seçim (Multi-Select Toolbar)',
+          ),
           ExplorerDemoContainer(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _StateRow(
+                AppButtonGroup<String>(
+                  layout: AppButtonGroupLayout.separated,
+                  selectionMode: AppButtonGroupSelectionMode.multiple,
+                  items: const [
+                    AppButtonGroupItem(
+                      value: 'Bold',
+                      label: 'Kalın',
+                      icon: LucideIcons.bold,
+                    ),
+                    AppButtonGroupItem(
+                      value: 'Italic',
+                      label: 'İtalik',
+                      icon: LucideIcons.italic,
+                    ),
+                    AppButtonGroupItem(
+                      value: 'Underline',
+                      label: 'Altı Çizili',
+                      icon: LucideIcons.underline,
+                    ),
+                  ],
+                  selectedValues: _separatedMultiSelection,
+                  onSelectionChanged: (values) =>
+                      setState(() => _separatedMultiSelection = values),
+                ),
+                const SizedBox(height: 12),
+                Text('Formatlar: ${_separatedMultiSelection.join(', ')}'),
+              ],
+            ),
+          ),
+          const ExplorerSectionHeader(title: 'State Varyantları'),
+          ExplorerDemoContainer(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ButtonGroupStateRow(
                   label: 'Normal',
                   child: AppButtonGroup<int>(
                     items: const [
@@ -162,7 +170,7 @@ class _AppButtonGroupDemoState extends State<AppButtonGroupDemo> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                _StateRow(
+                ButtonGroupStateRow(
                   label: 'Orta Eleman Disabled',
                   child: AppButtonGroup<int>(
                     items: const [
@@ -175,7 +183,7 @@ class _AppButtonGroupDemoState extends State<AppButtonGroupDemo> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                _StateRow(
+                ButtonGroupStateRow(
                   label: 'Grup Disabled',
                   child: AppButtonGroup<int>(
                     items: const [
@@ -192,66 +200,7 @@ class _AppButtonGroupDemoState extends State<AppButtonGroupDemo> {
             ),
           ),
           const ExplorerSectionHeader(title: 'Interactive Controls'),
-          ExplorerDemoContainer(
-            child: Column(
-              children: [
-                AppButtonGroup<int>(
-                  items: const [
-                    AppButtonGroupItem(value: 0, label: 'Alpha'),
-                    AppButtonGroupItem(
-                      value: 1,
-                      label: 'Beta',
-                      icon: LucideIcons.zap,
-                    ),
-                    AppButtonGroupItem(value: 2, label: 'Gamma'),
-                  ],
-                  selectionMode: _interactiveSingle
-                      ? AppButtonGroupSelectionMode.single
-                      : AppButtonGroupSelectionMode.multiple,
-                  layout: _interactiveJoined
-                      ? AppButtonGroupLayout.joined
-                      : AppButtonGroupLayout.separated,
-                  enabled: _interactiveEnabled,
-                  selectedValues: _interactiveSelection,
-                  onSelectionChanged: (values) =>
-                      setState(() => _interactiveSelection = values),
-                ),
-                const SizedBox(height: 16),
-                ExplorerControlRow(
-                  label: _interactiveSingle ? 'Tek Seçim' : 'Çoklu Seçim',
-                  control: AppSwitch(
-                    value: !_interactiveSingle,
-                    onChanged: (value) {
-                      setState(() {
-                        _interactiveSingle = !value;
-                        if (_interactiveSingle &&
-                            _interactiveSelection.length > 1) {
-                          _interactiveSelection = {_interactiveSelection.first};
-                        }
-                      });
-                    },
-                  ),
-                ),
-                ExplorerControlRow(
-                  label: _interactiveJoined ? 'Yapışık' : 'Ayrık',
-                  control: AppSwitch(
-                    value: !_interactiveJoined,
-                    onChanged: (value) =>
-                        setState(() => _interactiveJoined = !value),
-                  ),
-                ),
-                ExplorerControlRow(
-                  label: _interactiveEnabled ? 'Aktif' : 'Devre Dışı',
-                  showDivider: false,
-                  control: AppSwitch(
-                    value: _interactiveEnabled,
-                    onChanged: (value) =>
-                        setState(() => _interactiveEnabled = value),
-                  ),
-                ),
-              ],
-            ),
-          ),
+          const AppButtonGroupInteractiveSection(),
         ],
       ),
     );
@@ -260,20 +209,5 @@ class _AppButtonGroupDemoState extends State<AppButtonGroupDemo> {
   int _weekdayOrder(String day) {
     const order = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
     return order.indexOf(day);
-  }
-}
-
-class _StateRow extends StatelessWidget {
-  const _StateRow({required this.label, required this.child});
-
-  final String label;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [Text(label), const SizedBox(height: 8), child],
-    );
   }
 }

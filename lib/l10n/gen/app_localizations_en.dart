@@ -58,6 +58,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsTermsTitle => 'Terms of Service';
 
   @override
+  String get settingsPrivacyPolicyTitle => 'Privacy Policy';
+
+  @override
+  String get settingsDeleteAccountTitle => 'Delete account';
+
+  @override
+  String get settingsDeleteAccountConfirmTitle => 'Delete account?';
+
+  @override
+  String get settingsDeleteAccountConfirmMessage =>
+      'This action is permanent and will completely delete your account and associated data.';
+
+  @override
+  String get settingsDeleteAccountConfirmAction => 'Delete my account';
+
+  @override
+  String get settingsCancel => 'Cancel';
+
+  @override
+  String get permissionRationaleConfirm => 'Continue';
+
+  @override
+  String get permissionRationaleCancel => 'Not Now';
+
+  @override
   String get settingsVersionTitle => 'App Version';
 
   @override

@@ -194,6 +194,54 @@ abstract class AppLocalizations {
   /// **'Terms of Service'**
   String get settingsTermsTitle;
 
+  /// No description provided for @settingsPrivacyPolicyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get settingsPrivacyPolicyTitle;
+
+  /// No description provided for @settingsDeleteAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get settingsDeleteAccountTitle;
+
+  /// No description provided for @settingsDeleteAccountConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account?'**
+  String get settingsDeleteAccountConfirmTitle;
+
+  /// No description provided for @settingsDeleteAccountConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This action is permanent and will completely delete your account and associated data.'**
+  String get settingsDeleteAccountConfirmMessage;
+
+  /// No description provided for @settingsDeleteAccountConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get settingsDeleteAccountConfirmAction;
+
+  /// No description provided for @settingsCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get settingsCancel;
+
+  /// No description provided for @permissionRationaleConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get permissionRationaleConfirm;
+
+  /// No description provided for @permissionRationaleCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Not Now'**
+  String get permissionRationaleCancel;
+
   /// No description provided for @settingsVersionTitle.
   ///
   /// In en, this message translates to:

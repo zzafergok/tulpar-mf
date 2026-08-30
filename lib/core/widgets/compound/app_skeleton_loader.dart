@@ -65,16 +65,23 @@ class _AppSkeletonLoaderState extends State<AppSkeletonLoader>
       child: Column(
         children: [
           for (var i = 0; i < widget.count; i++) ...[
-            _buildVariant(),
+            AppSkeletonVariantItem(variant: widget.variant),
             if (i != widget.count - 1) SizedBox(height: spacing.s2),
           ],
         ],
       ),
     );
   }
+}
 
-  Widget _buildVariant() {
-    return switch (widget.variant) {
+class AppSkeletonVariantItem extends StatelessWidget {
+  const AppSkeletonVariantItem({required this.variant, super.key});
+
+  final AppSkeletonVariant variant;
+
+  @override
+  Widget build(BuildContext context) {
+    return switch (variant) {
       AppSkeletonVariant.card => const AppSkeletonCard(),
       AppSkeletonVariant.listItem => const AppSkeletonListItem(),
       AppSkeletonVariant.text => const AppSkeletonTextBlock(),

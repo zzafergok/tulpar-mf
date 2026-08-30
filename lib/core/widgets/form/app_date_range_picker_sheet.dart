@@ -35,12 +35,12 @@ class _AppDateRangePickerSheetState extends State<AppDateRangePickerSheet> {
   @override
   void initState() {
     super.initState();
-    _startDate =
-        widget.initialRange == null
-            ? null
-            : dateOnly(widget.initialRange!.start);
-    _endDate =
-        widget.initialRange == null ? null : dateOnly(widget.initialRange!.end);
+    _startDate = widget.initialRange == null
+        ? null
+        : dateOnly(widget.initialRange!.start);
+    _endDate = widget.initialRange == null
+        ? null
+        : dateOnly(widget.initialRange!.end);
     _displayedMonth = DateTime(
       (_startDate ?? DateTime.now()).year,
       (_startDate ?? DateTime.now()).month,
@@ -67,7 +67,14 @@ class _AppDateRangePickerSheetState extends State<AppDateRangePickerSheet> {
           ),
           child: Column(
             children: [
-              _buildHeader(context),
+              AppDateRangeHeader(
+                displayedMonth: _displayedMonth,
+                firstDate: widget.firstDate,
+                lastDate: widget.lastDate,
+                onMonthChanged: (newMonth) {
+                  setState(() => _displayedMonth = newMonth);
+                },
+              ),
               SizedBox(height: spacing.s4),
               Row(
                 children: List.generate(7, (index) {
@@ -123,69 +130,12 @@ class _AppDateRangePickerSheetState extends State<AppDateRangePickerSheet> {
         SizedBox(height: spacing.s6),
         AppButton.primary(
           isFullWidth: true,
-          onPressed:
-              _startDate != null && _endDate != null
-                  ? () => Navigator.of(
-                    context,
-                  ).pop(DateTimeRange(start: _startDate!, end: _endDate!))
-                  : null,
+          onPressed: _startDate != null && _endDate != null
+              ? () => Navigator.of(
+                  context,
+                ).pop(DateTimeRange(start: _startDate!, end: _endDate!))
+              : null,
           child: Text(widget.applyLabel),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildHeader(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colors;
-    final canGoPrevious = !isSameMonth(
-      _displayedMonth,
-      DateTime(widget.firstDate.year, widget.firstDate.month),
-    );
-    final canGoNext = !isSameMonth(
-      _displayedMonth,
-      DateTime(widget.lastDate.year, widget.lastDate.month),
-    );
-
-    return Row(
-      children: [
-        IconButton(
-          onPressed:
-              canGoPrevious
-                  ? () {
-                    setState(() {
-                      _displayedMonth = DateTime(
-                        _displayedMonth.year,
-                        _displayedMonth.month - 1,
-                      );
-                    });
-                  }
-                  : null,
-          icon: const Icon(Icons.chevron_left_rounded),
-        ),
-        Expanded(
-          child: Text(
-            MaterialLocalizations.of(context).formatMonthYear(_displayedMonth),
-            textAlign: TextAlign.center,
-            style: theme.textTheme.titleMedium?.copyWith(
-              color: colors.textPrimary,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-        ),
-        IconButton(
-          onPressed:
-              canGoNext
-                  ? () {
-                    setState(() {
-                      _displayedMonth = DateTime(
-                        _displayedMonth.year,
-                        _displayedMonth.month + 1,
-                      );
-                    });
-                  }
-                  : null,
-          icon: const Icon(Icons.chevron_right_rounded),
         ),
       ],
     );
@@ -209,10 +159,76 @@ class _AppDateRangePickerSheetState extends State<AppDateRangePickerSheet> {
   }
 
   String _selectionLabel(MaterialLocalizations localizations) {
-    final startText =
-        _startDate == null ? '...' : localizations.formatShortDate(_startDate!);
-    final endText =
-        _endDate == null ? '...' : localizations.formatShortDate(_endDate!);
+    final startText = _startDate == null
+        ? '...'
+        : localizations.formatShortDate(_startDate!);
+    final endText = _endDate == null
+        ? '...'
+        : localizations.formatShortDate(_endDate!);
     return '$startText - $endText';
+  }
+}
+
+class AppDateRangeHeader extends StatelessWidget {
+  const AppDateRangeHeader({
+    required this.displayedMonth,
+    required this.firstDate,
+    required this.lastDate,
+    required this.onMonthChanged,
+    super.key,
+  });
+
+  final DateTime displayedMonth;
+  final DateTime firstDate;
+  final DateTime lastDate;
+  final ValueChanged<DateTime> onMonthChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colors;
+    final canGoPrevious = !isSameMonth(
+      displayedMonth,
+      DateTime(firstDate.year, firstDate.month),
+    );
+    final canGoNext = !isSameMonth(
+      displayedMonth,
+      DateTime(lastDate.year, lastDate.month),
+    );
+
+    return Row(
+      children: [
+        IconButton(
+          onPressed: canGoPrevious
+              ? () {
+                  onMonthChanged(
+                    DateTime(displayedMonth.year, displayedMonth.month - 1),
+                  );
+                }
+              : null,
+          icon: const Icon(Icons.chevron_left_rounded),
+        ),
+        Expanded(
+          child: Text(
+            MaterialLocalizations.of(context).formatMonthYear(displayedMonth),
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleMedium?.copyWith(
+              color: colors.textPrimary,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+        IconButton(
+          onPressed: canGoNext
+              ? () {
+                  onMonthChanged(
+                    DateTime(displayedMonth.year, displayedMonth.month + 1),
+                  );
+                }
+              : null,
+          icon: const Icon(Icons.chevron_right_rounded),
+        ),
+      ],
+    );
   }
 }
