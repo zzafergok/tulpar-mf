@@ -45,16 +45,15 @@ class OnboardingSlideCard extends StatelessWidget {
                       ),
                     ),
                     child: Center(
-                      child: Icon(
-                        data.icon,
-                        size: 72,
-                        color: colors.accentPrimary,
-                      )
-                          .animate(onPlay: (controller) => controller.repeat())
-                          .shimmer(
-                            duration: 2000.ms,
-                            color: colors.accentPrimarySubtle,
-                          ),
+                      child:
+                          Icon(data.icon, size: 72, color: colors.accentPrimary)
+                              .animate(
+                                onPlay: (controller) => controller.repeat(),
+                              )
+                              .shimmer(
+                                duration: 2000.ms,
+                                color: colors.accentPrimarySubtle,
+                              ),
                     ),
                   ),
                 ),
