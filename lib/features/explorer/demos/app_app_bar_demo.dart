@@ -56,7 +56,7 @@ class _AppBarPreview extends StatelessWidget {
     return ClipRRect(
       borderRadius: BorderRadius.circular(20),
       child: SizedBox(
-        height: 72,
+        height: isLargeTitle ? 96 : 76,
         child: Scaffold(
           appBar: AppAppBar(
             title: Text(title),

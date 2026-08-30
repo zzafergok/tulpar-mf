@@ -24,54 +24,62 @@ class OnboardingSlideCard extends StatelessWidget {
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: layout.margin),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(spacing.radius2xl),
-            child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-              child: Container(
-                width: 200,
-                height: 200,
-                decoration: BoxDecoration(
-                  color: colors.bgOverlay.withValues(alpha: 0.4),
-                  borderRadius: BorderRadius.circular(spacing.radius2xl),
-                  border: Border.all(
-                    color: colors.borderDefault.withValues(alpha: 0.3),
-                    width: 1.5,
+      child: Center(
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(spacing.radius2xl),
+                child: BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                  child: Container(
+                    width: 180,
+                    height: 180,
+                    decoration: BoxDecoration(
+                      color: colors.bgOverlay.withValues(alpha: 0.4),
+                      borderRadius: BorderRadius.circular(spacing.radius2xl),
+                      border: Border.all(
+                        color: colors.borderDefault.withValues(alpha: 0.3),
+                        width: 1.5,
+                      ),
+                    ),
+                    child: Center(
+                      child: Icon(
+                        data.icon,
+                        size: 72,
+                        color: colors.accentPrimary,
+                      )
+                          .animate(onPlay: (controller) => controller.repeat())
+                          .shimmer(
+                            duration: 2000.ms,
+                            color: colors.accentPrimarySubtle,
+                          ),
+                    ),
                   ),
                 ),
-                child: Center(
-                  child: Icon(data.icon, size: 80, color: colors.accentPrimary)
-                      .animate(onPlay: (controller) => controller.repeat())
-                      .shimmer(
-                        duration: 2000.ms,
-                        color: colors.accentPrimarySubtle,
-                      ),
+              ).animate().scale(delay: 200.ms).fadeIn(),
+              Gap(spacing.s8),
+              Text(
+                data.title.toUpperCase(),
+                textAlign: TextAlign.center,
+                style: textTheme.headlineLarge?.copyWith(
+                  letterSpacing: 2,
+                  fontWeight: FontWeight.w900,
                 ),
-              ),
-            ),
-          ).animate().scale(delay: 200.ms).fadeIn(),
-          Gap(spacing.s10),
-          Text(
-            data.title.toUpperCase(),
-            textAlign: TextAlign.center,
-            style: textTheme.headlineLarge?.copyWith(
-              letterSpacing: 2,
-              fontWeight: FontWeight.w900,
-            ),
-          ).animate().slideY(begin: 0.2, end: 0).fadeIn(),
-          Gap(spacing.s4),
-          Text(
-            data.subtitle,
-            textAlign: TextAlign.center,
-            style: textTheme.bodyLarge?.copyWith(
-              color: colors.textSecondary,
-              height: 1.6,
-            ),
-          ).animate().fadeIn(delay: 300.ms),
-        ],
+              ).animate().slideY(begin: 0.2, end: 0).fadeIn(),
+              Gap(spacing.s4),
+              Text(
+                data.subtitle,
+                textAlign: TextAlign.center,
+                style: textTheme.bodyLarge?.copyWith(
+                  color: colors.textSecondary,
+                  height: 1.6,
+                ),
+              ).animate().fadeIn(delay: 300.ms),
+            ],
+          ),
+        ),
       ),
     );
   }

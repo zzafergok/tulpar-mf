@@ -30,9 +30,12 @@ class ProfileStatItem extends StatelessWidget {
           SizedBox(height: spacing.s1),
           Text(
             label.toUpperCase(),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
             style: theme.textTheme.labelSmall?.copyWith(
               color: tokens.textTertiary,
-              letterSpacing: 2,
+              letterSpacing: 1.5,
               fontSize: 9,
               fontWeight: FontWeight.w800,
             ),

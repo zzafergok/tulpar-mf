@@ -29,7 +29,7 @@ class AppDateRangeDayCell extends StatelessWidget {
     final spacing = theme.spacing;
 
     if (day == null) {
-      return const SizedBox(height: 40);
+      return const AspectRatio(aspectRatio: 1, child: SizedBox());
     }
 
     final currentDay = day!;
@@ -60,8 +60,8 @@ class AppDateRangeDayCell extends StatelessWidget {
       child: InkWell(
         onTap: isDisabled ? null : () => onSelect(currentDay),
         borderRadius: BorderRadius.circular(spacing.radiusFull),
-        child: SizedBox(
-          height: 40,
+        child: AspectRatio(
+          aspectRatio: 1,
           child: Stack(
             alignment: Alignment.center,
             children: [
@@ -72,8 +72,12 @@ class AppDateRangeDayCell extends StatelessWidget {
                 ),
               ),
               Container(
-                width: 34,
-                height: 34,
+                constraints: const BoxConstraints(
+                  minWidth: 30,
+                  minHeight: 30,
+                  maxWidth: 38,
+                  maxHeight: 38,
+                ),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: isSelected ? colors.accentPrimary : Colors.transparent,

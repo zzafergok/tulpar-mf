@@ -24,6 +24,7 @@ class AppCard extends StatefulWidget {
     this.border,
     this.width,
     this.height,
+    this.minHeight,
     this.title,
     this.subtitle,
     this.crossAxisAlignment = CrossAxisAlignment.start,
@@ -40,6 +41,7 @@ class AppCard extends StatefulWidget {
   final BoxBorder? border;
   final double? width;
   final double? height;
+  final double? minHeight;
   final String? title;
   final String? subtitle;
   final CrossAxisAlignment crossAxisAlignment;
@@ -86,6 +88,9 @@ class _AppCardState extends State<AppCard> {
         duration: const Duration(milliseconds: 120),
         curve: Curves.easeOutCubic,
         child: Container(
+          constraints: widget.minHeight != null
+              ? BoxConstraints(minHeight: widget.minHeight!)
+              : null,
           width: widget.width,
           height: widget.height,
           decoration: BoxDecoration(

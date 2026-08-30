@@ -49,80 +49,88 @@ class LoginScreen extends ConsumerWidget {
               padding: EdgeInsets.all(layout.margin),
               child: Stack(
                 children: [
-                  Column(
-                    children: [
-                      const Spacer(flex: 2),
-                      LoginGlassLogo(spacing: spacing, colors: colors),
-                      Gap(spacing.s8),
-                      Text(
-                        l10n.appTitle.toUpperCase(),
-                        textAlign: TextAlign.center,
-                        style: textTheme.displayLarge?.copyWith(
-                          letterSpacing: 10,
-                          fontWeight: FontWeight.w900,
-                        ),
-                      ).animate().fadeIn().slideY(begin: 0.2, end: 0),
-                      Gap(spacing.s4),
-                      Text(
-                        l10n.authSubtitle,
-                        textAlign: TextAlign.center,
-                        style: textTheme.bodyLarge?.copyWith(
-                          color: colors.textSecondary,
-                          height: 1.5,
-                          letterSpacing: 1,
-                        ),
-                      ).animate().fadeIn(delay: 200.ms),
-                      const Spacer(flex: 3),
-                      if (authController.hasError)
-                        Padding(
-                          padding: EdgeInsets.only(bottom: spacing.s4),
-                          child: Text(
-                            authController.error.toString(),
-                            textAlign: TextAlign.center,
-                            style: textTheme.bodySmall?.copyWith(
-                              color: colors.semanticError,
+                  CustomScrollView(
+                    physics: const BouncingScrollPhysics(),
+                    slivers: [
+                      SliverFillRemaining(
+                        hasScrollBody: false,
+                        child: Column(
+                          children: [
+                            const Spacer(flex: 2),
+                            LoginGlassLogo(spacing: spacing, colors: colors),
+                            Gap(spacing.s8),
+                            Text(
+                              l10n.appTitle.toUpperCase(),
+                              textAlign: TextAlign.center,
+                              style: textTheme.displayLarge?.copyWith(
+                                letterSpacing: 10,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ).animate().fadeIn().slideY(begin: 0.2, end: 0),
+                            Gap(spacing.s4),
+                            Text(
+                              l10n.authSubtitle,
+                              textAlign: TextAlign.center,
+                              style: textTheme.bodyLarge?.copyWith(
+                                color: colors.textSecondary,
+                                height: 1.5,
+                                letterSpacing: 1,
+                              ),
+                            ).animate().fadeIn(delay: 200.ms),
+                            const Spacer(flex: 3),
+                            if (authController.hasError)
+                              Padding(
+                                padding: EdgeInsets.only(bottom: spacing.s4),
+                                child: Text(
+                                  authController.error.toString(),
+                                  textAlign: TextAlign.center,
+                                  style: textTheme.bodySmall?.copyWith(
+                                    color: colors.semanticError,
+                                  ),
+                                ),
+                              ).animate().shake(),
+                            Column(
+                                  children: [
+                                    SocialSignInButton(
+                                      isLoading:
+                                          authController.isLoading &&
+                                          activeAuthMethod == AuthMethod.apple,
+                                      onPressed: () => ref
+                                          .read(authControllerProvider.notifier)
+                                          .signInWithApple(),
+                                      label: l10n.authContinueWithApple,
+                                      icon: LucideIcons.apple,
+                                    ),
+                                    Gap(spacing.s4),
+                                    SocialSignInButton(
+                                      isLoading:
+                                          authController.isLoading &&
+                                          activeAuthMethod == AuthMethod.google,
+                                      onPressed: () => ref
+                                          .read(authControllerProvider.notifier)
+                                          .signInWithGoogle(),
+                                      label: l10n.authContinueWithGoogle,
+                                      icon: LucideIcons.logIn,
+                                      isSecondary: true,
+                                    ),
+                                  ],
+                                )
+                                .animate()
+                                .fadeIn(delay: 400.ms)
+                                .slideY(begin: 0.1, end: 0),
+                            Gap(spacing.s4),
+                            Text(
+                              l10n.authTermsNotice,
+                              textAlign: TextAlign.center,
+                              style: textTheme.labelSmall?.copyWith(
+                                color: colors.textTertiary,
+                                height: 1.4,
+                              ),
                             ),
-                          ),
-                        ).animate().shake(),
-                      Column(
-                            children: [
-                              SocialSignInButton(
-                                isLoading:
-                                    authController.isLoading &&
-                                    activeAuthMethod == AuthMethod.apple,
-                                onPressed: () => ref
-                                    .read(authControllerProvider.notifier)
-                                    .signInWithApple(),
-                                label: l10n.authContinueWithApple,
-                                icon: LucideIcons.apple,
-                              ),
-                              Gap(spacing.s4),
-                              SocialSignInButton(
-                                isLoading:
-                                    authController.isLoading &&
-                                    activeAuthMethod == AuthMethod.google,
-                                onPressed: () => ref
-                                    .read(authControllerProvider.notifier)
-                                    .signInWithGoogle(),
-                                label: l10n.authContinueWithGoogle,
-                                icon: LucideIcons.logIn,
-                                isSecondary: true,
-                              ),
-                            ],
-                          )
-                          .animate()
-                          .fadeIn(delay: 400.ms)
-                          .slideY(begin: 0.1, end: 0),
-                      Gap(spacing.s4),
-                      Text(
-                        l10n.authTermsNotice,
-                        textAlign: TextAlign.center,
-                        style: textTheme.labelSmall?.copyWith(
-                          color: colors.textTertiary,
-                          height: 1.4,
+                            Gap(spacing.s10),
+                          ],
                         ),
                       ),
-                      Gap(spacing.s10),
                     ],
                   ),
                   Align(

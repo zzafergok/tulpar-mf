@@ -27,7 +27,7 @@ class AppStatCard extends StatelessWidget {
 
     return AppCard(
       variant: AppCardVariant.stat,
-      height: 80,
+      minHeight: 72,
       padding: EdgeInsets.symmetric(
         horizontal: spacing.s4,
         vertical: spacing.s3,

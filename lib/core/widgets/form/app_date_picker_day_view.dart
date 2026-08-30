@@ -96,7 +96,7 @@ class AppDatePickerDayCell extends StatelessWidget {
     final spacing = theme.spacing;
 
     if (day == null) {
-      return const SizedBox(height: 40);
+      return const AspectRatio(aspectRatio: 1, child: SizedBox());
     }
 
     final currentDay = day!;
@@ -111,12 +111,16 @@ class AppDatePickerDayCell extends StatelessWidget {
         key: ValueKey('datePickerDay-${currentDay.day}'),
         onTap: isDisabled ? null : () => onSelectDate(dateOnly(currentDay)),
         borderRadius: BorderRadius.circular(spacing.radiusFull),
-        child: SizedBox(
-          height: 40,
+        child: AspectRatio(
+          aspectRatio: 1,
           child: Center(
             child: Container(
-              width: 34,
-              height: 34,
+              constraints: const BoxConstraints(
+                minWidth: 30,
+                minHeight: 30,
+                maxWidth: 38,
+                maxHeight: 38,
+              ),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: isSelected ? colors.accentPrimary : Colors.transparent,

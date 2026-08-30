@@ -43,74 +43,81 @@ class _AppTimePickerSheetState extends State<AppTimePickerSheet> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Container(
-          height: 220,
-          decoration: BoxDecoration(
-            color: colors.surfaceSunken,
-            borderRadius: BorderRadius.circular(spacing.radiusXl),
-            border: Border.all(color: colors.borderDefault),
+        ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight: (MediaQuery.sizeOf(context).height * 0.28).clamp(
+              180.0,
+              240.0,
+            ),
           ),
-          child: Row(
-            children: [
-              Expanded(
-                child: AppTimePickerWheel(
-                  initialItem: widget.use24HourFormat
-                      ? _hour
-                      : ((_hour % 12 == 0 ? 12 : _hour % 12) - 1),
-                  itemCount: widget.use24HourFormat ? 24 : 12,
-                  labelBuilder: (index) => widget.use24HourFormat
-                      ? index.toString().padLeft(2, '0')
-                      : (index + 1).toString().padLeft(2, '0'),
-                  onSelectedItemChanged: (index) {
-                    setState(() {
-                      final hourValue = widget.use24HourFormat
-                          ? index
-                          : index + 1;
-                      if (widget.use24HourFormat) {
-                        _hour = hourValue;
-                      } else {
-                        final baseHour = hourValue % 12;
-                        _hour = _isAm ? baseHour : baseHour + 12;
-                      }
-                    });
-                  },
-                ),
-              ),
-              Text(
-                ':',
-                style: theme.textTheme.headlineMedium?.copyWith(
-                  color: colors.textPrimary,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              Expanded(
-                child: AppTimePickerWheel(
-                  initialItem: _minute,
-                  itemCount: 60,
-                  labelBuilder: (index) => index.toString().padLeft(2, '0'),
-                  onSelectedItemChanged: (index) {
-                    setState(() {
-                      _minute = index;
-                    });
-                  },
-                ),
-              ),
-              if (!widget.use24HourFormat)
+          child: Container(
+            decoration: BoxDecoration(
+              color: colors.surfaceSunken,
+              borderRadius: BorderRadius.circular(spacing.radiusXl),
+              border: Border.all(color: colors.borderDefault),
+            ),
+            child: Row(
+              children: [
                 Expanded(
                   child: AppTimePickerWheel(
-                    initialItem: _isAm ? 0 : 1,
-                    itemCount: 2,
-                    labelBuilder: (index) => index == 0 ? 'AM' : 'PM',
+                    initialItem: widget.use24HourFormat
+                        ? _hour
+                        : ((_hour % 12 == 0 ? 12 : _hour % 12) - 1),
+                    itemCount: widget.use24HourFormat ? 24 : 12,
+                    labelBuilder: (index) => widget.use24HourFormat
+                        ? index.toString().padLeft(2, '0')
+                        : (index + 1).toString().padLeft(2, '0'),
                     onSelectedItemChanged: (index) {
                       setState(() {
-                        _isAm = index == 0;
-                        final currentHour = _hour % 12;
-                        _hour = _isAm ? currentHour : currentHour + 12;
+                        final hourValue = widget.use24HourFormat
+                            ? index
+                            : index + 1;
+                        if (widget.use24HourFormat) {
+                          _hour = hourValue;
+                        } else {
+                          final baseHour = hourValue % 12;
+                          _hour = _isAm ? baseHour : baseHour + 12;
+                        }
                       });
                     },
                   ),
                 ),
-            ],
+                Text(
+                  ':',
+                  style: theme.textTheme.headlineMedium?.copyWith(
+                    color: colors.textPrimary,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                Expanded(
+                  child: AppTimePickerWheel(
+                    initialItem: _minute,
+                    itemCount: 60,
+                    labelBuilder: (index) => index.toString().padLeft(2, '0'),
+                    onSelectedItemChanged: (index) {
+                      setState(() {
+                        _minute = index;
+                      });
+                    },
+                  ),
+                ),
+                if (!widget.use24HourFormat)
+                  Expanded(
+                    child: AppTimePickerWheel(
+                      initialItem: _isAm ? 0 : 1,
+                      itemCount: 2,
+                      labelBuilder: (index) => index == 0 ? 'AM' : 'PM',
+                      onSelectedItemChanged: (index) {
+                        setState(() {
+                          _isAm = index == 0;
+                          final currentHour = _hour % 12;
+                          _hour = _isAm ? currentHour : currentHour + 12;
+                        });
+                      },
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
         SizedBox(height: spacing.s6),

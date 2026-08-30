@@ -42,8 +42,8 @@ class AppBottomSheetOption<T> extends StatelessWidget {
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 150),
             curve: Curves.easeOut,
-            height: 52,
-            padding: const EdgeInsets.only(left: 12, right: 16),
+            constraints: const BoxConstraints(minHeight: 52),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             decoration: BoxDecoration(
               color: isSelected ? colors.accentPrimary : Colors.transparent,
               borderRadius: borderRadius,

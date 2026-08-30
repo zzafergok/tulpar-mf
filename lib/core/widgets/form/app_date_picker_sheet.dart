@@ -72,8 +72,10 @@ class _AppDatePickerSheetState extends State<AppDatePickerSheet> {
                 onNext: () => setState(_moveForward),
               ),
               SizedBox(height: spacing.s3),
-              SizedBox(
-                height: 288,
+              AnimatedSize(
+                duration: const Duration(milliseconds: 200),
+                curve: Curves.easeOutCubic,
+                alignment: Alignment.topCenter,
                 child: AnimatedSwitcher(
                   duration: const Duration(milliseconds: 180),
                   switchInCurve: Curves.easeOut,

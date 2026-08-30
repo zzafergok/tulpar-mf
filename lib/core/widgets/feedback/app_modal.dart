@@ -81,46 +81,56 @@ class AppModal extends StatelessWidget {
               ),
             ],
           ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (icon != null) ...[icon!, SizedBox(height: spacing.s4)],
-              Text(
-                title,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.titleLarge?.copyWith(
-                  color: colors.textPrimary,
-                  fontWeight: FontWeight.w700,
-                ),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.sizeOf(context).height * 0.85,
+            ),
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (icon != null) ...[icon!, SizedBox(height: spacing.s4)],
+                  Text(
+                    title,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      color: colors.textPrimary,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  SizedBox(height: spacing.s3),
+                  DefaultTextStyle.merge(
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: colors.textSecondary,
+                    ),
+                    textAlign: TextAlign.center,
+                    child: content,
+                  ),
+                  SizedBox(height: spacing.s6),
+                  if (actions.length == 2)
+                    Row(
+                      children: [
+                        for (var i = 0; i < actions.length; i++) ...[
+                          Expanded(
+                            child: AppModalActionButton(action: actions[i]),
+                          ),
+                          if (i == 0) SizedBox(width: spacing.s3),
+                        ],
+                      ],
+                    )
+                  else
+                    Column(
+                      children: [
+                        for (var i = 0; i < actions.length; i++) ...[
+                          AppModalActionButton(action: actions[i]),
+                          if (i != actions.length - 1)
+                            SizedBox(height: spacing.s3),
+                        ],
+                      ],
+                    ),
+                ],
               ),
-              SizedBox(height: spacing.s3),
-              DefaultTextStyle.merge(
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: colors.textSecondary,
-                ),
-                textAlign: TextAlign.center,
-                child: content,
-              ),
-              SizedBox(height: spacing.s6),
-              if (actions.length == 2)
-                Row(
-                  children: [
-                    for (var i = 0; i < actions.length; i++) ...[
-                      Expanded(child: AppModalActionButton(action: actions[i])),
-                      if (i == 0) SizedBox(width: spacing.s3),
-                    ],
-                  ],
-                )
-              else
-                Column(
-                  children: [
-                    for (var i = 0; i < actions.length; i++) ...[
-                      AppModalActionButton(action: actions[i]),
-                      if (i != actions.length - 1) SizedBox(height: spacing.s3),
-                    ],
-                  ],
-                ),
-            ],
+            ),
           ),
         ),
       ),
