@@ -37,6 +37,7 @@ class ButtonGroupItemContent<T> extends StatelessWidget {
 
     return Row(
       mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
         if (layout == AppButtonGroupLayout.separated)
           AnimatedSize(
@@ -65,11 +66,15 @@ class ButtonGroupItemContent<T> extends StatelessWidget {
         ],
         if (hasLabel)
           Flexible(
-            child: Text(
-              item.label!,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: textStyle,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                item.label!,
+                maxLines: 1,
+                softWrap: false,
+                overflow: TextOverflow.ellipsis,
+                style: textStyle,
+              ),
             ),
           ),
       ],

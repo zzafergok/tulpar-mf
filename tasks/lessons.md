@@ -25,6 +25,9 @@ Bu dosya, kullanıcı geri bildirimleri, mimari denetimler ve geliştirme sürec
 - **Sliver ve Scrollable Kuralları:** `CustomScrollView.slivers` içerisine `SizedBox`, `Padding`, `Container` gibi `RenderBox` widget'ları doğrudan konulamaz; daima `SliverToBoxAdapter` veya `SliverPadding` ile sarmalanmalıdır.
 - **UI Durumları (State Handling):** Her ekranda loading (`AppSkeletonLoader`, `AppLoadingIndicator`), empty (`AppEmptyState`) ve error (`AppErrorState`) durumları eksiksiz uygulanmalıdır.
 - **Klavye & Form Duyarlılığı:** Form ekranlarında `AppKeyboardAwareScrollView` ve `AppKeyboardDismissOnTap` kullanılmalıdır.
+- **Tab ve Segmentasyon Yapısı (AppTabBar):** `AppTabBar` bileşeninde `underline` ve `pill` varyantları bağımsız ayrıştırılmalı; underline için kullanılan alt spacer (`SizedBox(11)`) pill varyantına sızmamalı, pill varyantında kompakt padding (`spacing.s1`) ve `maxLines: 1` / `TextOverflow.ellipsis` ile taşmalar önlenmelidir.
+- **Buton ve Etiket Metin Duyarlılığı (No Text Wrap / Overflow):** Butonlar (`AppButton`, `AppButtonGroup`, `AppModalActionButton`, `AppChip`, `AppSegmentedControl`) içindeki metinler asla ikiye katlanamaz (wrap olamaz) veya butondan taşamaz. Metinler `maxLines: 1`, `softWrap: false`, `overflow: TextOverflow.ellipsis` ve `FittedBox(fit: BoxFit.scaleDown)` ile sarmalanmalı; dar alanlarda ve farklı dil/font boyutlarında buton içine tek satırda ve ölçeklenerek sığmalıdır.
+- **Bildirim ve Sayısal Rozet Standartları (AppBadge):** Tek basamaklı bildirim rozetleri (`AppBadge.count(1..9)`) dikey uzayan hap ovali yerine daima **tam daire (18x18 pt)** olarak çizilmeli; çok basamaklılarda ise kompakt yatay pill formatına geçmelidir. İkon ve avatar üzeri bildirimlerde `AppBadge.anchor` ile sağ üst pozisyonlama ve zemin ayrım border'ı uygulanmalıdır.
 
 ---
 

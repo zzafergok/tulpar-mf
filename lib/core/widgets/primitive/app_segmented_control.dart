@@ -83,17 +83,31 @@ class AppSegmentedControl<T> extends StatelessWidget {
                     onTap: () => onValueChanged(value),
                     behavior: HitTestBehavior.opaque,
                     child: Center(
-                      child: AnimatedDefaultTextStyle(
-                        duration: const Duration(milliseconds: 200),
-                        style: theme.textTheme.labelMedium!.copyWith(
-                          color: value == selectedValue
-                              ? tokens.textPrimary
-                              : tokens.textSecondary,
-                          fontWeight: value == selectedValue
-                              ? FontWeight.w700
-                              : FontWeight.w500,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        child: AnimatedDefaultTextStyle(
+                          duration: const Duration(milliseconds: 200),
+                          maxLines: 1,
+                          softWrap: false,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.labelMedium!.copyWith(
+                            color: value == selectedValue
+                                ? tokens.textPrimary
+                                : tokens.textSecondary,
+                            fontWeight: value == selectedValue
+                                ? FontWeight.w700
+                                : FontWeight.w500,
+                          ),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              labels[value]!,
+                              maxLines: 1,
+                              softWrap: false,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
                         ),
-                        child: Text(labels[value]!),
                       ),
                     ),
                   ),

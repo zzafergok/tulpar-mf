@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_template/core/theme/app_theme.dart';
 import 'package:flutter_template/core/widgets/primitive/app_button.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 void main() {
   group('AppButton', () {
@@ -122,6 +122,53 @@ void main() {
           animatedContainerFinder,
         );
         expect(container.transform, isNot(Matrix4.identity()));
+      },
+    );
+
+    testWidgets(
+      'AppButton in 3-column row on narrow screen fits single line without overflow',
+      (tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.dark(),
+            home: Scaffold(
+              body: Center(
+                child: SizedBox(
+                  width: 320,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: AppButton.primary(
+                          onPressed: () {},
+                          child: const Text('Success'),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: AppButton.secondary(
+                          onPressed: () {},
+                          child: const Text('Error'),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: AppButton.ghost(
+                          onPressed: () {},
+                          child: const Text('Info'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+
+        expect(tester.takeException(), isNull);
+        expect(find.text('Success'), findsOneWidget);
+        expect(find.text('Error'), findsOneWidget);
+        expect(find.text('Info'), findsOneWidget);
       },
     );
   });

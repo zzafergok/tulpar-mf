@@ -118,12 +118,15 @@ class _AppButtonState extends State<AppButton> {
           )
         : Row(
             mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               if (widget.leading != null) ...[
                 widget.leading!,
                 SizedBox(width: spacing.s2),
               ],
-              Flexible(child: widget.child),
+              Flexible(
+                child: FittedBox(fit: BoxFit.scaleDown, child: widget.child),
+              ),
             ],
           );
 
@@ -157,10 +160,13 @@ class _AppButtonState extends State<AppButton> {
           height: widget.height,
           width: widget.isFullWidth ? double.infinity : null,
           padding:
-              widget.padding ?? EdgeInsets.symmetric(horizontal: spacing.s6),
+              widget.padding ?? EdgeInsets.symmetric(horizontal: spacing.s4),
           decoration: _decoration(colors, spacing),
           child: Center(
             child: DefaultTextStyle.merge(
+              maxLines: 1,
+              softWrap: false,
+              overflow: TextOverflow.ellipsis,
               style: theme.textTheme.titleMedium?.copyWith(
                 color: _foreground(colors),
                 fontWeight: FontWeight.w600,

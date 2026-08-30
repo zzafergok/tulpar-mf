@@ -54,6 +54,7 @@ class AppChip extends StatelessWidget {
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               if (leading != null) ...[
                 IconTheme(
@@ -67,13 +68,23 @@ class AppChip extends StatelessWidget {
                 ),
                 SizedBox(width: spacing.s2),
               ],
-              Text(
-                label,
-                style: theme.textTheme.labelMedium?.copyWith(
-                  color: isSelected
-                      ? colors.selectionChipSelectedText
-                      : colors.selectionChipUnselectedText,
-                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    softWrap: false,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: isSelected
+                          ? colors.selectionChipSelectedText
+                          : colors.selectionChipUnselectedText,
+                      fontWeight: isSelected
+                          ? FontWeight.w700
+                          : FontWeight.w500,
+                    ),
+                  ),
                 ),
               ),
             ],

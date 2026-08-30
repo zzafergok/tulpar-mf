@@ -75,13 +75,24 @@ class AppModalTextAction extends StatelessWidget {
           onTap: onTap,
           borderRadius: BorderRadius.circular(spacing.radiusLg),
           child: Padding(
-            padding: EdgeInsets.symmetric(vertical: spacing.s4),
-            child: Text(
-              label,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                color: color,
-                fontWeight: FontWeight.w700,
+            padding: EdgeInsets.symmetric(
+              horizontal: spacing.s4,
+              vertical: spacing.s4,
+            ),
+            child: Center(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  softWrap: false,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    color: color,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
               ),
             ),
           ),

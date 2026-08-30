@@ -153,6 +153,7 @@ Bu doküman, projede görev alan AI ajanları ve geliştiriciler için temel mim
 - **Klavye & Form Duyarlılığı:** Form ve metin girişi barındıran scroll edilebilir ekranlarda `AppKeyboardAwareScrollView` ve `AppKeyboardDismissOnTap` kullanılmalıdır.
 - **UI Durumları (State Handling):** Her ekranda loading (`AppSkeletonLoader`, `AppLoadingIndicator`), empty (`AppEmptyState`) ve error (`AppErrorState`) durumları eksiksiz tasarlanmalıdır.
 - **Modern UI Bileşenleri:** Modal ve bottom sheet'lerde `AppBottomSheetShell`, `AppModal`, `AppActionSheet` kullanılmalıdır.
+- **Buton ve Etiket Metin Duyarlılığı (No Text Wrap / Overflow):** Butonlar (`AppButton`, `AppButtonGroup`, `AppModalActionButton`, `AppChip`, `AppSegmentedControl`) içindeki metinler asla ikiye katlanamaz (wrap olamaz) veya butondan taşamaz. Metinler `maxLines: 1`, `softWrap: false`, `overflow: TextOverflow.ellipsis` ve `FittedBox(fit: BoxFit.scaleDown)` ile sarmalanmalı; dar alanlarda veya farklı dil/font boyutlarında buton içine tek satırda ve ölçeklenerek kusursuz sığmalıdır.
 - **İşlevsiz İçerik Yasağı:** “Coming Soon” gibi işlevsiz ekranlar, sahte/placeholder veriler veya boş sayfalar bulunmamalıdır.
 
 ---
