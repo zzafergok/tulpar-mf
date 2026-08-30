@@ -84,8 +84,8 @@ class _AppDatePickerSheetState extends State<AppDatePickerSheet> {
                       selectedDate: _selectedDate,
                       firstDate: widget.firstDate,
                       lastDate: widget.lastDate,
-                      onSelectDate:
-                          (date) => setState(() => _selectedDate = date),
+                      onSelectDate: (date) =>
+                          setState(() => _selectedDate = date),
                     ),
                     DatePickerViewMode.months => AppDatePickerMonthView(
                       displayedYear: _displayedMonth.year,

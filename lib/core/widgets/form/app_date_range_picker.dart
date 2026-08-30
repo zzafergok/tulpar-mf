@@ -49,10 +49,9 @@ class AppDateRangePicker extends StatelessWidget {
         Expanded(
           child: AppTextField(
             label: resolvedStartLabel,
-            value:
-                initialRange == null
-                    ? ''
-                    : localizations.formatMediumDate(initialRange!.start),
+            value: initialRange == null
+                ? ''
+                : localizations.formatMediumDate(initialRange!.start),
             hintText: resolvedStartLabel,
             readOnly: true,
             onTap: () => _openPicker(context),
@@ -63,10 +62,9 @@ class AppDateRangePicker extends StatelessWidget {
         Expanded(
           child: AppTextField(
             label: resolvedEndLabel,
-            value:
-                initialRange == null
-                    ? ''
-                    : localizations.formatMediumDate(initialRange!.end),
+            value: initialRange == null
+                ? ''
+                : localizations.formatMediumDate(initialRange!.end),
             hintText: resolvedEndLabel,
             readOnly: true,
             onTap: () => _openPicker(context),
@@ -84,13 +82,12 @@ class AppDateRangePicker extends StatelessWidget {
       context,
       title: sheetTitle ?? localizations.dateRangePickerHelpText,
       maxHeightFactor: 0.84,
-      builder:
-          (_) => AppDateRangePickerSheet(
-            initialRange: initialRange,
-            firstDate: _resolvedFirstDate,
-            lastDate: _resolvedLastDate,
-            applyLabel: applyLabel ?? localizations.okButtonLabel,
-          ),
+      builder: (_) => AppDateRangePickerSheet(
+        initialRange: initialRange,
+        firstDate: _resolvedFirstDate,
+        lastDate: _resolvedLastDate,
+        applyLabel: applyLabel ?? localizations.okButtonLabel,
+      ),
     );
 
     if (selected != null) {

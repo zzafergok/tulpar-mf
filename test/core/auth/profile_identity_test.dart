@@ -12,10 +12,7 @@ void main() {
         ProfileIdentity.usesApplePrivateRelay('user@example.com'),
         isFalse,
       );
-      expect(
-        ProfileIdentity.usesApplePrivateRelay(null),
-        isFalse,
-      );
+      expect(ProfileIdentity.usesApplePrivateRelay(null), isFalse);
     });
 
     test('displayName returns hiddenName when not visible', () {
@@ -40,27 +37,33 @@ void main() {
       expect(name, 'John Doe');
     });
 
-    test('displayName uses fallback if email is private relay and name is empty', () {
-      final name = ProfileIdentity.displayName(
-        displayName: '',
-        email: 'xyz@privaterelay.appleid.com',
-        isVisible: true,
-        fallbackName: 'User',
-        hiddenName: 'Private',
-      );
-      expect(name, 'User');
-    });
+    test(
+      'displayName uses fallback if email is private relay and name is empty',
+      () {
+        final name = ProfileIdentity.displayName(
+          displayName: '',
+          email: 'xyz@privaterelay.appleid.com',
+          isVisible: true,
+          fallbackName: 'User',
+          hiddenName: 'Private',
+        );
+        expect(name, 'User');
+      },
+    );
 
-    test('displayName extracts email prefix for standard emails if name is empty', () {
-      final name = ProfileIdentity.displayName(
-        displayName: null,
-        email: 'janedoe@company.com',
-        isVisible: true,
-        fallbackName: 'User',
-        hiddenName: 'Private',
-      );
-      expect(name, 'janedoe');
-    });
+    test(
+      'displayName extracts email prefix for standard emails if name is empty',
+      () {
+        final name = ProfileIdentity.displayName(
+          displayName: null,
+          email: 'janedoe@company.com',
+          isVisible: true,
+          fallbackName: 'User',
+          hiddenName: 'Private',
+        );
+        expect(name, 'janedoe');
+      },
+    );
 
     test('displayHandle handles visibility and fallbacks', () {
       expect(

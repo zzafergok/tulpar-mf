@@ -131,5 +131,18 @@
         "type": "String"
       }
     }
-  }
+  },
+  "paywallTitle": "Upgrade to Pro",
+  "paywallSubtitle": "Unlock all premium features and supercharge your experience.",
+  "paywallFeatureUnlimitedAccess": "Unlimited access to all features",
+  "paywallFeatureCloudSync": "Real-time cloud backup & synchronization",
+  "paywallFeaturePrioritySupport": "24/7 Priority support & early updates",
+  "paywallSubscribeButton": "Continue",
+  "paywallPurchaseSuccess": "Subscription activated successfully!",
+  "paywallPurchaseFailed": "Purchase could not be completed.",
+  "paywallRestorePurchases": "Restore Purchases",
+  "paywallRestoreSuccess": "Purchases restored successfully.",
+  "paywallRestoreFailed": "No active purchases found to restore.",
+  "paywallLegalNotice": "Subscription auto-renews unless cancelled. By continuing, you agree to our Terms and Privacy Policy.",
+  "offlineBannerMessage": "You are currently offline. Some features may be limited."
 }

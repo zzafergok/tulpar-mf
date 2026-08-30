@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/widgets/primitive/app_button_group.dart';
 import '../widgets/explorer_demo_container.dart';
+import '../widgets/explorer_demo_scaffold.dart';
 import '../widgets/explorer_section_header.dart';
 import 'app_button_group_interactive_section.dart';
 
@@ -21,8 +22,8 @@ class _AppButtonGroupDemoState extends State<AppButtonGroupDemo> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
+    return ExplorerDemoScaffold(
+      title: 'AppButtonGroup',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

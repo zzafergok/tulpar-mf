@@ -398,4 +398,49 @@ class AppLocalizationsTr extends AppLocalizations {
   String localeControllerUnsupportedWarning(String code, String fallback) {
     return 'Desteklenmeyen dil \"$code\" bulundu. \"$fallback\" diline dönülüyor.';
   }
+
+  @override
+  String get paywallTitle => 'Pro\'ya Yükseltin';
+
+  @override
+  String get paywallSubtitle =>
+      'Tüm premium özelliklerin kilidini açın ve deneyiminizi güçlendirin.';
+
+  @override
+  String get paywallFeatureUnlimitedAccess => 'Tüm özelliklere sınırsız erişim';
+
+  @override
+  String get paywallFeatureCloudSync =>
+      'Gerçek zamanlı bulut yedekleme ve senkronizasyon';
+
+  @override
+  String get paywallFeaturePrioritySupport =>
+      '7/24 Öncelikli destek ve erken güncellemeler';
+
+  @override
+  String get paywallSubscribeButton => 'Devam Et';
+
+  @override
+  String get paywallPurchaseSuccess => 'Abonelik başarıyla aktifleştirildi!';
+
+  @override
+  String get paywallPurchaseFailed => 'Satın alma işlemi tamamlanamadı.';
+
+  @override
+  String get paywallRestorePurchases => 'Satın Alımları Geri Yükle';
+
+  @override
+  String get paywallRestoreSuccess => 'Satın alımlar başarıyla geri yüklendi.';
+
+  @override
+  String get paywallRestoreFailed =>
+      'Geri yüklenecek aktif bir satın alım bulunamadı.';
+
+  @override
+  String get paywallLegalNotice =>
+      'Abonelik iptal edilmediği sürece otomatik yenilenir. Devam ederek Şartlarımızı ve Gizlilik Politikamızı kabul etmiş olursunuz.';
+
+  @override
+  String get offlineBannerMessage =>
+      'Şu anda çevrimdışısınız. Bazı özellikler kısıtlanmış olabilir.';
 }

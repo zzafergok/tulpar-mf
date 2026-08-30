@@ -393,4 +393,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String localeControllerUnsupportedWarning(String code, String fallback) {
     return 'Unsupported locale \"$code\" found. Falling back to \"$fallback\".';
   }
+
+  @override
+  String get paywallTitle => 'Upgrade to Pro';
+
+  @override
+  String get paywallSubtitle =>
+      'Unlock all premium features and supercharge your experience.';
+
+  @override
+  String get paywallFeatureUnlimitedAccess =>
+      'Unlimited access to all features';
+
+  @override
+  String get paywallFeatureCloudSync =>
+      'Real-time cloud backup & synchronization';
+
+  @override
+  String get paywallFeaturePrioritySupport =>
+      '24/7 Priority support & early updates';
+
+  @override
+  String get paywallSubscribeButton => 'Continue';
+
+  @override
+  String get paywallPurchaseSuccess => 'Subscription activated successfully!';
+
+  @override
+  String get paywallPurchaseFailed => 'Purchase could not be completed.';
+
+  @override
+  String get paywallRestorePurchases => 'Restore Purchases';
+
+  @override
+  String get paywallRestoreSuccess => 'Purchases restored successfully.';
+
+  @override
+  String get paywallRestoreFailed => 'No active purchases found to restore.';
+
+  @override
+  String get paywallLegalNotice =>
+      'Subscription auto-renews unless cancelled. By continuing, you agree to our Terms and Privacy Policy.';
+
+  @override
+  String get offlineBannerMessage =>
+      'You are currently offline. Some features may be limited.';
 }

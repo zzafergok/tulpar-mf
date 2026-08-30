@@ -36,10 +36,7 @@ class AppDatePickerHeader extends StatelessWidget {
           );
     final canGoNext = view == DatePickerViewMode.months
         ? displayedMonth.year < lastDate.year
-        : !isSameMonth(
-            displayedMonth,
-            DateTime(lastDate.year, lastDate.month),
-          );
+        : !isSameMonth(displayedMonth, DateTime(lastDate.year, lastDate.month));
 
     final title = switch (view) {
       DatePickerViewMode.days => MaterialLocalizations.of(

@@ -39,9 +39,7 @@ void main() {
       await tester.pumpWidget(
         const MaterialApp(
           home: Scaffold(
-            body: AppKeyboardAwareScrollView(
-              child: Text('Scrollable Content'),
-            ),
+            body: AppKeyboardAwareScrollView(child: Text('Scrollable Content')),
           ),
         ),
       );

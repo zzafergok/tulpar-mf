@@ -26,7 +26,9 @@ class _AppGlassAndEffectsDemoState extends State<AppGlassAndEffectsDemo> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const ExplorerSectionHeader(title: 'AppPressable (Micro-Interactions)'),
+          const ExplorerSectionHeader(
+            title: 'AppPressable (Micro-Interactions)',
+          ),
           ExplorerDemoContainer(
             child: Row(
               children: [

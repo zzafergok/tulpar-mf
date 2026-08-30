@@ -121,5 +121,18 @@
   "profileActivityFourTitle": "Ambient Occlusion Refaktörü",
   "profileActivityFourTime": "1 HAFTA ÖNCE",
   "profileActivityFourDescription": "Standart gölgeler, accent tonlu blur efektleriyle değiştirildi.",
-  "localeControllerUnsupportedWarning": "Desteklenmeyen dil \"{code}\" bulundu. \"{fallback}\" diline dönülüyor."
+  "localeControllerUnsupportedWarning": "Desteklenmeyen dil \"{code}\" bulundu. \"{fallback}\" diline dönülüyor.",
+  "paywallTitle": "Pro'ya Yükseltin",
+  "paywallSubtitle": "Tüm premium özelliklerin kilidini açın ve deneyiminizi güçlendirin.",
+  "paywallFeatureUnlimitedAccess": "Tüm özelliklere sınırsız erişim",
+  "paywallFeatureCloudSync": "Gerçek zamanlı bulut yedekleme ve senkronizasyon",
+  "paywallFeaturePrioritySupport": "7/24 Öncelikli destek ve erken güncellemeler",
+  "paywallSubscribeButton": "Devam Et",
+  "paywallPurchaseSuccess": "Abonelik başarıyla aktifleştirildi!",
+  "paywallPurchaseFailed": "Satın alma işlemi tamamlanamadı.",
+  "paywallRestorePurchases": "Satın Alımları Geri Yükle",
+  "paywallRestoreSuccess": "Satın alımlar başarıyla geri yüklendi.",
+  "paywallRestoreFailed": "Geri yüklenecek aktif bir satın alım bulunamadı.",
+  "paywallLegalNotice": "Abonelik iptal edilmediği sürece otomatik yenilenir. Devam ederek Şartlarımızı ve Gizlilik Politikamızı kabul etmiş olursunuz.",
+  "offlineBannerMessage": "Şu anda çevrimdışısınız. Bazı özellikler kısıtlanmış olabilir."
 }

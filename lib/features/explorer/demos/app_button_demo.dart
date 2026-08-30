@@ -78,7 +78,15 @@ class _AppButtonDemoState extends State<AppButtonDemo> {
           ExplorerDemoContainer(
             child: Column(
               children: [
-                Center(child: _buildInteractiveButton()),
+                Center(
+                  child: _InteractiveButtonPreview(
+                    enabled: _enabled,
+                    label: _label,
+                    variant: _variant,
+                    isLoading: _isLoading,
+                    fullWidth: _fullWidth,
+                  ),
+                ),
                 const SizedBox(height: 16),
                 ExplorerControlRow(
                   label: 'Etiket',
@@ -91,19 +99,17 @@ class _AppButtonDemoState extends State<AppButtonDemo> {
                   ),
                 ),
                 ExplorerControlRow(
-                  label: 'Varyant',
+                  label: 'Variant',
                   control: SizedBox(
-                    width: 220,
-                    child: AppRadioGroup(
-                      direction: Axis.horizontal,
+                    width: 180,
+                    child: AppSelect<String>(
+                      value: _variant,
                       options: const [
-                        AppRadioOption(label: 'Primary', value: 'primary'),
-                        AppRadioOption(label: 'Secondary', value: 'secondary'),
-                        AppRadioOption(label: 'Ghost', value: 'ghost'),
+                        AppSelectOption(value: 'primary', label: 'Primary'),
+                        AppSelectOption(value: 'secondary', label: 'Secondary'),
+                        AppSelectOption(value: 'ghost', label: 'Ghost'),
                       ],
-                      groupValue: _variant,
-                      onChanged: (value) =>
-                          setState(() => _variant = value as String),
+                      onChanged: (value) => setState(() => _variant = value),
                     ),
                   ),
                 ),
@@ -136,29 +142,46 @@ class _AppButtonDemoState extends State<AppButtonDemo> {
       ),
     );
   }
+}
 
-  Widget _buildInteractiveButton() {
-    final onPressed = _enabled ? () {} : null;
-    final label = _label.isEmpty ? 'Buton' : _label;
+class _InteractiveButtonPreview extends StatelessWidget {
+  const _InteractiveButtonPreview({
+    required this.enabled,
+    required this.label,
+    required this.variant,
+    required this.isLoading,
+    required this.fullWidth,
+  });
 
-    return switch (_variant) {
+  final bool enabled;
+  final String label;
+  final String variant;
+  final bool isLoading;
+  final bool fullWidth;
+
+  @override
+  Widget build(BuildContext context) {
+    final onPressed = enabled ? () {} : null;
+    final text = label.isEmpty ? 'Buton' : label;
+
+    return switch (variant) {
       'secondary' => AppButton.secondary(
         onPressed: onPressed,
-        isLoading: _isLoading,
-        isFullWidth: _fullWidth,
-        child: Text(label),
+        isLoading: isLoading,
+        isFullWidth: fullWidth,
+        child: Text(text),
       ),
       'ghost' => AppButton.ghost(
         onPressed: onPressed,
-        isLoading: _isLoading,
-        isFullWidth: _fullWidth,
-        child: Text(label),
+        isLoading: isLoading,
+        isFullWidth: fullWidth,
+        child: Text(text),
       ),
       _ => AppButton.primary(
         onPressed: onPressed,
-        isLoading: _isLoading,
-        isFullWidth: _fullWidth,
-        child: Text(label),
+        isLoading: isLoading,
+        isFullWidth: fullWidth,
+        child: Text(text),
       ),
     };
   }

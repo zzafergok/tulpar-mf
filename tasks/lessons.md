@@ -17,6 +17,8 @@ Bu dosya, kullanıcı geri bildirimleri, mimari denetimler ve geliştirme sürec
 
 - **Design Token & Hardcoded Değer Yasağı:** Doğrudan `Color(0xFF...)` veya keyfi sayısal boşluk tanımlanamaz; `Theme.of(context).colors` (`AppColors`), `Theme.of(context).spacing` ve `textTheme` kullanılmalıdır.
 - **Modern UI Bileşenleri:** Modal ve alt sayfalarda `AppBottomSheetShell`, `AppModal`, `AppActionSheet` kullanılmalıdır.
+- **Demo ve Alt Ekran İskeleti (ExplorerDemoScaffold):** Component Explorer ve alt demo ekranları çıplak `SingleChildScrollView` veya `Scaffold` yerine `ExplorerDemoScaffold` kullanmalıdır. Bu bileşen; standart geri butonu (`arrowLeft`), başlık, tema değiştirici ve alt tarafta yüzen navigasyon çubuğu boşluğunu (`bottomNavClearance = bottomSafeArea + 120`) otomatik sağlayarak notch/bottom bar taşmalarını engeller.
+- **Sliver ve Scrollable Kuralları:** `CustomScrollView.slivers` içerisine `SizedBox`, `Padding`, `Container` gibi `RenderBox` widget'ları doğrudan konulamaz; daima `SliverToBoxAdapter` veya `SliverPadding` ile sarmalanmalıdır.
 - **UI Durumları (State Handling):** Her ekranda loading (`AppSkeletonLoader`, `AppLoadingIndicator`), empty (`AppEmptyState`) ve error (`AppErrorState`) durumları eksiksiz uygulanmalıdır.
 - **Klavye & Form Duyarlılığı:** Form ekranlarında `AppKeyboardAwareScrollView` ve `AppKeyboardDismissOnTap` kullanılmalıdır.
 
@@ -40,8 +42,9 @@ Bu dosya, kullanıcı geri bildirimleri, mimari denetimler ve geliştirme sürec
 
 ## 5. Doğrulama ve Test Kalite Kapısı (Quality Gate)
 
-Herhangi bir kod değişikliğinden sonra mutlaka aşağıdaki 3 adım sırasıyla çalıştırılmalı ve **0 hata** ile tamamlanmalıdır:
+Herhangi bir kod değişikliğinden sonra mutlaka aşağıdaki adımlar sırasıyla çalıştırılmalı ve **0 hata** ile tamamlanmalıdır:
 
 1. `dart run build_runner build --delete-conflicting-outputs`
-2. `flutter analyze`
-3. `flutter test`
+2. `dart format --set-exit-if-changed lib test integration_test`
+3. `flutter analyze`
+4. `flutter test`

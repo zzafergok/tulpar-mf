@@ -6,6 +6,7 @@ export 'app_badge.dart';
 export 'app_button.dart';
 export 'app_button_group.dart';
 export 'app_button_group_item.dart';
+export 'app_button_group_item_content.dart';
 export 'app_button_group_item_widget.dart';
 export 'app_chip.dart';
 export 'app_divider.dart';

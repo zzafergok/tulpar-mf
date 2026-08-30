@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_colors.dart';
 import 'app_button_group.dart';
+import 'app_button_group_item_content.dart';
 
 class ButtonGroupVisualState {
   const ButtonGroupVisualState({
@@ -60,7 +61,6 @@ class _ButtonGroupItemWidgetState<T> extends State<ButtonGroupItemWidget<T>> {
     final borderRadius =
         widget.joinedBorderRadius ?? BorderRadius.circular(widget.borderRadius);
     final visualState = _resolveVisualState(colors, isJoined);
-    final content = _buildContent(theme, visualState.foreground, isJoined);
 
     return AnimatedScale(
       duration: const Duration(milliseconds: 80),
@@ -89,7 +89,15 @@ class _ButtonGroupItemWidgetState<T> extends State<ButtonGroupItemWidget<T>> {
               borderRadius: borderRadius,
               border: visualState.border,
             ),
-            child: Center(child: content),
+            child: Center(
+              child: ButtonGroupItemContent<T>(
+                item: widget.item,
+                isSelected: widget.isSelected,
+                layout: widget.layout,
+                foreground: visualState.foreground,
+                isJoined: isJoined,
+              ),
+            ),
           ),
         ),
       ),
@@ -164,63 +172,6 @@ class _ButtonGroupItemWidgetState<T> extends State<ButtonGroupItemWidget<T>> {
       border: widget.layout == AppButtonGroupLayout.separated
           ? Border.all(color: colors.selectionChipUnselectedBorder)
           : Border.all(color: Colors.transparent),
-    );
-  }
-
-  Widget _buildContent(ThemeData theme, Color foreground, bool isJoined) {
-    final hasIcon = widget.item.icon != null;
-    final hasLabel = widget.item.label != null;
-    final showCheck =
-        widget.layout == AppButtonGroupLayout.separated && widget.isSelected;
-
-    if (hasIcon && !hasLabel && !showCheck) {
-      return Icon(widget.item.icon, size: 18, color: foreground);
-    }
-
-    final textStyle = theme.textTheme.labelMedium?.copyWith(
-      color: foreground,
-      fontSize: 13,
-      fontWeight: isJoined ? FontWeight.w600 : FontWeight.w500,
-    );
-
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (widget.layout == AppButtonGroupLayout.separated)
-          AnimatedSize(
-            duration: const Duration(milliseconds: 150),
-            curve: Curves.easeInOut,
-            alignment: Alignment.centerLeft,
-            child: showCheck
-                ? Padding(
-                    padding: const EdgeInsets.only(right: 6),
-                    child: AnimatedOpacity(
-                      duration: const Duration(milliseconds: 150),
-                      curve: Curves.easeInOut,
-                      opacity: showCheck ? 1 : 0,
-                      child: Icon(
-                        Icons.check_rounded,
-                        size: 12,
-                        color: foreground,
-                      ),
-                    ),
-                  )
-                : const SizedBox.shrink(),
-          ),
-        if (hasIcon) ...[
-          Icon(widget.item.icon, size: hasLabel ? 16 : 18, color: foreground),
-          if (hasLabel) const SizedBox(width: 6),
-        ],
-        if (hasLabel)
-          Flexible(
-            child: Text(
-              widget.item.label!,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: textStyle,
-            ),
-          ),
-      ],
     );
   }
 }

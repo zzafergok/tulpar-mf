@@ -7,3 +7,4 @@ export 'app_modal.dart';
 export 'app_modal_action_button.dart';
 export 'app_modal_route.dart';
 export 'app_theme_wrapper.dart';
+export 'offline_banner.dart';

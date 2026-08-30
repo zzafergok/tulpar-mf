@@ -829,6 +829,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unsupported locale \"{code}\" found. Falling back to \"{fallback}\".'**
   String localeControllerUnsupportedWarning(String code, String fallback);
+
+  /// No description provided for @paywallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to Pro'**
+  String get paywallTitle;
+
+  /// No description provided for @paywallSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock all premium features and supercharge your experience.'**
+  String get paywallSubtitle;
+
+  /// No description provided for @paywallFeatureUnlimitedAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited access to all features'**
+  String get paywallFeatureUnlimitedAccess;
+
+  /// No description provided for @paywallFeatureCloudSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Real-time cloud backup & synchronization'**
+  String get paywallFeatureCloudSync;
+
+  /// No description provided for @paywallFeaturePrioritySupport.
+  ///
+  /// In en, this message translates to:
+  /// **'24/7 Priority support & early updates'**
+  String get paywallFeaturePrioritySupport;
+
+  /// No description provided for @paywallSubscribeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get paywallSubscribeButton;
+
+  /// No description provided for @paywallPurchaseSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription activated successfully!'**
+  String get paywallPurchaseSuccess;
+
+  /// No description provided for @paywallPurchaseFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase could not be completed.'**
+  String get paywallPurchaseFailed;
+
+  /// No description provided for @paywallRestorePurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore Purchases'**
+  String get paywallRestorePurchases;
+
+  /// No description provided for @paywallRestoreSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases restored successfully.'**
+  String get paywallRestoreSuccess;
+
+  /// No description provided for @paywallRestoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'No active purchases found to restore.'**
+  String get paywallRestoreFailed;
+
+  /// No description provided for @paywallLegalNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription auto-renews unless cancelled. By continuing, you agree to our Terms and Privacy Policy.'**
+  String get paywallLegalNotice;
+
+  /// No description provided for @offlineBannerMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You are currently offline. Some features may be limited.'**
+  String get offlineBannerMessage;
 }
 
 class _AppLocalizationsDelegate

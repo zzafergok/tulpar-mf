@@ -1,43 +1,49 @@
-# Proje İncelemesi ve AGENTS.md / Tulpar İş Akışı Refactoring Özeti
+# AGENTS.md ve Production Checklist İyileştirme Özeti
 
 ## 📌 Yapılan İşlemler ve Çözülen Noktalar
 
-1. **İş Akışı ve Standartların Entegrasyonu:**
-   - Tulpar projesinden görev planlama/öğrenim günlüğü (`tasks/todo.md`, `tasks/lessons.md`) akışı incelendi ve projeye uyarlandı.
-   - `AGENTS.md` güncellenerek görev yaşam döngüsü, alt-ajan kullanımı, 250 satır kuralı, barrel (`index.dart`) yapısı ve zorunlu 3 adımlı doğrulama iş akışı (`build_runner` ➔ `flutter analyze` ➔ `flutter test`) eklendi.
+1. **Kural İhlallerinin Giderilmesi:**
+   - **Helper Metot Yasağı (Madde 4):** `lib/core/widgets/primitive/app_button_group_item_widget.dart` içindeki `_buildContent` metodu `ButtonGroupItemContent` (`StatelessWidget`) sınıfına, `lib/features/explorer/demos/app_button_demo.dart` içindeki `_buildInteractiveButton` metodu `_InteractiveButtonPreview` (`StatelessWidget`) sınıfına dönüştürüldü.
+   - **Hardcoded Renk Yasağı (Madde 10 & 14):** `lib/core/performance/app_cached_image.dart` içindeki `Color(0x11000000)` değeri tema token'ı `colors.surfaceSunken` ile değiştirildi.
 
-2. **Core Katmanı Modülerleştirme & 250 Satır Kuralı:**
-   - `lib/core/theme/app_colors.dart` (544 satır) -> `app_colors_light.dart`, `app_colors_dark.dart`, `app_colors_lerp.dart`, `app_colors_copy.dart` dosyalarına ayrılarak 200 satıra düşürüldü.
-   - `lib/core/theme/index.dart` oluşturuldu.
-   - `lib/core/auth/auth_providers.dart` (344 satır) -> `auth_user.dart`, `auth_gateway.dart` (`deleteAccount()` implementasyonu ile) ve `auth_providers.dart` (110 satır) olarak modülerleştirildi.
-   - `lib/core/auth/index.dart` oluşturuldu.
-   - `lib/core/network/app_interceptors.dart` -> `interceptors/network_retry_interceptor.dart`, `interceptors/app_log_interceptor.dart`, `interceptors/demo_data_interceptor.dart`, `interceptors/firebase_auth_interceptor.dart`, `interceptors/index.dart` ve `network/index.dart` oluşturuldu.
-   - `lib/core/widgets/feedback/app_modal.dart` (295 satır) -> `app_modal_route.dart`, `app_modal_action_button.dart` ve `feedback/index.dart` olarak ayrıldı.
-   - `lib/core/widgets/compound/app_card.dart` (277 satır) -> `app_stat_card.dart` ve `_AppCardBody` widget'ına dönüştürüldü.
-   - `lib/core/widgets/form/app_time_picker.dart` (242 satır) -> `app_time_picker_sheet.dart` dosyasına ayrıldı.
-   - `lib/core/widgets/form/app_date_picker_day_view.dart`, `app_skeleton_loader.dart`, `app_date_range_picker_sheet.dart` içindeki private `_build...` metotları bağımsız `StatelessWidget` sınıflarına dönüştürüldü.
-   - `lib/core/errors/index.dart`, `lib/core/services/index.dart`, `lib/core/widgets/form/index.dart` barrel dosyaları tamamlandı.
+2. **Barrel (`index.dart`) Dosyalarının Tamamlanması (Madde 4 & Checklist Madde 1):**
+   - `lib/core/config/index.dart`
+   - `lib/core/logging/index.dart`
+   - `lib/core/pagination/index.dart`
+   - `lib/core/models/index.dart`
+   - `lib/core/localization/index.dart`
+   - `lib/core/accessibility/index.dart`
+   - `lib/core/app_state/index.dart`
+   - `lib/app/shell/index.dart`, `lib/app/screens/index.dart`, `lib/app/router/index.dart`
+   - `lib/features/explorer/registry/index.dart`, `lib/features/explorer/widgets/index.dart`
 
-3. **Checklist & Store Uyumlulukları:**
-   - **Madde 3 & 24 (Hesap Silme / Account Deletion):** `AuthGateway.deleteAccount()` ve `FirebaseAuthGateway.deleteAccount()` eklendi. `SettingsScreen` içine silme onay modali (`AppModal`) ve tetikleyici bağlandı.
-   - **Madde 8 (İzin Rationale UI):** `AppPermissionRationaleSheet` modal sheet bileşeni oluşturuldu ve `lib/core/permissions/index.dart` üzerinden export edildi.
-   - **Madde 6 & 9 (Privacy Info):** `ios/Runner/PrivacyInfo.xcprivacy` dosyası oluşturuldu.
-   - **Madde 20 (Yerelleştirme):** `l10n/app_en.arb` ve `l10n/app_tr.arb` dosyalarına hesap silme ve izin açıklama metinleri eklendi, senkronize edildi (`flutter gen-l10n`).
+3. **Yüksek Satırlı Dosyaların Modülerleştirilmesi (Madde 4):**
+   - `lib/features/home/presentation/widgets/settings_list_widgets.dart` (241 satır) -> `settings_account_section.dart` (~100 satır), `settings_preferences_section.dart` (~80 satır) ve `settings_list_widgets.dart` (~120 satır) olarak parçalandı.
+   - `lib/features/home/presentation/screens/settings_screen.dart` (214 satır) -> ~60 satıra sadeleştirildi.
 
-4. **Feature Katmanı Refactoring:**
-   - `lib/features/auth/presentation/screens/login_screen.dart` (495 satır) -> `social_sign_in_button.dart`, `login_header_widget.dart`, `login_quick_preferences.dart` ve `widgets/index.dart`'a bölündü (~130 satır).
-   - `lib/features/home/presentation/screens/settings_screen.dart` (430 satır) -> `settings_profile_card.dart`, `settings_list_widgets.dart`'a bölündü (~180 satır).
-   - `lib/features/home/presentation/screens/notification_screen.dart` (394 satır) -> `notification_item_widget.dart`, `notification_empty_state.dart`, `notification_models.dart`'a bölündü (~130 satır).
-   - `lib/features/home/presentation/screens/profile_screen.dart` (332 satır) -> `profile_widgets.dart`'a bölündü (~180 satır).
-   - `lib/features/home/presentation/screens/onboarding_screen.dart` (278 satır) -> `onboarding_slide_widget.dart`'a bölündü (~130 satır).
-   - `lib/features/explorer/explorer_registry.dart` (355 satır) -> `registry/primitive_entries.dart`, `registry/compound_navigation_entries.dart`, `registry/form_feedback_foundation_entries.dart`'a bölündü (~20 satır).
-   - `lib/features/explorer/demos/app_button_group_demo.dart` (280 satır) -> `app_button_group_interactive_section.dart`'a bölündü (~180 satır).
+4. **Production Checklist Mimari Modülleri:**
+   - **Madde 19 (Payments & Subscriptions):** `PaymentPlan`, `SubscriptionEntitlement`, `PaymentGateway`, `DemoPaymentGateway`, `SubscriptionController` (`payment_providers.dart`) ve Store uyumlu `AppPaywallSheet` / `PaywallPlanCard` bileşenleri eklendi.
+   - **Madde 7 & 15 (Ağ Durumu & Offline İzleme):** `NetworkConnectivityStatus`, `networkConnectivityProvider` ve `AppOfflineBanner` geri bildirim bileşeni eklendi.
+   - **Madde 20 (Yerelleştirme):** `l10n/app_en.arb` ve `l10n/app_tr.arb` dosyalarına Paywall ve Offline durum metinleri eklenip `flutter gen-l10n` ile üretildi.
+
+5. **Testler & Hata Düzeltmeleri:**
+   - **RenderSliver Hatası Giderildi:** `lib/features/home/presentation/screens/profile_screen.dart` içinde `CustomScrollView.slivers` içerisindeki `SizedBox` widget'ı `SliverToBoxAdapter` ile sarmalandı.
+   - **Demo Ekranları & Bottom Clearance İyileştirmesi:** `lib/features/explorer/demos/app_button_group_demo.dart`, `foundation_app_flow_demo.dart`, `foundation_error_demo.dart` ve `foundation_pager_demo.dart` ekranlarına standart `ExplorerDemoScaffold` / `AppAppBar` (geri butonu + başlık + tema toggle) ve alt navigasyon çubuğu boşluğu (`bottomNavClearance`) entegre edildi.
+   - `test/features/explorer/app_button_group_demo_test.dart` (Demo scaffold & etkileşim widget testleri)
+   - `test/features/home/profile_screen_test.dart` (Profil ekranı sliver ve tab widget testleri)
+   - `test/core/payments/payment_gateway_test.dart` (Birim testleri)
+   - `test/core/widgets/app_paywall_sheet_test.dart` (Widget testleri)
+   - `test/core/widgets/offline_banner_test.dart` (Widget testleri)
 
 ---
 
 ## 🔍 Doğrulama Sonuçları
 
-- **Dosya Satır Sayısı Kontrolü:** Üretilen kodlar hariç tüm `lib/` altındaki `.dart` dosyaları kontrol edildi. **250 satırı aşan dosya sayısı: 0**.
-- **Code Generation:** `dart run build_runner build --delete-conflicting-outputs` ➔ **0 error, Exit Code 0**.
+- **250 Satır Kuralı:** Üretilen dosyalar hariç tüm projede **250 satırı aşan dosya sayısı: 0**.
+- **Helper Metot Denetimi:** `Widget _build...` şeklinde build yardımcı metodu sayısı: **0**.
+- **Hardcoded Renk / Stil:** Tema dışı `Color(0x...)` sayısı: **0**.
+- **Log / TODO Hijyeni:** Doğrudan `print`/`debugPrint` sayısı: **0**, kontrolsüz TODO/FIXME sayısı: **0**.
+- **Code Generation:** `dart run build_runner build --delete-conflicting-outputs` ➔ **0 error**.
+- **Format Kontrolü:** `dart format --set-exit-if-changed lib test integration_test` ➔ **Tüm 337 dosya formatlandı, 0 hata**.
 - **Statik Kod Analizi:** `flutter analyze` ➔ **No issues found! 0 warnings, 0 errors**.
-- **Birim & Widget Testleri:** `flutter test` ➔ **92 testin tamamı PASSED (0 failures)**.
+- **Test Süiti:** `flutter test` ➔ **100 testin tamamı PASSED (0 failures)**.

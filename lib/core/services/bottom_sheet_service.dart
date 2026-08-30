@@ -88,8 +88,9 @@ class _BottomSheetRoute<T> extends PopupRoute<T> {
           Positioned.fill(
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap:
-                  isDismissible ? () => Navigator.of(context).maybePop() : null,
+              onTap: isDismissible
+                  ? () => Navigator.of(context).maybePop()
+                  : null,
               child: AnimatedBuilder(
                 animation: animation,
                 builder: (context, _) {

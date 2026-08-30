@@ -1,52 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:flutter_template/l10n/gen/app_localizations.dart';
 
 import '../../../../core/theme/design_tokens.dart';
-import '../../../../core/theme/theme_mode_controller.dart';
-import '../../../../core/widgets/compound/app_bottom_sheet.dart';
-
-String themeModeLabel(AppLocalizations l10n, ThemeMode mode) {
-  return switch (mode) {
-    ThemeMode.system => l10n.themeSystem,
-    ThemeMode.light => l10n.themeLight,
-    ThemeMode.dark => l10n.themeDark,
-  };
-}
-
-Future<void> showThemeModeSelectionSheet({
-  required BuildContext context,
-  required WidgetRef ref,
-  required ThemeMode currentMode,
-}) async {
-  final l10n = AppLocalizations.of(context)!;
-  final selected = await AppBottomSheet.show<ThemeMode>(
-    context,
-    title: l10n.settingsThemeVisionSectionTitle,
-    options: [
-      SelectionOption(
-        label: l10n.themeLight,
-        value: ThemeMode.light,
-        icon: LucideIcons.sun,
-      ),
-      SelectionOption(
-        label: l10n.themeDark,
-        value: ThemeMode.dark,
-        icon: LucideIcons.moon,
-      ),
-      SelectionOption(
-        label: l10n.themeSystem,
-        value: ThemeMode.system,
-        icon: LucideIcons.settings2,
-      ),
-    ],
-    currentSelection: currentMode,
-  );
-  if (selected != null) {
-    await ref.read(themeModeControllerProvider.notifier).update(selected);
-  }
-}
 
 class SettingsSectionHeader extends StatelessWidget {
   const SettingsSectionHeader({

@@ -37,7 +37,7 @@ class ExplorerDemoScaffold extends ConsumerWidget {
     final currentMode = ref.watch(themeModeControllerProvider);
     final mediaQuery = MediaQuery.of(context);
     final bottomSafeArea = mediaQuery.padding.bottom;
-    final bottomNavClearance = bottomSafeArea + 120;
+    final bottomNavClearance = bottomSafeArea > 0 ? bottomSafeArea + 32 : 48.0;
 
     return Scaffold(
       backgroundColor: theme.colors.bgPrimary,

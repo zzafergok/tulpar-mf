@@ -125,8 +125,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               ],
             ),
           ),
-
-          SizedBox(height: spacing.s12 * 2),
+          SliverToBoxAdapter(child: SizedBox(height: spacing.s12 * 2)),
 
           // Stats Horizontal Bar
           SliverToBoxAdapter(

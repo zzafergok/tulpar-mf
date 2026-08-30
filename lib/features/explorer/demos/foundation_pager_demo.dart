@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../../core/pagination/paginated_controller.dart';
 import '../../../../core/pagination/paginated_state.dart';
 import '../../../../core/models/paginated_response.dart';
@@ -54,10 +55,17 @@ class _FoundationPagerDemoState extends ConsumerState<FoundationPagerDemo> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const AppAppBar(title: Text('Pagination Foundation Demo')),
+      appBar: AppAppBar(
+        leading: IconButton(
+          onPressed: () => Navigator.of(context).maybePop(),
+          icon: const Icon(LucideIcons.arrowLeft),
+        ),
+        title: const Text('Pagination Foundation Demo'),
+      ),
       body: _state.isLoading && _state.items.isEmpty
           ? const Center(child: AppLoadingIndicator())
           : ListView.separated(
+              padding: const EdgeInsets.only(bottom: 96),
               itemCount: _state.items.length + (!_state.hasReachedMax ? 1 : 0),
               separatorBuilder: (_, __) => const Divider(height: 1),
               itemBuilder: (context, index) {

@@ -47,10 +47,9 @@ class AppDatePicker extends StatelessWidget {
 
     return AppTextField(
       label: labelText ?? '',
-      value:
-          initialDate == null
-              ? ''
-              : localizations.formatMediumDate(initialDate!),
+      value: initialDate == null
+          ? ''
+          : localizations.formatMediumDate(initialDate!),
       hintText: hintText ?? localizations.datePickerHelpText,
       enabled: enabled,
       readOnly: true,
@@ -66,13 +65,12 @@ class AppDatePicker extends StatelessWidget {
       context,
       title: sheetTitle ?? labelText ?? localizations.datePickerHelpText,
       maxHeightFactor: 0.82,
-      builder:
-          (_) => AppDatePickerSheet(
-            initialDate: _resolvedInitialDate,
-            firstDate: _resolvedFirstDate,
-            lastDate: _resolvedLastDate,
-            applyLabel: applyLabel ?? localizations.okButtonLabel,
-          ),
+      builder: (_) => AppDatePickerSheet(
+        initialDate: _resolvedInitialDate,
+        firstDate: _resolvedFirstDate,
+        lastDate: _resolvedLastDate,
+        applyLabel: applyLabel ?? localizations.okButtonLabel,
+      ),
     );
 
     if (selected != null) {

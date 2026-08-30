@@ -46,10 +46,9 @@ class AppDateRangeDayCell extends StatelessWidget {
         currentDay.isBefore(endDate!);
 
     final rangeDecoration = BoxDecoration(
-      color:
-          isInRange || isSelected
-              ? colors.accentPrimarySubtle
-              : Colors.transparent,
+      color: isInRange || isSelected
+          ? colors.accentPrimarySubtle
+          : Colors.transparent,
       borderRadius: BorderRadius.horizontal(
         left: Radius.circular(isStart ? spacing.radiusFull : 0),
         right: Radius.circular(isEnd ? spacing.radiusFull : 0),
@@ -78,24 +77,19 @@ class AppDateRangeDayCell extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: isSelected ? colors.accentPrimary : Colors.transparent,
-                  border:
-                      isToday && !isSelected
-                          ? Border.all(
-                            color: colors.accentPrimarySubtle,
-                            width: 2,
-                          )
-                          : null,
+                  border: isToday && !isSelected
+                      ? Border.all(color: colors.accentPrimarySubtle, width: 2)
+                      : null,
                 ),
                 alignment: Alignment.center,
                 child: Text(
                   '${currentDay.day}',
                   style: theme.textTheme.labelMedium?.copyWith(
-                    color:
-                        isSelected
-                            ? colors.textOnAccent
-                            : isDisabled
-                            ? colors.textTertiary
-                            : colors.textPrimary,
+                    color: isSelected
+                        ? colors.textOnAccent
+                        : isDisabled
+                        ? colors.textTertiary
+                        : colors.textPrimary,
                     fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                   ),
                 ),

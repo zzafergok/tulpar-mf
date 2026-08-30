@@ -5,4 +5,6 @@ export 'notification_models.dart';
 export 'onboarding_slide_widget.dart';
 export 'profile_widgets.dart';
 export 'settings_list_widgets.dart';
+export 'settings_preferences_section.dart';
 export 'settings_profile_card.dart';
+export 'settings_support_section.dart';

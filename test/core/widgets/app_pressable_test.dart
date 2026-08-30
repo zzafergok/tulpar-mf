@@ -33,10 +33,7 @@ void main() {
             body: SizedBox(
               width: 100,
               height: 40,
-              child: AppSparkline(
-                data: [1, 5, 2, 8, 4],
-                color: Colors.blue,
-              ),
+              child: AppSparkline(data: [1, 5, 2, 8, 4], color: Colors.blue),
             ),
           ),
         ),
