@@ -9,11 +9,6 @@ description: >
   making technology or architecture decisions, mentoring developers, writing
   product roadmaps, performing competitive analysis, or scaling a 2–10 person
   mobile-first team.
-version: 3.0.0
-merged-from:
-  - mobile-product-leadership v2.0.0
-  - product-strategist v1.0.0
-  - product-manager-toolkit v1.0.0
 ---
 
 # Mobile Product Leadership
@@ -193,9 +188,9 @@ PR description includes what changed, why it changed, and how it was tested.
 | Change Failure Rate             | Under 15%                   | Over 30%               |
 
 **Mobile additions.** App Store review time: track the average and plan releases
-around it (typically 24–48 hours). Crash-free rate: target 99.5%+ via the
-team's crash reporting provider. TestFlight → Production lag: under 1 week for
-validated builds.
+around it (typically 24–48 hours). Crash-free rate: target 99.5%+ via Firebase
+Crashlytics or Sentry. TestFlight → Production lag: under 1 week for validated
+builds.
 
 ---
 
