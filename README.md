@@ -11,14 +11,18 @@
 ## 🔥 Firebase Kurulumu ve Kullanım
 
 ### 1. FlutterFire CLI ile Bağlama (Önerilen)
+
 ```bash
 dart pub global activate flutterfire_cli
 flutterfire configure
 ```
-Alternatif olarak `--dart-define` ile çalışma zamanı seçenekleri verilebilir (`FIREBASE_API_KEY`, `FIREBASE_APP_ID`, `FIREBASE_MESSAGING_SENDER_ID`, `FIREBASE_PROJECT_ID`, `FIREBASE_STORAGE_BUCKET`, `FIREBASE_AUTH_DOMAIN`, `FIREBASE_IOS_BUNDLE_ID`).
+
+Alternatif olarak `--dart-define` ile çalışma zamanı seçenekleri verilebilir (`FIREBASE_API_KEY`, `FIREBASE_APP_ID`, `FIREBASE_MESSAGING_SENDER_ID`, `FIREBASE_PROJECT_ID`, `FIREBASE_STORAGE_BUCKET`, `FIREBASE_AUTH_DOMAIN`, `FIREBASE_MEASUREMENT_ID`, `FIREBASE_IOS_BUNDLE_ID`, `VERSION_CONFIG_URL`, `ENABLE_ANALYTICS`, `ENABLE_CRASH_REPORTING`).
 
 ### 2. Firebase Emulator Suite ile Yerel Geliştirme
+
 Projede `firebase.json` (Auth: `9099`, Firestore: `8080`, UI: `4000`) ve sahip bazlı `firestore.rules` hazır gelir:
+
 ```bash
 firebase emulators:start
 flutter run --flavor development -t lib/main_development.dart \
@@ -27,6 +31,7 @@ flutter run --flavor development -t lib/main_development.dart \
 ```
 
 ### 3. Altyapı Modülleri
+
 - **Auth (`lib/core/auth/`):** `FirebaseAuthGateway` (E-posta/Şifre, Google Sign-In, Apple Sign-In), Riverpod `authUserProvider`.
 - **Firestore (`lib/core/firebase/`):** `FirestoreService` (`firestoreServiceProvider`) ile kullanıcı profili ve koleksiyon işlemleri; Firebase kurulmadan önce `NoopFirestoreService` ile güvenli fallback.
 - **Push & Observability:** `FirebasePushNotificationService` (FCM), `FirebaseAnalyticsService`, `FirebaseCrashlyticsErrorReporter`.
@@ -109,11 +114,15 @@ flutter run --flavor development -t lib/main_development.dart \
   --dart-define=API_BASE_URL=https://dev.example.com
 ```
 
-### Kod Üretimi (Code Generation)
+### Kod Üretimi (Code Generation) & Makefile
 
 ```bash
-dart run build_runner build --delete-conflicting-outputs
+make bootstrap   # pub get + build_runner
+make codegen     # dart run build_runner build --delete-conflicting-outputs
+make quality     # codegen + format + analyze + test
 ```
+
+Yeni feature iskeleti üretmek için `sh scripts/new_feature.sh <feature_name>` script'ini kullanabilirsiniz.
 
 ### Sürüm Yönetimi (Release Automation)
 
@@ -167,13 +176,13 @@ Proje, "Sıfır Hata" politikası kapsamında kapsamlı test araçları sunar:
 
 ## 📝 İsimlendirme Standartları (Riverpod 3.x)
 
-| Alan | Sağlayıcı örneği | Not |
-| :--- | :--- | :--- |
-| Startup / gate | `appStartupControllerProvider` | Splash ve redirect akışını yönetir |
-| Onboarding | `onboardingCompletionControllerProvider` | İlk kullanım durumunu saklar |
-| Theme | `themeModeControllerProvider` | ThemeMode'u preferences ile senkron tutar |
-| Locale | `localeControllerProvider` | Locale seçimini ve kalıcılığı yönetir |
-| Notifications | `notificationsPreferenceControllerProvider` | Basit app preference örneği |
+| Alan           | Sağlayıcı örneği                            | Not                                       |
+| :------------- | :------------------------------------------ | :---------------------------------------- |
+| Startup / gate | `appStartupControllerProvider`              | Splash ve redirect akışını yönetir        |
+| Onboarding     | `onboardingCompletionControllerProvider`    | İlk kullanım durumunu saklar              |
+| Theme          | `themeModeControllerProvider`               | ThemeMode'u preferences ile senkron tutar |
+| Locale         | `localeControllerProvider`                  | Locale seçimini ve kalıcılığı yönetir     |
+| Notifications  | `notificationsPreferenceControllerProvider` | Basit app preference örneği               |
 
 ---
 

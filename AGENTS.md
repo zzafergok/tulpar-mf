@@ -69,7 +69,7 @@ Bu doküman, projede görev alan AI ajanları ve geliştiriciler için temel mim
 - **Katman Ayrımı (Layer Separation):** UI, Business Logic (Notifier/Controller) ve Data Layer kesin olarak ayrılmalıdır. UI katmanında doğrudan API veya veritabanı çağrısı yapılamaz.
 - **Merkezi Export (Barrel Files):** Klasör köklerindeki `index.dart` dosyaları ile kontrollü export sağlanmalıdır.
 - **Environment & Flavor Ayrımı:** `development`, `staging` ve `production` ortamları `AppConfig` ve flavor entry point'leri (`main_development.dart`, `main_staging.dart`, `main_production.dart`) ile yönetilmelidir.
-- **Third-Party & Platform İzolasyonu:** Harici SDK'lar (Firebase, Apple/Google Sign In vb.) doğrudan UI'a bağlanmamalı; `core/services` arkasında soyutlanmalıdır.
+- **Third-Party & Platform İzolasyonu:** Harici SDK'lar (Firebase, Apple/Google Sign In vb.) doğrudan UI'a bağlanmamalı; `lib/core/` adaptörleri arkasında soyutlanmalıdır.
 
 ---
 
@@ -87,7 +87,7 @@ Bu doküman, projede görev alan AI ajanları ve geliştiriciler için temel mim
 
 - **Güvenli Kimlik Doğrulama:** Login/register akışları güvenli token değişimi ve TLS üzerinden yürütülmelidir.
 - **Oturum Kapatma (Logout):** Logout işleminde tüm session, auth token'ları, refresh token'lar ve hassas yerel önbellekler temizlenmelidir (invalidation).
-- **Token Süresi & Refresh Stratejisi:** Token süresi dolduğunda `AuthInterceptor` üzerinden otomatik ve sessiz refresh mekanizması işletilmelidir.
+- **Token Süresi & Refresh Stratejisi:** Token süresi dolduğunda `FirebaseAuthInterceptor` üzerinden otomatik ve sessiz refresh mekanizması işletilmelidir.
 - **Biyometrik Doğrulama:** Desteklenen cihazlarda Face ID / Touch ID / Fingerprint için `BiometricAuthService` (`local_auth`) kullanılmalıdır.
 - **Hesap Silme (Account Deletion):** Store kurallarına uygun olarak kullanıcının hesabını ve tüm ilişkili verilerini uygulama içinden tamamen silebileceği güvenli akış sağlanmalıdır.
 - **Sosyal Giriş Kuralları:** Apple ve Google Sign-In entegrasyonlarında güncel store yönergeleri (ör. Apple ID zorunluluğu) eksiksiz uygulanmalıdır.
@@ -150,7 +150,7 @@ Bu doküman, projede görev alan AI ajanları ve geliştiriciler için temel mim
 - **Design Tokens & Hardcoded Değer Yasağı:**
   - Doğrudan `Color(0xFF...)` veya keyfi sayısal boşluk/font tanımlamak yasaktır.
   - Renkler: `Theme.of(context).colors` veya `AppColors`
-  - Boşluklar & Yarıçaplar: `Theme.of(context).spacing` veya `AppSpacingTheme` (veya `AppGap`)
+  - Boşluklar & Yarıçaplar: `Theme.of(context).spacing` veya `AppSpacingTheme` (ve `Gap`)
   - Tipografi: `Theme.of(context).textTheme`
 - **Klavye & Form Duyarlılığı:** Form ve metin girişi barındıran scroll edilebilir ekranlarda `AppKeyboardAwareScrollView` ve `AppKeyboardDismissOnTap` kullanılmalıdır.
 - **UI Durumları (State Handling):** Her ekranda loading (`AppSkeletonLoader`, `AppLoadingIndicator`), empty (`AppEmptyState`) ve error (`AppErrorState`) durumları eksiksiz tasarlanmalıdır.
@@ -316,3 +316,4 @@ Herhangi bir kod ekleme, silme veya refactoring işleminden sonra mutlaka aşağ
    ```bash
    flutter test
    ```
+   _(Alternatif olarak tüm kalite kapısı için `make quality` veya `sh scripts/quality.sh`, yeni modül üretmek için `sh scripts/new_feature.sh <ad>` kullanabilirsiniz.)_
