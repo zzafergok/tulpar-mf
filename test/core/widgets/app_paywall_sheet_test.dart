@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter_template/core/payments/payment_gateway.dart';
-import 'package:flutter_template/core/payments/payment_providers.dart';
-import 'package:flutter_template/core/theme/app_theme.dart';
-import 'package:flutter_template/core/widgets/compound/app_paywall_sheet.dart';
-import 'package:flutter_template/l10n/gen/app_localizations.dart';
+import 'package:tulpar_mf/core/payments/payment_gateway.dart';
+import 'package:tulpar_mf/core/payments/payment_providers.dart';
+import 'package:tulpar_mf/core/theme/app_theme.dart';
+import 'package:tulpar_mf/core/widgets/compound/app_paywall_sheet.dart';
+import 'package:tulpar_mf/l10n/gen/app_localizations.dart';
 
 void main() {
   testWidgets('AppPaywallSheet renders title, features, and plans', (

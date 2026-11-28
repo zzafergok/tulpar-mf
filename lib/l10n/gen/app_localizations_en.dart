@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Flutter Template';
+  String get appTitle => 'TULPAR-MF';
 
   @override
   String get settingsTitle => 'Settings';

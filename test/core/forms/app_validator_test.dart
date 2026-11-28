@@ -1,4 +1,4 @@
-import 'package:flutter_template/core/forms/app_validator.dart';
+import 'package:tulpar_mf/core/forms/app_validator.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

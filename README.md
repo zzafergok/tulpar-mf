@@ -1,10 +1,10 @@
-# 🚀 Flutter Production Template (2025-2026)
+# 🚀 TULPAR-MF (Flutter + Firebase Production Template)
 
 > [!IMPORTANT]
 > **Hızlı Sürüm Yönetimi:** Uygulamanızı otomatik olarak versiyonlamak, changelog güncellemek ve GitHub'a tag basmak için şu komutu kullanın:
 > `sh scripts/release.sh`
 
-Bu proje; 2025-2026 standartlarında, ölçeklenebilir, test edilebilir ve kurumsal düzeyde (enterprise-grade) bir mobil uygulama iskeletidir. Sektördeki en iyi pratikleri (Best Practices) barındıran bu şablon, geliştirme sürecinizi aylarca hızlandırmak için tasarlanmıştır.
+**TULPAR-MF (Mobile + Flutter + Firebase)**; TULPAR şablon ailesinin ölçeklenebilir, test edilebilir ve kurumsal düzeyde (enterprise-grade) mobil uygulama iskeletidir. Sektördeki en iyi pratikleri (Best Practices) barındıran bu şablon, geliştirme sürecinizi aylarca hızlandırmak için tasarlanmıştır.
 
 ---
 

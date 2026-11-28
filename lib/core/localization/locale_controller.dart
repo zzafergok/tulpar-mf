@@ -1,7 +1,7 @@
 import 'dart:ui';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:flutter_template/l10n/gen/app_localizations.dart';
+import 'package:tulpar_mf/l10n/gen/app_localizations.dart';
 import 'package:intl/intl.dart';
 
 import '../logging/logging_providers.dart';

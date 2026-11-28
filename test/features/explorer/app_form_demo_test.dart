@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_template/core/localization/locale_controller.dart';
-import 'package:flutter_template/core/storage/app_preferences.dart';
-import 'package:flutter_template/core/theme/app_theme.dart';
-import 'package:flutter_template/features/explorer/demos/app_form_demo.dart';
-import 'package:flutter_template/features/explorer/widgets/explorer_section_header.dart';
-import 'package:flutter_template/l10n/gen/app_localizations.dart';
+import 'package:tulpar_mf/core/localization/locale_controller.dart';
+import 'package:tulpar_mf/core/storage/app_preferences.dart';
+import 'package:tulpar_mf/core/theme/app_theme.dart';
+import 'package:tulpar_mf/features/explorer/demos/app_form_demo.dart';
+import 'package:tulpar_mf/features/explorer/widgets/explorer_section_header.dart';
+import 'package:tulpar_mf/l10n/gen/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../test_helpers/fakes.dart';

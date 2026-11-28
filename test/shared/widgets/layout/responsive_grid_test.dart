@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_template/core/theme/app_theme.dart';
-import 'package:flutter_template/shared/widgets/layout/responsive_grid.dart';
+import 'package:tulpar_mf/core/theme/app_theme.dart';
+import 'package:tulpar_mf/shared/widgets/layout/responsive_grid.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

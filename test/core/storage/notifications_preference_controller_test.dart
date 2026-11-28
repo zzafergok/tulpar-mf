@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_template/core/config/app_preference_keys.dart';
-import 'package:flutter_template/core/notifications/push_notification_message.dart';
-import 'package:flutter_template/core/notifications/push_notification_providers.dart';
-import 'package:flutter_template/core/notifications/push_notification_service.dart';
-import 'package:flutter_template/core/storage/app_preferences.dart';
-import 'package:flutter_template/core/storage/notifications_preference_controller.dart';
+import 'package:tulpar_mf/core/config/app_preference_keys.dart';
+import 'package:tulpar_mf/core/notifications/push_notification_message.dart';
+import 'package:tulpar_mf/core/notifications/push_notification_providers.dart';
+import 'package:tulpar_mf/core/notifications/push_notification_service.dart';
+import 'package:tulpar_mf/core/storage/app_preferences.dart';
+import 'package:tulpar_mf/core/storage/notifications_preference_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../test_helpers/fakes.dart';

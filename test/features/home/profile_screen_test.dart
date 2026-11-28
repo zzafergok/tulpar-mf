@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_template/core/auth/auth_providers.dart';
-import 'package:flutter_template/core/localization/locale_controller.dart';
-import 'package:flutter_template/core/theme/app_theme.dart';
-import 'package:flutter_template/features/home/presentation/screens/profile_screen.dart';
-import 'package:flutter_template/l10n/gen/app_localizations.dart';
+import 'package:tulpar_mf/core/auth/auth_providers.dart';
+import 'package:tulpar_mf/core/localization/locale_controller.dart';
+import 'package:tulpar_mf/core/theme/app_theme.dart';
+import 'package:tulpar_mf/features/home/presentation/screens/profile_screen.dart';
+import 'package:tulpar_mf/l10n/gen/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

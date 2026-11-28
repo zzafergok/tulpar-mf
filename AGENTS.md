@@ -1,4 +1,4 @@
-# AGENTS.md — Flutter Template Development Guidelines & Rules
+# AGENTS.md — TULPAR-MF (Mobile + Flutter + Firebase) Kuralları
 
 Bu doküman, projede görev alan AI ajanları ve geliştiriciler için temel mimari standartları, görev planlama ve yürütme döngüsünü (`tasks/`), sürekli öğrenme mekanizmasını (`tasks/lessons.md`), kodlama kurallarını, güvenlik politikalarını, kalite standartlarını ve store/production yayınlama gereksinimlerini belirler.
 

@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter_template/core/auth/auth_providers.dart';
-import 'package:flutter_template/core/config/app_config.dart';
-import 'package:flutter_template/core/config/flavor.dart';
+import 'package:tulpar_mf/core/auth/auth_providers.dart';
+import 'package:tulpar_mf/core/config/app_config.dart';
+import 'package:tulpar_mf/core/config/flavor.dart';
 
 import '../../test_helpers/fakes.dart';
 

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:gap/gap.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:flutter_template/l10n/gen/app_localizations.dart';
+import 'package:tulpar_mf/l10n/gen/app_localizations.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 

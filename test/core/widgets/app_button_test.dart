@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter_template/core/theme/app_theme.dart';
-import 'package:flutter_template/core/widgets/primitive/app_button.dart';
+import 'package:tulpar_mf/core/theme/app_theme.dart';
+import 'package:tulpar_mf/core/widgets/primitive/app_button.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 void main() {

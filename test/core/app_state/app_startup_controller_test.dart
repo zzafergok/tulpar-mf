@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_template/core/app_state/app_startup_controller.dart';
-import 'package:flutter_template/core/storage/app_preferences.dart';
+import 'package:tulpar_mf/core/app_state/app_startup_controller.dart';
+import 'package:tulpar_mf/core/storage/app_preferences.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../test_helpers/fakes.dart';

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_template/core/accessibility/accessibility.dart';
+import 'package:tulpar_mf/core/accessibility/accessibility.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

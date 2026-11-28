@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter_template/core/auth/profile_identity.dart';
+import 'package:tulpar_mf/core/auth/profile_identity.dart';
 
 void main() {
   group('ProfileIdentity', () {

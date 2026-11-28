@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter_template/core/network/connectivity_status.dart';
-import 'package:flutter_template/core/theme/app_theme.dart';
-import 'package:flutter_template/core/widgets/feedback/offline_banner.dart';
-import 'package:flutter_template/l10n/gen/app_localizations.dart';
+import 'package:tulpar_mf/core/network/connectivity_status.dart';
+import 'package:tulpar_mf/core/theme/app_theme.dart';
+import 'package:tulpar_mf/core/widgets/feedback/offline_banner.dart';
+import 'package:tulpar_mf/l10n/gen/app_localizations.dart';
 
 void main() {
   testWidgets('AppOfflineBanner expands when status is offline', (

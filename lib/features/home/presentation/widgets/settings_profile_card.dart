@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_template/l10n/gen/app_localizations.dart';
+import 'package:tulpar_mf/l10n/gen/app_localizations.dart';
 
 import '../../../../core/auth/auth_user.dart';
 import '../../../../core/theme/design_tokens.dart';

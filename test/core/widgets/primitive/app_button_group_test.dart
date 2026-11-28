@@ -1,4 +1,4 @@
-import 'package:flutter_template/core/widgets/primitive/app_button_group.dart';
+import 'package:tulpar_mf/core/widgets/primitive/app_button_group.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
