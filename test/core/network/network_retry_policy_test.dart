@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:tulpar_mf/core/network/app_interceptors.dart';
+import 'package:tulpar_mff/core/network/app_interceptors.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

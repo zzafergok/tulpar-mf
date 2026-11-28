@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:gap/gap.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:tulpar_mf/l10n/gen/app_localizations.dart';
+import 'package:tulpar_mff/l10n/gen/app_localizations.dart';
 
 import '../../core/theme/design_tokens.dart';
 import '../../core/widgets/index.dart';

@@ -1,10 +1,35 @@
-# 🚀 TULPAR-MF (Flutter + Firebase Production Template)
+# 🚀 TULPAR-MFF (Mobile + Flutter + Firebase Production Template)
 
 > [!IMPORTANT]
 > **Hızlı Sürüm Yönetimi:** Uygulamanızı otomatik olarak versiyonlamak, changelog güncellemek ve GitHub'a tag basmak için şu komutu kullanın:
 > `sh scripts/release.sh`
 
-**TULPAR-MF (Mobile + Flutter + Firebase)**; TULPAR şablon ailesinin ölçeklenebilir, test edilebilir ve kurumsal düzeyde (enterprise-grade) mobil uygulama iskeletidir. Sektördeki en iyi pratikleri (Best Practices) barındıran bu şablon, geliştirme sürecinizi aylarca hızlandırmak için tasarlanmıştır.
+**TULPAR-MFF (Mobile + Flutter + Firebase)**; TULPAR şablon ailesinin **Firebase Authentication, Cloud Firestore, Firebase Cloud Messaging, Analytics & Crashlytics** ile tam entegre, ölçeklenebilir, test edilebilir ve kurumsal düzeyde mobil uygulama iskeletidir.
+
+---
+
+## 🔥 Firebase Kurulumu ve Kullanım
+
+### 1. FlutterFire CLI ile Bağlama (Önerilen)
+```bash
+dart pub global activate flutterfire_cli
+flutterfire configure
+```
+Alternatif olarak `--dart-define` ile çalışma zamanı seçenekleri verilebilir (`FIREBASE_API_KEY`, `FIREBASE_APP_ID`, `FIREBASE_MESSAGING_SENDER_ID`, `FIREBASE_PROJECT_ID`, `FIREBASE_STORAGE_BUCKET`, `FIREBASE_AUTH_DOMAIN`, `FIREBASE_IOS_BUNDLE_ID`).
+
+### 2. Firebase Emulator Suite ile Yerel Geliştirme
+Projede `firebase.json` (Auth: `9099`, Firestore: `8080`, UI: `4000`) ve sahip bazlı `firestore.rules` hazır gelir:
+```bash
+firebase emulators:start
+flutter run --flavor development -t lib/main_development.dart \
+  --dart-define=USE_FIREBASE_EMULATOR=true \
+  --dart-define=FIREBASE_EMULATOR_HOST=127.0.0.1
+```
+
+### 3. Altyapı Modülleri
+- **Auth (`lib/core/auth/`):** `FirebaseAuthGateway` (E-posta/Şifre, Google Sign-In, Apple Sign-In), Riverpod `authUserProvider`.
+- **Firestore (`lib/core/firebase/`):** `FirestoreService` (`firestoreServiceProvider`) ile kullanıcı profili ve koleksiyon işlemleri; Firebase kurulmadan önce `NoopFirestoreService` ile güvenli fallback.
+- **Push & Observability:** `FirebasePushNotificationService` (FCM), `FirebaseAnalyticsService`, `FirebaseCrashlyticsErrorReporter`.
 
 ---
 

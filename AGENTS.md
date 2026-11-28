@@ -1,4 +1,6 @@
-# AGENTS.md — TULPAR-MF (Mobile + Flutter + Firebase) Kuralları
+# AGENTS.md — TULPAR-MFF (Mobile + Flutter + Firebase) Kuralları
+
+> Tüm test dosyaları kök `test/` ve `integration_test/` klasörlerinde tutulur. Firebase servisleri `lib/core/auth/`, `lib/core/firebase/`, `lib/core/notifications/` ve `lib/core/logging/` arkasında soyutlanır; UI katmanı doğrudan `FirebaseAuth.instance` veya `FirebaseFirestore.instance` çağırmaz.
 
 Bu doküman, projede görev alan AI ajanları ve geliştiriciler için temel mimari standartları, görev planlama ve yürütme döngüsünü (`tasks/`), sürekli öğrenme mekanizmasını (`tasks/lessons.md`), kodlama kurallarını, güvenlik politikalarını, kalite standartlarını ve store/production yayınlama gereksinimlerini belirler.
 

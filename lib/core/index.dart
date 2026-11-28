@@ -5,6 +5,7 @@ export 'auth/index.dart';
 export 'config/index.dart';
 export 'errors/index.dart';
 export 'extensions/index.dart';
+export 'firebase/index.dart';
 export 'forms/index.dart';
 export 'localization/index.dart';
 export 'logging/index.dart';

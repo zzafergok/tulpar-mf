@@ -1,6 +1,6 @@
-import 'package:tulpar_mf/core/models/paginated_response.dart';
-import 'package:tulpar_mf/core/pagination/paginated_controller.dart';
-import 'package:tulpar_mf/core/pagination/paginated_state.dart';
+import 'package:tulpar_mff/core/models/paginated_response.dart';
+import 'package:tulpar_mff/core/pagination/paginated_controller.dart';
+import 'package:tulpar_mff/core/pagination/paginated_state.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

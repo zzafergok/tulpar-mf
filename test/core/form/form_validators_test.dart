@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tulpar_mf/core/widgets/form/form_validators.dart';
+import 'package:tulpar_mff/core/widgets/form/form_validators.dart';
 
 void main() {
   group('FormValidators', () {

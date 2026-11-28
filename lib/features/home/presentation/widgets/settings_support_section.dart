@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:tulpar_mf/l10n/gen/app_localizations.dart';
+import 'package:tulpar_mff/l10n/gen/app_localizations.dart';
 
 import '../../../../core/app_state/app_startup_controller.dart';
 import '../../../../core/auth/auth_providers.dart';

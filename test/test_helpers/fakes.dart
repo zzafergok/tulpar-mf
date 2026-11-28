@@ -1,15 +1,15 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:tulpar_mf/core/auth/auth_providers.dart';
-import 'package:tulpar_mf/core/config/app_config.dart';
-import 'package:tulpar_mf/core/config/flavor.dart';
-import 'package:tulpar_mf/core/config/app_preference_keys.dart';
-import 'package:tulpar_mf/core/errors/app_exception.dart';
-import 'package:tulpar_mf/core/errors/failure.dart';
-import 'package:tulpar_mf/core/models/app_version_config.dart';
-import 'package:tulpar_mf/core/services/version_service.dart';
-import 'package:tulpar_mf/core/storage/app_preferences.dart';
+import 'package:tulpar_mff/core/auth/auth_providers.dart';
+import 'package:tulpar_mff/core/config/app_config.dart';
+import 'package:tulpar_mff/core/config/flavor.dart';
+import 'package:tulpar_mff/core/config/app_preference_keys.dart';
+import 'package:tulpar_mff/core/errors/app_exception.dart';
+import 'package:tulpar_mff/core/errors/failure.dart';
+import 'package:tulpar_mff/core/models/app_version_config.dart';
+import 'package:tulpar_mff/core/services/version_service.dart';
+import 'package:tulpar_mff/core/storage/app_preferences.dart';
 import 'package:dio/dio.dart';
 
 class FakeAppPreferences implements AppPreferences {

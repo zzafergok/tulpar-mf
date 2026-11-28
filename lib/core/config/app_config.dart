@@ -5,9 +5,7 @@ import 'flavor.dart';
 
 /// Uygulama genelinde environment ve compile-time flag'leri taşır.
 ///
-/// Network, logging ve debug-only araçlar aynı merkezden okunur. Explorer
-/// sekmesi yalnızca debug modda görünür, fakat diğer config alanları flavor
-/// bazlı olarak bootstrap sırasında override edilir.
+/// Network, Firebase, logging ve debug-only araçlar aynı merkezden okunur.
 class AppConfig {
   const AppConfig({
     required this.flavor,
@@ -18,6 +16,8 @@ class AppConfig {
     required this.enableCrashReporting,
     required this.useDemoData,
     required this.showExplorer,
+    this.useFirebaseEmulator = false,
+    this.firebaseEmulatorHost = '127.0.0.1',
   });
 
   factory AppConfig.forFlavor(Flavor flavor) {
@@ -28,6 +28,13 @@ class AppConfig {
     const enableAnalyticsOverride = bool.fromEnvironment('ENABLE_ANALYTICS');
     const enableCrashReportingOverride = bool.fromEnvironment(
       'ENABLE_CRASH_REPORTING',
+    );
+    const useFirebaseEmulatorOverride = bool.fromEnvironment(
+      'USE_FIREBASE_EMULATOR',
+    );
+    const firebaseEmulatorHostOverride = String.fromEnvironment(
+      'FIREBASE_EMULATOR_HOST',
+      defaultValue: '127.0.0.1',
     );
 
     return AppConfig(
@@ -42,8 +49,6 @@ class AppConfig {
       versionConfigUrl: versionConfigUrlOverride.isNotEmpty
           ? versionConfigUrlOverride
           : switch (flavor) {
-              // Template repo ships without a backend by default. Provide a JSON
-              // endpoint here when you want remote version gates.
               Flavor.development => '',
               Flavor.staging => '',
               Flavor.production => '',
@@ -54,6 +59,11 @@ class AppConfig {
           flavor == Flavor.production || enableCrashReportingOverride,
       useDemoData: flavor == Flavor.development,
       showExplorer: flavor != Flavor.production && kDebugMode,
+      useFirebaseEmulator:
+          flavor != Flavor.production && useFirebaseEmulatorOverride,
+      firebaseEmulatorHost: firebaseEmulatorHostOverride.isNotEmpty
+          ? firebaseEmulatorHostOverride
+          : '127.0.0.1',
     );
   }
 
@@ -65,6 +75,8 @@ class AppConfig {
   final bool enableCrashReporting;
   final bool useDemoData;
   final bool showExplorer;
+  final bool useFirebaseEmulator;
+  final String firebaseEmulatorHost;
 }
 
 final appConfigProvider = Provider<AppConfig>(

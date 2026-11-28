@@ -1,7 +1,7 @@
-import 'package:tulpar_mf/core/errors/app_exception.dart';
-import 'package:tulpar_mf/core/errors/failure.dart';
-import 'package:tulpar_mf/core/errors/failure_exception.dart';
-import 'package:tulpar_mf/core/errors/failure_mapper.dart';
+import 'package:tulpar_mff/core/errors/app_exception.dart';
+import 'package:tulpar_mff/core/errors/failure.dart';
+import 'package:tulpar_mff/core/errors/failure_exception.dart';
+import 'package:tulpar_mff/core/errors/failure_mapper.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

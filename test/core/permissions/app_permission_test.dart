@@ -1,4 +1,4 @@
-import 'package:tulpar_mf/core/permissions/app_permission.dart';
+import 'package:tulpar_mff/core/permissions/app_permission.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

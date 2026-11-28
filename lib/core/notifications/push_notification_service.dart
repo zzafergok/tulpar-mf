@@ -179,7 +179,9 @@ extension FirebaseAuthorizationStatusMapper on AuthorizationStatus {
     return switch (this) {
       AuthorizationStatus.notDetermined =>
         PushNotificationAuthorizationStatus.notDetermined,
-      AuthorizationStatus.denied => PushNotificationAuthorizationStatus.denied,
+      AuthorizationStatus.denied ||
+      AuthorizationStatus.deniedPermanently =>
+        PushNotificationAuthorizationStatus.denied,
       AuthorizationStatus.authorized =>
         PushNotificationAuthorizationStatus.authorized,
       AuthorizationStatus.provisional =>

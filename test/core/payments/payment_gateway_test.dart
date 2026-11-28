@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tulpar_mf/core/payments/index.dart';
+import 'package:tulpar_mff/core/payments/index.dart';
 
 void main() {
   group('PaymentGateway & Providers', () {

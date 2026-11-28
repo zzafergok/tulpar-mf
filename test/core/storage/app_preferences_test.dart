@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:tulpar_mf/core/storage/app_preferences.dart';
+import 'package:tulpar_mff/core/storage/app_preferences.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

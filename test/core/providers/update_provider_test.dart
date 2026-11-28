@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tulpar_mf/core/models/app_version_config.dart';
-import 'package:tulpar_mf/core/providers/update_provider.dart';
-import 'package:tulpar_mf/core/services/version_service.dart';
+import 'package:tulpar_mff/core/models/app_version_config.dart';
+import 'package:tulpar_mff/core/providers/update_provider.dart';
+import 'package:tulpar_mff/core/services/version_service.dart';
 
 import '../../test_helpers/fakes.dart';
 

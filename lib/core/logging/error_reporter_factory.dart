@@ -1,7 +1,7 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
-import 'package:tulpar_mf/core/config/app_config.dart';
+import 'package:tulpar_mff/core/config/app_config.dart';
 
 import 'error_reporter.dart';
 

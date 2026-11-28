@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:tulpar_mf/core/config/app_preference_keys.dart';
-import 'package:tulpar_mf/core/services/local_app_reset_service.dart';
-import 'package:tulpar_mf/core/storage/app_preferences.dart';
+import 'package:tulpar_mff/core/config/app_preference_keys.dart';
+import 'package:tulpar_mff/core/services/local_app_reset_service.dart';
+import 'package:tulpar_mff/core/storage/app_preferences.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../test_helpers/fakes.dart';

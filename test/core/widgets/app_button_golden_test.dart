@@ -1,8 +1,8 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:tulpar_mf/core/theme/app_colors.dart';
-import 'package:tulpar_mf/core/theme/app_spacing.dart';
-import 'package:tulpar_mf/core/widgets/index.dart';
+import 'package:tulpar_mff/core/theme/app_colors.dart';
+import 'package:tulpar_mff/core/theme/app_spacing.dart';
+import 'package:tulpar_mff/core/widgets/index.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

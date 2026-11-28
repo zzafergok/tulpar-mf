@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:tulpar_mf/core/config/app_config.dart';
-import 'package:tulpar_mf/core/config/flavor.dart';
-import 'package:tulpar_mf/core/localization/locale_controller.dart';
-import 'package:tulpar_mf/core/logging/app_logger.dart';
-import 'package:tulpar_mf/core/logging/error_reporter.dart';
-import 'package:tulpar_mf/core/logging/logging_providers.dart';
-import 'package:tulpar_mf/core/services/version_service.dart';
-import 'package:tulpar_mf/core/storage/app_preferences.dart';
-import 'package:tulpar_mf/core/theme/app_theme.dart';
-import 'package:tulpar_mf/features/home/presentation/screens/settings_screen.dart';
-import 'package:tulpar_mf/l10n/gen/app_localizations.dart';
+import 'package:tulpar_mff/core/config/app_config.dart';
+import 'package:tulpar_mff/core/config/flavor.dart';
+import 'package:tulpar_mff/core/localization/locale_controller.dart';
+import 'package:tulpar_mff/core/logging/app_logger.dart';
+import 'package:tulpar_mff/core/logging/error_reporter.dart';
+import 'package:tulpar_mff/core/logging/logging_providers.dart';
+import 'package:tulpar_mff/core/services/version_service.dart';
+import 'package:tulpar_mff/core/storage/app_preferences.dart';
+import 'package:tulpar_mff/core/theme/app_theme.dart';
+import 'package:tulpar_mff/features/home/presentation/screens/settings_screen.dart';
+import 'package:tulpar_mff/l10n/gen/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../test_helpers/fakes.dart';
